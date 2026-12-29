@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore.properties
+google-services.json
+
+# Data
+*.db
+*.db-*
+
+# Made by a build or an editor
+node_modules/
+target/
+dist/
+dist-*/
+build/
+.gradle/
+local.properties
+*.apk
+*.aab
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

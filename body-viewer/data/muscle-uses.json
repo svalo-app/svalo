@@ -1,0 +1,135 @@
+{
+ "about": "One short line per muscle group: what it does, then why it is worth training. At most 110 characters. Keys of 'groups' are the groups in muscles.json; 'others' are groups of the body model the app does not log. The movements are standard anatomy, matched to the muscles each group holds in the body model (so 'glutes' is only the gluteus maximus, and 'hip_abductors' holds the gluteus medius, the gluteus minimus and the tensor fasciae latae). Every claim about strength, sport or health has a source in muscle-uses.md; a claim without one is left out. The lines of 'others' are general knowledge. The Czech has not been checked by a second person.",
+ "groups": {
+  "chest": {
+   "en": "Brings the arm forward and across. With the triceps it drives bench presses, push-ups and dips.",
+   "cs": "Vede paži dopředu a před tělo. Spolu s tricepsem je motorem bench pressu, kliků a dipů."
+  },
+  "shoulders_front": {
+   "en": "Lifts the arm forward and overhead. Works hardest in overhead presses, but bench presses train it too.",
+   "cs": "Zvedá paži dopředu a nad hlavu. Nejvíc pracuje v tlacích nad hlavu, ale trénuje ho i bench press."
+  },
+  "shoulders_side": {
+   "en": "Lifts the arm out to the side and makes the shoulders wider. A bench press barely uses it.",
+   "cs": "Zvedá paži do strany a dělá ramena širší. Bench press ho skoro nezapojí."
+  },
+  "shoulders_rear": {
+   "en": "Pulls the upper arm back. Presses use it little, so it depends on rows, face pulls and reverse flies.",
+   "cs": "Táhne paži dozadu. Tlaky ho zapojí málo, proto potřebuje přítahy, face pull nebo upažování v předklonu."
+  },
+  "rotator_cuff": {
+   "en": "Keeps the shoulder joint centred. In handball, a warm-up that included it meant fewer shoulder problems.",
+   "cs": "Drží ramenní kloub na středu. V házené po rozcvičce, která ho posiluje, ubylo potíží s rameny."
+  },
+  "traps": {
+   "en": "Lifts and steadies the shoulder blades. In one small study, training it eased long-lasting neck pain.",
+   "cs": "Zvedá a drží lopatky. V jedné malé studii jeho posilování zmírnilo dlouhodobou bolest krku."
+  },
+  "upper_back": {
+   "en": "Pulls the shoulder blades together in every row. Back training made rounded backs over 60 a bit straighter.",
+   "cs": "Táhne lopatky k sobě při každém přítahu. Lidem nad 60 let cvičení zad trochu narovnalo kulatá záda."
+  },
+  "lats": {
+   "en": "Pulls the arm down and back. The main engine of pull-ups, and of anything where you haul your own body up.",
+   "cs": "Táhne paži dolů a dozadu. Hlavní motor shybů a všeho, při čem se přitahuješ vzhůru, třeba lezení."
+  },
+  "lower_back": {
+   "en": "Keeps the back from rounding in deadlifts and squats. Exercise in general lowers the risk of back pain.",
+   "cs": "Brání zádům ohnout se při mrtvém tahu a dřepu. Cvičení obecně snižuje riziko bolesti zad."
+  },
+  "serratus": {
+   "en": "Turns the shoulder blade so the arm can go overhead. When its nerve fails, the blade sticks out like a wing.",
+   "cs": "Natáčí lopatku, aby se paže dostala nad hlavu. Když selže jeho nerv, lopatka odstává jako křídlo."
+  },
+  "biceps": {
+   "en": "Bends the elbow and turns the palm up. Helps the back in rows and pull-ups, and holds what you carry in front.",
+   "cs": "Ohýbá loket a otáčí dlaň nahoru. Pomáhá zádům v přítazích a shybech a drží, co neseš před sebou."
+  },
+  "triceps": {
+   "en": "Straightens the elbow, so it finishes every press. It is bigger than the biceps: over half of the upper arm.",
+   "cs": "Natahuje loket, takže dokončuje každý tlak. Je větší než biceps: tvoří přes polovinu svalů paže."
+  },
+  "forearm_flexors": {
+   "en": "Closes the hand. In a small study straps gave more deadlift reps: the grip can tire before the back does.",
+   "cs": "Zavírá ruku. S trhačkami šlo v malé studii víc opakování mrtvého tahu: úchop se může unavit dřív než záda."
+  },
+  "forearm_extensors": {
+   "en": "Keeps the wrist from folding when you grip. In small studies, strengthening it eased tennis elbow.",
+   "cs": "Drží zápěstí, aby se při úchopu neohnulo. V malých studiích jeho posilování mírnilo tenisový loket."
+  },
+  "abs": {
+   "en": "Curls the trunk, and keeps the lower back from sagging in push-ups, planks and rollouts.",
+   "cs": "Ohýbá trup dopředu a brání spodním zádům prohnout se v klicích, planku a při výjezdech s kolečkem."
+  },
+  "obliques": {
+   "en": "Turns the trunk, and stops it turning when only one hand is loaded. Helps speed up a throw or a bat.",
+   "cs": "Otáčí trup a brání mu v otočení, když máš zátěž jen v jedné ruce. Zrychluje hod i švih pálkou."
+  },
+  "deep_core": {
+   "en": "Tightens around the belly like a belt. By calculation, that pressure takes some of the load off the spine.",
+   "cs": "Stahuje břicho dokola jako opasek. Podle výpočtů tenhle tlak ubírá páteři část zátěže."
+  },
+  "hip_flexors": {
+   "en": "Lifts the thigh. By calculation it pulls with 2 times body weight in an easy run, and 9 times in a sprint.",
+   "cs": "Zvedá stehno. Podle výpočtů táhne v klidném běhu dvojnásobkem tělesné váhy, ve sprintu devítinásobkem."
+  },
+  "glutes": {
+   "en": "Straightens the hip in deadlifts, jumps and hills. Elite sprinters have more of it than slower ones.",
+   "cs": "Narovnává kyčel v mrtvém tahu, výskoku i do kopce. Špičkoví sprinteři ho mají víc než pomalejší."
+  },
+  "quads": {
+   "en": "Straightens the knee: squats, stairs, jumps. Knees with a weak one get osteoarthritis somewhat more often.",
+   "cs": "Natahuje koleno: dřepy, schody, výskoky. Kolena se slabým kvadricepsem mívají o něco častěji artrózu."
+  },
+  "hamstrings": {
+   "en": "Bends the knee and straightens the hip. Programmes with Nordic curls about halve hamstring injuries in sport.",
+   "cs": "Ohýbá koleno a narovnává kyčel. Programy s nordic curlem snižují zranění hamstringů ve sportu asi na půl."
+  },
+  "adductors": {
+   "en": "Pulls the legs together and helps you up from a deep squat. Footballers who trained it had less groin trouble.",
+   "cs": "Táhne nohy k sobě a pomáhá z hlubokého dřepu. Fotbalisté, kteří ho posilovali, měli míň potíží s třísly."
+  },
+  "calves": {
+   "en": "Pushes you off the ground. By calculation the deep part pulls with almost 7 times body weight in an easy run.",
+   "cs": "Odráží tě od země. Podle výpočtů jeho hlubší část táhne už v klidném běhu skoro sedminásobkem tělesné váhy."
+  },
+  "shins": {
+   "en": "Lifts the toes so they clear the ground. In one study, older people who had fallen were weaker here.",
+   "cs": "Zvedá špičku, aby nezavadila o zem. V jedné studii ho měli starší lidé po pádech slabší."
+  },
+  "hip_abductors": {
+   "en": "Keeps the pelvis level on one leg, so at every step. Hip training helps against pain around the kneecap.",
+   "cs": "Drží pánev rovně na jedné noze, tedy při každém kroku. Posilování kyčlí pomáhá od bolesti kolem čéšky."
+  },
+  "peroneals": {
+   "en": "Turns the sole outwards and guards the ankle. Ankles that keep giving way are often weaker here.",
+   "cs": "Vytáčí chodidlo ven a hlídá kotník. Opakovaně podvrtnutý kotník ho mívá slabší."
+  },
+  "neck": {
+   "en": "Holds and turns the head. For women with lasting neck pain, neck and shoulder training beat advice to stretch.",
+   "cs": "Drží a otáčí hlavu. Ženám s dlouhodobou bolestí pomohlo posilování krku a ramen víc než rady k protahování."
+  }
+ },
+ "others": {
+  "intercostals": {
+   "en": "Moves the ribs. Taking a deep breath.",
+   "cs": "Pohybuje žebry. Hluboký nádech."
+  },
+  "hip_rotators": {
+   "en": "Turns the thigh outwards. Getting out of a car.",
+   "cs": "Vytáčí stehno ven. Vystupování z auta."
+  },
+  "deep_calf": {
+   "en": "Curls the toes and supports the arch of the foot. Walking barefoot in sand.",
+   "cs": "Krčí prsty a drží klenbu nohy. Chůze naboso v písku."
+  },
+  "hand_muscles": {
+   "en": "Makes fine finger movements. Writing, doing up buttons.",
+   "cs": "Dělá jemné pohyby prstů. Psaní, zapínání knoflíků."
+  },
+  "foot_muscles": {
+   "en": "Grips with the toes and supports the arch of the foot. Balancing barefoot.",
+   "cs": "Drží se prsty a podpírá klenbu nohy. Držení rovnováhy naboso."
+  }
+ }
+}

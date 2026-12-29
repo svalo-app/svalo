@@ -1,0 +1,10 @@
+{
+  // Only the layout of the code, run by `npm run check` and `npm run format` in app/, which has the program for it.
+  "$schema": "../app/node_modules/@biomejs/biome/configuration_schema.json",
+  // effort.js is a copy, word for word, of the effort rule, a test compares them.
+  "files": { "includes": ["src/**/*.js", "tools/**/*.mjs", "tests/**/*.mjs", "!src/effort.js"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 130 },
+  "javascript": { "formatter": { "quoteStyle": "single", "arrowParentheses": "asNeeded" } },
+  "linter": { "enabled": false },
+  "assist": { "enabled": false }
+}

@@ -1,0 +1,655 @@
+{
+ "groups": [
+  {
+   "id": "sides",
+   "name": "Working side"
+  },
+  {
+   "id": "load",
+   "name": "Where the load is"
+  },
+  {
+   "id": "body",
+   "name": "Body position"
+  },
+  {
+   "id": "grip",
+   "name": "Grip"
+  },
+  {
+   "id": "help",
+   "name": "Help"
+  },
+  {
+   "id": "raised",
+   "name": "Raised part"
+  },
+  {
+   "id": "depth",
+   "name": "Depth"
+  },
+  {
+   "id": "rep",
+   "name": "How the rep is done"
+  }
+ ],
+ "allowed": {
+  "back-squat": {
+   "load": [
+    "on the back",
+    "front of the shoulders"
+   ],
+   "raised": [
+    "heels"
+   ],
+   "depth": [
+    "full",
+    "parallel",
+    "half",
+    "quarter"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering",
+    "explosive",
+    "small pulses",
+    "push against something fixed"
+   ]
+  },
+  "barbell-row": {
+   "grip": [
+    "overhand",
+    "underhand",
+    "wide",
+    "close"
+   ],
+   "help": [
+    "chest on a pad"
+   ],
+   "rep": [
+    "pause",
+    "slow lowering",
+    "explosive"
+   ]
+  },
+  "bear-hold": {
+   "rep": [
+    "hold still"
+   ]
+  },
+  "bench-press": {
+   "grip": [
+    "medium",
+    "wide",
+    "close"
+   ],
+   "rep": [
+    "pause",
+    "slow lowering",
+    "explosive"
+   ]
+  },
+  "bodyweight-triceps-extension": {
+   "body": [
+    "on the floor",
+    "hands on a bar"
+   ]
+  },
+  "cable-fly": {
+   "load": [
+    "at shoulder height",
+    "from above",
+    "from below"
+   ],
+   "rep": [
+    "pause",
+    "slow lowering"
+   ]
+  },
+  "chin-up": {
+   "sides": [
+    "both sides",
+    "one side"
+   ],
+   "grip": [
+    "shoulder width",
+    "wide",
+    "close"
+   ],
+   "help": [
+    "band",
+    "feet on a box",
+    "machine"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering",
+    "explosive"
+   ]
+  },
+  "concentration-curl": {
+   "sides": [
+    "one side"
+   ],
+   "grip": [
+    "underhand",
+    "neutral"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering"
+   ]
+  },
+  "dip": {
+   "help": [
+    "band",
+    "feet on a box",
+    "machine"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering",
+    "explosive"
+   ]
+  },
+  "dumbbell-bench-press": {
+   "sides": [
+    "both sides",
+    "one side",
+    "alternating"
+   ],
+   "body": [
+    "lying",
+    "on an incline"
+   ],
+   "grip": [
+    "overhand",
+    "neutral"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering",
+    "explosive",
+    "small pulses",
+    "drop and catch"
+   ]
+  },
+  "dumbbell-curl": {
+   "sides": [
+    "both sides",
+    "alternating"
+   ]
+  },
+  "dumbbell-fly": {
+   "sides": [
+    "both sides",
+    "one side"
+   ],
+   "body": [
+    "lying",
+    "on an incline"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering",
+    "small pulses"
+   ]
+  },
+  "dumbbell-lateral-lunge": {
+   "load": [
+    "at the sides",
+    "held in front of the chest"
+   ]
+  },
+  "dumbbell-romanian-deadlift": {
+   "sides": [
+    "both sides",
+    "one side"
+   ],
+   "load": [
+    "at the sides",
+    "on the working side",
+    "opposite the working side"
+   ],
+   "body": [
+    "standing",
+    "staggered feet"
+   ],
+   "help": [
+    "hand on something for balance"
+   ],
+   "raised": [
+    "toes"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering",
+    "small pulses"
+   ]
+  },
+  "dumbbell-skullcrusher": {
+   "load": [
+    "one in each hand",
+    "one dumbbell in both hands"
+   ]
+  },
+  "forward-lunge": {
+   "sides": [
+    "alternating",
+    "one side"
+   ],
+   "load": [
+    "at the sides",
+    "held in front of the chest",
+    "on the working side",
+    "opposite the working side"
+   ],
+   "raised": [
+    "heels",
+    "front foot"
+   ],
+   "rep": [
+    "pause",
+    "slow lowering",
+    "explosive"
+   ]
+  },
+  "ghd-hip-extension": {
+   "sides": [
+    "both sides",
+    "one side"
+   ],
+   "load": [
+    "held in front of the chest",
+    "on the back"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering"
+   ]
+  },
+  "goblet-squat": {
+   "load": [
+    "held in front of the chest"
+   ],
+   "help": [
+    "hand on something for balance"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering",
+    "small pulses"
+   ]
+  },
+  "hammer-curl": {
+   "sides": [
+    "both sides",
+    "alternating"
+   ]
+  },
+  "hamstring-walkout": {
+   "rep": [
+    "pause",
+    "slow lowering"
+   ]
+  },
+  "hanging-leg-raise": {
+   "sides": [
+    "both sides",
+    "alternating"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering"
+   ]
+  },
+  "incline-curl": {
+   "sides": [
+    "both sides",
+    "alternating"
+   ]
+  },
+  "incline-hammer-curl": {
+   "sides": [
+    "both sides",
+    "alternating"
+   ]
+  },
+  "incline-shrug": {
+   "body": [
+    "back on the bench",
+    "chest on the bench"
+   ]
+  },
+  "inverted-row": {
+   "sides": [
+    "both sides",
+    "one side"
+   ],
+   "grip": [
+    "overhand",
+    "underhand",
+    "neutral",
+    "wide",
+    "close"
+   ],
+   "help": [
+    "feet on a box"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering",
+    "small pulses"
+   ]
+  },
+  "kneeling-rope-crunch": {
+   "body": [
+    "kneeling",
+    "sitting on the heels",
+    "standing"
+   ],
+   "rep": [
+    "pause",
+    "slow lowering"
+   ]
+  },
+  "landmine-throw": {
+   "sides": [
+    "one side"
+   ],
+   "load": [
+    "opposite the working side",
+    "on the working side"
+   ],
+   "body": [
+    "half kneeling",
+    "split stance",
+    "standing"
+   ],
+   "rep": [
+    "explosive"
+   ]
+  },
+  "lat-pulldown": {
+   "grip": [
+    "wide",
+    "close",
+    "underhand"
+   ],
+   "rep": [
+    "pause",
+    "slow lowering"
+   ]
+  },
+  "lateral-step-up": {
+   "load": [
+    "own weight",
+    "held in front of the chest",
+    "at the sides"
+   ],
+   "rep": [
+    "pause",
+    "slow lowering"
+   ]
+  },
+  "leg-extension": {
+   "sides": [
+    "both sides",
+    "one side"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering"
+   ]
+  },
+  "overhead-press": {
+   "body": [
+    "standing",
+    "seated"
+   ],
+   "grip": [
+    "shoulder width",
+    "wide"
+   ],
+   "rep": [
+    "pause",
+    "slow lowering",
+    "explosive"
+   ]
+  },
+  "pallof-press": {
+   "body": [
+    "standing",
+    "split stance",
+    "half kneeling",
+    "kneeling"
+   ],
+   "rep": [
+    "hold still",
+    "slow lowering"
+   ]
+  },
+  "patrick-step-up": {
+   "sides": [
+    "one side"
+   ],
+   "load": [
+    "at the sides",
+    "on the working side",
+    "opposite the working side"
+   ],
+   "body": [
+    "on a step",
+    "on the floor"
+   ],
+   "help": [
+    "hand on something for balance"
+   ],
+   "rep": [
+    "pause",
+    "slow lowering"
+   ]
+  },
+  "pogo-jump": {
+   "sides": [
+    "both sides",
+    "one side",
+    "alternating"
+   ],
+   "help": [
+    "band"
+   ]
+  },
+  "pull-up": {
+   "sides": [
+    "both sides",
+    "one side"
+   ],
+   "grip": [
+    "shoulder width",
+    "wide",
+    "close"
+   ],
+   "help": [
+    "band",
+    "feet on a box",
+    "machine"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering",
+    "explosive"
+   ]
+  },
+  "push-up": {
+   "sides": [
+    "both sides",
+    "one side"
+   ],
+   "body": [
+    "lying",
+    "kneeling"
+   ],
+   "grip": [
+    "shoulder width",
+    "wide",
+    "close"
+   ],
+   "help": [
+    "band"
+   ],
+   "raised": [
+    "hands"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering",
+    "explosive",
+    "small pulses",
+    "drop and catch"
+   ]
+  },
+  "scapular-pull-up": {
+   "sides": [
+    "both sides",
+    "one side",
+    "alternating"
+   ],
+   "grip": [
+    "overhand",
+    "underhand",
+    "neutral"
+   ],
+   "help": [
+    "band",
+    "feet on a box"
+   ],
+   "rep": [
+    "pause",
+    "hold still"
+   ]
+  },
+  "scapular-push-up": {
+   "sides": [
+    "both sides",
+    "one side",
+    "alternating"
+   ],
+   "body": [
+    "lying",
+    "kneeling"
+   ],
+   "rep": [
+    "pause",
+    "hold still"
+   ]
+  },
+  "seated-cable-row": {
+   "grip": [
+    "close",
+    "wide"
+   ],
+   "rep": [
+    "pause",
+    "slow lowering"
+   ]
+  },
+  "seated-curl": {
+   "sides": [
+    "both sides",
+    "alternating"
+   ]
+  },
+  "seated-hammer-curl": {
+   "sides": [
+    "both sides",
+    "alternating"
+   ]
+  },
+  "seated-leg-curl": {
+   "sides": [
+    "both sides",
+    "one side"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering"
+   ]
+  },
+  "single-leg-calf-raise": {
+   "sides": [
+    "one side"
+   ],
+   "load": [
+    "on the working side",
+    "opposite the working side"
+   ],
+   "help": [
+    "hand on something for balance"
+   ],
+   "raised": [
+    "toes"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "push against something fixed",
+    "slow lowering",
+    "small pulses"
+   ]
+  },
+  "spanish-squat": {
+   "load": [
+    "at the sides",
+    "held in front of the chest"
+   ],
+   "rep": [
+    "hold still",
+    "pause",
+    "slow lowering"
+   ]
+  },
+  "split-squat": {
+   "sides": [
+    "one side"
+   ],
+   "load": [
+    "at the sides",
+    "held in front of the chest",
+    "on the back",
+    "on the working side",
+    "opposite the working side"
+   ],
+   "help": [
+    "hand on something for balance"
+   ],
+   "raised": [
+    "heels",
+    "front foot"
+   ],
+   "rep": [
+    "pause",
+    "hold still",
+    "slow lowering",
+    "explosive",
+    "small pulses",
+    "push against something fixed"
+   ]
+  }
+ }
+}

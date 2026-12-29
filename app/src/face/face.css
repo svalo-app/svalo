@@ -1,0 +1,19 @@
+.kettlebell {
+  display: block;
+  width: 104px;
+  height: 112px;
+  margin: 16px auto 0;
+}
+.kettlebell + .empty,
+.follower + .empty {
+  padding-top: 8px;
+  text-align: center;
+}
+.follower {
+  height: 128px;
+}
+.glasses {
+  display: block;
+  margin: 0 auto;
+  padding: 0 16px 8px;
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-shell/
+dist-workshop/
+dist-shell-workshop/
+dist-trial/
+dist-web/

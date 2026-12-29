@@ -1,0 +1,122 @@
+.lanes {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lanes > li {
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.lanes > li.on {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.lanes > li.faint {
+  background: none;
+  color: var(--dim);
+}
+.lanes .last {
+  padding: 0 14px 10px;
+}
+.lanes .sets {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.lane-head {
+  display: flex;
+  align-items: center;
+  padding-right: 8px;
+}
+.lane-row {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  text-align: start;
+}
+.lane-row small {
+  color: var(--dim);
+}
+.lane-row .who {
+  flex: 1 0 60%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 19px;
+}
+.lane-row .who ~ small {
+  flex: none;
+}
+/* What comes next goes under the name, the rest at its end. */
+.lane-row .blocks ~ small {
+  flex: 1 0 60%;
+}
+.lane-row .blocks ~ small ~ small {
+  flex: none;
+}
+.lane-set {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 8px 10px 14px;
+}
+.undo-set {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.advice.loading {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+}
+.advice.loading > span:only-child {
+  grid-column: 1 / -1;
+}
+.bar-end {
+  height: 60px;
+  max-width: 45vw;
+}
+.bar-end .steel {
+  fill: var(--dim);
+}
+.bar-end .sleeve {
+  fill: var(--rest);
+}
+.bar-end .stay rect {
+  fill: var(--dim);
+}
+.bar-end .on rect {
+  fill: var(--ink);
+}
+.bar-end .off rect {
+  fill: none;
+  stroke: var(--dim);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.bar-end text {
+  fill: var(--ground);
+  font-weight: 700;
+}
+.bar-end .off text {
+  fill: var(--ink);
+}
+.new-name {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.done-sets {
+  display: grid;
+  gap: 10px;
+}
+.done-sets small {
+  display: block;
+}

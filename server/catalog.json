@@ -1,0 +1,11767 @@
+{
+ "v": 1,
+ "parts": [
+  {
+   "id": "dumbbells",
+   "name": "Dumbbells",
+   "group": "Free weights"
+  },
+  {
+   "id": "bench",
+   "name": "Adjustable bench",
+   "group": "Free weights"
+  },
+  {
+   "id": "barbell",
+   "name": "Barbell and plates",
+   "group": "Free weights"
+  },
+  {
+   "id": "flat-rack",
+   "name": "Flat bench with a rack",
+   "group": "Free weights"
+  },
+  {
+   "id": "decline-bench",
+   "name": "Decline bench with a rack",
+   "group": "Free weights"
+  },
+  {
+   "id": "rack",
+   "name": "Squat rack",
+   "group": "Free weights"
+  },
+  {
+   "id": "smith",
+   "name": "Smith machine",
+   "group": "Free weights",
+   "empty": [
+    5,
+    16.5
+   ]
+  },
+  {
+   "id": "ez-bar",
+   "name": "EZ bar",
+   "group": "Free weights"
+  },
+  {
+   "id": "trap-bar",
+   "name": "Trap bar",
+   "group": "Free weights"
+  },
+  {
+   "id": "kettlebells",
+   "name": "Kettlebells",
+   "group": "Free weights"
+  },
+  {
+   "id": "med-ball",
+   "name": "Medicine or slam ball",
+   "group": "Free weights"
+  },
+  {
+   "id": "t-bar",
+   "name": "Landmine or T-bar holder",
+   "group": "Free weights"
+  },
+  {
+   "id": "preacher",
+   "name": "Preacher curl bench",
+   "group": "Free weights"
+  },
+  {
+   "id": "seal-bench",
+   "name": "High flat bench for seal rows",
+   "group": "Free weights"
+  },
+  {
+   "id": "wrist-roller",
+   "name": "Wrist roller",
+   "group": "Free weights"
+  },
+  {
+   "id": "cable",
+   "name": "Cable tower",
+   "group": "Cables"
+  },
+  {
+   "id": "lat-seat",
+   "name": "Lat pulldown seat",
+   "group": "Cables"
+  },
+  {
+   "id": "row-seat",
+   "name": "Low row seat",
+   "group": "Cables"
+  },
+  {
+   "id": "rope",
+   "name": "Rope",
+   "group": "Cables"
+  },
+  {
+   "id": "single-handle",
+   "name": "Single handle",
+   "group": "Cables"
+  },
+  {
+   "id": "wide-bar",
+   "name": "Wide bar",
+   "group": "Cables"
+  },
+  {
+   "id": "v-bar",
+   "name": "V-bar handle",
+   "group": "Cables"
+  },
+  {
+   "id": "straight-bar",
+   "name": "Straight bar",
+   "group": "Cables"
+  },
+  {
+   "id": "ankle-cuff",
+   "name": "Ankle cuff",
+   "group": "Cables"
+  },
+  {
+   "id": "leg-press",
+   "name": "Leg press",
+   "group": "Machines"
+  },
+  {
+   "id": "hack-squat",
+   "name": "Hack squat or sloped leg press",
+   "group": "Machines",
+   "empty": [
+    33.5,
+    75.7
+   ]
+  },
+  {
+   "id": "lying-leg-curl",
+   "name": "Lying leg curl",
+   "group": "Machines"
+  },
+  {
+   "id": "leg-extension",
+   "name": "Leg extension",
+   "group": "Machines"
+  },
+  {
+   "id": "hip-thrust",
+   "name": "Hip thrust machine",
+   "group": "Machines",
+   "empty": [
+    20.4,
+    20.4
+   ]
+  },
+  {
+   "id": "hip-abduction",
+   "name": "Hip abduction machine",
+   "group": "Machines"
+  },
+  {
+   "id": "hip-adduction",
+   "name": "Hip adduction machine",
+   "group": "Machines"
+  },
+  {
+   "id": "rotary-calf",
+   "name": "Rotary calf machine",
+   "group": "Machines"
+  },
+  {
+   "id": "seated-calf",
+   "name": "Seated calf raise",
+   "group": "Machines",
+   "empty": [
+    11,
+    11
+   ]
+  },
+  {
+   "id": "standing-calf",
+   "name": "Standing calf raise",
+   "group": "Machines"
+  },
+  {
+   "id": "donkey-calf",
+   "name": "Donkey calf machine",
+   "group": "Machines"
+  },
+  {
+   "id": "belt-squat",
+   "name": "Belt squat machine",
+   "group": "Machines"
+  },
+  {
+   "id": "glute-kickback",
+   "name": "Glute kickback machine",
+   "group": "Machines"
+  },
+  {
+   "id": "preacher-machine",
+   "name": "Preacher curl machine",
+   "group": "Machines"
+  },
+  {
+   "id": "triceps-machine",
+   "name": "Triceps extension machine",
+   "group": "Machines"
+  },
+  {
+   "id": "delts-machine",
+   "name": "Delts machine",
+   "group": "Machines"
+  },
+  {
+   "id": "pec-deck",
+   "name": "Pec deck",
+   "group": "Machines"
+  },
+  {
+   "id": "chest-press",
+   "name": "Seated chest press",
+   "group": "Machines",
+   "empty": [
+    0.9,
+    8.2
+   ]
+  },
+  {
+   "id": "incline-press",
+   "name": "Incline press machine",
+   "group": "Machines",
+   "empty": [
+    3.6,
+    5.5
+   ]
+  },
+  {
+   "id": "decline-press",
+   "name": "Decline press machine",
+   "group": "Machines"
+  },
+  {
+   "id": "shoulder-press",
+   "name": "Shoulder press machine",
+   "group": "Machines",
+   "empty": [
+    4.5,
+    4.5
+   ]
+  },
+  {
+   "id": "supported-row",
+   "name": "Chest-supported row",
+   "group": "Machines"
+  },
+  {
+   "id": "row-machine",
+   "name": "Seated row machine",
+   "group": "Machines",
+   "empty": [
+    1.4,
+    5.4
+   ]
+  },
+  {
+   "id": "high-row",
+   "name": "High row machine",
+   "group": "Machines",
+   "empty": [
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "id": "pulldown-machine",
+   "name": "Plate-loaded pulldown",
+   "group": "Machines",
+   "empty": [
+    0.5,
+    2.5
+   ]
+  },
+  {
+   "id": "pullover-machine",
+   "name": "Pullover machine",
+   "group": "Machines"
+  },
+  {
+   "id": "dip-machine",
+   "name": "Dip machine",
+   "group": "Machines"
+  },
+  {
+   "id": "crunch-machine",
+   "name": "Crunch machine",
+   "group": "Machines"
+  },
+  {
+   "id": "torso-rotation",
+   "name": "Torso rotation machine",
+   "group": "Machines"
+  },
+  {
+   "id": "seated-leg-curl",
+   "name": "Seated leg curl",
+   "group": "Machines"
+  },
+  {
+   "id": "ghd",
+   "name": "GHD bench",
+   "group": "Machines"
+  },
+  {
+   "id": "ski-erg",
+   "name": "Ski erg",
+   "group": "Machines"
+  },
+  {
+   "id": "back-extension",
+   "name": "Back extension bench",
+   "group": "Machines"
+  },
+  {
+   "id": "back-machine",
+   "name": "Back extension machine",
+   "group": "Machines"
+  },
+  {
+   "id": "rings",
+   "name": "Gymnastic rings",
+   "group": "Body weight"
+  },
+  {
+   "id": "box",
+   "name": "Plyo box",
+   "group": "Body weight"
+  },
+  {
+   "id": "band",
+   "name": "Resistance bands",
+   "group": "Body weight"
+  },
+  {
+   "id": "pull-up-bar",
+   "name": "Pull-up bar",
+   "group": "Body weight"
+  },
+  {
+   "id": "dip-stand",
+   "name": "Knee raise and dip stand",
+   "group": "Body weight"
+  },
+  {
+   "id": "assist-machine",
+   "name": "Assisted pull-up machine",
+   "group": "Body weight"
+  },
+  {
+   "id": "ab-wheel",
+   "name": "Ab wheel",
+   "group": "Body weight"
+  },
+  {
+   "id": "dip-belt",
+   "name": "Dip belt",
+   "group": "Body weight"
+  }
+ ],
+ "regions": [
+  {
+   "id": "chest",
+   "name": "Chest",
+   "muscles": [
+    "chest",
+    "serratus"
+   ]
+  },
+  {
+   "id": "back",
+   "name": "Back",
+   "muscles": [
+    "lats",
+    "upper_back",
+    "traps",
+    "lower_back"
+   ]
+  },
+  {
+   "id": "shoulders",
+   "name": "Shoulders",
+   "muscles": [
+    "shoulders_side",
+    "shoulders_front",
+    "shoulders_rear",
+    "rotator_cuff"
+   ]
+  },
+  {
+   "id": "biceps",
+   "name": "Biceps",
+   "muscles": [
+    "biceps",
+    "forearm_flexors",
+    "forearm_extensors"
+   ]
+  },
+  {
+   "id": "triceps",
+   "name": "Triceps",
+   "muscles": [
+    "triceps"
+   ]
+  },
+  {
+   "id": "quads",
+   "name": "Quads",
+   "muscles": [
+    "quads"
+   ]
+  },
+  {
+   "id": "hamstrings",
+   "name": "Hamstrings",
+   "muscles": [
+    "hamstrings"
+   ]
+  },
+  {
+   "id": "glutes",
+   "name": "Glutes",
+   "muscles": [
+    "glutes",
+    "hip_abductors",
+    "adductors"
+   ]
+  },
+  {
+   "id": "calves",
+   "name": "Calves",
+   "muscles": [
+    "calves",
+    "peroneals",
+    "shins"
+   ]
+  },
+  {
+   "id": "core",
+   "name": "Core",
+   "muscles": [
+    "abs",
+    "obliques",
+    "deep_core",
+    "hip_flexors"
+   ]
+  }
+ ],
+ "needs": {
+  "help:band": [
+   "band"
+  ],
+  "help:feet on a box": [
+   "box",
+   "bench"
+  ],
+  "help:machine": [
+   "assist-machine"
+  ],
+  "help:chest on a pad": [
+   "bench"
+  ],
+  "raised:heels": [
+   "barbell",
+   "box"
+  ],
+  "raised:toes": [
+   "barbell",
+   "box"
+  ],
+  "raised:front foot": [
+   "box",
+   "barbell"
+  ],
+  "raised:hands": [
+   "box",
+   "dumbbells"
+  ],
+  "body:on an incline": [
+   "bench"
+  ],
+  "body:seated": [
+   "bench"
+  ],
+  "body:hands on a bar": [
+   "rack",
+   "smith"
+  ],
+  "rep:push against something fixed": [
+   "rack"
+  ]
+ },
+ "exercises": [
+  {
+   "id": "45-side-bend",
+   "name": "45° side bend",
+   "load": "body",
+   "needs": [
+    [
+     "back-extension"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.95,
+    "lower_back": 0.4,
+    "deep_core": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ab-wheel",
+   "name": "Ab wheel rollout",
+   "load": "body",
+   "needs": [
+    [
+     "ab-wheel"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "lats": 0.5,
+    "obliques": 0.5,
+    "hip_flexors": 0.35,
+    "serratus": 0.35,
+    "triceps": 0.25,
+    "shoulders_front": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "ab-wheel-standing-rollout",
+   "name": "Standing ab wheel rollout",
+   "load": "body",
+   "needs": [
+    [
+     "ab-wheel"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "lats": 0.55,
+    "obliques": 0.55,
+    "serratus": 0.45,
+    "hip_flexors": 0.25,
+    "triceps": 0.25,
+    "shoulders_front": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "alternating-superman",
+   "name": "Alternating superman",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "lower_back": 0.75,
+    "glutes": 0.7,
+    "hamstrings": 0.4,
+    "shoulders_rear": 0.35,
+    "traps": 0.35,
+    "upper_back": 0.3
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "archer-push-up",
+   "name": "Archer push-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "chest": 0.9,
+    "triceps": 0.6,
+    "shoulders_front": 0.6,
+    "serratus": 0.25,
+    "abs": 0.25,
+    "obliques": 0.25,
+    "rotator_cuff": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "arnold-press",
+   "name": "Arnold press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.95,
+    "shoulders_side": 0.7,
+    "triceps": 0.6,
+    "traps": 0.35,
+    "serratus": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "around-the-world",
+   "name": "Dumbbell around the world",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_side": 0.9,
+    "shoulders_front": 0.8,
+    "traps": 0.5,
+    "chest": 0.35,
+    "serratus": 0.25,
+    "rotator_cuff": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "b-stance-hip-thrust",
+   "name": "B-stance hip thrust",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.95,
+    "hamstrings": 0.35,
+    "lower_back": 0.25,
+    "hip_abductors": 0.25,
+    "adductors": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "back-extension",
+   "name": "Back extension",
+   "load": "body",
+   "needs": [
+    [
+     "back-extension"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "lower_back": 0.8,
+    "hamstrings": 0.65,
+    "adductors": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "back-squat",
+   "name": "Back squat",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.95,
+    "glutes": 0.9,
+    "adductors": 0.8,
+    "lower_back": 0.45,
+    "hamstrings": 0.25,
+    "calves": 0.2,
+    "abs": 0.2,
+    "hip_abductors": 0.15
+   },
+   "varied": {
+    "load:front of the shoulders": {
+     "quads": 0.95,
+     "glutes": 0.8,
+     "adductors": 0.6,
+     "upper_back": 0.45,
+     "lower_back": 0.4,
+     "abs": 0.35,
+     "calves": 0.2,
+     "hamstrings": 0.2
+    },
+    "depth:parallel": {
+     "quads": 0.95,
+     "glutes": 0.7,
+     "adductors": 0.6,
+     "lower_back": 0.45,
+     "hamstrings": 0.25,
+     "calves": 0.2,
+     "abs": 0.2,
+     "hip_abductors": 0.15
+    },
+    "depth:half": {
+     "quads": 0.85,
+     "glutes": 0.45,
+     "lower_back": 0.4,
+     "adductors": 0.35,
+     "hamstrings": 0.2,
+     "calves": 0.2,
+     "hip_abductors": 0.15,
+     "abs": 0.15
+    },
+    "depth:quarter": {
+     "quads": 0.7,
+     "lower_back": 0.35,
+     "glutes": 0.3,
+     "adductors": 0.2,
+     "hamstrings": 0.15,
+     "hip_abductors": 0.15,
+     "calves": 0.15,
+     "abs": 0.15
+    }
+   },
+   "choices": [
+    {
+     "group": "load",
+     "values": [
+      "on the back",
+      "front of the shoulders"
+     ]
+    },
+    {
+     "group": "raised",
+     "values": [
+      "",
+      "heels"
+     ]
+    },
+    {
+     "group": "depth",
+     "values": [
+      "full",
+      "parallel",
+      "half",
+      "quarter"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering",
+      "explosive",
+      "small pulses",
+      "push against something fixed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band-external-rotation",
+   "name": "Band external rotation",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "rotator_cuff": 0.95,
+    "shoulders_rear": 0.2,
+    "traps": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "band-face-pull",
+   "name": "Band face pull",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.9,
+    "upper_back": 0.8,
+    "traps": 0.55,
+    "rotator_cuff": 0.55,
+    "biceps": 0.35,
+    "shoulders_side": 0.25,
+    "forearm_flexors": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "band-glute-kickback",
+   "name": "Band glute kickback",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.45
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "band-hip-flexor-march",
+   "name": "Band hip flexor march",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "hip_flexors": 0.9,
+    "abs": 0.35,
+    "quads": 0.25,
+    "shins": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "band-leg-extension",
+   "name": "Band leg extension",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "hip_flexors": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "band-overhead-pallof-press",
+   "name": "Overhead Pallof press",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.85,
+    "abs": 0.7,
+    "shoulders_front": 0.5,
+    "triceps": 0.35,
+    "deep_core": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "band-pull-apart",
+   "name": "Band pull-apart",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.9,
+    "traps": 0.6,
+    "upper_back": 0.25,
+    "rotator_cuff": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "band-reverse-fly",
+   "name": "Band reverse fly",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.95,
+    "upper_back": 0.55,
+    "traps": 0.5,
+    "rotator_cuff": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "band-rotation",
+   "name": "Standing band rotation",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ],
+    [
+     "rack",
+     "cable"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.95,
+    "deep_core": 0.6,
+    "abs": 0.4,
+    "shoulders_front": 0.4,
+    "lower_back": 0.25,
+    "glutes": 0.25,
+    "hip_abductors": 0.25,
+    "serratus": 0.25,
+    "triceps": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "band-row",
+   "name": "Band row",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.85,
+    "lats": 0.8,
+    "biceps": 0.5,
+    "shoulders_rear": 0.5,
+    "traps": 0.25,
+    "forearm_flexors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "band-seated-hip-abduction",
+   "name": "Band seated hip abduction",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ],
+    [
+     "bench",
+     "box"
+    ]
+   ],
+   "muscles": {
+    "hip_abductors": 0.9,
+    "glutes": 0.5
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "band-seated-row",
+   "name": "Seated band row",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.85,
+    "lats": 0.8,
+    "biceps": 0.5,
+    "shoulders_rear": 0.5,
+    "traps": 0.25,
+    "forearm_flexors": 0.25,
+    "lower_back": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "band-stiff-leg-deadlift",
+   "name": "Band stiff-leg deadlift",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.9,
+    "glutes": 0.8,
+    "lower_back": 0.5,
+    "forearm_flexors": 0.25,
+    "adductors": 0.25,
+    "traps": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "band-terminal-knee-extension",
+   "name": "Band terminal knee extension",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "bar-knee-raise",
+   "name": "Hanging knee raise",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.85,
+    "hip_flexors": 0.8,
+    "obliques": 0.45
+   },
+   "choices": []
+  },
+  {
+   "id": "barbell-calf-raise",
+   "name": "Barbell calf raise",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.95,
+    "peroneals": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "barbell-curl",
+   "name": "Barbell curl",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell",
+     "ez-bar"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_extensors": 0.45,
+    "forearm_flexors": 0.4,
+    "shoulders_front": 0.15
+   },
+   "choices": []
+  },
+  {
+   "id": "barbell-forward-lunge",
+   "name": "Barbell forward lunge",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.8,
+    "adductors": 0.5,
+    "hip_abductors": 0.4,
+    "hamstrings": 0.3,
+    "upper_back": 0.25,
+    "calves": 0.25,
+    "lower_back": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-front-raise",
+   "name": "Barbell front raise",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.95,
+    "shoulders_side": 0.35,
+    "serratus": 0.35,
+    "chest": 0.3,
+    "traps": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-glute-bridge",
+   "name": "Barbell glute bridge",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.9,
+    "lower_back": 0.3,
+    "hamstrings": 0.25,
+    "adductors": 0.2,
+    "hip_abductors": 0.15
+   },
+   "choices": []
+  },
+  {
+   "id": "barbell-hip-thrust",
+   "name": "Barbell hip thrust",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.95,
+    "lower_back": 0.3,
+    "hamstrings": 0.25,
+    "adductors": 0.2,
+    "hip_abductors": 0.15
+   },
+   "choices": []
+  },
+  {
+   "id": "barbell-incline-row",
+   "name": "Barbell incline row",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.9,
+    "lats": 0.8,
+    "shoulders_rear": 0.55,
+    "biceps": 0.5,
+    "traps": 0.25,
+    "forearm_flexors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-jefferson-curl",
+   "name": "Jefferson curl",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "box",
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "lower_back": 0.8,
+    "hamstrings": 0.7,
+    "upper_back": 0.45,
+    "glutes": 0.4
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-lateral-lunge",
+   "name": "Barbell lateral lunge",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.8,
+    "adductors": 0.6,
+    "hip_abductors": 0.4,
+    "lower_back": 0.35,
+    "hamstrings": 0.3,
+    "upper_back": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-pullover",
+   "name": "Barbell pullover",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.8,
+    "chest": 0.6,
+    "triceps": 0.4,
+    "serratus": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-rear-delt-row",
+   "name": "Barbell rear delt row",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.9,
+    "upper_back": 0.85,
+    "traps": 0.55,
+    "biceps": 0.4,
+    "lower_back": 0.4,
+    "rotator_cuff": 0.25,
+    "forearm_flexors": 0.25,
+    "hamstrings": 0.25,
+    "shoulders_side": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-reverse-lunge",
+   "name": "Barbell reverse lunge",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "adductors": 0.5,
+    "hip_abductors": 0.4,
+    "hamstrings": 0.3,
+    "upper_back": 0.25,
+    "calves": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-rollout",
+   "name": "Barbell rollout",
+   "load": "body",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "lats": 0.5,
+    "obliques": 0.5,
+    "serratus": 0.35,
+    "hip_flexors": 0.25,
+    "triceps": 0.25,
+    "shoulders_front": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-row",
+   "name": "Bent-over barbell row",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.85,
+    "upper_back": 0.85,
+    "biceps": 0.5,
+    "shoulders_rear": 0.5,
+    "traps": 0.5,
+    "forearm_flexors": 0.4,
+    "lower_back": 0.4,
+    "hamstrings": 0.25,
+    "glutes": 0.25
+   },
+   "varied": {
+    "grip:underhand": {
+     "lats": 0.9,
+     "upper_back": 0.8,
+     "biceps": 0.65,
+     "shoulders_rear": 0.5,
+     "traps": 0.5,
+     "forearm_flexors": 0.5,
+     "lower_back": 0.4,
+     "hamstrings": 0.25,
+     "glutes": 0.25
+    }
+   },
+   "choices": [
+    {
+     "group": "grip",
+     "values": [
+      "overhand",
+      "underhand",
+      "wide",
+      "close"
+     ]
+    },
+    {
+     "group": "help",
+     "values": [
+      "",
+      "chest on a pad"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "slow lowering",
+      "explosive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "barbell-seated-calf-raise",
+   "name": "Barbell seated calf raise",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.7,
+    "peroneals": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-seated-twist",
+   "name": "Seated barbell twist",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.85,
+    "abs": 0.45,
+    "lower_back": 0.2,
+    "deep_core": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-side-bend",
+   "name": "Barbell side bend",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.9,
+    "lower_back": 0.4,
+    "deep_core": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-single-leg-deadlift",
+   "name": "Barbell single-leg deadlift",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.9,
+    "glutes": 0.85,
+    "lower_back": 0.5,
+    "forearm_flexors": 0.45,
+    "hip_abductors": 0.25,
+    "adductors": 0.25,
+    "calves": 0.2,
+    "upper_back": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-split-squat",
+   "name": "Barbell split squat",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "adductors": 0.5,
+    "hamstrings": 0.3,
+    "hip_abductors": 0.25,
+    "calves": 0.25,
+    "upper_back": 0.2,
+    "lower_back": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-step-up",
+   "name": "Barbell step-up",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ],
+    [
+     "box"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.8,
+    "adductors": 0.45,
+    "hip_abductors": 0.45,
+    "hamstrings": 0.3,
+    "calves": 0.25,
+    "lower_back": 0.25,
+    "upper_back": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-sumo-deadlift-high-pull",
+   "name": "Sumo deadlift high pull",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "traps": 0.8,
+    "hamstrings": 0.7,
+    "quads": 0.6,
+    "shoulders_side": 0.6,
+    "upper_back": 0.45,
+    "adductors": 0.25,
+    "forearm_flexors": 0.25,
+    "lower_back": 0.25,
+    "biceps": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "barbell-wrist-curl",
+   "name": "Barbell wrist curl",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell",
+     "ez-bar"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "forearm_flexors": 0.95
+   },
+   "choices": []
+  },
+  {
+   "id": "bayesian-curl",
+   "name": "Cable curl, arm behind the body",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_flexors": 0.4,
+    "forearm_extensors": 0.3
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "bear-hold",
+   "name": "Bear hold",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.75,
+    "deep_core": 0.6,
+    "shoulders_front": 0.5,
+    "quads": 0.45,
+    "serratus": 0.4,
+    "obliques": 0.25,
+    "hip_flexors": 0.25,
+    "triceps": 0.25,
+    "calves": 0.15
+   },
+   "timed": true,
+   "choices": []
+  },
+  {
+   "id": "behind-the-back-wrist-curl",
+   "name": "Behind-the-back wrist curl",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "forearm_flexors": 0.9
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "behind-the-neck-press",
+   "name": "Behind-the-neck press",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.85,
+    "shoulders_side": 0.85,
+    "triceps": 0.6,
+    "traps": 0.45,
+    "serratus": 0.25,
+    "rotator_cuff": 0.25,
+    "abs": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "belt-squat",
+   "name": "Belt squat",
+   "load": "plates",
+   "needs": [
+    [
+     "belt-squat"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.8,
+    "adductors": 0.5,
+    "hamstrings": 0.3,
+    "calves": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "bench-dip",
+   "name": "Bench dip",
+   "load": "body",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.85,
+    "shoulders_front": 0.55,
+    "chest": 0.45
+   },
+   "choices": []
+  },
+  {
+   "id": "bench-knee-tuck",
+   "name": "Lying knee tuck on a bench",
+   "load": "body",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.85,
+    "hip_flexors": 0.6,
+    "obliques": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "bench-lying-leg-raise",
+   "name": "Bench lying leg raise",
+   "load": "body",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.85,
+    "hip_flexors": 0.25,
+    "obliques": 0.25,
+    "quads": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "bench-press",
+   "name": "Bench press",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "flat-rack"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.95,
+    "triceps": 0.6,
+    "shoulders_front": 0.6,
+    "serratus": 0.2
+   },
+   "varied": {
+    "grip:wide": {
+     "chest": 0.95,
+     "shoulders_front": 0.6,
+     "triceps": 0.5,
+     "serratus": 0.2,
+     "rotator_cuff": 0.2
+    },
+    "grip:close": {
+     "chest": 0.75,
+     "triceps": 0.75,
+     "shoulders_front": 0.6,
+     "serratus": 0.2,
+     "rotator_cuff": 0.15
+    }
+   },
+   "choices": [
+    {
+     "group": "grip",
+     "values": [
+      "medium",
+      "wide",
+      "close"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "slow lowering",
+      "explosive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bent-over-cable-reverse-fly",
+   "name": "Bent-over cable reverse fly",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.95,
+    "upper_back": 0.6,
+    "traps": 0.55,
+    "rotator_cuff": 0.25,
+    "lower_back": 0.25,
+    "hamstrings": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "bicycle-crunch",
+   "name": "Bicycle crunch",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.85,
+    "obliques": 0.85,
+    "hip_flexors": 0.5,
+    "deep_core": 0.35
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "bird-dog",
+   "name": "Bird dog",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.55,
+    "lower_back": 0.5,
+    "deep_core": 0.5,
+    "obliques": 0.4,
+    "shoulders_rear": 0.4,
+    "abs": 0.4,
+    "hamstrings": 0.35
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "bodyweight-forward-lunge",
+   "name": "Bodyweight forward lunge",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.75,
+    "glutes": 0.65,
+    "adductors": 0.4,
+    "hip_abductors": 0.35,
+    "hamstrings": 0.3,
+    "calves": 0.25,
+    "lower_back": 0.15
+   },
+   "sides": true,
+   "retired": true,
+   "choices": []
+  },
+  {
+   "id": "bodyweight-hip-thrust",
+   "name": "Bodyweight hip thrust",
+   "load": "body",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.3,
+    "lower_back": 0.25,
+    "adductors": 0.2,
+    "hip_abductors": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "bodyweight-patrick-step-up",
+   "name": "Bodyweight Patrick step-up",
+   "load": "body",
+   "needs": [
+    [
+     "box"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.5,
+    "hip_abductors": 0.5,
+    "calves": 0.3,
+    "adductors": 0.3,
+    "hamstrings": 0.15
+   },
+   "sides": true,
+   "retired": true,
+   "choices": []
+  },
+  {
+   "id": "bodyweight-single-leg-deadlift",
+   "name": "Bodyweight single-leg deadlift",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.8,
+    "hamstrings": 0.8,
+    "lower_back": 0.4,
+    "calves": 0.35,
+    "hip_abductors": 0.25,
+    "adductors": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "bodyweight-squat",
+   "name": "Bodyweight squat",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.8,
+    "glutes": 0.7,
+    "adductors": 0.45,
+    "hamstrings": 0.2,
+    "calves": 0.2,
+    "lower_back": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "bodyweight-step-up",
+   "name": "Bodyweight step-up",
+   "load": "body",
+   "needs": [
+    [
+     "box"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.8,
+    "adductors": 0.45,
+    "hip_abductors": 0.45,
+    "hamstrings": 0.3,
+    "calves": 0.25
+   },
+   "sides": true,
+   "retired": true,
+   "choices": []
+  },
+  {
+   "id": "bodyweight-sumo-squat",
+   "name": "Bodyweight sumo squat",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.8,
+    "glutes": 0.75,
+    "adductors": 0.75,
+    "hamstrings": 0.3,
+    "lower_back": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "bodyweight-triceps-extension",
+   "name": "Bodyweight triceps extension",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "triceps": 0.95,
+    "abs": 0.25,
+    "shoulders_front": 0.25,
+    "chest": 0.25,
+    "serratus": 0.25
+   },
+   "rare": true,
+   "choices": [
+    {
+     "group": "body",
+     "values": [
+      "on the floor",
+      "hands on a bar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "box-jump",
+   "name": "Box jump",
+   "load": "body",
+   "needs": [
+    [
+     "box"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.8,
+    "calves": 0.7,
+    "hamstrings": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "box-squat",
+   "name": "Box squat",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ],
+    [
+     "box"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.8,
+    "glutes": 0.8,
+    "adductors": 0.6,
+    "lower_back": 0.5,
+    "hamstrings": 0.35,
+    "abs": 0.2,
+    "hip_abductors": 0.15
+   },
+   "choices": []
+  },
+  {
+   "id": "bradford-press",
+   "name": "Bradford press",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.9,
+    "shoulders_side": 0.8,
+    "triceps": 0.6,
+    "traps": 0.45,
+    "serratus": 0.25,
+    "rotator_cuff": 0.25,
+    "abs": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "butterfly-sit-up",
+   "name": "Butterfly sit-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.9,
+    "hip_flexors": 0.6,
+    "obliques": 0.4
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-bench-press",
+   "name": "Cable bench press",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.95,
+    "triceps": 0.55,
+    "shoulders_front": 0.55,
+    "rotator_cuff": 0.25,
+    "serratus": 0.2,
+    "biceps": 0.1
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-calf-raise",
+   "name": "Cable calf raise",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.95,
+    "peroneals": 0.25,
+    "forearm_flexors": 0.25,
+    "traps": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-chest-press",
+   "name": "Cable chest press",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.9,
+    "triceps": 0.55,
+    "shoulders_front": 0.55,
+    "serratus": 0.25,
+    "abs": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "cable-concentration-curl",
+   "name": "Cable concentration curl",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_flexors": 0.35,
+    "forearm_extensors": 0.3
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-cross-body-triceps-extension",
+   "name": "Cross-body cable triceps extension",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "shoulders_rear": 0.2,
+    "forearm_flexors": 0.2,
+    "abs": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-curl",
+   "name": "Cable curl",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "straight-bar"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_flexors": 0.4,
+    "forearm_extensors": 0.3
+   },
+   "choices": []
+  },
+  {
+   "id": "cable-deadlift",
+   "name": "Cable deadlift",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "straight-bar",
+     "wide-bar"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.7,
+    "lower_back": 0.6,
+    "quads": 0.45,
+    "upper_back": 0.4,
+    "forearm_flexors": 0.25,
+    "traps": 0.25,
+    "adductors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-fly",
+   "name": "Cable fly",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.9,
+    "shoulders_front": 0.4,
+    "serratus": 0.2
+   },
+   "varied": {
+    "load:from below": {
+     "chest": 0.9,
+     "shoulders_front": 0.65,
+     "serratus": 0.25,
+     "biceps": 0.25,
+     "abs": 0.15
+    }
+   },
+   "choices": [
+    {
+     "group": "load",
+     "values": [
+      "at shoulder height",
+      "from above",
+      "from below"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cable-front-raise",
+   "name": "Cable front raise",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "straight-bar",
+     "rope",
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.95,
+    "shoulders_side": 0.35,
+    "serratus": 0.35,
+    "chest": 0.3,
+    "traps": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "cable-glute-kickback",
+   "name": "Cable glute kickback",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "ankle-cuff"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.9,
+    "hamstrings": 0.45
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "cable-hammer-curl",
+   "name": "Cable hammer curl",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "rope"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.85,
+    "forearm_extensors": 0.5,
+    "forearm_flexors": 0.3
+   },
+   "choices": []
+  },
+  {
+   "id": "cable-hip-abduction",
+   "name": "Cable hip abduction",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "ankle-cuff"
+    ]
+   ],
+   "muscles": {
+    "hip_abductors": 0.9,
+    "glutes": 0.5
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "cable-hip-adduction",
+   "name": "Cable hip adduction",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "ankle-cuff"
+    ]
+   ],
+   "muscles": {
+    "adductors": 0.9
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "cable-hip-flexion",
+   "name": "Cable hip flexion",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "ankle-cuff"
+    ]
+   ],
+   "muscles": {
+    "hip_flexors": 0.95,
+    "abs": 0.35,
+    "quads": 0.35,
+    "shins": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-incline-bench-press",
+   "name": "Cable incline press",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.85,
+    "shoulders_front": 0.65,
+    "triceps": 0.55,
+    "serratus": 0.2,
+    "rotator_cuff": 0.2,
+    "biceps": 0.1
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-internal-rotation",
+   "name": "Cable internal rotation",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "rotator_cuff": 0.7,
+    "chest": 0.5,
+    "lats": 0.4,
+    "shoulders_front": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "cable-kickback",
+   "name": "Cable triceps kickback",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "shoulders_rear": 0.25,
+    "lower_back": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "cable-lateral-raise",
+   "name": "Cable lateral raise",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "shoulders_side": 0.95,
+    "traps": 0.4,
+    "shoulders_front": 0.3
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "cable-preacher-curl",
+   "name": "Cable preacher curl",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "preacher"
+    ],
+    [
+     "straight-bar"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_extensors": 0.4,
+    "forearm_flexors": 0.4
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-pull-through",
+   "name": "Cable pull-through",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "rope"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.9,
+    "hamstrings": 0.75,
+    "lower_back": 0.45,
+    "adductors": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "cable-pullover",
+   "name": "Lying cable pullover",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "bench"
+    ],
+    [
+     "straight-bar",
+     "rope"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "chest": 0.4,
+    "triceps": 0.4,
+    "serratus": 0.25,
+    "shoulders_rear": 0.2,
+    "forearm_flexors": 0.2,
+    "abs": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-rear-delt-row",
+   "name": "Cable rear delt row",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "rope"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.9,
+    "upper_back": 0.85,
+    "traps": 0.6,
+    "biceps": 0.4,
+    "rotator_cuff": 0.25,
+    "forearm_flexors": 0.25,
+    "shoulders_side": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-reverse-curl",
+   "name": "Cable reverse curl",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "straight-bar"
+    ]
+   ],
+   "muscles": {
+    "forearm_extensors": 0.7,
+    "biceps": 0.65,
+    "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "cable-reverse-fly",
+   "name": "Cable reverse fly",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.95,
+    "upper_back": 0.55,
+    "traps": 0.5,
+    "rotator_cuff": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "cable-rotation",
+   "name": "Cable external rotation",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "rotator_cuff": 0.95,
+    "shoulders_rear": 0.2,
+    "traps": 0.2
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "cable-seated-crunch",
+   "name": "Seated cable crunch",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "rope"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "obliques": 0.5,
+    "deep_core": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-seated-twist",
+   "name": "Seated cable twist",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.95,
+    "abs": 0.4,
+    "deep_core": 0.25,
+    "shoulders_front": 0.25,
+    "serratus": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-shoulder-press",
+   "name": "Cable shoulder press",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.9,
+    "shoulders_side": 0.8,
+    "triceps": 0.6,
+    "traps": 0.4,
+    "serratus": 0.25,
+    "abs": 0.25,
+    "rotator_cuff": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-shrug",
+   "name": "Cable shrug",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "straight-bar",
+     "wide-bar"
+    ]
+   ],
+   "muscles": {
+    "traps": 0.95,
+    "forearm_flexors": 0.5,
+    "upper_back": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "cable-side-bend",
+   "name": "Cable side bend",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.9,
+    "lower_back": 0.4,
+    "deep_core": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "cable-skullcrusher",
+   "name": "Cable skullcrusher",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "straight-bar"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "forearm_flexors": 0.2,
+    "shoulders_front": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-squat-to-row",
+   "name": "Cable squat to row",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "v-bar"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.8,
+    "upper_back": 0.8,
+    "glutes": 0.6,
+    "lats": 0.6,
+    "biceps": 0.45,
+    "shoulders_rear": 0.25,
+    "adductors": 0.25,
+    "lower_back": 0.25,
+    "forearm_flexors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-torso-rotation",
+   "name": "Cable torso rotation",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.95,
+    "deep_core": 0.6,
+    "abs": 0.4,
+    "shoulders_front": 0.4,
+    "lower_back": 0.25,
+    "glutes": 0.25,
+    "hip_abductors": 0.25,
+    "serratus": 0.25,
+    "triceps": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-upright-row",
+   "name": "Cable upright row",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "straight-bar",
+     "wide-bar"
+    ]
+   ],
+   "muscles": {
+    "shoulders_side": 0.85,
+    "traps": 0.7,
+    "shoulders_rear": 0.4,
+    "biceps": 0.4,
+    "forearm_extensors": 0.35,
+    "shoulders_front": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "cable-wrist-curl",
+   "name": "Cable wrist curl",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "straight-bar"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "forearm_flexors": 0.95
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cable-y-raise",
+   "name": "Cable Y-raise",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "traps": 0.85,
+    "shoulders_side": 0.8,
+    "shoulders_rear": 0.5,
+    "upper_back": 0.45,
+    "shoulders_front": 0.4,
+    "rotator_cuff": 0.25,
+    "serratus": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "calf-raise",
+   "name": "Calf raise",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "calves": 0.95,
+    "peroneals": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "captains-chair-leg-raise",
+   "name": "Captain's chair leg raise",
+   "load": "body",
+   "needs": [
+    [
+     "dip-stand"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.85,
+    "hip_flexors": 0.25,
+    "obliques": 0.25,
+    "quads": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cat-cow",
+   "name": "Cat-cow",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.3,
+    "lower_back": 0.3,
+    "deep_core": 0.25,
+    "upper_back": 0.25,
+    "neck": 0.25
+   },
+   "light": true,
+   "choices": []
+  },
+  {
+   "id": "chest-supported-row",
+   "name": "Chest-supported row",
+   "load": "plates",
+   "needs": [
+    [
+     "supported-row"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.95,
+    "lats": 0.8,
+    "traps": 0.55,
+    "shoulders_rear": 0.55,
+    "biceps": 0.5,
+    "forearm_flexors": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "chin-up",
+   "name": "Chin-up",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "biceps": 0.75,
+    "upper_back": 0.6,
+    "forearm_flexors": 0.5,
+    "traps": 0.35,
+    "chest": 0.3,
+    "shoulders_rear": 0.25,
+    "abs": 0.25
+   },
+   "lifts": true,
+   "negatives": true,
+   "varied": {
+    "help:band": {
+     "lats": 0.7,
+     "biceps": 0.6,
+     "upper_back": 0.5,
+     "forearm_flexors": 0.4,
+     "traps": 0.3,
+     "chest": 0.2,
+     "shoulders_rear": 0.2,
+     "abs": 0.2
+    },
+    "help:machine": {
+     "lats": 0.7,
+     "biceps": 0.6,
+     "upper_back": 0.5,
+     "forearm_flexors": 0.4,
+     "traps": 0.3,
+     "chest": 0.2,
+     "shoulders_rear": 0.2,
+     "abs": 0.2
+    }
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "one side"
+     ]
+    },
+    {
+     "group": "grip",
+     "values": [
+      "shoulder width",
+      "wide",
+      "close"
+     ]
+    },
+    {
+     "group": "help",
+     "values": [
+      "",
+      "band",
+      "feet on a box",
+      "machine"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering",
+      "explosive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clamshell",
+   "name": "Clamshell",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "hip_abductors": 0.7,
+    "glutes": 0.4
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "concentration-curl",
+   "name": "Dumbbell concentration curl",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_extensors": 0.4,
+    "forearm_flexors": 0.3
+   },
+   "sides": true,
+   "choices": [
+    {
+     "group": "grip",
+     "values": [
+      "underhand",
+      "neutral"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "copenhagen-plank",
+   "name": "Copenhagen plank",
+   "load": "body",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "adductors": 0.85,
+    "obliques": 0.65,
+    "glutes": 0.3,
+    "abs": 0.25,
+    "deep_core": 0.25,
+    "shoulders_side": 0.25
+   },
+   "timed": true,
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cossack-squat",
+   "name": "Cossack squat",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.8,
+    "adductors": 0.65,
+    "hip_abductors": 0.35,
+    "hamstrings": 0.3
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "cross-body-hammer-curl",
+   "name": "Cross-body hammer curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.8,
+    "forearm_extensors": 0.7,
+    "forearm_flexors": 0.4
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "cross-body-mountain-climber",
+   "name": "Cross-body mountain climber",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "obliques": 0.8,
+    "hip_flexors": 0.75,
+    "shoulders_front": 0.4,
+    "quads": 0.35,
+    "abs": 0.25,
+    "serratus": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "crossover-curl",
+   "name": "Double cable biceps curl",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_flexors": 0.4,
+    "forearm_extensors": 0.25,
+    "shoulders_side": 0.2,
+    "shoulders_front": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "crossover-pulldown",
+   "name": "Crossover lat pulldown",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.95,
+    "upper_back": 0.45,
+    "biceps": 0.35,
+    "shoulders_rear": 0.25,
+    "forearm_flexors": 0.25,
+    "triceps": 0.2,
+    "chest": 0.2,
+    "abs": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "crunch",
+   "name": "Crunch",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.95,
+    "obliques": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "cuban-press",
+   "name": "Cuban press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_side": 0.85,
+    "rotator_cuff": 0.8,
+    "traps": 0.55,
+    "triceps": 0.4,
+    "shoulders_front": 0.25,
+    "shoulders_rear": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "curtsy-lunge",
+   "name": "Curtsy lunge",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "hip_abductors": 0.55,
+    "adductors": 0.45,
+    "hamstrings": 0.3
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "dead-bug",
+   "name": "Dead bug",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.75,
+    "deep_core": 0.65,
+    "obliques": 0.5,
+    "hip_flexors": 0.4
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "dead-hang",
+   "name": "Dead hang",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "forearm_flexors": 0.9,
+    "lats": 0.25,
+    "shoulders_rear": 0.15
+   },
+   "timed": true,
+   "choices": []
+  },
+  {
+   "id": "deadlift",
+   "name": "Deadlift",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "lower_back": 0.8,
+    "hamstrings": 0.7,
+    "forearm_flexors": 0.6,
+    "traps": 0.55,
+    "quads": 0.5,
+    "upper_back": 0.5,
+    "adductors": 0.45,
+    "lats": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "decline-bench-press",
+   "name": "Decline bench press",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "decline-bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.95,
+    "triceps": 0.6,
+    "shoulders_front": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "decline-crunch",
+   "name": "Decline crunch",
+   "load": "body",
+   "needs": [
+    [
+     "decline-bench"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "obliques": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "decline-dumbbell-fly",
+   "name": "Decline dumbbell fly",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "decline-bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.95,
+    "shoulders_front": 0.35,
+    "biceps": 0.25,
+    "serratus": 0.2,
+    "rotator_cuff": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "decline-push-up",
+   "name": "Decline push-up",
+   "load": "body",
+   "needs": [
+    [
+     "bench",
+     "box"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.85,
+    "triceps": 0.65,
+    "shoulders_front": 0.65,
+    "serratus": 0.45,
+    "abs": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "decline-sit-up",
+   "name": "Decline sit-up",
+   "load": "body",
+   "needs": [
+    [
+     "decline-bench"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.9,
+    "hip_flexors": 0.65,
+    "obliques": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "decline-twisting-sit-up",
+   "name": "Decline twisting sit-up",
+   "load": "body",
+   "needs": [
+    [
+     "decline-bench"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.9,
+    "hip_flexors": 0.5,
+    "abs": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "deficit-deadlift",
+   "name": "Deficit deadlift",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.75,
+    "lower_back": 0.65,
+    "forearm_flexors": 0.6,
+    "traps": 0.5,
+    "quads": 0.25,
+    "upper_back": 0.25,
+    "lats": 0.25,
+    "adductors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "delts-machine",
+   "name": "Delts machine",
+   "load": "stack",
+   "needs": [
+    [
+     "delts-machine"
+    ]
+   ],
+   "muscles": {
+    "shoulders_side": 0.95,
+    "traps": 0.35,
+    "shoulders_front": 0.3
+   },
+   "choices": []
+  },
+  {
+   "id": "depth-jump",
+   "name": "Drop jump",
+   "load": "body",
+   "needs": [
+    [
+     "box"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.8,
+    "calves": 0.8,
+    "glutes": 0.7,
+    "hamstrings": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "diamond-push-up",
+   "name": "Diamond push-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "triceps": 0.9,
+    "chest": 0.8,
+    "shoulders_front": 0.55,
+    "serratus": 0.25,
+    "abs": 0.25,
+    "obliques": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "dip",
+   "name": "Dip",
+   "load": "body",
+   "needs": [
+    [
+     "dip-stand"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.85,
+    "chest": 0.8,
+    "shoulders_front": 0.6,
+    "serratus": 0.25,
+    "lats": 0.25,
+    "rotator_cuff": 0.2,
+    "abs": 0.15
+   },
+   "lifts": true,
+   "negatives": true,
+   "varied": {
+    "help:band": {
+     "triceps": 0.75,
+     "chest": 0.6,
+     "shoulders_front": 0.45
+    },
+    "help:machine": {
+     "triceps": 0.75,
+     "chest": 0.6,
+     "shoulders_front": 0.45
+    }
+   },
+   "choices": [
+    {
+     "group": "help",
+     "values": [
+      "",
+      "band",
+      "feet on a box",
+      "machine"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering",
+      "explosive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "donkey-calf-raise",
+   "name": "Donkey calf raise",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "calves": 0.95,
+    "peroneals": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "donkey-kick",
+   "name": "Donkey kick",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.8,
+    "hamstrings": 0.45,
+    "deep_core": 0.25,
+    "obliques": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "drag-curl",
+   "name": "Drag curl",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.9,
+    "forearm_extensors": 0.4,
+    "forearm_flexors": 0.4,
+    "shoulders_rear": 0.3
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dragon-flag",
+   "name": "Dragon flag",
+   "load": "body",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "obliques": 0.5,
+    "lats": 0.5,
+    "hip_flexors": 0.45,
+    "glutes": 0.25,
+    "deep_core": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-alternating-hammer-curl-to-press",
+   "name": "Alternating hammer curl to press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.8,
+    "shoulders_front": 0.8,
+    "triceps": 0.55,
+    "forearm_extensors": 0.45,
+    "forearm_flexors": 0.35,
+    "shoulders_side": 0.25,
+    "traps": 0.25,
+    "obliques": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-bench-press",
+   "name": "Flat dumbbell press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.95,
+    "triceps": 0.55,
+    "shoulders_front": 0.55,
+    "rotator_cuff": 0.25,
+    "serratus": 0.2,
+    "biceps": 0.1
+   },
+   "varied": {
+    "sides:one side": {
+     "chest": 0.95,
+     "triceps": 0.55,
+     "shoulders_front": 0.55,
+     "obliques": 0.45,
+     "abs": 0.25,
+     "rotator_cuff": 0.25,
+     "serratus": 0.2
+    },
+    "body:on an incline": {
+     "chest": 0.85,
+     "shoulders_front": 0.7,
+     "triceps": 0.5,
+     "serratus": 0.25,
+     "rotator_cuff": 0.25,
+     "biceps": 0.1
+    },
+    "grip:neutral": {
+     "chest": 0.85,
+     "triceps": 0.65,
+     "shoulders_front": 0.65,
+     "serratus": 0.25,
+     "rotator_cuff": 0.2,
+     "biceps": 0.1
+    }
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "one side",
+      "alternating"
+     ]
+    },
+    {
+     "group": "body",
+     "values": [
+      "lying",
+      "on an incline"
+     ]
+    },
+    {
+     "group": "grip",
+     "values": [
+      "overhand",
+      "neutral"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering",
+      "explosive",
+      "small pulses",
+      "drop and catch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dumbbell-box-squat",
+   "name": "Dumbbell box squat",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "box",
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.8,
+    "glutes": 0.8,
+    "adductors": 0.5,
+    "hamstrings": 0.35,
+    "lower_back": 0.25,
+    "forearm_flexors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-calf-raise",
+   "name": "Dumbbell calf raise",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.95,
+    "peroneals": 0.25,
+    "forearm_flexors": 0.25,
+    "traps": 0.15
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-chest-supported-row",
+   "name": "Chest-supported dumbbell row",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.95,
+    "lats": 0.8,
+    "traps": 0.55,
+    "shoulders_rear": 0.55,
+    "biceps": 0.5,
+    "forearm_flexors": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-cossack-squat",
+   "name": "Dumbbell Cossack squat",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.8,
+    "adductors": 0.65,
+    "hamstrings": 0.3,
+    "hip_abductors": 0.25,
+    "abs": 0.2,
+    "biceps": 0.2,
+    "upper_back": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-curl",
+   "name": "Dumbbell curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_extensors": 0.45,
+    "forearm_flexors": 0.4,
+    "shoulders_front": 0.15
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "alternating"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dumbbell-curtsy-lunge",
+   "name": "Dumbbell curtsy lunge",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "hip_abductors": 0.55,
+    "adductors": 0.45,
+    "hamstrings": 0.3
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-decline-press",
+   "name": "Dumbbell decline press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "decline-bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.95,
+    "triceps": 0.55,
+    "shoulders_front": 0.4,
+    "biceps": 0.1
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-deficit-push-up",
+   "name": "Dumbbell deficit push-up",
+   "load": "body",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.95,
+    "triceps": 0.6,
+    "shoulders_front": 0.6,
+    "serratus": 0.25,
+    "abs": 0.25,
+    "rotator_cuff": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-floor-fly",
+   "name": "Dumbbell floor fly",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.9,
+    "shoulders_front": 0.4,
+    "biceps": 0.2,
+    "serratus": 0.15,
+    "rotator_cuff": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-floor-press",
+   "name": "Dumbbell floor press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.75,
+    "triceps": 0.65,
+    "shoulders_front": 0.5,
+    "biceps": 0.1
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-fly",
+   "name": "Dumbbell chest fly",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.95,
+    "shoulders_front": 0.4,
+    "biceps": 0.25,
+    "serratus": 0.2,
+    "rotator_cuff": 0.2
+   },
+   "varied": {
+    "body:on an incline": {
+     "chest": 0.9,
+     "shoulders_front": 0.65,
+     "biceps": 0.25,
+     "serratus": 0.2,
+     "rotator_cuff": 0.2
+    }
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "one side"
+     ]
+    },
+    {
+     "group": "body",
+     "values": [
+      "lying",
+      "on an incline"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering",
+      "small pulses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dumbbell-front-squat",
+   "name": "Dumbbell front squat",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.75,
+    "adductors": 0.55,
+    "upper_back": 0.35,
+    "lower_back": 0.35,
+    "abs": 0.3,
+    "calves": 0.2,
+    "hamstrings": 0.2,
+    "biceps": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-glute-bridge",
+   "name": "Dumbbell glute bridge",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.9,
+    "hamstrings": 0.3,
+    "lower_back": 0.25,
+    "adductors": 0.2,
+    "hip_abductors": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-hip-thrust",
+   "name": "Dumbbell hip thrust",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.9,
+    "hamstrings": 0.3,
+    "lower_back": 0.25,
+    "adductors": 0.2,
+    "hip_abductors": 0.15
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-lateral-lunge",
+   "name": "Dumbbell lateral lunge",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.8,
+    "adductors": 0.6,
+    "hamstrings": 0.3,
+    "hip_abductors": 0.25,
+    "forearm_flexors": 0.25,
+    "lower_back": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": [
+    {
+     "group": "load",
+     "values": [
+      "at the sides",
+      "held in front of the chest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dumbbell-lunge-to-curl",
+   "name": "Dumbbell lunge to curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.8,
+    "biceps": 0.8,
+    "glutes": 0.75,
+    "forearm_flexors": 0.4,
+    "forearm_extensors": 0.35,
+    "hamstrings": 0.3,
+    "adductors": 0.25,
+    "hip_abductors": 0.25,
+    "calves": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-overhead-extension",
+   "name": "Overhead dumbbell extension",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "abs": 0.25,
+    "shoulders_front": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-pistol-squat",
+   "name": "Dumbbell pistol squat",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.95,
+    "glutes": 0.8,
+    "adductors": 0.5,
+    "hamstrings": 0.3,
+    "hip_abductors": 0.25,
+    "calves": 0.25,
+    "shoulders_front": 0.25,
+    "abs": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-preacher-curl",
+   "name": "One-arm preacher curl",
+   "load": "single",
+   "needs": [
+    [
+     "preacher"
+    ],
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_extensors": 0.4,
+    "forearm_flexors": 0.4
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-pullover",
+   "name": "Dumbbell pullover",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.8,
+    "lats": 0.7,
+    "serratus": 0.45,
+    "triceps": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-push-press",
+   "name": "Dumbbell push press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.85,
+    "quads": 0.7,
+    "triceps": 0.65,
+    "shoulders_side": 0.55,
+    "glutes": 0.5,
+    "traps": 0.5,
+    "serratus": 0.4,
+    "calves": 0.35,
+    "abs": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-rear-delt-row",
+   "name": "Dumbbell rear delt row",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.9,
+    "upper_back": 0.85,
+    "traps": 0.6,
+    "biceps": 0.4,
+    "lower_back": 0.4,
+    "rotator_cuff": 0.25,
+    "forearm_flexors": 0.25,
+    "hamstrings": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-reverse-curl",
+   "name": "Dumbbell reverse curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "forearm_extensors": 0.7,
+    "biceps": 0.65,
+    "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-romanian-deadlift",
+   "name": "Dumbbell Romanian deadlift",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.95,
+    "glutes": 0.85,
+    "lower_back": 0.5,
+    "forearm_flexors": 0.5,
+    "adductors": 0.45,
+    "traps": 0.3,
+    "upper_back": 0.25,
+    "lats": 0.25
+   },
+   "varied": {
+    "sides:one side": {
+     "glutes": 0.85,
+     "hamstrings": 0.85,
+     "hip_abductors": 0.55,
+     "adductors": 0.5,
+     "lower_back": 0.5,
+     "calves": 0.25
+    }
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "one side"
+     ]
+    },
+    {
+     "group": "load",
+     "values": [
+      "at the sides",
+      "on the working side",
+      "opposite the working side"
+     ]
+    },
+    {
+     "group": "body",
+     "values": [
+      "standing",
+      "staggered feet"
+     ]
+    },
+    {
+     "group": "help",
+     "values": [
+      "",
+      "hand on something for balance"
+     ]
+    },
+    {
+     "group": "raised",
+     "values": [
+      "",
+      "toes"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering",
+      "small pulses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dumbbell-row",
+   "name": "Bent-over dumbbell row",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.85,
+    "lats": 0.8,
+    "traps": 0.6,
+    "shoulders_rear": 0.6,
+    "biceps": 0.5,
+    "lower_back": 0.5,
+    "forearm_flexors": 0.35,
+    "hamstrings": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-seated-calf-raise",
+   "name": "Dumbbell seated calf raise",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.7,
+    "peroneals": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-seated-curl-to-press",
+   "name": "Seated dumbbell curl to press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.8,
+    "shoulders_front": 0.8,
+    "triceps": 0.6,
+    "shoulders_side": 0.5,
+    "forearm_flexors": 0.35,
+    "forearm_extensors": 0.35,
+    "traps": 0.25,
+    "serratus": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-shrug",
+   "name": "Dumbbell shrug",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "traps": 0.95,
+    "forearm_flexors": 0.5,
+    "upper_back": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-side-plank-rear-delt-fly",
+   "name": "Side plank reverse fly",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.85,
+    "hip_abductors": 0.45,
+    "abs": 0.35,
+    "shoulders_side": 0.25,
+    "deep_core": 0.25,
+    "shoulders_rear": 0.25,
+    "upper_back": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-single-leg-hip-thrust",
+   "name": "Dumbbell single-leg hip thrust",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.95,
+    "hamstrings": 0.4,
+    "hip_abductors": 0.25,
+    "lower_back": 0.25,
+    "adductors": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-skullcrusher",
+   "name": "Dumbbell skullcrusher",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "forearm_flexors": 0.2,
+    "shoulders_front": 0.15
+   },
+   "choices": [
+    {
+     "group": "load",
+     "values": [
+      "one in each hand",
+      "one dumbbell in both hands"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dumbbell-squat",
+   "name": "Dumbbell squat",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.75,
+    "adductors": 0.5,
+    "forearm_flexors": 0.35,
+    "lower_back": 0.25,
+    "traps": 0.25,
+    "hamstrings": 0.2,
+    "calves": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-squat-to-curl",
+   "name": "Dumbbell squat to curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.8,
+    "biceps": 0.8,
+    "glutes": 0.75,
+    "forearm_flexors": 0.4,
+    "forearm_extensors": 0.35,
+    "hamstrings": 0.3,
+    "adductors": 0.25,
+    "lower_back": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-squeeze-press",
+   "name": "Dumbbell squeeze press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.85,
+    "triceps": 0.75,
+    "shoulders_front": 0.5,
+    "serratus": 0.2,
+    "rotator_cuff": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-step-up-to-curl",
+   "name": "Dumbbell step-up to curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "box",
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.8,
+    "biceps": 0.8,
+    "glutes": 0.75,
+    "forearm_flexors": 0.4,
+    "forearm_extensors": 0.35,
+    "hamstrings": 0.3,
+    "adductors": 0.25,
+    "hip_abductors": 0.25,
+    "calves": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-stiff-leg-deadlift",
+   "name": "Dumbbell stiff-leg deadlift",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.95,
+    "glutes": 0.8,
+    "lower_back": 0.65,
+    "forearm_flexors": 0.45,
+    "adductors": 0.45,
+    "traps": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-thruster",
+   "name": "Dumbbell thruster",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "shoulders_front": 0.8,
+    "glutes": 0.75,
+    "triceps": 0.6,
+    "abs": 0.3,
+    "adductors": 0.25,
+    "shoulders_side": 0.25,
+    "traps": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "dumbbell-upright-row",
+   "name": "Dumbbell upright row",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_side": 0.85,
+    "traps": 0.7,
+    "shoulders_rear": 0.4,
+    "biceps": 0.4,
+    "forearm_extensors": 0.35,
+    "shoulders_front": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "dumbbell-woodchop",
+   "name": "Dumbbell woodchop",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.85,
+    "abs": 0.5,
+    "shoulders_front": 0.5,
+    "glutes": 0.25,
+    "quads": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ez-bar-curl",
+   "name": "EZ bar curl",
+   "load": "barbell",
+   "needs": [
+    [
+     "ez-bar"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_extensors": 0.45,
+    "forearm_flexors": 0.4,
+    "shoulders_front": 0.15
+   },
+   "choices": []
+  },
+  {
+   "id": "ez-bar-overhead-extension",
+   "name": "EZ-bar overhead extension",
+   "load": "barbell",
+   "needs": [
+    [
+     "ez-bar"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "abs": 0.25,
+    "shoulders_front": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ez-bar-preacher-curl",
+   "name": "EZ bar preacher curl",
+   "load": "barbell",
+   "needs": [
+    [
+     "preacher"
+    ],
+    [
+     "ez-bar"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_extensors": 0.4,
+    "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "ez-bar-reverse-curl",
+   "name": "EZ bar reverse curl",
+   "load": "barbell",
+   "needs": [
+    [
+     "ez-bar"
+    ]
+   ],
+   "muscles": {
+    "forearm_extensors": 0.75,
+    "biceps": 0.7,
+    "forearm_flexors": 0.4
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ez-bar-spider-curl",
+   "name": "EZ bar spider curl",
+   "load": "barbell",
+   "needs": [
+    [
+     "ez-bar"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_flexors": 0.35,
+    "forearm_extensors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "farmers-hold",
+   "name": "Farmer's hold",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells",
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "forearm_flexors": 0.9,
+    "traps": 0.7,
+    "abs": 0.35,
+    "upper_back": 0.25,
+    "glutes": 0.2,
+    "quads": 0.2
+   },
+   "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "feet-elevated-glute-bridge",
+   "name": "Feet-elevated glute bridge",
+   "load": "body",
+   "needs": [
+    [
+     "box",
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.9,
+    "hamstrings": 0.5,
+    "lower_back": 0.25,
+    "adductors": 0.2,
+    "hip_abductors": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "fire-hydrant",
+   "name": "Fire hydrant",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "hip_abductors": 0.8,
+    "glutes": 0.5,
+    "deep_core": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "flat-goblet-squat",
+   "name": "Goblet squat",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells",
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.65,
+    "adductors": 0.5,
+    "abs": 0.25,
+    "lower_back": 0.25,
+    "upper_back": 0.25,
+    "biceps": 0.25,
+    "calves": 0.2,
+    "hamstrings": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "flexed-arm-hang",
+   "name": "Flexed-arm hang",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.85,
+    "lats": 0.85,
+    "forearm_flexors": 0.6,
+    "upper_back": 0.55,
+    "abs": 0.25
+   },
+   "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "floor-back-extension",
+   "name": "Floor back extension",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "lower_back": 0.9,
+    "glutes": 0.5,
+    "hamstrings": 0.35,
+    "upper_back": 0.2,
+    "traps": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "floor-press",
+   "name": "Floor press",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.85,
+    "chest": 0.75,
+    "shoulders_front": 0.5,
+    "serratus": 0.15
+   },
+   "choices": []
+  },
+  {
+   "id": "floor-split-squat",
+   "name": "Split squat",
+   "load": "pair",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "adductors": 0.5,
+    "hip_abductors": 0.4,
+    "hamstrings": 0.3,
+    "calves": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "flutter-kick",
+   "name": "Flutter kicks",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.75,
+    "hip_flexors": 0.7,
+    "deep_core": 0.4,
+    "quads": 0.25
+   },
+   "timed": true,
+   "choices": []
+  },
+  {
+   "id": "forearm-rotation",
+   "name": "Forearm rotation",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "forearm_flexors": 0.7,
+    "forearm_extensors": 0.7
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "forward-lunge",
+   "name": "Alternating forward lunge",
+   "load": "pair",
+   "needs": [],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.8,
+    "adductors": 0.5,
+    "hip_abductors": 0.4,
+    "hamstrings": 0.3,
+    "calves": 0.25,
+    "lower_back": 0.25,
+    "forearm_flexors": 0.25,
+    "traps": 0.2
+   },
+   "sides": true,
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "alternating",
+      "one side"
+     ]
+    },
+    {
+     "group": "load",
+     "values": [
+      "at the sides",
+      "held in front of the chest",
+      "on the working side",
+      "opposite the working side"
+     ]
+    },
+    {
+     "group": "raised",
+     "values": [
+      "",
+      "heels",
+      "front foot"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "slow lowering",
+      "explosive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frog-crunch",
+   "name": "Frog crunch",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.95,
+    "obliques": 0.4
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "frog-pump",
+   "name": "Frog pump",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.85,
+    "adductors": 0.35,
+    "hamstrings": 0.3,
+    "hip_abductors": 0.25,
+    "lower_back": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "front-lever",
+   "name": "Front lever",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "abs": 0.85,
+    "upper_back": 0.55,
+    "glutes": 0.45,
+    "obliques": 0.25,
+    "triceps": 0.25,
+    "shoulders_rear": 0.25,
+    "forearm_flexors": 0.25,
+    "deep_core": 0.25,
+    "quads": 0.2
+   },
+   "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "front-raise",
+   "name": "Front raise",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.95,
+    "shoulders_side": 0.35,
+    "serratus": 0.35,
+    "chest": 0.3,
+    "traps": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "ghd-hip-extension",
+   "name": "Hip extension on a GHD",
+   "load": "body",
+   "needs": [
+    [
+     "ghd"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.8,
+    "lower_back": 0.7,
+    "adductors": 0.25,
+    "calves": 0.15
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "one side"
+     ]
+    },
+    {
+     "group": "load",
+     "values": [
+      "held in front of the chest",
+      "on the back"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ghd-sit-up",
+   "name": "GHD sit-up",
+   "load": "body",
+   "needs": [
+    [
+     "ghd"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.9,
+    "hip_flexors": 0.8,
+    "quads": 0.5,
+    "obliques": 0.4
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "glute-bridge",
+   "name": "Glute bridge",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.85,
+    "lower_back": 0.25,
+    "hamstrings": 0.25,
+    "adductors": 0.2,
+    "hip_abductors": 0.15
+   },
+   "choices": []
+  },
+  {
+   "id": "glute-bridge-march",
+   "name": "Glute bridge march",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.45,
+    "abs": 0.35,
+    "hip_abductors": 0.25,
+    "lower_back": 0.25,
+    "deep_core": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "glute-ham-raise",
+   "name": "Glute-ham raise",
+   "load": "body",
+   "needs": [
+    [
+     "ghd"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.95,
+    "glutes": 0.7,
+    "lower_back": 0.45,
+    "calves": 0.4
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "goblet-squat",
+   "name": "Goblet squat, heels raised",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells",
+     "kettlebells"
+    ],
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.95,
+    "glutes": 0.7,
+    "adductors": 0.5,
+    "abs": 0.25,
+    "lower_back": 0.25,
+    "upper_back": 0.25,
+    "biceps": 0.25,
+    "calves": 0.2,
+    "hamstrings": 0.2
+   },
+   "choices": [
+    {
+     "group": "help",
+     "values": [
+      "",
+      "hand on something for balance"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering",
+      "small pulses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "good-morning",
+   "name": "Good morning",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.85,
+    "glutes": 0.7,
+    "lower_back": 0.65,
+    "adductors": 0.5
+   },
+   "choices": []
+  },
+  {
+   "id": "gorilla-row",
+   "name": "Gorilla row",
+   "load": "pair",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.85,
+    "upper_back": 0.85,
+    "biceps": 0.5,
+    "shoulders_rear": 0.45,
+    "lower_back": 0.45,
+    "forearm_flexors": 0.4,
+    "glutes": 0.3,
+    "hamstrings": 0.25,
+    "traps": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "hack-squat",
+   "name": "Hack squat",
+   "load": "plates",
+   "needs": [
+    [
+     "hack-squat"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.95,
+    "glutes": 0.7,
+    "adductors": 0.45,
+    "hamstrings": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "hack-squat-calf-raise",
+   "name": "Hack squat calf raise",
+   "load": "plates",
+   "needs": [
+    [
+     "hack-squat"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.95,
+    "peroneals": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "half-kneeling-cable-chop",
+   "name": "Half-kneeling cable chop",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.9,
+    "abs": 0.5,
+    "lats": 0.25,
+    "shoulders_front": 0.25,
+    "glutes": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "half-kneeling-cable-lift",
+   "name": "Half-kneeling cable lift",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.9,
+    "abs": 0.5,
+    "shoulders_front": 0.25,
+    "glutes": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "half-kneeling-high-row",
+   "name": "Half-kneeling one-arm high row",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "upper_back": 0.75,
+    "biceps": 0.5,
+    "shoulders_rear": 0.45,
+    "obliques": 0.35,
+    "forearm_flexors": 0.25,
+    "traps": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "hammer-curl",
+   "name": "Hammer curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.85,
+    "forearm_extensors": 0.5,
+    "forearm_flexors": 0.35,
+    "shoulders_front": 0.15
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "alternating"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hamstring-walkout",
+   "name": "Hamstring walkout",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "hamstrings": 0.9,
+    "glutes": 0.65,
+    "lower_back": 0.25,
+    "calves": 0.25,
+    "adductors": 0.25,
+    "abs": 0.2
+   },
+   "choices": [
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handstand-push-up",
+   "name": "Handstand push-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "shoulders_front": 0.95,
+    "shoulders_side": 0.75,
+    "triceps": 0.65,
+    "traps": 0.5,
+    "serratus": 0.25,
+    "abs": 0.25,
+    "chest": 0.2
+   },
+   "lifts": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "hanging-knee-raise",
+   "name": "Knee raise on the stand",
+   "load": "body",
+   "needs": [
+    [
+     "dip-stand"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.8,
+    "hip_flexors": 0.8,
+    "obliques": 0.55
+   },
+   "choices": []
+  },
+  {
+   "id": "hanging-leg-raise",
+   "name": "Hanging leg raise",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.9,
+    "hip_flexors": 0.85,
+    "obliques": 0.5,
+    "forearm_flexors": 0.4,
+    "deep_core": 0.25,
+    "quads": 0.25,
+    "lats": 0.25
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "alternating"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hanging-oblique-knee-raise",
+   "name": "Hanging oblique knee raise",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.85,
+    "abs": 0.65,
+    "hip_flexors": 0.65,
+    "forearm_flexors": 0.35
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "hanging-twisting-leg-raise",
+   "name": "Hanging twisting leg raise",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.85,
+    "hip_flexors": 0.6,
+    "forearm_flexors": 0.35,
+    "lats": 0.3,
+    "abs": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "heel-touch",
+   "name": "Heel touches",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "obliques": 0.85,
+    "abs": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "high-cable-curl",
+   "name": "High cable curl",
+   "load": "stack",
+   "needs": [
+    [
+     "lat-seat"
+    ],
+    [
+     "straight-bar"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.9,
+    "forearm_flexors": 0.4,
+    "forearm_extensors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "high-plank",
+   "name": "High plank",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.7,
+    "deep_core": 0.6,
+    "serratus": 0.45,
+    "obliques": 0.4,
+    "shoulders_front": 0.35,
+    "glutes": 0.25,
+    "quads": 0.2
+   },
+   "timed": true,
+   "choices": []
+  },
+  {
+   "id": "hindu-push-up",
+   "name": "Hindu push-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "chest": 0.85,
+    "shoulders_front": 0.65,
+    "triceps": 0.6,
+    "serratus": 0.25,
+    "abs": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "hip-abduction",
+   "name": "Hip abduction",
+   "load": "stack",
+   "needs": [
+    [
+     "hip-abduction"
+    ]
+   ],
+   "muscles": {
+    "hip_abductors": 0.95,
+    "glutes": 0.5
+   },
+   "choices": []
+  },
+  {
+   "id": "hip-adduction",
+   "name": "Hip adduction",
+   "load": "stack",
+   "needs": [
+    [
+     "hip-adduction"
+    ]
+   ],
+   "muscles": {
+    "adductors": 0.95
+   },
+   "choices": []
+  },
+  {
+   "id": "hip-thrust",
+   "name": "Hip thrust machine",
+   "load": "plates",
+   "needs": [
+    [
+     "hip-thrust"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.95,
+    "lower_back": 0.3,
+    "hamstrings": 0.25,
+    "adductors": 0.2,
+    "hip_abductors": 0.15
+   },
+   "choices": []
+  },
+  {
+   "id": "hollow-hold",
+   "name": "Hollow hold",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.9,
+    "hip_flexors": 0.6,
+    "deep_core": 0.5,
+    "obliques": 0.4,
+    "quads": 0.3
+   },
+   "timed": true,
+   "choices": []
+  },
+  {
+   "id": "hollow-rock",
+   "name": "Hollow rock",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.9,
+    "hip_flexors": 0.6,
+    "obliques": 0.4,
+    "quads": 0.3,
+    "deep_core": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "incline-bench-press",
+   "name": "Incline bench press",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "bench"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.85,
+    "shoulders_front": 0.7,
+    "triceps": 0.6,
+    "serratus": 0.25,
+    "rotator_cuff": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "incline-cable-curl",
+   "name": "Incline cable curl",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "bench"
+    ],
+    [
+     "straight-bar"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_flexors": 0.35,
+    "forearm_extensors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "incline-cable-fly",
+   "name": "Incline cable fly",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.9,
+    "shoulders_front": 0.6,
+    "biceps": 0.25,
+    "serratus": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "incline-curl",
+   "name": "Incline dumbbell curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.9,
+    "forearm_flexors": 0.35,
+    "forearm_extensors": 0.25,
+    "shoulders_front": 0.2
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "alternating"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incline-dumbbell-press",
+   "name": "Incline dumbbell press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.85,
+    "shoulders_front": 0.7,
+    "triceps": 0.5,
+    "serratus": 0.25,
+    "rotator_cuff": 0.25,
+    "biceps": 0.1
+   },
+   "choices": []
+  },
+  {
+   "id": "incline-dumbbell-triceps-extension",
+   "name": "Incline dumbbell triceps extension",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "forearm_flexors": 0.2,
+    "shoulders_front": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "incline-front-raise",
+   "name": "Incline dumbbell front raise",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.95,
+    "shoulders_side": 0.35,
+    "chest": 0.2,
+    "serratus": 0.2,
+    "traps": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "incline-hammer-curl",
+   "name": "Incline hammer curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.85,
+    "forearm_extensors": 0.5,
+    "forearm_flexors": 0.35,
+    "shoulders_front": 0.15
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "alternating"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incline-reverse-fly",
+   "name": "Incline reverse fly",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.95,
+    "upper_back": 0.6,
+    "traps": 0.55,
+    "rotator_cuff": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "incline-scapular-press",
+   "name": "Incline scapular press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "serratus": 0.9,
+    "shoulders_front": 0.25,
+    "chest": 0.2,
+    "triceps": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "incline-scapular-push-up",
+   "name": "Incline scapular push-up",
+   "load": "body",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "serratus": 0.9,
+    "shoulders_front": 0.25,
+    "chest": 0.25,
+    "abs": 0.2,
+    "triceps": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "incline-shrug",
+   "name": "Incline shrug",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "traps": 0.9,
+    "forearm_flexors": 0.45,
+    "upper_back": 0.4
+   },
+   "rare": true,
+   "choices": [
+    {
+     "group": "body",
+     "values": [
+      "back on the bench",
+      "chest on the bench"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incline-side-plank",
+   "name": "Incline side plank",
+   "load": "body",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.85,
+    "hip_abductors": 0.45,
+    "abs": 0.35,
+    "deep_core": 0.25,
+    "shoulders_side": 0.25
+   },
+   "timed": true,
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "incline-skullcrusher",
+   "name": "Incline skullcrusher",
+   "load": "barbell",
+   "needs": [
+    [
+     "ez-bar"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "forearm_flexors": 0.2,
+    "shoulders_front": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "incline-straight-arm-pulldown",
+   "name": "Incline straight-arm pulldown",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "triceps": 0.35,
+    "chest": 0.3,
+    "upper_back": 0.25,
+    "shoulders_rear": 0.25,
+    "forearm_flexors": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "incline-straight-leg-hip-raise",
+   "name": "Incline leg and hip raise",
+   "load": "body",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "obliques": 0.25,
+    "hip_flexors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "incline-y-raise",
+   "name": "Incline Y-raise",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "traps": 0.85,
+    "shoulders_rear": 0.6,
+    "shoulders_side": 0.5,
+    "rotator_cuff": 0.5,
+    "upper_back": 0.45,
+    "serratus": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "inverted-row",
+   "name": "Australian pull-up",
+   "load": "body",
+   "needs": [
+    [
+     "rack",
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.9,
+    "lats": 0.75,
+    "biceps": 0.55,
+    "shoulders_rear": 0.55,
+    "traps": 0.5,
+    "forearm_flexors": 0.35,
+    "glutes": 0.25,
+    "abs": 0.25,
+    "lower_back": 0.25
+   },
+   "negatives": true,
+   "varied": {
+    "grip:underhand": {
+     "lats": 0.8,
+     "upper_back": 0.75,
+     "biceps": 0.65,
+     "shoulders_rear": 0.5,
+     "forearm_flexors": 0.5,
+     "traps": 0.4,
+     "glutes": 0.25,
+     "abs": 0.25,
+     "lower_back": 0.25
+    }
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "one side"
+     ]
+    },
+    {
+     "group": "grip",
+     "values": [
+      "overhand",
+      "underhand",
+      "neutral",
+      "wide",
+      "close"
+     ]
+    },
+    {
+     "group": "help",
+     "values": [
+      "",
+      "feet on a box"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering",
+      "small pulses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jm-press",
+   "name": "JM press",
+   "load": "barbell",
+   "needs": [
+    [
+     "ez-bar"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "chest": 0.45,
+    "shoulders_front": 0.35,
+    "forearm_flexors": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "jump-lunge",
+   "name": "Jumping lunge",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.8,
+    "calves": 0.55,
+    "adductors": 0.45,
+    "hamstrings": 0.35
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "jumping-jack",
+   "name": "Jumping jacks",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "calves": 0.5,
+    "shoulders_side": 0.45,
+    "hip_abductors": 0.4,
+    "quads": 0.35,
+    "adductors": 0.25,
+    "glutes": 0.25
+   },
+   "light": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-bottoms-up-press",
+   "name": "Bottoms-up kettlebell press",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.85,
+    "forearm_flexors": 0.8,
+    "shoulders_side": 0.75,
+    "triceps": 0.55,
+    "rotator_cuff": 0.55,
+    "forearm_extensors": 0.4,
+    "abs": 0.35,
+    "traps": 0.25,
+    "serratus": 0.25,
+    "obliques": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-deadlift",
+   "name": "Kettlebell deadlift",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.7,
+    "lower_back": 0.6,
+    "quads": 0.5,
+    "adductors": 0.45,
+    "forearm_flexors": 0.4,
+    "traps": 0.3
+   },
+   "choices": []
+  },
+  {
+   "id": "kettlebell-floor-press",
+   "name": "Kettlebell floor press",
+   "load": "pair",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.8,
+    "triceps": 0.65,
+    "shoulders_front": 0.5,
+    "rotator_cuff": 0.2,
+    "forearm_flexors": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-front-squat",
+   "name": "Kettlebell front squat",
+   "load": "pair",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.75,
+    "adductors": 0.5,
+    "upper_back": 0.4,
+    "abs": 0.25,
+    "lower_back": 0.25,
+    "biceps": 0.2,
+    "calves": 0.2,
+    "hamstrings": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-hip-flexion",
+   "name": "Standing kettlebell knee raise",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "hip_flexors": 0.95,
+    "shins": 0.5,
+    "abs": 0.4,
+    "quads": 0.35
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-press",
+   "name": "Kettlebell press",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.9,
+    "shoulders_side": 0.75,
+    "triceps": 0.6,
+    "traps": 0.4,
+    "serratus": 0.25,
+    "obliques": 0.25,
+    "abs": 0.25,
+    "rotator_cuff": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-reverse-lunge",
+   "name": "Kettlebell reverse lunge",
+   "load": "pair",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "adductors": 0.5,
+    "hamstrings": 0.3,
+    "hip_abductors": 0.25,
+    "calves": 0.25,
+    "forearm_flexors": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-romanian-deadlift",
+   "name": "Kettlebell Romanian deadlift",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.95,
+    "glutes": 0.85,
+    "lower_back": 0.5,
+    "forearm_flexors": 0.4,
+    "adductors": 0.25,
+    "traps": 0.25,
+    "upper_back": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-row",
+   "name": "Kettlebell row",
+   "load": "pair",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.85,
+    "upper_back": 0.8,
+    "biceps": 0.5,
+    "shoulders_rear": 0.5,
+    "lower_back": 0.45,
+    "traps": 0.25,
+    "forearm_flexors": 0.25,
+    "hamstrings": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-sumo-high-pull",
+   "name": "Kettlebell sumo high pull",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "traps": 0.8,
+    "hamstrings": 0.7,
+    "shoulders_side": 0.6,
+    "quads": 0.55,
+    "lower_back": 0.5,
+    "adductors": 0.25,
+    "forearm_flexors": 0.25,
+    "biceps": 0.25,
+    "upper_back": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-swing",
+   "name": "Kettlebell swing",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.8,
+    "lower_back": 0.6,
+    "forearm_flexors": 0.4,
+    "quads": 0.35,
+    "abs": 0.35,
+    "shoulders_front": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "kettlebell-thruster",
+   "name": "Kettlebell thruster",
+   "load": "pair",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "shoulders_front": 0.8,
+    "glutes": 0.75,
+    "triceps": 0.6,
+    "shoulders_side": 0.5,
+    "adductors": 0.5,
+    "abs": 0.35,
+    "traps": 0.35,
+    "upper_back": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-windmill",
+   "name": "Kettlebell windmill",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.85,
+    "shoulders_side": 0.5,
+    "hamstrings": 0.45,
+    "glutes": 0.4,
+    "deep_core": 0.4,
+    "shoulders_front": 0.25,
+    "traps": 0.25,
+    "rotator_cuff": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kneeling-band-pulldown",
+   "name": "Kneeling one-arm band pulldown",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ],
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "biceps": 0.5,
+    "upper_back": 0.45,
+    "obliques": 0.3,
+    "shoulders_rear": 0.25,
+    "forearm_flexors": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kneeling-high-row",
+   "name": "Kneeling high row",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "v-bar"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "upper_back": 0.75,
+    "biceps": 0.5,
+    "shoulders_rear": 0.45,
+    "forearm_flexors": 0.25,
+    "traps": 0.25,
+    "abs": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kneeling-overhead-triceps-extension",
+   "name": "Kneeling overhead triceps extension",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "rope"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "abs": 0.25,
+    "shoulders_front": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kneeling-rear-delt-row",
+   "name": "Kneeling rear delt row",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "rope"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.9,
+    "upper_back": 0.8,
+    "traps": 0.55,
+    "biceps": 0.4,
+    "rotator_cuff": 0.25,
+    "forearm_flexors": 0.25,
+    "shoulders_side": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kneeling-rope-crunch",
+   "name": "Kneeling cable crunch",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "rope"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "obliques": 0.6,
+    "deep_core": 0.35,
+    "hip_flexors": 0.2,
+    "forearm_flexors": 0.2,
+    "lats": 0.15
+   },
+   "varied": {
+    "body:standing": {
+     "abs": 0.95,
+     "obliques": 0.55,
+     "deep_core": 0.25,
+     "hip_flexors": 0.2,
+     "forearm_flexors": 0.2,
+     "lats": 0.15
+    }
+   },
+   "choices": [
+    {
+     "group": "body",
+     "values": [
+      "kneeling",
+      "sitting on the heels",
+      "standing"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kneeling-side-plank",
+   "name": "Side plank on the knees",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "obliques": 0.7,
+    "hip_abductors": 0.4,
+    "deep_core": 0.4,
+    "abs": 0.3,
+    "shoulders_side": 0.25
+   },
+   "timed": true,
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "l-sit",
+   "name": "L-sit",
+   "load": "body",
+   "needs": [
+    [
+     "dip-stand"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.85,
+    "hip_flexors": 0.85,
+    "quads": 0.5,
+    "triceps": 0.45,
+    "deep_core": 0.35,
+    "lats": 0.25,
+    "shoulders_front": 0.25
+   },
+   "timed": true,
+   "choices": []
+  },
+  {
+   "id": "l-sit-pull-up",
+   "name": "L-sit pull-up",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.95,
+    "abs": 0.8,
+    "hip_flexors": 0.65,
+    "upper_back": 0.55,
+    "biceps": 0.55,
+    "forearm_flexors": 0.5,
+    "traps": 0.25,
+    "shoulders_rear": 0.25,
+    "quads": 0.25,
+    "obliques": 0.25
+   },
+   "lifts": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "landmine-press",
+   "name": "Landmine press",
+   "load": "single",
+   "needs": [
+    [
+     "t-bar"
+    ],
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.85,
+    "chest": 0.7,
+    "triceps": 0.6,
+    "serratus": 0.5,
+    "abs": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "landmine-reverse-lunge",
+   "name": "Landmine reverse lunge",
+   "load": "single",
+   "needs": [
+    [
+     "t-bar"
+    ],
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "adductors": 0.5,
+    "hamstrings": 0.3,
+    "hip_abductors": 0.25,
+    "calves": 0.25,
+    "abs": 0.25,
+    "upper_back": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "landmine-romanian-deadlift",
+   "name": "Landmine Romanian deadlift",
+   "load": "single",
+   "needs": [
+    [
+     "t-bar"
+    ],
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.95,
+    "glutes": 0.85,
+    "lower_back": 0.5,
+    "forearm_flexors": 0.4,
+    "adductors": 0.25,
+    "traps": 0.25,
+    "upper_back": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "landmine-rotation",
+   "name": "Landmine rotation",
+   "load": "single",
+   "needs": [
+    [
+     "t-bar"
+    ],
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.9,
+    "abs": 0.55,
+    "shoulders_front": 0.25,
+    "glutes": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "landmine-squat",
+   "name": "Landmine squat",
+   "load": "single",
+   "needs": [
+    [
+     "t-bar"
+    ],
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.75,
+    "adductors": 0.5,
+    "abs": 0.3,
+    "upper_back": 0.3,
+    "hamstrings": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "landmine-throw",
+   "name": "Half-kneeling landmine throw",
+   "load": "single",
+   "needs": [
+    [
+     "t-bar"
+    ],
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.8,
+    "triceps": 0.6,
+    "chest": 0.6,
+    "serratus": 0.5,
+    "obliques": 0.5,
+    "abs": 0.25,
+    "glutes": 0.25
+   },
+   "sides": true,
+   "choices": [
+    {
+     "group": "load",
+     "values": [
+      "opposite the working side",
+      "on the working side"
+     ]
+    },
+    {
+     "group": "body",
+     "values": [
+      "half kneeling",
+      "split stance",
+      "standing"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "explosive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lat-pulldown",
+   "name": "Lat pulldown",
+   "load": "stack",
+   "needs": [
+    [
+     "lat-seat"
+    ],
+    [
+     "wide-bar"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.95,
+    "upper_back": 0.6,
+    "biceps": 0.55,
+    "traps": 0.4,
+    "shoulders_rear": 0.4,
+    "forearm_flexors": 0.35,
+    "abs": 0.1
+   },
+   "varied": {
+    "grip:underhand": {
+     "lats": 0.95,
+     "biceps": 0.65,
+     "upper_back": 0.6,
+     "traps": 0.4,
+     "shoulders_rear": 0.4,
+     "forearm_flexors": 0.35,
+     "abs": 0.1
+    }
+   },
+   "choices": [
+    {
+     "group": "grip",
+     "values": [
+      "wide",
+      "close",
+      "underhand"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lateral-lunge",
+   "name": "Lateral lunge",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.8,
+    "adductors": 0.6,
+    "hip_abductors": 0.4,
+    "hamstrings": 0.3
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "lateral-raise",
+   "name": "Dumbbell lateral raise",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_side": 0.95,
+    "traps": 0.4,
+    "shoulders_front": 0.3
+   },
+   "choices": []
+  },
+  {
+   "id": "lateral-step-up",
+   "name": "Lateral step-up",
+   "load": "body",
+   "needs": [
+    [
+     "box"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.75,
+    "hip_abductors": 0.5,
+    "adductors": 0.4,
+    "calves": 0.3
+   },
+   "sides": true,
+   "choices": [
+    {
+     "group": "load",
+     "values": [
+      "own weight",
+      "held in front of the chest",
+      "at the sides"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lateral-to-front-raise",
+   "name": "Lateral to front raise",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.85,
+    "shoulders_side": 0.85,
+    "traps": 0.4,
+    "serratus": 0.25,
+    "chest": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "leg-extension",
+   "name": "Leg extension",
+   "load": "stack",
+   "needs": [
+    [
+     "leg-extension"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.95,
+    "hip_flexors": 0.2,
+    "abs": 0.1
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "one side"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leg-press",
+   "name": "Leg press",
+   "load": "stack",
+   "needs": [
+    [
+     "leg-press"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.95,
+    "glutes": 0.85,
+    "adductors": 0.55,
+    "hamstrings": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "leg-press-calf-raise",
+   "name": "Leg press calf raise",
+   "load": "stack",
+   "needs": [
+    [
+     "leg-press"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.9,
+    "peroneals": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "long-lever-plank",
+   "name": "Long-lever plank",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.95,
+    "deep_core": 0.65,
+    "obliques": 0.55,
+    "glutes": 0.5,
+    "serratus": 0.35,
+    "shoulders_front": 0.35,
+    "lats": 0.25
+   },
+   "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "low-to-high-woodchop",
+   "name": "Low-to-high woodchop",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.9,
+    "abs": 0.5,
+    "shoulders_front": 0.25,
+    "glutes": 0.25,
+    "quads": 0.15
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "lying-cable-curl",
+   "name": "Lying cable curl",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "bench"
+    ],
+    [
+     "straight-bar"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_flexors": 0.4,
+    "forearm_extensors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "lying-cable-reverse-fly",
+   "name": "Lying cable reverse fly",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.95,
+    "upper_back": 0.6,
+    "traps": 0.45,
+    "rotator_cuff": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "lying-leg-curl",
+   "name": "Lying leg curl",
+   "load": "stack",
+   "needs": [
+    [
+     "lying-leg-curl"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.95,
+    "calves": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "lying-leg-raise",
+   "name": "Lying leg raise",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.8,
+    "hip_flexors": 0.8,
+    "obliques": 0.35,
+    "quads": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "lying-neck-curl",
+   "name": "Lying neck curl",
+   "load": "body",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "neck": 0.85
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "lying-reverse-fly",
+   "name": "Lying reverse fly",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "seal-bench",
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.95,
+    "upper_back": 0.6,
+    "traps": 0.5,
+    "rotator_cuff": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "lying-windshield-wiper",
+   "name": "Lying windshield wiper",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "obliques": 0.9,
+    "abs": 0.65,
+    "hip_flexors": 0.25,
+    "deep_core": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "machine-back-extension",
+   "name": "Back extension machine",
+   "load": "stack",
+   "needs": [
+    [
+     "back-machine"
+    ]
+   ],
+   "muscles": {
+    "lower_back": 0.8,
+    "glutes": 0.65,
+    "hamstrings": 0.65,
+    "adductors": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "machine-calf-raise",
+   "name": "Machine calf raise",
+   "load": "stack",
+   "needs": [
+    [
+     "standing-calf"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.95,
+    "peroneals": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "machine-chest-press",
+   "name": "Machine chest press",
+   "load": "plates",
+   "needs": [
+    [
+     "chest-press"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.9,
+    "triceps": 0.55,
+    "shoulders_front": 0.55
+   },
+   "choices": []
+  },
+  {
+   "id": "machine-crunch",
+   "name": "Machine crunch",
+   "load": "stack",
+   "needs": [
+    [
+     "crunch-machine"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "obliques": 0.6,
+    "quads": 0.3,
+    "deep_core": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "machine-decline-press",
+   "name": "Machine decline press",
+   "load": "plates",
+   "needs": [
+    [
+     "decline-press"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.95,
+    "triceps": 0.55,
+    "shoulders_front": 0.4
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "machine-dip",
+   "name": "Seated dip machine",
+   "load": "stack",
+   "needs": [
+    [
+     "dip-machine"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.9,
+    "chest": 0.45,
+    "shoulders_front": 0.45
+   },
+   "choices": []
+  },
+  {
+   "id": "machine-donkey-calf-raise",
+   "name": "Machine donkey calf raise",
+   "load": "plates",
+   "needs": [
+    [
+     "donkey-calf"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.95,
+    "peroneals": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "machine-glute-kickback",
+   "name": "Machine glute kickback",
+   "load": "stack",
+   "needs": [
+    [
+     "glute-kickback"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.9,
+    "hamstrings": 0.4,
+    "adductors": 0.15
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "machine-high-row",
+   "name": "Machine high row",
+   "load": "plates",
+   "needs": [
+    [
+     "high-row"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "upper_back": 0.8,
+    "biceps": 0.55,
+    "traps": 0.5,
+    "shoulders_rear": 0.5,
+    "forearm_flexors": 0.3
+   },
+   "choices": []
+  },
+  {
+   "id": "machine-incline-press",
+   "name": "Machine incline press",
+   "load": "plates",
+   "needs": [
+    [
+     "incline-press"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.85,
+    "shoulders_front": 0.65,
+    "triceps": 0.55
+   },
+   "choices": []
+  },
+  {
+   "id": "machine-preacher-curl",
+   "name": "Machine preacher curl",
+   "load": "stack",
+   "needs": [
+    [
+     "preacher-machine"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_extensors": 0.4,
+    "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "machine-pulldown",
+   "name": "Machine pulldown",
+   "load": "plates",
+   "needs": [
+    [
+     "pulldown-machine"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.95,
+    "upper_back": 0.6,
+    "biceps": 0.55,
+    "traps": 0.4,
+    "shoulders_rear": 0.4,
+    "forearm_flexors": 0.35,
+    "abs": 0.1
+   },
+   "choices": []
+  },
+  {
+   "id": "machine-pullover",
+   "name": "Machine pullover",
+   "load": "stack",
+   "needs": [
+    [
+     "pullover-machine"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.95,
+    "chest": 0.4,
+    "triceps": 0.35,
+    "shoulders_rear": 0.25,
+    "upper_back": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "machine-row",
+   "name": "Machine row",
+   "load": "plates",
+   "needs": [
+    [
+     "row-machine"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.9,
+    "lats": 0.8,
+    "traps": 0.6,
+    "shoulders_rear": 0.6,
+    "biceps": 0.5,
+    "forearm_flexors": 0.3
+   },
+   "choices": []
+  },
+  {
+   "id": "machine-shoulder-press",
+   "name": "Machine shoulder press",
+   "load": "plates",
+   "needs": [
+    [
+     "shoulder-press"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.9,
+    "shoulders_side": 0.7,
+    "triceps": 0.65,
+    "traps": 0.35,
+    "serratus": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "machine-torso-rotation",
+   "name": "Machine torso rotation",
+   "load": "stack",
+   "needs": [
+    [
+     "torso-rotation"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.9,
+    "abs": 0.4,
+    "deep_core": 0.25,
+    "lower_back": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "machine-triceps-extension",
+   "name": "Machine triceps extension",
+   "load": "stack",
+   "needs": [
+    [
+     "triceps-machine"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "forearm_flexors": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "mcgill-curl-up",
+   "name": "McGill curl-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.8,
+    "obliques": 0.4,
+    "deep_core": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "meadows-row",
+   "name": "Meadows row",
+   "load": "single",
+   "needs": [
+    [
+     "t-bar"
+    ],
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "upper_back": 0.85,
+    "biceps": 0.5,
+    "shoulders_rear": 0.5,
+    "forearm_flexors": 0.45,
+    "lower_back": 0.35,
+    "traps": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "mountain-climber",
+   "name": "Mountain climber",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.7,
+    "hip_flexors": 0.7,
+    "obliques": 0.45,
+    "shoulders_front": 0.4,
+    "quads": 0.4,
+    "serratus": 0.35
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "neutral-grip-pull-up",
+   "name": "Neutral-grip pull-up",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.95,
+    "upper_back": 0.65,
+    "biceps": 0.65,
+    "forearm_flexors": 0.5,
+    "traps": 0.25,
+    "shoulders_rear": 0.25,
+    "abs": 0.2
+   },
+   "lifts": true,
+   "choices": []
+  },
+  {
+   "id": "neutral-wrist-curl",
+   "name": "Neutral-grip wrist curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "forearm_flexors": 0.75,
+    "forearm_extensors": 0.7
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "nordic-curl",
+   "name": "Nordic hamstring curl",
+   "load": "body",
+   "needs": [
+    [
+     "rack",
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.95,
+    "calves": 0.35,
+    "glutes": 0.25,
+    "lower_back": 0.25
+   },
+   "negatives": true,
+   "choices": []
+  },
+  {
+   "id": "oblique-crunch",
+   "name": "Oblique crunch",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "obliques": 0.9,
+    "abs": 0.65
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "one-arm-cable-curl",
+   "name": "One-arm cable curl",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_flexors": 0.4,
+    "forearm_extensors": 0.3
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "one-arm-cable-row",
+   "name": "One-arm cable row",
+   "load": "stack",
+   "needs": [
+    [
+     "row-seat"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "upper_back": 0.85,
+    "biceps": 0.5,
+    "shoulders_rear": 0.45,
+    "forearm_flexors": 0.4,
+    "traps": 0.25,
+    "obliques": 0.2
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "one-arm-dumbbell-curl",
+   "name": "One-arm dumbbell curl",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_extensors": 0.45,
+    "forearm_flexors": 0.4,
+    "shoulders_front": 0.15
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "one-arm-dumbbell-row",
+   "name": "One-arm dumbbell row",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "upper_back": 0.75,
+    "biceps": 0.5,
+    "shoulders_rear": 0.45,
+    "traps": 0.4,
+    "forearm_flexors": 0.4,
+    "lower_back": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "one-arm-kettlebell-swing",
+   "name": "One-arm kettlebell swing",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.8,
+    "lower_back": 0.55,
+    "forearm_flexors": 0.45,
+    "obliques": 0.4,
+    "quads": 0.25,
+    "abs": 0.25,
+    "shoulders_front": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "one-arm-low-cable-row",
+   "name": "One-arm bent-over cable row",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "upper_back": 0.8,
+    "biceps": 0.5,
+    "shoulders_rear": 0.45,
+    "lower_back": 0.35,
+    "forearm_flexors": 0.25,
+    "traps": 0.25,
+    "hamstrings": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "one-arm-overhead-extension",
+   "name": "One-arm overhead extension",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "abs": 0.25,
+    "shoulders_front": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "one-arm-pulldown",
+   "name": "One-arm pulldown",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.95,
+    "biceps": 0.55,
+    "upper_back": 0.45,
+    "shoulders_rear": 0.35,
+    "forearm_flexors": 0.35
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "one-arm-pushdown",
+   "name": "One-arm pushdown",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "forearm_flexors": 0.25,
+    "abs": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "one-arm-shoulder-press",
+   "name": "One-arm shoulder press",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.9,
+    "shoulders_side": 0.8,
+    "triceps": 0.6,
+    "traps": 0.45,
+    "serratus": 0.45,
+    "obliques": 0.35,
+    "abs": 0.25,
+    "rotator_cuff": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "one-arm-smith-row",
+   "name": "One-arm Smith machine row",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "upper_back": 0.8,
+    "biceps": 0.5,
+    "shoulders_rear": 0.45,
+    "lower_back": 0.35,
+    "traps": 0.25,
+    "forearm_flexors": 0.25,
+    "hamstrings": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "overhead-press",
+   "name": "Barbell overhead press",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.95,
+    "shoulders_side": 0.7,
+    "triceps": 0.65,
+    "traps": 0.4,
+    "serratus": 0.4,
+    "abs": 0.25,
+    "chest": 0.25,
+    "lower_back": 0.25,
+    "rotator_cuff": 0.25
+   },
+   "varied": {
+    "body:seated": {
+     "shoulders_front": 0.9,
+     "shoulders_side": 0.7,
+     "triceps": 0.65,
+     "traps": 0.35,
+     "serratus": 0.35
+    }
+   },
+   "choices": [
+    {
+     "group": "body",
+     "values": [
+      "standing",
+      "seated"
+     ]
+    },
+    {
+     "group": "grip",
+     "values": [
+      "shoulder width",
+      "wide"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "slow lowering",
+      "explosive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overhead-rope-extension",
+   "name": "Overhead rope extension",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "rope"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "shoulders_front": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "overhead-squat",
+   "name": "Overhead squat",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.7,
+    "adductors": 0.55,
+    "traps": 0.5,
+    "upper_back": 0.5,
+    "serratus": 0.4,
+    "shoulders_front": 0.25,
+    "shoulders_side": 0.25,
+    "lower_back": 0.25,
+    "abs": 0.25,
+    "calves": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "pallof-press",
+   "name": "Pallof press",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ],
+    [
+     "rack",
+     "cable"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.85,
+    "deep_core": 0.65,
+    "abs": 0.5,
+    "shoulders_front": 0.35,
+    "glutes": 0.25,
+    "hip_abductors": 0.25,
+    "triceps": 0.25,
+    "serratus": 0.25
+   },
+   "sides": true,
+   "choices": [
+    {
+     "group": "body",
+     "values": [
+      "standing",
+      "split stance",
+      "half kneeling",
+      "kneeling"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "hold still",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parallel-bar-leg-raise",
+   "name": "Parallel bar leg raise",
+   "load": "body",
+   "needs": [
+    [
+     "dip-stand"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.85,
+    "triceps": 0.4,
+    "hip_flexors": 0.25,
+    "obliques": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "patrick-step-up",
+   "name": "Patrick step-up",
+   "load": "pair",
+   "needs": [
+    [
+     "box"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.5,
+    "hip_abductors": 0.5,
+    "calves": 0.3,
+    "adductors": 0.3,
+    "hamstrings": 0.15
+   },
+   "sides": true,
+   "choices": [
+    {
+     "group": "load",
+     "values": [
+      "at the sides",
+      "on the working side",
+      "opposite the working side"
+     ]
+    },
+    {
+     "group": "body",
+     "values": [
+      "on a step",
+      "on the floor"
+     ]
+    },
+    {
+     "group": "help",
+     "values": [
+      "",
+      "hand on something for balance"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pec-deck",
+   "name": "Pec deck",
+   "load": "stack",
+   "needs": [
+    [
+     "pec-deck"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.95,
+    "shoulders_front": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "pendlay-row",
+   "name": "Pendlay row",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.9,
+    "lats": 0.8,
+    "traps": 0.65,
+    "shoulders_rear": 0.6,
+    "lower_back": 0.55,
+    "biceps": 0.45,
+    "hamstrings": 0.4,
+    "forearm_flexors": 0.35,
+    "glutes": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "pike-push-up",
+   "name": "Pike push-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "shoulders_front": 0.9,
+    "triceps": 0.65,
+    "shoulders_side": 0.5,
+    "serratus": 0.45,
+    "chest": 0.35,
+    "traps": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "pistol-squat",
+   "name": "Pistol squat",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.95,
+    "glutes": 0.8,
+    "hip_abductors": 0.55,
+    "adductors": 0.5,
+    "calves": 0.3,
+    "hamstrings": 0.2
+   },
+   "sides": true,
+   "negatives": true,
+   "choices": []
+  },
+  {
+   "id": "plank",
+   "name": "Plank",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.8,
+    "deep_core": 0.65,
+    "obliques": 0.5,
+    "shoulders_front": 0.25,
+    "glutes": 0.25,
+    "serratus": 0.25
+   },
+   "timed": true,
+   "choices": []
+  },
+  {
+   "id": "plank-jack",
+   "name": "Plank jack",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.75,
+    "hip_abductors": 0.7,
+    "obliques": 0.4,
+    "serratus": 0.4,
+    "calves": 0.4,
+    "deep_core": 0.25,
+    "shoulders_front": 0.25,
+    "adductors": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "plank-shoulder-tap",
+   "name": "Plank shoulder tap",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.8,
+    "obliques": 0.7,
+    "glutes": 0.45,
+    "deep_core": 0.25,
+    "serratus": 0.25,
+    "shoulders_front": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "plank-up-down",
+   "name": "Plank up-down",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.75,
+    "triceps": 0.7,
+    "deep_core": 0.65,
+    "obliques": 0.5,
+    "shoulders_front": 0.5,
+    "chest": 0.4,
+    "serratus": 0.25,
+    "glutes": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "plate-front-raise",
+   "name": "Plate front raise",
+   "load": "single",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.95,
+    "chest": 0.35,
+    "shoulders_side": 0.25,
+    "serratus": 0.25,
+    "traps": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "plate-neck-curl",
+   "name": "Plate neck curl",
+   "load": "single",
+   "needs": [
+    [
+     "bench"
+    ],
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "neck": 0.9
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "plate-neck-extension",
+   "name": "Plate neck extension",
+   "load": "single",
+   "needs": [
+    [
+     "bench"
+    ],
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "neck": 0.9,
+    "traps": 0.45
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "plate-pinch",
+   "name": "Plate pinch",
+   "load": "pair",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "forearm_flexors": 0.95,
+    "forearm_extensors": 0.3,
+    "traps": 0.25
+   },
+   "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "plate-svend-press",
+   "name": "Svend press",
+   "load": "single",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.85,
+    "shoulders_front": 0.5,
+    "triceps": 0.4,
+    "serratus": 0.25,
+    "forearm_flexors": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "pogo-jump",
+   "name": "Pogo jump",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "calves": 0.85,
+    "quads": 0.35,
+    "shins": 0.3,
+    "peroneals": 0.25,
+    "glutes": 0.2,
+    "hamstrings": 0.15
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "one side",
+      "alternating"
+     ]
+    },
+    {
+     "group": "help",
+     "values": [
+      "",
+      "band"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "preacher-curl",
+   "name": "Preacher curl",
+   "load": "barbell",
+   "needs": [
+    [
+     "preacher"
+    ],
+    [
+     "ez-bar",
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_extensors": 0.4,
+    "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "preacher-hammer-curl",
+   "name": "Preacher hammer curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "preacher"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.85,
+    "forearm_extensors": 0.7,
+    "forearm_flexors": 0.35
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "prone-flutter-kick",
+   "name": "Prone flutter kick",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.8,
+    "lower_back": 0.75,
+    "hamstrings": 0.45
+   },
+   "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "prone-neck-extension",
+   "name": "Prone neck extension",
+   "load": "body",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "neck": 0.85,
+    "traps": 0.45
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "prone-y-raise",
+   "name": "Prone Y-raise",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "traps": 0.85,
+    "upper_back": 0.7,
+    "shoulders_rear": 0.6,
+    "rotator_cuff": 0.5,
+    "shoulders_side": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "pseudo-planche-push-up",
+   "name": "Pseudo planche push-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "shoulders_front": 0.9,
+    "chest": 0.85,
+    "triceps": 0.6,
+    "abs": 0.5,
+    "serratus": 0.5,
+    "biceps": 0.2,
+    "rotator_cuff": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "pull-up",
+   "name": "Pull-up",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.95,
+    "upper_back": 0.65,
+    "biceps": 0.6,
+    "forearm_flexors": 0.5,
+    "traps": 0.4,
+    "shoulders_rear": 0.35,
+    "abs": 0.2,
+    "chest": 0.15
+   },
+   "lifts": true,
+   "negatives": true,
+   "varied": {
+    "grip:wide": {
+     "lats": 0.95,
+     "upper_back": 0.65,
+     "biceps": 0.5,
+     "forearm_flexors": 0.5,
+     "shoulders_rear": 0.45,
+     "traps": 0.4,
+     "abs": 0.25
+    },
+    "help:band": {
+     "lats": 0.75,
+     "upper_back": 0.5,
+     "biceps": 0.45,
+     "traps": 0.4,
+     "forearm_flexors": 0.4,
+     "shoulders_rear": 0.3,
+     "abs": 0.2,
+     "chest": 0.1
+    },
+    "help:machine": {
+     "lats": 0.8,
+     "upper_back": 0.5,
+     "biceps": 0.5,
+     "traps": 0.35,
+     "forearm_flexors": 0.35,
+     "shoulders_rear": 0.3
+    }
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "one side"
+     ]
+    },
+    {
+     "group": "grip",
+     "values": [
+      "shoulder width",
+      "wide",
+      "close"
+     ]
+    },
+    {
+     "group": "help",
+     "values": [
+      "",
+      "band",
+      "feet on a box",
+      "machine"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering",
+      "explosive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "push-press",
+   "name": "Push press",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.85,
+    "quads": 0.7,
+    "triceps": 0.65,
+    "shoulders_side": 0.55,
+    "glutes": 0.5,
+    "traps": 0.5,
+    "serratus": 0.4,
+    "calves": 0.35,
+    "abs": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "push-up",
+   "name": "Push-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "chest": 0.9,
+    "triceps": 0.65,
+    "shoulders_front": 0.6,
+    "serratus": 0.5,
+    "abs": 0.25,
+    "obliques": 0.2,
+    "rotator_cuff": 0.2,
+    "quads": 0.15
+   },
+   "negatives": true,
+   "varied": {
+    "sides:one side": {
+     "chest": 0.95,
+     "triceps": 0.65,
+     "shoulders_front": 0.6,
+     "obliques": 0.25,
+     "abs": 0.25,
+     "serratus": 0.25,
+     "rotator_cuff": 0.25
+    },
+    "body:kneeling": {
+     "chest": 0.7,
+     "triceps": 0.55,
+     "shoulders_front": 0.4,
+     "serratus": 0.4,
+     "abs": 0.2
+    },
+    "grip:wide": {
+     "chest": 0.9,
+     "shoulders_front": 0.6,
+     "triceps": 0.5,
+     "serratus": 0.45,
+     "abs": 0.25
+    },
+    "grip:close": {
+     "chest": 0.8,
+     "triceps": 0.8,
+     "shoulders_front": 0.55,
+     "serratus": 0.4,
+     "abs": 0.35
+    },
+    "help:band": {
+     "chest": 0.7,
+     "triceps": 0.5,
+     "shoulders_front": 0.45,
+     "serratus": 0.4,
+     "abs": 0.2,
+     "obliques": 0.15,
+     "rotator_cuff": 0.15,
+     "quads": 0.1
+    },
+    "raised:hands": {
+     "chest": 0.7,
+     "triceps": 0.5,
+     "shoulders_front": 0.45,
+     "serratus": 0.4,
+     "abs": 0.25
+    }
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "one side"
+     ]
+    },
+    {
+     "group": "body",
+     "values": [
+      "lying",
+      "kneeling"
+     ]
+    },
+    {
+     "group": "grip",
+     "values": [
+      "shoulder width",
+      "wide",
+      "close"
+     ]
+    },
+    {
+     "group": "help",
+     "values": [
+      "",
+      "band"
+     ]
+    },
+    {
+     "group": "raised",
+     "values": [
+      "",
+      "hands"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering",
+      "explosive",
+      "small pulses",
+      "drop and catch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "push-up-plus",
+   "name": "Push-up plus",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "serratus": 0.85,
+    "chest": 0.8,
+    "triceps": 0.6,
+    "shoulders_front": 0.55,
+    "abs": 0.25,
+    "obliques": 0.2,
+    "quads": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "rack-pull",
+   "name": "Rack pull",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "lower_back": 0.8,
+    "traps": 0.65,
+    "hamstrings": 0.6,
+    "forearm_flexors": 0.6,
+    "upper_back": 0.45,
+    "quads": 0.35,
+    "lats": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "renegade-row",
+   "name": "Renegade row",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.8,
+    "upper_back": 0.75,
+    "abs": 0.6,
+    "obliques": 0.55,
+    "biceps": 0.45,
+    "triceps": 0.4,
+    "shoulders_rear": 0.25,
+    "shoulders_front": 0.25,
+    "deep_core": 0.25,
+    "serratus": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "reverse-crunch",
+   "name": "Reverse crunch",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.9,
+    "obliques": 0.5,
+    "hip_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "reverse-curl",
+   "name": "Reverse curl",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell",
+     "ez-bar"
+    ]
+   ],
+   "muscles": {
+    "forearm_extensors": 0.7,
+    "biceps": 0.65,
+    "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "reverse-fly",
+   "name": "Reverse fly",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.95,
+    "traps": 0.6,
+    "upper_back": 0.6,
+    "rotator_cuff": 0.4,
+    "lower_back": 0.25,
+    "hamstrings": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "reverse-grip-bench-press",
+   "name": "Reverse-grip bench press",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "flat-rack"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.85,
+    "triceps": 0.6,
+    "shoulders_front": 0.6,
+    "serratus": 0.2,
+    "rotator_cuff": 0.2,
+    "biceps": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "reverse-grip-dumbbell-row",
+   "name": "Reverse-grip dumbbell row",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.85,
+    "upper_back": 0.8,
+    "biceps": 0.6,
+    "shoulders_rear": 0.5,
+    "lower_back": 0.45,
+    "traps": 0.25,
+    "forearm_flexors": 0.25,
+    "hamstrings": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "reverse-grip-pushdown",
+   "name": "Reverse-grip pushdown",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "straight-bar"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "forearm_flexors": 0.25,
+    "forearm_extensors": 0.25,
+    "abs": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "reverse-hyperextension",
+   "name": "Reverse hyperextension",
+   "load": "body",
+   "needs": [
+    [
+     "ghd",
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "lower_back": 0.7,
+    "hamstrings": 0.65
+   },
+   "choices": []
+  },
+  {
+   "id": "reverse-lunge",
+   "name": "Reverse lunge",
+   "load": "pair",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "adductors": 0.5,
+    "hip_abductors": 0.4,
+    "hamstrings": 0.3,
+    "calves": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "reverse-nordic-curl",
+   "name": "Reverse Nordic curl",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.95,
+    "hip_flexors": 0.35,
+    "abs": 0.3,
+    "glutes": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "reverse-pec-deck",
+   "name": "Reverse pec deck",
+   "load": "stack",
+   "needs": [
+    [
+     "pec-deck"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.95,
+    "upper_back": 0.6,
+    "traps": 0.55,
+    "rotator_cuff": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "reverse-plank",
+   "name": "Reverse plank",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.75,
+    "triceps": 0.45,
+    "shoulders_rear": 0.45,
+    "hamstrings": 0.25,
+    "lower_back": 0.25,
+    "deep_core": 0.25
+   },
+   "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "reverse-plank-with-leg-lift",
+   "name": "Reverse plank with leg lift",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.8,
+    "triceps": 0.45,
+    "shoulders_rear": 0.45,
+    "hamstrings": 0.25,
+    "hip_flexors": 0.25,
+    "lower_back": 0.25,
+    "deep_core": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "reverse-wrist-curl",
+   "name": "Reverse wrist curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "forearm_extensors": 0.95
+   },
+   "choices": []
+  },
+  {
+   "id": "ring-bulgarian-split-squat",
+   "name": "Ring Bulgarian split squat",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.85,
+    "adductors": 0.5,
+    "hamstrings": 0.35,
+    "hip_abductors": 0.25,
+    "calves": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-chest-fly",
+   "name": "Ring chest fly",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.95,
+    "shoulders_front": 0.6,
+    "abs": 0.5,
+    "biceps": 0.4,
+    "serratus": 0.25,
+    "rotator_cuff": 0.25,
+    "triceps": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-curl",
+   "name": "Ring biceps curl",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.9,
+    "forearm_flexors": 0.45,
+    "abs": 0.35,
+    "forearm_extensors": 0.25,
+    "shoulders_front": 0.2,
+    "glutes": 0.2,
+    "lats": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-dip",
+   "name": "Ring dip",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.85,
+    "chest": 0.85,
+    "shoulders_front": 0.65,
+    "abs": 0.35,
+    "serratus": 0.25,
+    "lats": 0.25,
+    "rotator_cuff": 0.25
+   },
+   "lifts": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-face-pull",
+   "name": "Ring face pull",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.9,
+    "upper_back": 0.8,
+    "rotator_cuff": 0.7,
+    "traps": 0.55,
+    "biceps": 0.4,
+    "forearm_flexors": 0.25,
+    "abs": 0.25,
+    "glutes": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-fallout",
+   "name": "Ring fallout",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "lats": 0.5,
+    "obliques": 0.45,
+    "serratus": 0.45,
+    "shoulders_front": 0.25,
+    "glutes": 0.25,
+    "triceps": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-knee-tuck",
+   "name": "Ring knee tuck",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "hip_flexors": 0.6,
+    "shoulders_front": 0.45,
+    "serratus": 0.25,
+    "obliques": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-leg-curl",
+   "name": "Ring leg curl",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.95,
+    "glutes": 0.55,
+    "abs": 0.35,
+    "calves": 0.25,
+    "lower_back": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-pike",
+   "name": "Ring pike",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "hip_flexors": 0.6,
+    "shoulders_front": 0.55,
+    "obliques": 0.35,
+    "serratus": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-pistol-squat",
+   "name": "Ring-assisted pistol squat",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.8,
+    "calves": 0.3,
+    "hamstrings": 0.3,
+    "adductors": 0.25,
+    "hip_abductors": 0.25,
+    "biceps": 0.2,
+    "upper_back": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-pull-up",
+   "name": "Ring pull-up",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.95,
+    "upper_back": 0.6,
+    "biceps": 0.6,
+    "forearm_flexors": 0.55,
+    "shoulders_rear": 0.4,
+    "traps": 0.25,
+    "abs": 0.25,
+    "chest": 0.15
+   },
+   "lifts": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-push-up",
+   "name": "Ring push-up",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.9,
+    "triceps": 0.6,
+    "shoulders_front": 0.6,
+    "abs": 0.45,
+    "serratus": 0.25,
+    "rotator_cuff": 0.25,
+    "obliques": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-row",
+   "name": "Ring row",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.9,
+    "lats": 0.75,
+    "biceps": 0.55,
+    "shoulders_rear": 0.55,
+    "traps": 0.5,
+    "forearm_flexors": 0.35,
+    "glutes": 0.25,
+    "abs": 0.25,
+    "lower_back": 0.25
+   },
+   "negatives": true,
+   "choices": []
+  },
+  {
+   "id": "ring-support-hold",
+   "name": "Ring support hold",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.75,
+    "chest": 0.7,
+    "shoulders_front": 0.5,
+    "abs": 0.45,
+    "traps": 0.4,
+    "serratus": 0.25,
+    "lats": 0.25,
+    "rotator_cuff": 0.25
+   },
+   "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-triceps-extension",
+   "name": "Ring triceps extension",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "abs": 0.5,
+    "shoulders_front": 0.25,
+    "serratus": 0.2,
+    "chest": 0.2,
+    "forearm_flexors": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "ring-y-raise",
+   "name": "Ring Y-raise",
+   "load": "body",
+   "needs": [
+    [
+     "rings"
+    ]
+   ],
+   "muscles": {
+    "traps": 0.85,
+    "upper_back": 0.7,
+    "shoulders_rear": 0.65,
+    "rotator_cuff": 0.6,
+    "shoulders_side": 0.45,
+    "shoulders_front": 0.25,
+    "abs": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "romanian-deadlift",
+   "name": "Romanian deadlift",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.95,
+    "glutes": 0.85,
+    "lower_back": 0.6,
+    "forearm_flexors": 0.5,
+    "adductors": 0.45,
+    "traps": 0.35,
+    "upper_back": 0.25,
+    "lats": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "rope-face-pull",
+   "name": "Rope face pull",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "rope"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.95,
+    "traps": 0.65,
+    "upper_back": 0.65,
+    "rotator_cuff": 0.6,
+    "biceps": 0.35,
+    "shoulders_side": 0.25,
+    "forearm_flexors": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "rope-pushdown",
+   "name": "Rope pushdown",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "rope"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "forearm_extensors": 0.25,
+    "forearm_flexors": 0.25,
+    "abs": 0.2,
+    "lats": 0.15
+   },
+   "choices": []
+  },
+  {
+   "id": "rotary-calf",
+   "name": "Rotary calf machine",
+   "load": "stack",
+   "needs": [
+    [
+     "rotary-calf"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.95,
+    "peroneals": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "russian-twist",
+   "name": "Russian twist",
+   "load": "single",
+   "needs": [
+    [
+     "med-ball"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.9,
+    "abs": 0.65,
+    "hip_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "scaption-raise",
+   "name": "Scaption raise",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_side": 0.8,
+    "shoulders_front": 0.8,
+    "rotator_cuff": 0.55,
+    "serratus": 0.45,
+    "traps": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "scapular-dip",
+   "name": "Scapular dip",
+   "load": "body",
+   "needs": [
+    [
+     "dip-stand"
+    ]
+   ],
+   "muscles": {
+    "traps": 0.85,
+    "lats": 0.4,
+    "serratus": 0.4,
+    "triceps": 0.35,
+    "chest": 0.25
+   },
+   "lifts": true,
+   "choices": []
+  },
+  {
+   "id": "scapular-pull-up",
+   "name": "Scapular pull-up",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "traps": 0.7,
+    "lats": 0.6,
+    "upper_back": 0.45,
+    "forearm_flexors": 0.4,
+    "serratus": 0.25,
+    "chest": 0.15,
+    "abs": 0.15
+   },
+   "lifts": true,
+   "varied": {
+    "help:band": {
+     "traps": 0.55,
+     "lats": 0.45,
+     "upper_back": 0.35,
+     "forearm_flexors": 0.3,
+     "serratus": 0.2,
+     "chest": 0.1,
+     "abs": 0.1
+    }
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "one side",
+      "alternating"
+     ]
+    },
+    {
+     "group": "grip",
+     "values": [
+      "overhand",
+      "underhand",
+      "neutral"
+     ]
+    },
+    {
+     "group": "help",
+     "values": [
+      "",
+      "band",
+      "feet on a box"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scapular-push-up",
+   "name": "Scapular push-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "serratus": 0.9,
+    "shoulders_front": 0.25,
+    "chest": 0.25,
+    "traps": 0.25,
+    "abs": 0.25,
+    "triceps": 0.2
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "one side",
+      "alternating"
+     ]
+    },
+    {
+     "group": "body",
+     "values": [
+      "lying",
+      "kneeling"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scissor-kick",
+   "name": "Scissor kicks",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.75,
+    "hip_flexors": 0.65,
+    "adductors": 0.45,
+    "obliques": 0.35,
+    "quads": 0.25,
+    "deep_core": 0.25
+   },
+   "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "seal-row",
+   "name": "Seal row",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "seal-bench"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.9,
+    "lats": 0.85,
+    "shoulders_rear": 0.55,
+    "biceps": 0.5,
+    "traps": 0.25,
+    "forearm_flexors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "seated-cable-reverse-fly",
+   "name": "Seated cable reverse fly",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "shoulders_rear": 0.95,
+    "upper_back": 0.6,
+    "traps": 0.5,
+    "rotator_cuff": 0.25,
+    "lower_back": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "seated-cable-row",
+   "name": "Seated cable row",
+   "load": "stack",
+   "needs": [
+    [
+     "row-seat"
+    ],
+    [
+     "v-bar"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.9,
+    "lats": 0.85,
+    "traps": 0.55,
+    "biceps": 0.5,
+    "shoulders_rear": 0.5,
+    "forearm_flexors": 0.35
+   },
+   "varied": {
+    "grip:wide": {
+     "upper_back": 0.9,
+     "lats": 0.7,
+     "traps": 0.7,
+     "shoulders_rear": 0.65,
+     "biceps": 0.45,
+     "forearm_flexors": 0.35,
+     "lower_back": 0.35
+    }
+   },
+   "choices": [
+    {
+     "group": "grip",
+     "values": [
+      "close",
+      "wide"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seated-calf-raise",
+   "name": "Seated calf raise",
+   "load": "plates",
+   "needs": [
+    [
+     "seated-calf"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.7,
+    "peroneals": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "seated-curl",
+   "name": "Seated dumbbell curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_extensors": 0.45,
+    "forearm_flexors": 0.4,
+    "shoulders_front": 0.15
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "alternating"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seated-dumbbell-press",
+   "name": "Seated dumbbell press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.95,
+    "shoulders_side": 0.75,
+    "triceps": 0.65,
+    "traps": 0.35,
+    "serratus": 0.35,
+    "rotator_cuff": 0.25,
+    "chest": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "seated-front-raise",
+   "name": "Seated front raise",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.95,
+    "shoulders_side": 0.35,
+    "serratus": 0.35,
+    "chest": 0.3,
+    "traps": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "seated-good-morning",
+   "name": "Seated good morning",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "bench"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "lower_back": 0.8,
+    "glutes": 0.7,
+    "hamstrings": 0.55,
+    "adductors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "seated-hammer-curl",
+   "name": "Seated hammer curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.85,
+    "forearm_extensors": 0.5,
+    "forearm_flexors": 0.35,
+    "shoulders_front": 0.15
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "alternating"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seated-knee-tuck",
+   "name": "Seated knee tuck",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.85,
+    "hip_flexors": 0.65,
+    "obliques": 0.25,
+    "quads": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "seated-lateral-raise",
+   "name": "Seated lateral raise",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "shoulders_side": 0.95,
+    "traps": 0.4,
+    "shoulders_front": 0.3
+   },
+   "choices": []
+  },
+  {
+   "id": "seated-leg-curl",
+   "name": "Seated hamstring curl",
+   "load": "stack",
+   "needs": [
+    [
+     "seated-leg-curl"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.95,
+    "calves": 0.3,
+    "glutes": 0.1
+   },
+   "choices": [
+    {
+     "group": "sides",
+     "values": [
+      "both sides",
+      "one side"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seated-leg-raise",
+   "name": "Seated leg raise on a bench",
+   "load": "body",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "hip_flexors": 0.85,
+    "abs": 0.6,
+    "quads": 0.4,
+    "obliques": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "seated-overhead-dumbbell-extension",
+   "name": "Seated overhead dumbbell extension",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "abs": 0.25,
+    "shoulders_front": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "shrimp-squat",
+   "name": "Shrimp squat",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.95,
+    "glutes": 0.8,
+    "hamstrings": 0.35,
+    "adductors": 0.25,
+    "hip_abductors": 0.25,
+    "calves": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "shrug",
+   "name": "Barbell shrug",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "traps": 0.95,
+    "forearm_flexors": 0.5,
+    "upper_back": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "side-bend",
+   "name": "Dumbbell side bend",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.9,
+    "lower_back": 0.4,
+    "deep_core": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "side-lying-external-rotation",
+   "name": "Side-lying external rotation",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "rotator_cuff": 0.9,
+    "shoulders_rear": 0.2
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "side-lying-hip-adduction",
+   "name": "Side-lying hip adduction",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "adductors": 0.85
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "side-lying-lateral-raise",
+   "name": "Side-lying lateral raise",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_side": 0.95,
+    "traps": 0.35,
+    "shoulders_front": 0.25,
+    "rotator_cuff": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "side-lying-leg-raise",
+   "name": "Side-lying leg raise",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "hip_abductors": 0.8,
+    "glutes": 0.4
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "side-plank",
+   "name": "Side plank",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "obliques": 0.9,
+    "hip_abductors": 0.6,
+    "deep_core": 0.45,
+    "abs": 0.4,
+    "shoulders_side": 0.35
+   },
+   "timed": true,
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "side-plank-dip",
+   "name": "Side plank dip",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "obliques": 0.95,
+    "hip_abductors": 0.6,
+    "abs": 0.45,
+    "glutes": 0.35,
+    "deep_core": 0.25,
+    "shoulders_side": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "side-plank-leg-raise",
+   "name": "Side plank with leg raise",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "obliques": 0.9,
+    "hip_abductors": 0.8,
+    "glutes": 0.5,
+    "deep_core": 0.45,
+    "abs": 0.4,
+    "shoulders_side": 0.35
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "side-plank-rotation",
+   "name": "Side plank rotation",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "obliques": 0.9,
+    "abs": 0.5,
+    "shoulders_side": 0.4,
+    "hip_abductors": 0.25,
+    "deep_core": 0.25,
+    "serratus": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "single-leg-back-extension",
+   "name": "Single-leg back extension",
+   "load": "body",
+   "needs": [
+    [
+     "back-extension"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "lower_back": 0.75,
+    "hamstrings": 0.65,
+    "adductors": 0.25,
+    "hip_abductors": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "single-leg-calf-raise",
+   "name": "Single-leg calf raise",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "calves": 0.95,
+    "peroneals": 0.4,
+    "hip_abductors": 0.25,
+    "shins": 0.15,
+    "glutes": 0.15
+   },
+   "sides": true,
+   "choices": [
+    {
+     "group": "load",
+     "values": [
+      "on the working side",
+      "opposite the working side"
+     ]
+    },
+    {
+     "group": "help",
+     "values": [
+      "",
+      "hand on something for balance"
+     ]
+    },
+    {
+     "group": "raised",
+     "values": [
+      "",
+      "toes"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "push against something fixed",
+      "slow lowering",
+      "small pulses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "single-leg-glute-bridge",
+   "name": "Single-leg glute bridge",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.9,
+    "hamstrings": 0.45,
+    "hip_abductors": 0.45,
+    "lower_back": 0.25,
+    "adductors": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "single-leg-hack-squat-calf-raise",
+   "name": "Single-leg hack squat calf raise",
+   "load": "plates",
+   "needs": [
+    [
+     "hack-squat"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.95,
+    "peroneals": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "single-leg-hip-thrust",
+   "name": "Single-leg hip thrust",
+   "load": "body",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.9,
+    "hamstrings": 0.4,
+    "hip_abductors": 0.25,
+    "lower_back": 0.25,
+    "adductors": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "single-leg-lowering",
+   "name": "Single-leg lowering",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.75,
+    "deep_core": 0.6,
+    "hip_flexors": 0.5,
+    "obliques": 0.35
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "single-leg-lying-leg-curl",
+   "name": "Single-leg lying leg curl",
+   "load": "stack",
+   "needs": [
+    [
+     "lying-leg-curl"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.95,
+    "calves": 0.35
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "single-leg-press",
+   "name": "Single-leg press",
+   "load": "stack",
+   "needs": [
+    [
+     "leg-press"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.95,
+    "glutes": 0.85,
+    "adductors": 0.55,
+    "hamstrings": 0.2
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "single-leg-press-calf-raise",
+   "name": "Single-leg leg press calf raise",
+   "load": "stack",
+   "needs": [
+    [
+     "leg-press"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.9,
+    "peroneals": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "sissy-squat",
+   "name": "Sissy squat",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.95,
+    "hip_flexors": 0.35,
+    "abs": 0.25,
+    "calves": 0.25,
+    "glutes": 0.1
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "sit-to-stand",
+   "name": "Sit to stand",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.8,
+    "glutes": 0.75,
+    "abs": 0.3,
+    "adductors": 0.25,
+    "hamstrings": 0.2,
+    "lower_back": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "sit-up",
+   "name": "Sit-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.9,
+    "hip_flexors": 0.65,
+    "obliques": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "sit-up-throw",
+   "name": "Overhead throw from lying",
+   "load": "single",
+   "needs": [
+    [
+     "med-ball"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.9,
+    "hip_flexors": 0.6,
+    "lats": 0.5,
+    "triceps": 0.4,
+    "obliques": 0.35,
+    "shoulders_front": 0.25,
+    "glutes": 0.25,
+    "quads": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "ski-erg",
+   "name": "Ski erg",
+   "load": "body",
+   "needs": [
+    [
+     "ski-erg"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.8,
+    "abs": 0.75,
+    "triceps": 0.55,
+    "shoulders_rear": 0.25,
+    "glutes": 0.25,
+    "hamstrings": 0.2,
+    "lower_back": 0.25,
+    "quads": 0.2,
+    "forearm_flexors": 0.25
+   },
+   "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "skullcrusher",
+   "name": "Lying triceps extension",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell",
+     "ez-bar"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "forearm_flexors": 0.2,
+    "shoulders_front": 0.15
+   },
+   "choices": []
+  },
+  {
+   "id": "sliding-leg-curl",
+   "name": "Sliding leg curl",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "hamstrings": 0.95,
+    "glutes": 0.55,
+    "lower_back": 0.25,
+    "calves": 0.25,
+    "abs": 0.2,
+    "adductors": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "sliding-reverse-lunge",
+   "name": "Sliding reverse lunge",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "adductors": 0.5,
+    "hamstrings": 0.35,
+    "hip_abductors": 0.25,
+    "calves": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "smith-back-shrug",
+   "name": "Smith machine shrug behind the back",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ]
+   ],
+   "muscles": {
+    "traps": 0.95,
+    "forearm_flexors": 0.5,
+    "upper_back": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "smith-bench-press",
+   "name": "Smith machine bench press",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.95,
+    "triceps": 0.6,
+    "shoulders_front": 0.6,
+    "serratus": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "smith-bulgarian-split-squat",
+   "name": "Smith machine Bulgarian split squat",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.85,
+    "adductors": 0.5,
+    "hamstrings": 0.3,
+    "hip_abductors": 0.25,
+    "calves": 0.25,
+    "lower_back": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "smith-calf-raise",
+   "name": "Smith machine calf raise",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.95,
+    "peroneals": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "smith-close-grip-bench-press",
+   "name": "Smith machine close-grip bench press",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.8,
+    "chest": 0.75,
+    "shoulders_front": 0.6,
+    "serratus": 0.2,
+    "rotator_cuff": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "smith-deadlift",
+   "name": "Smith machine deadlift",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.7,
+    "lower_back": 0.6,
+    "forearm_flexors": 0.55,
+    "quads": 0.5,
+    "traps": 0.5,
+    "adductors": 0.25,
+    "upper_back": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "smith-decline-press",
+   "name": "Smith machine decline press",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ],
+    [
+     "decline-bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.95,
+    "triceps": 0.6,
+    "shoulders_front": 0.4
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "smith-front-squat",
+   "name": "Smith machine front squat",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.95,
+    "glutes": 0.75,
+    "adductors": 0.5,
+    "abs": 0.25,
+    "upper_back": 0.25,
+    "lower_back": 0.2,
+    "calves": 0.2,
+    "hamstrings": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "smith-good-morning",
+   "name": "Smith machine good morning",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.85,
+    "glutes": 0.75,
+    "lower_back": 0.6,
+    "adductors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "smith-hip-thrust",
+   "name": "Smith machine hip thrust",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.95,
+    "hamstrings": 0.3,
+    "lower_back": 0.25,
+    "adductors": 0.2,
+    "hip_abductors": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "smith-incline-press",
+   "name": "Smith machine incline press",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.85,
+    "shoulders_front": 0.7,
+    "triceps": 0.6,
+    "serratus": 0.25,
+    "rotator_cuff": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "smith-reverse-lunge",
+   "name": "Smith machine reverse lunge",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "adductors": 0.5,
+    "hamstrings": 0.3,
+    "hip_abductors": 0.25,
+    "calves": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "smith-romanian-deadlift",
+   "name": "Smith machine Romanian deadlift",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.95,
+    "glutes": 0.85,
+    "lower_back": 0.55,
+    "forearm_flexors": 0.45,
+    "adductors": 0.25,
+    "traps": 0.25,
+    "upper_back": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "smith-row",
+   "name": "Smith machine row",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.85,
+    "upper_back": 0.85,
+    "biceps": 0.5,
+    "shoulders_rear": 0.5,
+    "lower_back": 0.4,
+    "traps": 0.25,
+    "forearm_flexors": 0.25,
+    "hamstrings": 0.25,
+    "glutes": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "smith-shoulder-press",
+   "name": "Smith machine shoulder press",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.9,
+    "shoulders_side": 0.7,
+    "triceps": 0.65,
+    "traps": 0.35,
+    "serratus": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "smith-shrug",
+   "name": "Smith machine shrug",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ]
+   ],
+   "muscles": {
+    "traps": 0.95,
+    "forearm_flexors": 0.5,
+    "upper_back": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "smith-squat",
+   "name": "Smith machine squat",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.75,
+    "adductors": 0.5,
+    "lower_back": 0.25,
+    "hamstrings": 0.2,
+    "calves": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "smith-sumo-squat",
+   "name": "Smith machine sumo squat",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "adductors": 0.65,
+    "hamstrings": 0.3,
+    "lower_back": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "smith-upright-row",
+   "name": "Smith machine upright row",
+   "load": "plates",
+   "needs": [
+    [
+     "smith"
+    ]
+   ],
+   "muscles": {
+    "shoulders_side": 0.85,
+    "traps": 0.75,
+    "biceps": 0.4,
+    "shoulders_front": 0.35,
+    "shoulders_rear": 0.25,
+    "forearm_extensors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "snatch-grip-deadlift",
+   "name": "Snatch-grip deadlift",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.75,
+    "upper_back": 0.75,
+    "lower_back": 0.65,
+    "traps": 0.6,
+    "forearm_flexors": 0.6,
+    "quads": 0.55,
+    "lats": 0.25,
+    "adductors": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "spanish-squat",
+   "name": "Spanish squat",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.95,
+    "glutes": 0.3,
+    "adductors": 0.2,
+    "shins": 0.2,
+    "abs": 0.2
+   },
+   "timed": true,
+   "choices": [
+    {
+     "group": "load",
+     "values": [
+      "at the sides",
+      "held in front of the chest"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "hold still",
+      "pause",
+      "slow lowering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spider-curl",
+   "name": "Spider curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_flexors": 0.35,
+    "forearm_extensors": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "spiderman-push-up",
+   "name": "Spiderman push-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "chest": 0.9,
+    "triceps": 0.6,
+    "shoulders_front": 0.6,
+    "obliques": 0.5,
+    "serratus": 0.25,
+    "abs": 0.25,
+    "hip_flexors": 0.25,
+    "rotator_cuff": 0.2
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "split-squat",
+   "name": "Bulgarian split squat",
+   "load": "pair",
+   "needs": [
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.85,
+    "adductors": 0.5,
+    "hip_abductors": 0.45,
+    "hamstrings": 0.3,
+    "calves": 0.25,
+    "lower_back": 0.25,
+    "forearm_flexors": 0.25,
+    "traps": 0.2
+   },
+   "sides": true,
+   "varied": {
+    "load:on the back": {
+     "quads": 0.9,
+     "glutes": 0.85,
+     "adductors": 0.5,
+     "hip_abductors": 0.45,
+     "hamstrings": 0.3,
+     "upper_back": 0.25,
+     "calves": 0.25,
+     "lower_back": 0.25
+    }
+   },
+   "choices": [
+    {
+     "group": "load",
+     "values": [
+      "at the sides",
+      "held in front of the chest",
+      "on the back",
+      "on the working side",
+      "opposite the working side"
+     ]
+    },
+    {
+     "group": "help",
+     "values": [
+      "",
+      "hand on something for balance"
+     ]
+    },
+    {
+     "group": "raised",
+     "values": [
+      "",
+      "heels",
+      "front foot"
+     ]
+    },
+    {
+     "group": "rep",
+     "values": [
+      "",
+      "pause",
+      "hold still",
+      "slow lowering",
+      "explosive",
+      "small pulses",
+      "push against something fixed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "squat-thrust",
+   "name": "Squat thrust",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.75,
+    "glutes": 0.7,
+    "abs": 0.7,
+    "hip_flexors": 0.45,
+    "shoulders_front": 0.35,
+    "chest": 0.25,
+    "calves": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "standing-cable-row",
+   "name": "Standing cable row",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "v-bar"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.85,
+    "lats": 0.8,
+    "biceps": 0.5,
+    "shoulders_rear": 0.5,
+    "traps": 0.25,
+    "forearm_flexors": 0.25,
+    "lower_back": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "standing-dumbbell-press",
+   "name": "Standing dumbbell press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.9,
+    "shoulders_side": 0.8,
+    "triceps": 0.6,
+    "traps": 0.45,
+    "serratus": 0.45,
+    "abs": 0.25,
+    "rotator_cuff": 0.25,
+    "chest": 0.2,
+    "lower_back": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "standing-external-rotation",
+   "name": "Standing external rotation",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "rotator_cuff": 0.9,
+    "shoulders_rear": 0.5,
+    "shoulders_side": 0.25,
+    "traps": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "standing-hip-abduction",
+   "name": "Standing hip abduction",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "hip_abductors": 0.7,
+    "glutes": 0.3
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "standing-leg-curl",
+   "name": "Standing leg curl",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "hamstrings": 0.7,
+    "calves": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "step-up",
+   "name": "Step-up",
+   "load": "pair",
+   "needs": [
+    [
+     "box"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.8,
+    "adductors": 0.45,
+    "hip_abductors": 0.45,
+    "hamstrings": 0.3,
+    "calves": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "sternum-chin-up",
+   "name": "Sternum chin-up",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.95,
+    "upper_back": 0.8,
+    "biceps": 0.6,
+    "forearm_flexors": 0.5,
+    "shoulders_rear": 0.45,
+    "traps": 0.25,
+    "abs": 0.25,
+    "chest": 0.2
+   },
+   "lifts": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "stiff-leg-deadlift",
+   "name": "Stiff-leg deadlift",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "hamstrings": 0.95,
+    "glutes": 0.8,
+    "lower_back": 0.65,
+    "forearm_flexors": 0.45,
+    "adductors": 0.45,
+    "traps": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "straight-arm-pulldown",
+   "name": "Straight-arm pulldown",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "straight-bar",
+     "wide-bar",
+     "rope"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "upper_back": 0.45,
+    "shoulders_rear": 0.4,
+    "triceps": 0.35,
+    "abs": 0.25,
+    "chest": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "straight-bar-dip",
+   "name": "Straight bar dip",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar",
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.85,
+    "triceps": 0.65,
+    "shoulders_front": 0.6,
+    "serratus": 0.25,
+    "lats": 0.2,
+    "abs": 0.2
+   },
+   "lifts": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "suitcase-deadlift",
+   "name": "Suitcase deadlift",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.55,
+    "forearm_flexors": 0.55,
+    "lower_back": 0.5,
+    "hamstrings": 0.25,
+    "obliques": 0.25,
+    "traps": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "sumo-deadlift",
+   "name": "Sumo deadlift",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "adductors": 0.8,
+    "quads": 0.75,
+    "lower_back": 0.7,
+    "hamstrings": 0.6,
+    "traps": 0.6,
+    "forearm_flexors": 0.6,
+    "upper_back": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "sumo-squat",
+   "name": "Sumo squat",
+   "load": "single",
+   "needs": [],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "adductors": 0.75,
+    "lower_back": 0.25,
+    "hamstrings": 0.2
+   },
+   "choices": []
+  },
+  {
+   "id": "superman",
+   "name": "Superman hold",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "lower_back": 0.9,
+    "glutes": 0.7,
+    "hamstrings": 0.4,
+    "shoulders_rear": 0.4,
+    "traps": 0.4,
+    "upper_back": 0.35
+   },
+   "timed": true,
+   "choices": []
+  },
+  {
+   "id": "t-bar-row",
+   "name": "T-bar row",
+   "load": "single",
+   "needs": [
+    [
+     "t-bar"
+    ],
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "upper_back": 0.95,
+    "lats": 0.85,
+    "traps": 0.55,
+    "biceps": 0.5,
+    "shoulders_rear": 0.5,
+    "lower_back": 0.45,
+    "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "tate-press",
+   "name": "Tate press",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "chest": 0.2,
+    "forearm_flexors": 0.2,
+    "shoulders_front": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "thruster",
+   "name": "Thruster",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "shoulders_front": 0.8,
+    "glutes": 0.75,
+    "triceps": 0.6,
+    "shoulders_side": 0.55,
+    "adductors": 0.5,
+    "traps": 0.4,
+    "upper_back": 0.35,
+    "abs": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "tibialis-raise",
+   "name": "Tibialis raise",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "shins": 0.9
+   },
+   "choices": []
+  },
+  {
+   "id": "toes-to-bar",
+   "name": "Toes to bar",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.9,
+    "hip_flexors": 0.9,
+    "obliques": 0.5,
+    "lats": 0.4,
+    "forearm_flexors": 0.4,
+    "deep_core": 0.25,
+    "quads": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "trap-bar-deadlift",
+   "name": "Trap bar deadlift",
+   "load": "barbell",
+   "needs": [
+    [
+     "trap-bar"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "quads": 0.75,
+    "lower_back": 0.6,
+    "forearm_flexors": 0.6,
+    "hamstrings": 0.55,
+    "traps": 0.55,
+    "adductors": 0.45
+   },
+   "choices": []
+  },
+  {
+   "id": "trap-bar-shrug",
+   "name": "Trap bar shrug",
+   "load": "barbell",
+   "needs": [
+    [
+     "trap-bar"
+    ]
+   ],
+   "muscles": {
+    "traps": 0.95,
+    "forearm_flexors": 0.5,
+    "upper_back": 0.3
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "triceps-kickback",
+   "name": "Triceps kickback",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "shoulders_rear": 0.35,
+    "lower_back": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "triceps-pushdown",
+   "name": "Triceps pushdown",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "straight-bar",
+     "v-bar"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.95,
+    "forearm_flexors": 0.25,
+    "abs": 0.15
+   },
+   "choices": []
+  },
+  {
+   "id": "tuck-crunch",
+   "name": "Tuck crunch",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.95,
+    "hip_flexors": 0.6,
+    "obliques": 0.25,
+    "quads": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "tuck-front-lever",
+   "name": "Tuck front lever",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.85,
+    "abs": 0.75,
+    "upper_back": 0.5,
+    "obliques": 0.25,
+    "triceps": 0.25,
+    "shoulders_rear": 0.25,
+    "forearm_flexors": 0.25,
+    "deep_core": 0.25,
+    "hip_flexors": 0.25,
+    "glutes": 0.25
+   },
+   "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "upright-row",
+   "name": "Upright row",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell",
+     "ez-bar"
+    ]
+   ],
+   "muscles": {
+    "shoulders_side": 0.85,
+    "traps": 0.7,
+    "shoulders_rear": 0.4,
+    "biceps": 0.4,
+    "forearm_extensors": 0.35,
+    "shoulders_front": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "v-sit",
+   "name": "V-sit",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.8,
+    "hip_flexors": 0.8,
+    "quads": 0.4,
+    "shoulders_front": 0.3,
+    "deep_core": 0.25,
+    "triceps": 0.25
+   },
+   "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "v-up",
+   "name": "V-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.95,
+    "hip_flexors": 0.75,
+    "obliques": 0.4,
+    "quads": 0.25
+   },
+   "choices": []
+  },
+  {
+   "id": "vertical-jump",
+   "name": "Vertical jump",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.75,
+    "calves": 0.65,
+    "hamstrings": 0.35
+   },
+   "choices": []
+  },
+  {
+   "id": "waiter-curl",
+   "name": "Waiter curl",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.95,
+    "forearm_flexors": 0.4,
+    "forearm_extensors": 0.25,
+    "shoulders_front": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "wall-push-up",
+   "name": "Wall push-up",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "chest": 0.4,
+    "triceps": 0.35,
+    "shoulders_front": 0.3,
+    "serratus": 0.25
+   },
+   "light": true,
+   "choices": []
+  },
+  {
+   "id": "wall-sit",
+   "name": "Wall sit",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.3,
+    "adductors": 0.3
+   },
+   "timed": true,
+   "choices": []
+  },
+  {
+   "id": "wall-sit-march",
+   "name": "Wall sit march",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.45,
+    "hip_flexors": 0.45,
+    "abs": 0.35,
+    "adductors": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "wall-slide",
+   "name": "Wall slide",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "rotator_cuff": 0.75,
+    "serratus": 0.25,
+    "traps": 0.25,
+    "shoulders_side": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "weighted-crunch",
+   "name": "Weighted crunch",
+   "load": "single",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "obliques": 0.35
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "weighted-decline-sit-up",
+   "name": "Weighted decline sit-up",
+   "load": "single",
+   "needs": [
+    [
+     "decline-bench"
+    ],
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "hip_flexors": 0.55,
+    "obliques": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "weighted-dip",
+   "name": "Dip with a belt",
+   "load": "body",
+   "needs": [
+    [
+     "dip-stand"
+    ],
+    [
+     "dip-belt"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.85,
+    "chest": 0.8,
+    "shoulders_front": 0.6
+   },
+   "lifts": true,
+   "choices": []
+  },
+  {
+   "id": "weighted-plank",
+   "name": "Weighted plank",
+   "load": "single",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.85,
+    "obliques": 0.5,
+    "serratus": 0.45,
+    "glutes": 0.4,
+    "deep_core": 0.25,
+    "shoulders_front": 0.25
+   },
+   "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "weighted-russian-twist",
+   "name": "Weighted Russian twist",
+   "load": "single",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.9,
+    "abs": 0.65,
+    "hip_flexors": 0.4
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "weighted-sit-up",
+   "name": "Weighted sit-up",
+   "load": "single",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.95,
+    "hip_flexors": 0.65,
+    "obliques": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "woodchop",
+   "name": "Cable woodchop",
+   "load": "stack",
+   "needs": [
+    [
+     "cable"
+    ],
+    [
+     "single-handle"
+    ]
+   ],
+   "muscles": {
+    "obliques": 0.9,
+    "abs": 0.5,
+    "shoulders_front": 0.25,
+    "lats": 0.25,
+    "glutes": 0.25
+   },
+   "sides": true,
+   "choices": []
+  },
+  {
+   "id": "wrist-curl",
+   "name": "Wrist curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ],
+    [
+     "bench"
+    ]
+   ],
+   "muscles": {
+    "forearm_flexors": 0.95
+   },
+   "choices": []
+  },
+  {
+   "id": "wrist-roller",
+   "name": "Wrist roller",
+   "load": "single",
+   "needs": [
+    [
+     "wrist-roller"
+    ],
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "forearm_flexors": 0.85,
+    "forearm_extensors": 0.85,
+    "shoulders_front": 0.4,
+    "traps": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "z-press",
+   "name": "Z press",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.9,
+    "shoulders_side": 0.7,
+    "triceps": 0.65,
+    "abs": 0.45,
+    "upper_back": 0.35,
+    "traps": 0.25,
+    "serratus": 0.25,
+    "lower_back": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "zercher-squat",
+   "name": "Zercher squat",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.8,
+    "adductors": 0.6,
+    "upper_back": 0.45,
+    "biceps": 0.4,
+    "lower_back": 0.25,
+    "abs": 0.25,
+    "calves": 0.2,
+    "hamstrings": 0.2,
+    "shoulders_front": 0.2
+   },
+   "rare": true,
+   "choices": []
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+# Once a month one pull request with all updates, none of them younger than 14 days. Repairs of known weak spots come at once.
+# Big jumps (a new first number) are left out: they need work, not a click.
+version: 2
+multi-ecosystem-groups:
+  monthly:
+    schedule:
+      interval: monthly
+updates:
+  - package-ecosystem: npm
+    directory: /app
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
+    cooldown: { default-days: 14 }
+    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
+  - package-ecosystem: cargo
+    directory: /server
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
+    cooldown: { default-days: 14 }
+    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
+  - package-ecosystem: gradle
+    directory: /app/android
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
+    cooldown: { default-days: 14 }
+    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
+    cooldown: { default-days: 14 }

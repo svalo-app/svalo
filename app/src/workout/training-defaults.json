@@ -1,0 +1,1275 @@
+{
+ "about": "Starting values the person can change. Nothing here plans or changes a workout by itself. Not medical advice. Built by training_defaults.py.",
+ "version": 1,
+ "checked": "2026-12-24",
+ "czechChecked": false,
+ "sure": {
+  "good": "several studies or a pooled analysis agree",
+  "fair": "one good study, or several small ones",
+  "weak": "one small study, a model, or studies that disagree",
+  "judgement": "no study measured this, it is our own choice"
+ },
+ "sources": {
+  "singer2024": {
+   "text": "Singer 2024, rest between sets and growth",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11349676/",
+   "who": "9 studies pooled"
+  },
+  "senna2016": {
+   "text": "Senna 2016, rest on the bench press and the machine fly",
+   "url": "https://read.qxmd.com/read/26907842",
+   "who": "15 trained men, sets of up to 3 reps"
+  },
+  "iversen2021": {
+   "text": "Iversen 2021, training when time is short",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772/",
+   "who": "a review of many studies, no pooled numbers"
+  },
+  "mcleod2023": {
+   "text": "McLeod 2023, review of reviews",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10818109/",
+   "who": "reviews of healthy adults"
+  },
+  "bazvalle2022": {
+   "text": "Baz-Valle 2022, weekly sets",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/",
+   "who": "7 studies, young men with a year or more of training"
+  },
+  "remmert2025": {
+   "text": "Remmert 2025, sets per workout",
+   "url": "https://sportrxiv.org/index.php/server/preprint/view/537",
+   "who": "pooled studies, a preprint not yet reviewed"
+  },
+  "evangelista2021": {
+   "text": "Evangelista 2021, split or whole body",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8372753/",
+   "who": "67 untrained people"
+  },
+  "lopez2020": {
+   "text": "Lopez 2020, light and heavy weights",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8126497/",
+   "who": "28 studies, 747 adults"
+  },
+  "refalo2022": {
+   "text": "Refalo 2022, going to failure",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9935748/",
+   "who": "pooled studies"
+  },
+  "refalo2023": {
+   "text": "Refalo 2023, tiredness after failure",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9908800/",
+   "who": "24 trained people"
+  },
+  "ribeiro2020": {
+   "text": "Ribeiro 2020, warm-up sets",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7558980/",
+   "who": "40 trained men"
+  },
+  "neves2025": {
+   "text": "Neves 2025, warming up again",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12115624/",
+   "who": "22 trained men"
+  },
+  "zhang2025": {
+   "text": "Zhang 2025, supersets",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12011898/",
+   "who": "19 studies, 313 people"
+  },
+  "flatt2019": {
+   "text": "Flatt 2019, recovery after sets to failure",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6835520/",
+   "who": "10 men"
+  },
+  "kadlubowski2026": {
+   "text": "Kadlubowski 2026, recovery after strength work",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996250/",
+   "who": "32 young footballers"
+  },
+  "mitter2022": {
+   "text": "Mitter 2022, how much reps vary from day to day",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9070879/",
+   "who": "trained people"
+  },
+  "kubo2019": {
+   "text": "Kubo 2019, full or half squats, read in a review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12951042/",
+   "who": "17 untrained men"
+  },
+  "rojas2024": {
+   "text": "Rojas-Jaramillo 2024, deep squats and knees",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11618833/",
+   "who": "15 studies"
+  },
+  "plotkin2023": {
+   "text": "Plotkin 2023, hip thrust or squat",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10593473/",
+   "who": "34 untrained students"
+  },
+  "kinoshita2026": {
+   "text": "Kinoshita 2026, leg extension or leg press",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13215645/",
+   "who": "17 untrained adults"
+  },
+  "kinoshita-calf": {
+   "text": "Kinoshita, standing or seated calf raise, read in a review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12951042/",
+   "who": "untrained adults"
+  },
+  "larsen-calf": {
+   "text": "Larsen 2025, extra half reps on calves",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11847862/",
+   "who": "23 untrained men, one leg against the other, 10 weeks"
+  },
+  "maeo2020": {
+   "text": "Maeo 2020, seated or lying leg curl",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179/",
+   "who": "20 young adults"
+  },
+  "maeo-triceps": {
+   "text": "Maeo, triceps with the arms overhead or down, read in a review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12951042/",
+   "who": "untrained adults"
+  },
+  "maeo2024": {
+   "text": "Maeo 2024, Nordic curl or seated leg curl",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11419281/",
+   "who": "42 young men"
+  },
+  "mckenzie2022": {
+   "text": "McKenzie 2022, bench, bar and ring dips",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/",
+   "who": "13 experienced men"
+  },
+  "sato2021": {
+   "text": "Sato 2021, curls near the straight or the bent arm",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8489980/",
+   "who": "untrained adults"
+  },
+  "kikuchi2017": {
+   "text": "Kikuchi 2017, push-up or light bench press",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5812864/",
+   "who": "18 men"
+  },
+  "noteboom2024": {
+   "text": "Noteboom 2024, bench press technique",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224528/",
+   "who": "a computer model fed with measured lifts"
+  },
+  "song2023": {
+   "text": "Song 2023, step length in the split squat",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10667687/",
+   "who": "30 untrained men, muscle signal only"
+  },
+  "di2026": {
+   "text": "Di 2026, review of the lats",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13510307/",
+   "who": "small studies, muscle signal only"
+  },
+  "gallagher2005": {
+   "text": "Gallagher 2005, bent and straight spine samples under load",
+   "url": "https://stacks.cdc.gov/view/cdc/221113",
+   "who": "36 samples from 12 donated spines"
+  }
+ },
+ "rest": {
+  "classes": {
+   "heavy": {
+    "value": 180,
+    "unit": "seconds",
+    "repsUpTo": 5,
+    "sure": "fair",
+    "from": [
+     "senna2016",
+     "iversen2021"
+    ],
+    "note": "Heavy sets of up to 5 reps with several joints: 3 minutes kept more reps than 1.",
+    "note_cs": "Těžké série do 5 opakování zapojující víc kloubů: po 3 minutách zbylo víc opakování než po 1."
+   },
+   "large": {
+    "value": 120,
+    "unit": "seconds",
+    "sure": "fair",
+    "from": [
+     "singer2024",
+     "iversen2021"
+    ],
+    "note": "Over a minute helps growth a little. Past 90 seconds no clear gain was seen.",
+    "note_cs": "Víc než minuta růstu trochu pomáhá. Nad 90 sekund už zřetelný přínos nebyl."
+   },
+   "small": {
+    "value": 90,
+    "unit": "seconds",
+    "sure": "weak",
+    "from": [
+     "singer2024",
+     "senna2016",
+     "iversen2021"
+    ],
+    "note": "One joint tires you less, so 90 seconds is usually enough.",
+    "note_cs": "Cviky na jeden kloub unaví méně, 90 sekund obvykle stačí."
+   },
+   "light": {
+    "value": 60,
+    "unit": "seconds",
+    "sure": "judgement",
+    "from": [],
+    "note": "Core and control work. Nobody tested this, a minute is our choice.",
+    "note_cs": "Střed těla a kontrola pohybu. Nikdo to netestoval, minutu jsme zvolili sami."
+   }
+  },
+  "exercises": {
+   "45-side-bend": "light",
+   "ab-wheel": "light",
+   "ab-wheel-standing-rollout": "small",
+   "alternating-superman": "light",
+   "archer-push-up": "large",
+   "arnold-press": "large",
+   "around-the-world": "small",
+   "b-stance-hip-thrust": "large",
+   "back-extension": "small",
+   "back-squat": "large",
+   "band-external-rotation": "light",
+   "band-face-pull": "light",
+   "band-glute-kickback": "small",
+   "band-hip-flexor-march": "light",
+   "band-leg-extension": "small",
+   "band-overhead-pallof-press": "light",
+   "band-pull-apart": "light",
+   "band-reverse-fly": "light",
+   "band-rotation": "light",
+   "band-row": "small",
+   "band-seated-hip-abduction": "light",
+   "band-seated-row": "small",
+   "band-stiff-leg-deadlift": "small",
+   "band-terminal-knee-extension": "light",
+   "bar-knee-raise": "light",
+   "barbell-bulgarian-split-squat": "large",
+   "barbell-calf-raise": "small",
+   "barbell-curl": "small",
+   "barbell-forward-lunge": "large",
+   "barbell-front-raise": "small",
+   "barbell-glute-bridge": "small",
+   "barbell-hip-thrust": "large",
+   "barbell-incline-row": "large",
+   "barbell-jefferson-curl": "small",
+   "barbell-lateral-lunge": "large",
+   "barbell-pullover": "small",
+   "barbell-rear-delt-row": "large",
+   "barbell-reverse-lunge": "large",
+   "barbell-rollout": "light",
+   "barbell-row": "large",
+   "barbell-seated-calf-raise": "small",
+   "barbell-seated-twist": "light",
+   "barbell-side-bend": "light",
+   "barbell-single-leg-deadlift": "large",
+   "barbell-split-squat": "large",
+   "barbell-step-up": "large",
+   "barbell-sumo-deadlift-high-pull": "large",
+   "barbell-wrist-curl": "light",
+   "bayesian-curl": "small",
+   "bear-hold": "light",
+   "behind-the-back-wrist-curl": "light",
+   "behind-the-neck-press": "large",
+   "belt-squat": "large",
+   "bench-dip": "large",
+   "bench-knee-tuck": "light",
+   "bench-lying-leg-raise": "light",
+   "bench-press": "large",
+   "bent-over-cable-reverse-fly": "small",
+   "bicycle-crunch": "light",
+   "bird-dog": "light",
+   "bodyweight-forward-lunge": "large",
+   "bodyweight-hip-thrust": "light",
+   "bodyweight-patrick-step-up": "large",
+   "bodyweight-single-leg-deadlift": "light",
+   "bodyweight-squat": "large",
+   "bodyweight-step-up": "large",
+   "bodyweight-sumo-squat": "light",
+   "bodyweight-triceps-extension": "small",
+   "box-jump": "large",
+   "box-squat": "large",
+   "bradford-press": "large",
+   "butterfly-sit-up": "light",
+   "cable-bench-press": "large",
+   "cable-calf-raise": "small",
+   "cable-chest-press": "large",
+   "cable-concentration-curl": "small",
+   "cable-cross-body-triceps-extension": "small",
+   "cable-curl": "small",
+   "cable-deadlift": "large",
+   "cable-fly": "small",
+   "cable-front-raise": "small",
+   "cable-glute-kickback": "small",
+   "cable-hip-abduction": "small",
+   "cable-hip-adduction": "small",
+   "cable-hip-flexion": "small",
+   "cable-incline-bench-press": "small",
+   "cable-kickback": "small",
+   "cable-preacher-curl": "small",
+   "cable-pull-through": "small",
+   "cable-pullover": "small",
+   "cable-rear-delt-row": "small",
+   "cable-reverse-curl": "small",
+   "cable-reverse-fly": "small",
+   "cable-rotation": "light",
+   "cable-seated-crunch": "light",
+   "cable-seated-twist": "light",
+   "cable-shoulder-press": "large",
+   "cable-shrug": "small",
+   "cable-side-bend": "small",
+   "cable-skullcrusher": "small",
+   "cable-squat-to-row": "large",
+   "cable-torso-rotation": "light",
+   "cable-upright-row": "small",
+   "cable-wrist-curl": "light",
+   "cable-y-raise": "small",
+   "calf-raise": "small",
+   "captains-chair": "light",
+   "captains-chair-leg-raise": "light",
+   "cat-cow": "light",
+   "chest-supported-row": "large",
+   "chin-up": "large",
+   "clamshell": "light",
+   "concentration-curl": "small",
+   "copenhagen-plank": "light",
+   "cossack-squat": "large",
+   "cross-body-hammer-curl": "small",
+   "cross-body-mountain-climber": "light",
+   "crossover-curl": "small",
+   "crossover-pulldown": "small",
+   "crunch": "light",
+   "cuban-press": "small",
+   "curtsy-lunge": "large",
+   "dead-bug": "light",
+   "dead-hang": "light",
+   "deadlift": "large",
+   "decline-bench-press": "large",
+   "decline-crunch": "light",
+   "decline-dumbbell-fly": "small",
+   "decline-push-up": "large",
+   "decline-sit-up": "light",
+   "decline-twisting-sit-up": "light",
+   "deficit-deadlift": "large",
+   "delts-machine": "small",
+   "depth-jump": "large",
+   "diamond-push-up": "small",
+   "dip": "large",
+   "donkey-calf-raise": "light",
+   "donkey-kick": "small",
+   "drag-curl": "small",
+   "dragon-flag": "small",
+   "dumbbell-alternating-hammer-curl-to-press": "large",
+   "dumbbell-bench-press": "large",
+   "dumbbell-box-squat": "large",
+   "dumbbell-calf-raise": "small",
+   "dumbbell-chest-supported-row": "large",
+   "dumbbell-cossack-squat": "small",
+   "dumbbell-curl": "small",
+   "dumbbell-curtsy-lunge": "large",
+   "dumbbell-decline-press": "large",
+   "dumbbell-deficit-push-up": "small",
+   "dumbbell-floor-fly": "small",
+   "dumbbell-floor-press": "large",
+   "dumbbell-fly": "small",
+   "dumbbell-front-squat": "large",
+   "dumbbell-glute-bridge": "small",
+   "dumbbell-hip-thrust": "large",
+   "dumbbell-lateral-lunge": "small",
+   "dumbbell-lunge-to-curl": "large",
+   "dumbbell-pistol-squat": "small",
+   "dumbbell-preacher-curl": "small",
+   "dumbbell-pullover": "small",
+   "dumbbell-push-press": "large",
+   "dumbbell-rear-delt-row": "large",
+   "dumbbell-reverse-curl": "small",
+   "dumbbell-romanian-deadlift": "large",
+   "dumbbell-row": "large",
+   "dumbbell-seated-calf-raise": "small",
+   "dumbbell-seated-curl-to-press": "large",
+   "dumbbell-side-plank-rear-delt-fly": "light",
+   "dumbbell-single-leg-hip-thrust": "small",
+   "dumbbell-skullcrusher": "small",
+   "dumbbell-squat": "large",
+   "dumbbell-squat-to-curl": "large",
+   "dumbbell-squeeze-press": "large",
+   "dumbbell-step-up-to-curl": "large",
+   "dumbbell-stiff-leg-deadlift": "large",
+   "dumbbell-thruster": "large",
+   "dumbbell-upright-row": "small",
+   "dumbbell-woodchop": "light",
+   "ez-bar-curl": "small",
+   "ez-bar-overhead-extension": "small",
+   "ez-bar-preacher-curl": "small",
+   "ez-bar-reverse-curl": "small",
+   "ez-bar-spider-curl": "small",
+   "farmers-hold": "light",
+   "feet-elevated-glute-bridge": "small",
+   "fire-hydrant": "light",
+   "flat-goblet-squat": "large",
+   "flexed-arm-hang": "light",
+   "floor-back-extension": "light",
+   "floor-press": "large",
+   "floor-split-squat": "large",
+   "flutter-kick": "light",
+   "forearm-rotation": "light",
+   "forward-lunge": "large",
+   "frog-crunch": "light",
+   "frog-pump": "light",
+   "front-lever": "light",
+   "front-raise": "small",
+   "front-squat": "large",
+   "ghd-hip-extension": "small",
+   "ghd-sit-up": "small",
+   "glute-bridge": "small",
+   "glute-bridge-march": "light",
+   "glute-ham-raise": "large",
+   "goblet-squat": "large",
+   "good-morning": "large",
+   "gorilla-row": "large",
+   "hack-squat": "large",
+   "hack-squat-calf-raise": "small",
+   "half-kneeling-cable-chop": "light",
+   "half-kneeling-cable-lift": "light",
+   "half-kneeling-high-row": "small",
+   "hammer-curl": "small",
+   "hamstring-walkout": "small",
+   "handstand-push-up": "large",
+   "hanging-knee-raise": "light",
+   "hanging-leg-raise": "light",
+   "hanging-oblique-knee-raise": "light",
+   "hanging-twisting-leg-raise": "light",
+   "heel-touch": "light",
+   "high-cable-curl": "small",
+   "high-plank": "light",
+   "hindu-push-up": "large",
+   "hip-abduction": "small",
+   "hip-adduction": "small",
+   "hip-thrust": "large",
+   "hollow-hold": "light",
+   "hollow-rock": "light",
+   "incline-cable-curl": "small",
+   "incline-cable-fly": "small",
+   "incline-curl": "small",
+   "incline-dumbbell-press": "large",
+   "incline-dumbbell-triceps-extension": "small",
+   "incline-front-raise": "small",
+   "incline-hammer-curl": "small",
+   "incline-reverse-fly": "small",
+   "incline-scapular-press": "small",
+   "incline-scapular-push-up": "light",
+   "incline-shrug": "small",
+   "incline-side-plank": "light",
+   "incline-skullcrusher": "small",
+   "incline-straight-arm-pulldown": "small",
+   "incline-straight-leg-hip-raise": "light",
+   "incline-y-raise": "light",
+   "inverted-row": "large",
+   "jm-press": "small",
+   "jump-lunge": "large",
+   "jumping-jack": "light",
+   "kettlebell-bottoms-up-press": "small",
+   "kettlebell-deadlift": "large",
+   "kettlebell-floor-press": "large",
+   "kettlebell-front-squat": "large",
+   "kettlebell-hip-flexion": "light",
+   "kettlebell-press": "large",
+   "kettlebell-reverse-lunge": "small",
+   "kettlebell-romanian-deadlift": "large",
+   "kettlebell-row": "large",
+   "kettlebell-sumo-high-pull": "large",
+   "kettlebell-swing": "large",
+   "kettlebell-thruster": "large",
+   "kettlebell-windmill": "light",
+   "kneeling-band-pulldown": "small",
+   "kneeling-high-row": "large",
+   "kneeling-overhead-triceps-extension": "small",
+   "kneeling-rear-delt-row": "small",
+   "kneeling-rope-crunch": "light",
+   "kneeling-side-plank": "light",
+   "l-sit": "light",
+   "l-sit-pull-up": "large",
+   "landmine-press": "large",
+   "landmine-reverse-lunge": "large",
+   "landmine-romanian-deadlift": "large",
+   "landmine-rotation": "small",
+   "landmine-squat": "large",
+   "landmine-throw": "large",
+   "lat-pulldown": "large",
+   "lateral-lunge": "large",
+   "lateral-raise": "small",
+   "lateral-step-up": "large",
+   "lateral-to-front-raise": "light",
+   "leg-extension": "small",
+   "leg-press": "large",
+   "leg-press-calf-raise": "small",
+   "long-lever-plank": "light",
+   "low-to-high-woodchop": "light",
+   "lying-cable-curl": "small",
+   "lying-cable-reverse-fly": "small",
+   "lying-leg-curl": "small",
+   "lying-leg-raise": "light",
+   "lying-neck-curl": "light",
+   "lying-reverse-fly": "small",
+   "lying-windshield-wiper": "light",
+   "machine-back-extension": "small",
+   "machine-calf-raise": "small",
+   "machine-chest-press": "large",
+   "machine-crunch": "small",
+   "machine-decline-press": "large",
+   "machine-dip": "large",
+   "machine-donkey-calf-raise": "small",
+   "machine-glute-kickback": "small",
+   "machine-high-row": "large",
+   "machine-incline-press": "large",
+   "machine-preacher-curl": "small",
+   "machine-pulldown": "large",
+   "machine-pullover": "small",
+   "machine-row": "large",
+   "machine-shoulder-press": "large",
+   "machine-torso-rotation": "small",
+   "machine-triceps-extension": "small",
+   "mcgill-curl-up": "light",
+   "meadows-row": "large",
+   "mountain-climber": "light",
+   "neutral-grip-pull-up": "large",
+   "neutral-wrist-curl": "light",
+   "nordic-curl": "small",
+   "oblique-crunch": "light",
+   "one-arm-cable-curl": "small",
+   "one-arm-cable-row": "large",
+   "one-arm-dumbbell-curl": "small",
+   "one-arm-dumbbell-row": "large",
+   "one-arm-kettlebell-swing": "large",
+   "one-arm-low-cable-row": "large",
+   "one-arm-overhead-extension": "small",
+   "one-arm-pulldown": "small",
+   "one-arm-pushdown": "small",
+   "one-arm-shoulder-press": "large",
+   "one-arm-smith-row": "large",
+   "overhead-press": "large",
+   "overhead-rope-extension": "small",
+   "overhead-squat": "large",
+   "overhead-triceps-extension": "small",
+   "pallof-press": "light",
+   "parallel-bar-leg-raise": "light",
+   "patrick-step-up": "large",
+   "pec-deck": "small",
+   "pendlay-row": "large",
+   "pike-push-up": "large",
+   "pistol-squat": "large",
+   "plank": "light",
+   "plank-jack": "light",
+   "plank-shoulder-tap": "light",
+   "plank-up-down": "light",
+   "plate-front-raise": "small",
+   "plate-neck-curl": "light",
+   "plate-neck-extension": "light",
+   "plate-pinch": "light",
+   "plate-svend-press": "small",
+   "pogo-jump": "light",
+   "preacher-curl": "small",
+   "preacher-hammer-curl": "small",
+   "prone-flutter-kick": "light",
+   "prone-neck-extension": "light",
+   "prone-y-raise": "light",
+   "pseudo-planche-push-up": "small",
+   "pull-up": "large",
+   "push-press": "large",
+   "push-up": "large",
+   "push-up-plus": "small",
+   "rack-pull": "large",
+   "renegade-row": "large",
+   "reverse-crunch": "light",
+   "reverse-curl": "small",
+   "reverse-fly": "small",
+   "reverse-grip-bench-press": "large",
+   "reverse-grip-dumbbell-row": "large",
+   "reverse-grip-pushdown": "small",
+   "reverse-hyperextension": "small",
+   "reverse-lunge": "large",
+   "reverse-nordic-curl": "small",
+   "reverse-plank": "light",
+   "reverse-plank-with-leg-lift": "light",
+   "reverse-wrist-curl": "light",
+   "ring-bulgarian-split-squat": "small",
+   "ring-chest-fly": "small",
+   "ring-curl": "small",
+   "ring-dip": "large",
+   "ring-face-pull": "small",
+   "ring-fallout": "light",
+   "ring-knee-tuck": "light",
+   "ring-leg-curl": "small",
+   "ring-pike": "light",
+   "ring-pistol-squat": "small",
+   "ring-pull-up": "large",
+   "ring-push-up": "large",
+   "ring-row": "large",
+   "ring-support-hold": "light",
+   "ring-triceps-extension": "small",
+   "ring-y-raise": "light",
+   "romanian-deadlift": "large",
+   "rope-face-pull": "small",
+   "rope-pushdown": "small",
+   "rotary-calf": "small",
+   "russian-twist": "light",
+   "scaption-raise": "small",
+   "scapular-dip": "light",
+   "scapular-pull-up": "light",
+   "scapular-push-up": "light",
+   "scissor-kick": "light",
+   "seal-row": "large",
+   "seated-barbell-press": "large",
+   "seated-cable-reverse-fly": "small",
+   "seated-cable-row": "large",
+   "seated-calf-raise": "small",
+   "seated-curl": "small",
+   "seated-dumbbell-press": "large",
+   "seated-front-raise": "small",
+   "seated-good-morning": "large",
+   "seated-hammer-curl": "small",
+   "seated-knee-tuck": "light",
+   "seated-lateral-raise": "small",
+   "seated-leg-curl": "small",
+   "seated-leg-raise": "light",
+   "seated-overhead-dumbbell-extension": "small",
+   "shrimp-squat": "small",
+   "shrug": "small",
+   "side-bend": "small",
+   "side-lying-external-rotation": "light",
+   "side-lying-hip-adduction": "light",
+   "side-lying-lateral-raise": "small",
+   "side-lying-leg-raise": "light",
+   "side-plank": "light",
+   "side-plank-dip": "light",
+   "side-plank-leg-raise": "light",
+   "side-plank-rotation": "light",
+   "single-leg-back-extension": "small",
+   "single-leg-calf-raise": "small",
+   "single-leg-deadlift": "large",
+   "single-leg-extension": "small",
+   "single-leg-glute-bridge": "small",
+   "single-leg-hack-squat-calf-raise": "small",
+   "single-leg-hip-thrust": "small",
+   "single-leg-lowering": "light",
+   "single-leg-lying-leg-curl": "small",
+   "single-leg-press": "large",
+   "single-leg-press-calf-raise": "small",
+   "sissy-squat": "small",
+   "sit-to-stand": "light",
+   "sit-up": "light",
+   "sit-up-throw": "large",
+   "ski-erg": "light",
+   "skullcrusher": "small",
+   "sliding-leg-curl": "small",
+   "sliding-reverse-lunge": "small",
+   "smith-back-shrug": "small",
+   "smith-bench-press": "large",
+   "smith-bulgarian-split-squat": "large",
+   "smith-calf-raise": "small",
+   "smith-close-grip-bench-press": "large",
+   "smith-deadlift": "large",
+   "smith-decline-press": "large",
+   "smith-front-squat": "large",
+   "smith-good-morning": "large",
+   "smith-hip-thrust": "large",
+   "smith-incline-press": "large",
+   "smith-reverse-lunge": "large",
+   "smith-romanian-deadlift": "large",
+   "smith-row": "large",
+   "smith-shoulder-press": "large",
+   "smith-shrug": "small",
+   "smith-squat": "large",
+   "smith-sumo-squat": "large",
+   "smith-upright-row": "small",
+   "snatch-grip-deadlift": "large",
+   "spanish-squat": "small",
+   "spider-curl": "small",
+   "spiderman-push-up": "small",
+   "split-squat": "large",
+   "squat-thrust": "light",
+   "standing-cable-row": "large",
+   "standing-external-rotation": "small",
+   "standing-hip-abduction": "light",
+   "standing-leg-curl": "small",
+   "step-up": "large",
+   "sternum-chin-up": "large",
+   "stiff-leg-deadlift": "large",
+   "straight-arm-pulldown": "small",
+   "straight-bar-dip": "large",
+   "suitcase-deadlift": "large",
+   "sumo-squat": "large",
+   "superman": "light",
+   "t-bar-row": "large",
+   "tate-press": "small",
+   "thruster": "large",
+   "tibialis-raise": "small",
+   "toes-to-bar": "light",
+   "trap-bar-deadlift": "large",
+   "trap-bar-shrug": "small",
+   "triceps-kickback": "small",
+   "triceps-pushdown": "small",
+   "tuck-crunch": "light",
+   "tuck-front-lever": "light",
+   "upright-row": "small",
+   "v-sit": "light",
+   "v-up": "light",
+   "vertical-jump": "large",
+   "waiter-curl": "small",
+   "wall-push-up": "light",
+   "wall-sit": "small",
+   "wall-sit-march": "light",
+   "wall-slide": "light",
+   "weighted-crunch": "light",
+   "weighted-decline-sit-up": "light",
+   "weighted-dip": "large",
+   "weighted-plank": "light",
+   "weighted-russian-twist": "light",
+   "weighted-sit-up": "light",
+   "wide-push-up": "large",
+   "woodchop": "light",
+   "wrist-curl": "light",
+   "wrist-roller": "small",
+   "z-press": "large",
+   "zercher-squat": "large"
+  },
+  "other": "large"
+ },
+ "sets": {
+  "weekLeast": {
+   "value": 4,
+   "unit": "sets per muscle and week",
+   "sure": "fair",
+   "from": [
+    "iversen2021"
+   ],
+   "note": "About the least that still builds muscle.",
+   "note_cs": "Asi nejméně, co ještě buduje svaly."
+  },
+  "weekGood": {
+   "value": [
+    10,
+    20
+   ],
+   "unit": "sets per muscle and week",
+   "sure": "fair",
+   "from": [
+    "iversen2021",
+    "bazvalle2022",
+    "mcleod2023"
+   ],
+   "note": "Where most of the growth is. Past 20 only the triceps gained more.",
+   "note_cs": "Tady je většina růstu. Nad 20 přidal víc jen triceps."
+  },
+  "workoutMost": {
+   "value": 11,
+   "unit": "sets per muscle and workout",
+   "sure": "weak",
+   "from": [
+    "remmert2025"
+   ],
+   "note": "Past about 11 in one workout no extra growth was found.",
+   "note_cs": "Nad zhruba 11 v jednom tréninku se další růst nenašel."
+  },
+  "perExercise": {
+   "value": 3,
+   "unit": "sets",
+   "sure": "judgement",
+   "from": [],
+   "note": "A usual start. What counts is the total for the week.",
+   "note_cs": "Obvyklý začátek. Záleží na součtu za týden."
+  },
+  "spreadOver": {
+   "value": 11,
+   "unit": "sets per muscle and week",
+   "sure": "judgement",
+   "from": [
+    "remmert2025",
+    "evangelista2021"
+   ],
+   "note": "Above this, use two days. Otherwise how you split the week hardly matters.",
+   "note_cs": "Nad tohle raději dva dny. Jinak na rozdělení týdne skoro nezáleží."
+  }
+ },
+ "reps": {
+  "range": {
+   "value": [
+    6,
+    15
+   ],
+   "unit": "reps",
+   "sure": "fair",
+   "from": [
+    "iversen2021",
+    "lopez2020"
+   ],
+   "note": "Builds muscle well without endless sets.",
+   "note_cs": "Dobře buduje svaly a série nejsou nekonečné."
+  },
+  "start": {
+   "value": 10,
+   "unit": "reps",
+   "sure": "judgement",
+   "from": [],
+   "note": "The middle of the range.",
+   "note_cs": "Střed rozsahu."
+  },
+  "lightLimit": {
+   "value": 40,
+   "unit": "reps",
+   "sure": "fair",
+   "from": [
+    "iversen2021",
+    "lopez2020"
+   ],
+   "note": "Light weights build muscle too, if the set ends close to failure.",
+   "note_cs": "I lehké váhy budují svaly, pokud série skončí blízko selhání."
+  }
+ },
+ "effort": {
+  "repsLeft": {
+   "value": [
+    1,
+    3
+   ],
+   "unit": "reps left in the tank",
+   "sure": "fair",
+   "from": [
+    "refalo2022",
+    "refalo2023"
+   ],
+   "note": "Going to failure showed no clear extra growth and costs more reps right after.",
+   "note_cs": "Selhání nepřineslo zřetelně větší růst a hned potom stojí víc opakování."
+  },
+  "sameAsLastTime": {
+   "value": 1,
+   "unit": "reps",
+   "sure": "fair",
+   "from": [
+    "mitter2022"
+   ],
+   "note": "One rep more or less is normal from day to day.",
+   "note_cs": "Opakování víc nebo míň je mezi dny normální."
+  }
+ },
+ "warmup": {
+  "sets": {
+   "value": [
+    {
+     "share": 0.4,
+     "reps": 6
+    },
+    {
+     "share": 0.8,
+     "reps": 6
+    }
+   ],
+   "unit": "share of the working weight",
+   "sure": "weak",
+   "from": [
+    "ribeiro2020"
+   ],
+   "note": "Two short sets before the first heavy exercise. The 80% one matters most.",
+   "note_cs": "Dvě krátké série před prvním těžkým cvikem. Nejdůležitější je ta s 80 %."
+  },
+  "when": {
+   "class": "large",
+   "load": [
+    "barbell",
+    "plates",
+    "stack",
+    "pair",
+    "single"
+   ],
+   "firstForMainMuscle": true,
+   "onlyAsHint": true,
+   "sure": "judgement",
+   "from": [
+    "iversen2021"
+   ],
+   "note": "Only before the first exercise for a muscle. Never logged as working sets.",
+   "note_cs": "Jen před prvním cvikem na daný sval. Nikdy se nepočítá mezi pracovní série."
+  },
+  "again": {
+   "before": [
+    "back-squat"
+   ],
+   "after": "an upper body exercise",
+   "sure": "weak",
+   "from": [
+    "neves2025"
+   ],
+   "note": "Warm up again before squats when you did the upper body first.",
+   "note_cs": "Před dřepy se znovu zahřej, pokud byl první vršek těla."
+  }
+ },
+ "recovery": {
+  "value": 48,
+  "unit": "hours",
+  "range": [
+   24,
+   72
+  ],
+  "sure": "weak",
+  "from": [
+   "refalo2023",
+   "flatt2019",
+   "kadlubowski2026"
+  ],
+  "note": "Most people are back after about two days, sooner if they stopped short of failure.",
+  "note_cs": "Většina lidí je zpátky asi za dva dny, dřív když nešli do selhání."
+ },
+ "pairs": {
+  "opposite": {
+   "pairs": [
+    [
+     "chest",
+     "upper_back"
+    ],
+    [
+     "chest",
+     "lats"
+    ],
+    [
+     "shoulders_front",
+     "lats"
+    ],
+    [
+     "shoulders_side",
+     "lats"
+    ],
+    [
+     "biceps",
+     "triceps"
+    ],
+    [
+     "quads",
+     "hamstrings"
+    ],
+    [
+     "abs",
+     "lower_back"
+    ],
+    [
+     "hip_abductors",
+     "adductors"
+    ],
+    [
+     "calves",
+     "shins"
+    ]
+   ],
+   "sure": "weak",
+   "from": [
+    "zhang2025"
+   ],
+   "note": "Saves time and keeps your reps.",
+   "note_cs": "Šetří čas a opakování neubývají."
+  },
+  "sameMain": {
+   "avoid": true,
+   "sure": "fair",
+   "from": [
+    "zhang2025"
+   ],
+   "note": "Same muscle twice in a row: fewer reps.",
+   "note_cs": "Stejný sval dvakrát po sobě: méně opakování."
+  }
+ },
+ "order": {
+  "classes": [
+   "large",
+   "small",
+   "light"
+  ],
+  "sure": "fair",
+  "from": [
+   "mcleod2023",
+   "iversen2021"
+  ],
+  "note": "Put first what you want to get stronger in. For growth the order did not matter.",
+  "note_cs": "Na začátek dej to, v čem chceš zesílit. Pro růst na pořadí nezáleželo."
+ },
+ "tips": {
+  "back-extension": {
+   "sure": "weak",
+   "from": [
+    "gallagher2005"
+   ],
+   "note": "By our calculation the load on the back grows on the way down, until the upper body is level. Go only as low as the back stays flat: in the lab, bent spine samples gave way far sooner than straight ones.",
+   "note_cs": "Podle našeho výpočtu zátěž zad cestou dolů roste, dokud není trup vodorovně. Klesej jen tak nízko, dokud záda zůstávají rovná: v laboratoři ohnuté vzorky páteře povolily mnohem dřív než rovné."
+  },
+  "back-squat": {
+   "sure": "fair",
+   "from": [
+    "rojas2024",
+    "kubo2019"
+   ],
+   "note": "Studies found no knee harm from going deep, and the glutes grew more.",
+   "note_cs": "Studie nenašly, že by hloubka škodila kolenům, a zadek rostl víc."
+  },
+  "barbell-curl": {
+   "sure": "fair",
+   "from": [
+    "sato2021"
+   ],
+   "note": "Straighten the arm fully at the bottom.",
+   "note_cs": "Dole ruku úplně narovnej."
+  },
+  "barbell-hip-thrust": {
+   "sure": "weak",
+   "from": [
+    "plotkin2023"
+   ],
+   "note": "Glutes grew as much as from squats, thighs much less.",
+   "note_cs": "Zadek rostl jako po dřepech, stehna mnohem méně."
+  },
+  "bench-dip": {
+   "sure": "weak",
+   "from": [
+    "mckenzie2022"
+   ],
+   "note": "Takes the shoulder to its limit. Dips on bars do less so.",
+   "note_cs": "Dostane rameno na hranu rozsahu. Na bradlech je to mírnější."
+  },
+  "bench-press": {
+   "sure": "weak",
+   "from": [
+    "noteboom2024"
+   ],
+   "note": "Shoulder blades back, hands under 1.5 shoulder widths apart.",
+   "note_cs": "Lopatky k sobě, ruce blíž než 1,5 šířky ramen."
+  },
+  "cable-curl": {
+   "sure": "fair",
+   "from": [
+    "sato2021"
+   ],
+   "note": "Straighten the arm fully at the bottom.",
+   "note_cs": "Dole ruku úplně narovnej."
+  },
+  "calf-raise": {
+   "sure": "fair",
+   "from": [
+    "larsen-calf"
+   ],
+   "note": "Let the heel sink all the way down. When no full rep is left, half reps at the bottom may add a little. One study: 9.6% growth with them, 6.7% without.",
+   "note_cs": "Patu spusť až úplně dolů. Když už celé opakování nejde, půlky dole můžou trochu přidat. Jedna studie: růst 9,6 % s nimi, 6,7 % bez nich."
+  },
+  "concentration-curl": {
+   "sure": "fair",
+   "from": [
+    "sato2021"
+   ],
+   "note": "Straighten the arm fully at the bottom.",
+   "note_cs": "Dole ruku úplně narovnej."
+  },
+  "dumbbell-curl": {
+   "sure": "fair",
+   "from": [
+    "sato2021"
+   ],
+   "note": "Straighten the arm fully at the bottom.",
+   "note_cs": "Dole ruku úplně narovnej."
+  },
+  "dumbbell-preacher-curl": {
+   "sure": "fair",
+   "from": [
+    "sato2021"
+   ],
+   "note": "Straighten the arm fully at the bottom.",
+   "note_cs": "Dole ruku úplně narovnej."
+  },
+  "dumbbell-pullover": {
+   "sure": "weak",
+   "from": [
+    "di2026"
+   ],
+   "note": "Works the chest more than the back.",
+   "note_cs": "Víc než záda zabere hrudník."
+  },
+  "ghd-hip-extension": {
+   "sure": "weak",
+   "from": [
+    "gallagher2005"
+   ],
+   "note": "By our calculation the back carries most with the body level, and less as the chest hangs lower. Go only as low as the back stays flat: in the lab, bent spine samples gave way far sooner than straight ones.",
+   "note_cs": "Podle našeho výpočtu nesou záda nejvíc, když je tělo vodorovně, a méně, když hrudník visí níž. Klesej jen tak nízko, dokud záda zůstávají rovná: v laboratoři ohnuté vzorky páteře povolily mnohem dřív než rovné."
+  },
+  "hip-thrust": {
+   "sure": "weak",
+   "from": [
+    "plotkin2023"
+   ],
+   "note": "Glutes grew as much as from squats, thighs much less.",
+   "note_cs": "Zadek rostl jako po dřepech, stehna mnohem méně."
+  },
+  "lat-pulldown": {
+   "sure": "weak",
+   "from": [
+    "di2026"
+   ],
+   "note": "The grip hardly changes how much the lats work.",
+   "note_cs": "Úchop skoro nemění, jak moc pracují široké svaly zad."
+  },
+  "leg-extension": {
+   "sure": "fair",
+   "from": [
+    "kinoshita2026"
+   ],
+   "note": "Reaches the front thigh muscle that the leg press misses.",
+   "note_cs": "Zabere přední sval stehna, který legpress vynechá."
+  },
+  "leg-press": {
+   "sure": "fair",
+   "from": [
+    "kinoshita2026"
+   ],
+   "note": "Leaves out one front thigh muscle. Leg extensions add it.",
+   "note_cs": "Jeden přední sval stehna vynechá. Doplní ho předkopávání."
+  },
+  "lying-leg-curl": {
+   "sure": "fair",
+   "from": [
+    "maeo2020"
+   ],
+   "note": "If the seated machine is free, it grew more.",
+   "note_cs": "Když je volný stroj vsedě, rostlo se po něm víc."
+  },
+  "machine-calf-raise": {
+   "sure": "fair",
+   "from": [
+    "larsen-calf"
+   ],
+   "note": "Let the heel sink all the way down. When no full rep is left, half reps at the bottom may add a little. One study: 9.6% growth with them, 6.7% without.",
+   "note_cs": "Patu spusť až úplně dolů. Když už celé opakování nejde, půlky dole můžou trochu přidat. Jedna studie: růst 9,6 % s nimi, 6,7 % bez nich."
+  },
+  "machine-preacher-curl": {
+   "sure": "fair",
+   "from": [
+    "sato2021"
+   ],
+   "note": "Straighten the arm fully at the bottom.",
+   "note_cs": "Dole ruku úplně narovnej."
+  },
+  "nordic-curl": {
+   "sure": "fair",
+   "from": [
+    "maeo2024"
+   ],
+   "note": "Builds the back thigh, seated leg curls built more.",
+   "note_cs": "Zadní stehno po něm roste, po zákopech vsedě rostlo víc."
+  },
+  "overhead-rope-extension": {
+   "sure": "fair",
+   "from": [
+    "maeo-triceps"
+   ],
+   "note": "Arms overhead grew the triceps more than arms down.",
+   "note_cs": "S pažemi nad hlavou rostl triceps víc než s pažemi dole."
+  },
+  "overhead-triceps-extension": {
+   "sure": "fair",
+   "from": [
+    "maeo-triceps"
+   ],
+   "note": "Arms overhead grew the triceps more than arms down.",
+   "note_cs": "S pažemi nad hlavou rostl triceps víc než s pažemi dole."
+  },
+  "preacher-curl": {
+   "sure": "fair",
+   "from": [
+    "sato2021"
+   ],
+   "note": "Straighten the arm fully at the bottom.",
+   "note_cs": "Dole ruku úplně narovnej."
+  },
+  "pull-up": {
+   "sure": "weak",
+   "from": [
+    "di2026"
+   ],
+   "note": "The grip hardly changes how much the lats work.",
+   "note_cs": "Úchop skoro nemění, jak moc pracují široké svaly zad."
+  },
+  "push-up": {
+   "sure": "weak",
+   "from": [
+    "kikuchi2017"
+   ],
+   "note": "As good as a light bench press when equally hard.",
+   "note_cs": "Stejně dobrý jako lehký bench press, když je stejně těžký."
+  },
+  "rope-pushdown": {
+   "sure": "fair",
+   "from": [
+    "maeo-triceps"
+   ],
+   "note": "The overhead version grew the triceps more.",
+   "note_cs": "Po verzi nad hlavou rostl triceps víc."
+  },
+  "rotary-calf": {
+   "sure": "fair",
+   "from": [
+    "larsen-calf"
+   ],
+   "note": "Let the heel sink all the way down. When no full rep is left, half reps at the bottom may add a little. One study: 9.6% growth with them, 6.7% without.",
+   "note_cs": "Patu spusť až úplně dolů. Když už celé opakování nejde, půlky dole můžou trochu přidat. Jedna studie: růst 9,6 % s nimi, 6,7 % bez nich."
+  },
+  "seated-calf-raise": {
+   "sure": "fair",
+   "from": [
+    "kinoshita-calf"
+   ],
+   "note": "Trains the deep calf muscle. Add a standing one for the rest.",
+   "note_cs": "Cvičí hluboký lýtkový sval. Na zbytek přidej výpony vestoje."
+  },
+  "seated-leg-curl": {
+   "sure": "fair",
+   "from": [
+    "maeo2020"
+   ],
+   "note": "Grew the hamstrings more than the lying version.",
+   "note_cs": "Zadní stehna po něm rostla víc než po verzi vleže."
+  },
+  "single-leg-calf-raise": {
+   "sure": "fair",
+   "from": [
+    "larsen-calf"
+   ],
+   "note": "Let the heel sink all the way down. When no full rep is left, half reps at the bottom may add a little. One study: 9.6% growth with them, 6.7% without.",
+   "note_cs": "Patu spusť až úplně dolů. Když už celé opakování nejde, půlky dole můžou trochu přidat. Jedna studie: růst 9,6 % s nimi, 6,7 % bez nich."
+  },
+  "smith-calf-raise": {
+   "sure": "fair",
+   "from": [
+    "larsen-calf"
+   ],
+   "note": "Let the heel sink all the way down. When no full rep is left, half reps at the bottom may add a little. One study: 9.6% growth with them, 6.7% without.",
+   "note_cs": "Patu spusť až úplně dolů. Když už celé opakování nejde, půlky dole můžou trochu přidat. Jedna studie: růst 9,6 % s nimi, 6,7 % bez nich."
+  },
+  "spider-curl": {
+   "sure": "fair",
+   "from": [
+    "sato2021"
+   ],
+   "note": "Straighten the arm fully at the bottom.",
+   "note_cs": "Dole ruku úplně narovnej."
+  },
+  "split-squat": {
+   "sure": "weak",
+   "from": [
+    "song2023"
+   ],
+   "note": "A longer step works the glutes and back thigh more.",
+   "note_cs": "Delší krok víc zabere zadek a zadní stehno."
+  },
+  "triceps-pushdown": {
+   "sure": "fair",
+   "from": [
+    "maeo-triceps"
+   ],
+   "note": "The overhead version grew the triceps more.",
+   "note_cs": "Po verzi nad hlavou rostl triceps víc."
+  }
+ }
+}

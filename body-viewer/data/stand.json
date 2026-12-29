@@ -1,0 +1,8 @@
+{
+  "about": "Standing pose for the body map: arms a little away from the body, hands open.",
+  "id": "stand", "name": "Standing", "view": { "yaw": 28, "y": 0.86, "span": 1.92 },
+  "trunk": { "pitch": 0, "spine": 0, "neck": 0 },
+  "legs": { "mode": "stance", "ankle": { "x": -0.14, "z": 0 }, "toeOut": 16, "knee": 3, "lean": 0 },
+  "arms": { "mode": "swing", "open": true, "flexion": -2, "abduction": 13, "bend": 9, "fold": { "x": 0.25, "z": 1 }, "thumb": { "x": 0.35, "z": 1 } },
+  "props": [], "load": {}
+}

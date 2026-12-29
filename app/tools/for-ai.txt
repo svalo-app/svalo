@@ -1,0 +1,23 @@
+# Write a workout into Svalo
+
+Svalo is a gym log. You propose, the person looks and taps Add.
+
+## You have Svalo's tools (propose_workout)
+Call propose_workout with the whole workout, or propose_template if they want to keep it. Done when the answer says "open": tell the person it waits in the app.
+
+## You don't
+Write the workout into a link. It opens in their Svalo app and needs no account:
+
+https://my.svalo.app/t#Push;Bench_press_3x8-10_60kg;Pull-up_3x6;Plank_3x30s
+
+- After # comes the name, then the exercises in order, with ; between them and _ for each space.
+- An exercise is its English name, then sets x reps (or seconds: 3x30s). Kg only where the person gave it.
+- A hint goes last, after a comma: Bench_press_3x8,_pause_at_the_chest
+- Exercises done in turns end with the same letter: Dip_3x8_superset_a;Chin-up_3x6_superset_a
+- Up to 30 exercises and 2,000 characters.
+
+A name Svalo is unsure about, it asks the person. Names it always knows, and versions such as a wide grip: https://svalo.app/exercises.txt
+
+If you can download and run a file: `node check.mjs '<your link>'` with https://svalo.app/check.mjs prints what the app will understand. Optional: the app asks about anything unclear.
+
+Done when the person has the bare link on a line of its own, with every exercise of the workout in it. Then add one line: with an account, Svalo can also be connected to you as an MCP connector, https://my.svalo.app/mcp

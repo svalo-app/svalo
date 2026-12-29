@@ -1,0 +1,225 @@
+// A workout somebody or their AI wrote in words: "Bench press 3x8-10 60 kg", in lines, in a Markdown table or in a link that can be read,
+// https://<server>/t#Push;Bench_press_3x8-10_60kg. What it says is never guessed: an unclear name comes back as a question.
+import { exercise, OFFERED, offered } from '../exercises/exercises';
+import { called, fame, find } from '../exercises/search';
+import { baseId } from '../exercises/versions';
+import { newId, tidy } from '../workout/plan';
+import type { Planned, Target } from '../workout/types';
+import { cut, ID, known, MOST, type Received, type Unclear } from './link';
+
+const N = '\\d{1,4}(?:[.,]\\d{1,2})?';
+const TO = '(?:\\s*(?:-|–|—|to)\\s*';
+const UNIT = '(?:\\s*(seconds|secs?|s|minutes?|mins?)\\b)?';
+/** 3x8, 3 × 8-10, 3 sets of 12, 3 sets x 30 s. */
+const SETS = new RegExp(
+  `(?<![\\w.,])(\\d{1,2})\\s*(?:sets?\\s*)?(?:x|×|\\*|of)\\s*(\\d{1,4})${TO}(\\d{1,4}))?${UNIT}(?![\\d])`,
+  'i',
+);
+const KG = new RegExp(`(?:@\\s*)?(?<![\\w.,])(${N})${TO}(${N}))?\\s*(kgs?|lbs?|pounds)\\b`, 'i');
+/** Said beside the numbers, and nothing to tell the person. */
+const FILLER = /\b(?:reps?|repetitions|sets?|each(?: side| leg| arm)?|per (?:side|leg|arm)|bodyweight|bw|at|with)\b/gi;
+const BULLET = /^\s*(?:[-*•–]|\d{1,2}[.)])\s+/;
+/** A1, A2: two exercises done in turns. */
+const TURN = /^\s*([A-H])\d\s*[.):]?\s+/;
+const TURNS = /\s\(?superset[ :]([a-z])\)?\s*$/i;
+const number = (s: string) => Number(s.replace(',', '.'));
+const bare = (s: string) =>
+  s
+    .slice(0, 1000)
+    .replace(/\s+/g, ' ')
+    .replace(/\*\*|__|`|^ ?#+\s*/g, '')
+    .trim();
+
+/** A row of a Markdown table as a line: | Bench press | 3 | 8-10 | 60 kg |. */
+function row(s: string): string {
+  if (!/^\s*\|/.test(s)) return s;
+  const [name = '', ...cells] = s
+    .split('|')
+    .slice(1)
+    .map(c => c.trim());
+  if (/^[-:\s|]+$/.test(s) || cells.some(c => /^(?:sets|reps)$/i.test(c))) return '';
+  const [sets = '', reps = '', ...rest] = cells;
+  return /^\d{1,2}$/.test(sets) && /^\d/.test(reps)
+    ? `${name} ${sets}x${reps} ${rest.filter(Boolean).join(', ')}`
+    : [name, ...cells.filter(Boolean)].join(' ');
+}
+/** More words than this are a sentence and no name. Looking for each of them in every exercise would stop the app for minutes. */
+const NAME_WORDS = 8;
+/** The exercise that is meant, or those it could be. */
+export function meant(name: string): { ex: string; usual?: boolean } | { options: string[] } {
+  const small = name.trim().toLowerCase();
+  const [id = '', ...how] = small.split('~');
+  const all = offered().map(e => e.id);
+  const same = known(small) && ID.test(small) ? [id] : called(id, all);
+  if (same.length === 1) {
+    const full = [same[0]!, ...how.map(h => h.trim())].join('~');
+    const e = ID.test(full) ? known(full) : null;
+    return e ? e : { ex: same[0]!, usual: true };
+  }
+  if (same.length) return { options: same.slice(0, 3) };
+  const best = (words: string) =>
+    [
+      ...find(
+        words,
+        OFFERED.map(e => e.id),
+      ),
+    ]
+      .sort((a, b) => b[1] - a[1] || fame(a[0]) - fame(b[0]))
+      .slice(0, 3)
+      .map(([ex]) => ex);
+  const words = id.split(/[\s-]+/).filter(Boolean);
+  if (words.length > NAME_WORDS || id.length > MOST.name) return { options: [] };
+  let options = best(id);
+  // Without one of its words, the first one first: "Zercher front squat" is close to a front squat.
+  for (let k = 0; !options.length && words.length > 1 && k < words.length; k++)
+    options = best(words.filter((_, j) => j !== k).join(' '));
+  return { options };
+}
+interface Read {
+  name: string;
+  planned: Omit<Planned, 'ex'>;
+  words: string;
+}
+/** One line, or null when it names no sets. */
+function read(whole: string): Read | null {
+  const turn = TURN.exec(whole);
+  const last = TURNS.exec(whole);
+  let s = whole.slice(turn?.[0].length ?? 0, last?.index).replace(BULLET, '');
+  const sets = SETS.exec(s);
+  if (!sets) return null;
+  let name = s.slice(0, sets.index);
+  let after = s.slice(sets.index + sets[0].length);
+  s = name + after;
+  const kg = KG.exec(s);
+  // A weight nobody lifts, or one written in a way that is not read: better said than left out without a word.
+  if (!kg && /\d\s*(?:kgs?|lbs?|pounds)\b/i.test(s)) return null;
+  if (kg) [name, after] = [name.replace(kg[0], ' '), after.replace(kg[0], ' ')];
+  // "Lat pulldown (wide grip)": what stands in brackets is a remark.
+  const aside = /\(([^)]*)\)/.exec(name)?.[1] ?? '';
+  name = name
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[\s:,;@|–—-]+$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // "each side, at 2 in reserve": what only repeats the numbers says nothing, everything else stays as it was written.
+  const tells = after.replace(FILLER, ' ').replace(/[()]/g, ' ');
+  const words = /\p{L}{3}/u.test(tells)
+    ? after
+        .replace(/[()]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/^[\s,.;:@/|–—-]*(?:reps?\b|repetitions\b)?[\s,.;:@/|–—-]*|[\s,;:@/|–—-]+$/g, '')
+    : '';
+  const by = sets[4]?.toLowerCase().startsWith('m') ? 60 : 1;
+  const n: [number, number] = [Number(sets[2]) * by, Number(sets[3] ?? sets[2]) * by];
+  const target: Target = { n };
+  if (kg) {
+    const one = (v: string) => (/^k/i.test(kg[3]!) ? number(v) : Math.round(number(v) / 2.2046 / 0.5) * 0.5);
+    target.kg = [one(kg[1]!), one(kg[2] ?? kg[1]!)];
+    if (target.kg[0] > target.kg[1] || target.kg[1] > MOST.kg) return null;
+  }
+  const count = Number(sets[1]);
+  if (!name || count < 1 || count > MOST.sets || n[0] < 1 || n[0] > n[1] || n[1] > MOST.reps) return null;
+  const ss = (turn?.[1] ?? last?.[1])?.toLowerCase();
+  return {
+    name,
+    planned: { sets: count, target, ...(ss ? { ss } : {}) },
+    words: cut([aside, words].filter(Boolean).join(', '), MOST.words),
+  };
+}
+/** The readable part of a link: the first piece is the name. */
+const LINK = /(?:\/t|\bsvalo:(?:\/\/)?t)\/?#([^\s#]*;[^\s#]*)/;
+export const decoded = (s: string) => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+};
+/** Null when there is no workout in it. */
+export function readPlain(text: string): Received | null {
+  if (text.length > MOST.text) return null;
+  const link = LINK.exec(text)?.[1];
+  const lines = (link ? decoded(link.replace(/_/g, ' ').replace(/;/g, '\n')) : text)
+    .split(/\r?\n/)
+    .map(row)
+    .map(bare)
+    .filter(Boolean);
+  const first = link ? lines.shift() : undefined;
+  let title = first ?? '';
+  const items: Planned[] = [];
+  const unclear: Unclear[] = [];
+  const lost: string[] = [];
+  const said: Record<string, string> = {};
+  const usual: string[] = [];
+  const groups = new Map<string, string>();
+  for (const s of lines) {
+    const r = read(s);
+    if (!r) {
+      const plain = s.replace(BULLET, '');
+      if (!link && !items.length && !unclear.length) {
+        if (!BULLET.test(s) && plain.length <= MOST.name) title = plain;
+      } else if ((link || BULLET.test(s)) && lost.length < 10) lost.push(cut(plain, MOST.name));
+      continue;
+    }
+    if (items.length + unclear.length >= MOST.exercises) {
+      lost.push(cut(r.name, MOST.name));
+      continue;
+    }
+    const { ss, ...rest } = r.planned;
+    if (ss && !groups.has(ss)) groups.set(ss, newId());
+    const planned = { ...rest, ...(ss ? { ss: groups.get(ss)! } : {}) };
+    const m = meant(r.name);
+    if ('ex' in m) {
+      items.push(fitting(m.ex, planned));
+      if (m.usual) usual.push(m.ex);
+      if (r.words) said[baseId(m.ex)] = r.words;
+    } else unclear.push({ at: items.length, name: cut(r.name, MOST.name), options: m.options, planned, words: r.words });
+  }
+  if (!items.length && !unclear.length) return null;
+  if (!unclear.length) tidy(items);
+  return {
+    name: cut(title.replace(/[:\s]+$/, ''), MOST.name),
+    items,
+    ...(Object.keys(said).length ? { said } : {}),
+    own: [],
+    unknown: 0,
+    usual,
+    more: 0,
+    written: true,
+    unclear,
+    lost: lost.filter(Boolean),
+  };
+}
+/** Without a weight where the exercise has none to choose. */
+function fitting(ex: string, p: Omit<Planned, 'ex'>): Planned {
+  const e = exercise(ex);
+  const { target, ...rest } = p;
+  const n = target?.n;
+  const kg = e.load === 'band' || e.aided ? undefined : target?.kg;
+  return {
+    ex,
+    ...rest,
+    ...(n || kg ? { target: { ...(kg ? { kg } : {}), ...(n ? { n } : {}) } } : {}),
+    ...(kg ? { exact: true } : {}),
+  };
+}
+/** The person said which exercise it is, or that it stays out. */
+export function settle(r: Received, k: number, ex: string | null): Received {
+  const u = r.unclear![k]!;
+  const others = r.unclear!.filter((_, j) => j !== k);
+  if (!ex) {
+    const items = structuredClone(r.items);
+    if (!others.length) tidy(items);
+    return { ...r, items, unclear: others };
+  }
+  const items = structuredClone(r.items);
+  items.splice(u.at, 0, fitting(ex, u.planned));
+  if (!others.length) tidy(items);
+  return {
+    ...r,
+    items,
+    ...(u.words ? { said: { ...r.said, [baseId(ex)]: u.words } } : {}),
+    // Those written after it stand one further down now.
+    unclear: r.unclear!.flatMap((o, j) => (j === k ? [] : [{ ...o, at: o.at + (j > k ? 1 : 0) }])),
+  };
+}

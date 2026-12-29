@@ -1,0 +1,106 @@
+.friend {
+  align-items: center;
+}
+.days {
+  display: flex;
+  gap: 4px;
+  padding-inline-end: 14px;
+}
+.days i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.days i.on {
+  background: var(--ink);
+}
+.code.spare {
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
+.versus {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.versus th,
+.versus td {
+  padding: 8px 8px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.rows.machine > li {
+  flex-wrap: wrap;
+}
+.rows.machine > li > :first-child {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+}
+.rows.machine input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: var(--action);
+}
+.rows.machine > li > .kg-field {
+  margin: 0 8px 12px 46px;
+}
+.whole-link {
+  color: var(--dim);
+  font-size: 14px;
+}
+.invites .btn {
+  flex: none;
+}
+.invites .icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  vertical-align: -2px;
+}
+/* The last time stands under the whole row: beside the buttons it would break after every other word. */
+.with-last .sortable li {
+  flex-wrap: wrap;
+}
+.with-last .sortable .row-main {
+  flex: 1 1 0;
+}
+.last-time {
+  flex: 1 0 100%;
+  order: 2;
+  padding: 2px 14px 14px 50px;
+  color: var(--dim);
+  font-size: 15px;
+  text-align: left;
+}
+.last-time b {
+  font-weight: 600;
+}
+.last-time span {
+  display: inline-block;
+}
+.last-time .icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 4px;
+  vertical-align: -2px;
+}
+.time {
+  display: grid;
+  gap: 2px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.new-key {
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+}

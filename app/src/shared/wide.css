@@ -1,0 +1,305 @@
+/* Screens from 600 px on. data-room is written by main.tsx: 1 = the tabs move, 2 = also two screens beside each other. Last of all files, so that it may
+   change what the folders say. Nothing here reaches a phone held upright. */
+#app[data-room="1"],
+#app[data-room="2"] {
+  max-width: none;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+/* The room at the sides of a very wide window. */
+[data-room="2"] .under {
+  width: 100%;
+  max-width: 2200px;
+  margin: 0 auto;
+}
+[data-room="1"] .layer.solo > .screen,
+[data-room="2"] .layer.solo > .screen {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+[data-room] .layer.solo[data-at="figure"] > .screen {
+  max-width: none;
+}
+
+/* The tabs. data-tabs: WIDE_TABS in config.ts */
+[data-room="1"][data-tabs="side"] .under,
+[data-room="2"][data-tabs="side"] .under {
+  flex-direction: row;
+}
+[data-room="1"][data-tabs="side"] footer,
+[data-room="2"][data-tabs="side"] footer {
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  width: 88px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  border-top: 0;
+  border-right: 1px solid var(--line);
+}
+[data-room="1"][data-tabs="side"] .tabs,
+[data-room="2"][data-tabs="side"] .tabs {
+  order: -1;
+  grid-template-columns: 1fr;
+  padding: 8px 0;
+}
+[data-room="1"][data-tabs="side"] .tabs button,
+[data-room="2"][data-tabs="side"] .tabs button {
+  min-height: 64px;
+}
+[data-room="1"][data-tabs="side"] .tabs,
+[data-room="2"][data-tabs="side"] .tabs {
+  --tab-mark: 3px 0 0;
+}
+[data-room="1"][data-tabs="side"] .running,
+[data-room="2"][data-tabs="side"] .running {
+  display: grid;
+  gap: 2px;
+  width: auto;
+  margin: 4px 6px;
+  padding: 10px 4px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+[data-room="1"][data-tabs="top"] footer,
+[data-room="2"][data-tabs="top"] footer {
+  order: -1;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+[data-room="1"][data-tabs="top"] .tabs,
+[data-room="2"][data-tabs="top"] .tabs {
+  --tab-mark: 0 -3px 0;
+}
+[data-room="1"]:not([data-tabs="side"]) .tabs,
+[data-room="2"]:not([data-tabs="side"]) .tabs {
+  max-width: 680px;
+  margin: 0 auto;
+}
+/* A phone on its side has little height. */
+@media (max-height: 480px) {
+  [data-room="1"][data-tabs="side"] .tabs,
+  [data-room="2"][data-tabs="side"] .tabs {
+    padding: 0;
+  }
+  [data-room="1"][data-tabs="side"] .tabs button,
+  [data-room="2"][data-tabs="side"] .tabs button {
+    min-height: 54px;
+  }
+}
+
+/* Two beside each other. Screens that wait stay out of the row. */
+[data-room="2"]:not([data-tabs="side"]) .under {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+[data-room="2"][data-tabs="top"] .under {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+[data-room="2"]:not([data-tabs="side"]) .layer.solo,
+[data-room="2"]:not([data-tabs="side"]) footer {
+  grid-column: 1 / -1;
+}
+[data-room="2"] .layer.listed {
+  flex: 0 0 clamp(320px, 31%, 420px);
+  border-right: 1px solid var(--line);
+}
+[data-room="2"] .layer.opened > .screen {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+[data-room="2"] .layer.opened[data-at="past"] > .screen,
+[data-room="2"] .layer.opened[data-at="exercise"] > .screen {
+  max-width: 1400px;
+}
+[data-room="2"] .nothing {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+/* The list beside it is the way back. */
+[data-room="2"] .layer.near > .screen > .bar > .icon-btn:first-child {
+  display: none;
+}
+[data-room="2"] .layer.near > .screen > .bar {
+  padding-left: 16px;
+}
+[data-room="2"] .listed .row-main[aria-current],
+[data-room="2"] .listed .line[aria-current] {
+  background: var(--sunk);
+  box-shadow: inset 4px 0 0 var(--ink);
+}
+/* With a picture before the words the whole row is marked. */
+[data-room="2"] .listed li:has(> .mini ~ [aria-current]) {
+  background: var(--sunk);
+  box-shadow: inset 4px 0 0 var(--ink);
+}
+[data-room="2"] .listed .mini ~ .row-main[aria-current] {
+  box-shadow: none;
+}
+
+/* The body beside its numbers: over the whole height on the left, the head and the button on the right with the rest. */
+@media (min-width: 840px) {
+  [data-room="2"] .layer.solo[data-at="body"] > .screen,
+  [data-room="2"] .layer.solo[data-at="past"] > .screen,
+  [data-room="2"] .layer.solo[data-at="summary"] > .screen,
+  [data-room="2"] .layer.solo[data-at="exercise"] > .screen {
+    position: relative;
+    max-width: 1320px;
+    padding-left: 50%;
+  }
+  [data-room="2"] .layer.solo[data-at="body"] .stage,
+  [data-room="2"] .layer.solo[data-at="past"] .stage,
+  [data-room="2"] .layer.solo[data-at="summary"] .stage,
+  [data-room="2"] .layer.solo[data-at="exercise"] .stage {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    height: auto !important; /* a figure writes its height for a phone */
+    max-height: none;
+  }
+}
+@media (min-width: 1180px) {
+  [data-room="2"] .layer.opened[data-at="past"] > .screen,
+  [data-room="2"] .layer.opened[data-at="exercise"] > .screen {
+    position: relative;
+    padding-left: 46%;
+  }
+  [data-room="2"] .layer.opened[data-at="past"] .stage,
+  [data-room="2"] .layer.opened[data-at="exercise"] .stage {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 46%;
+    height: auto !important;
+    max-height: none;
+  }
+}
+
+/* Home: what to train on the left with its two buttons, the rest beside it. */
+[data-room="2"] .layer.solo[data-at="home"] > .screen {
+  max-width: 1080px;
+}
+[data-room="2"] [data-at="home"] .home {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+[data-room="2"] .home > .tells {
+  display: grid;
+  gap: 14px;
+  grid-column: 1 / -1;
+}
+[data-room="2"] .tells > .question {
+  margin: 0;
+}
+[data-room="2"] .home > .tells:empty {
+  display: none;
+}
+[data-room="2"] .home > .around {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  grid-row: span 2;
+}
+[data-room="2"] .home > section {
+  order: -1;
+}
+[data-room="2"] .home > .tells {
+  order: -2;
+}
+[data-room="2"] .home > .around {
+  order: 0;
+}
+
+/* A question or a menu stands in the middle, or where the mouse asked for it. */
+[data-room="1"] > .scrim,
+[data-room="2"] > .scrim {
+  align-items: center;
+  justify-content: center;
+}
+[data-room="1"] .sheet,
+[data-room="2"] .sheet {
+  max-width: 480px;
+  max-height: 88%;
+  padding-bottom: 16px;
+  border-radius: 20px;
+}
+[data-room="1"] .sheet.fixed,
+[data-room="2"] .sheet.fixed {
+  max-width: 560px;
+  height: 88%;
+}
+[data-room="1"] .sheet.menu-at,
+[data-room="2"] .sheet.menu-at {
+  position: absolute;
+  max-width: 360px;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 12px 40px var(--shadow);
+}
+/* How the body looks: beside the body, not over it. */
+[data-room="1"] > .scrim.clear,
+[data-room="2"] > .scrim.clear {
+  align-items: flex-end;
+}
+[data-room="1"] .toast,
+[data-room="2"] .toast {
+  left: 50%;
+  right: auto;
+  width: max-content;
+  min-width: 320px;
+  max-width: min(520px, calc(100% - 24px));
+  transform: translateX(-50%);
+}
+/* A mouse does not push a row sideways: all of it is in sight. */
+[data-room="1"] .line-up,
+[data-room="2"] .line-up {
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+[data-room="1"] .line-up button,
+[data-room="2"] .line-up button {
+  min-height: 42px;
+}
+[data-room="1"] .scroll,
+[data-room="2"] .scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+/* What can be pressed answers to the mouse. A finger has no such thing. */
+@media (hover: hover) and (pointer: fine) {
+  .row-main:hover,
+  .icon-btn:hover,
+  .menu button:hover,
+  button.line:hover,
+  .tabs button:hover {
+    background: var(--sunk);
+  }
+  .btn:not(.main, .strong, :disabled):hover,
+  .chips button:not([aria-pressed="true"], :disabled):hover {
+    box-shadow: inset 0 0 0 1.5px var(--dim);
+  }
+  .btn.main:not(:disabled):hover,
+  .btn.strong:not(:disabled):hover {
+    filter: brightness(1.07);
+  }
+  .stage .icon-btn:hover {
+    background: var(--stage-sunk);
+  }
+  [data-room="2"] .lines button.line:hover,
+  [data-room="1"] .lines button.line:hover {
+    margin: 0 -14px;
+    padding: 0 14px;
+    width: calc(100% + 28px);
+  }
+}

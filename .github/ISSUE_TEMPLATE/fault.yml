@@ -1,0 +1,22 @@
+name: Something is wrong
+description: The app, the server, a movement or a text
+labels: [fault]
+body:
+  - type: markdown
+    attributes:
+      value: "**Everybody can read this.** A backup file holds all your workouts, notes and body weight, and the names and workouts of people you trained with on your phone. Think about it before you attach one."
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "What you did, what you saw, and what you expected instead." }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version, description: "In the app: You, What is new.", placeholder: "0.3.0" }
+    validations: { required: true }
+  - type: dropdown
+    id: where
+    attributes: { label: Where, options: [Android app, Website on a phone, Website on a computer, My own server, A movement of the 3D body, A text or translation] }
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes: { label: Phone or browser, placeholder: "Pixel 8, Android 16" }

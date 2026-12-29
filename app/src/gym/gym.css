@@ -1,0 +1,228 @@
+.take {
+  display: grid;
+  flex: 1 0 100%;
+  gap: 10px;
+}
+.weights li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  padding: 6px 14px;
+}
+.weights b {
+  flex: 1;
+}
+.ways {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.pulley {
+  width: 100%;
+  max-width: 300px;
+  justify-self: center;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.pulley text {
+  fill: var(--ink);
+  stroke: none;
+  font-size: 15px;
+  font-weight: 700;
+}
+.pulley .hot {
+  stroke-width: 3;
+}
+/* Three drawings side by side: how the rope runs to the weight stack. */
+.ropes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.ropes button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: center;
+}
+.ropes button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.ropes .pulley {
+  width: 100%;
+  max-width: 96px;
+}
+.picker {
+  display: grid;
+  gap: 8px;
+}
+.country > .icon {
+  color: var(--dim);
+}
+/* A map with the gym's pin. MapLibre's own sheet is for its buttons, which aren't used; only its layers have to lie on each other. */
+.map {
+  position: relative;
+  flex: 1;
+  min-height: 180px;
+  overflow: hidden;
+  background: var(--map-land);
+}
+.map-box,
+.map-box .maplibregl-canvas-container,
+.map-box .maplibregl-canvas {
+  position: absolute;
+  inset: 0;
+}
+.map-box .maplibregl-canvas-container {
+  touch-action: none;
+  cursor: grab;
+}
+.map-box .maplibregl-control-container {
+  display: none;
+}
+.map-at {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.map-at.middle {
+  left: 50%;
+  top: 50%;
+}
+.map-at svg {
+  position: absolute;
+  left: -20px;
+  top: -52px;
+  width: 40px;
+  height: 52px;
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.map-at circle {
+  fill: var(--surface);
+  stroke: none;
+}
+.map-at.said path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.map-at.said circle {
+  fill: var(--ink);
+}
+.map-says {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  justify-items: center;
+  padding: 16px;
+  text-align: center;
+  background: var(--ground);
+}
+.map-zoom {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: grid;
+  gap: 8px;
+}
+.map-zoom .icon-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.map-by {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 10px;
+  padding: 2px 8px;
+  font-size: 13px;
+  background: var(--surface);
+}
+.map-by a {
+  padding: 4px 0;
+  color: var(--dim);
+}
+/* The search lies on the map, beside the buttons for closer and further. */
+.map-find {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 68px;
+  display: grid;
+  gap: 6px;
+}
+.map-find .search,
+.map-find .rows {
+  border: 1px solid var(--line);
+}
+.map-none {
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+/* A finger's width of scrolling, so that the map stays in sight. */
+.map-find .rows {
+  max-height: 250px;
+  overflow-y: auto;
+}
+.row-main.town {
+  min-height: 48px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.find-map {
+  flex: 0 0 44%;
+  display: flex;
+  min-height: 200px;
+}
+.find-map + .scroll.under {
+  flex: 1;
+  max-height: none;
+}
+.find-map.large {
+  flex-basis: 78%;
+}
+.read {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.read p {
+  flex: 1;
+  display: grid;
+}
+.read .btn {
+  flex: none;
+}
+.map-foot {
+  display: grid;
+  gap: 10px;
+  padding: 12px 16px 16px;
+}
+
+.rules ul {
+  padding-left: 18px;
+  list-style: disc;
+}
+.reported .split-row {
+  flex-wrap: wrap;
+}
+.reported .btn {
+  flex: 1 0 auto;
+}

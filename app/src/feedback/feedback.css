@@ -1,0 +1,22 @@
+.along {
+  display: grid;
+  gap: 8px;
+}
+.along summary {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  text-decoration: underline;
+}
+img.seen {
+  display: block;
+  width: 62%;
+  margin: 4px auto;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+ul.seen {
+  font-size: 14px;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}

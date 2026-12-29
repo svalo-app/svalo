@@ -1,0 +1,28 @@
+{
+ "female": {
+  "height": 1.587,
+  "shoulders": 0.286,
+  "hips": 0.174,
+  "thigh": 0.394,
+  "shank": 0.375,
+  "upperArm": 0.249,
+  "forearm": 0.224,
+  "trunk": 0.465,
+  "points": 132889,
+  "triangles": 246242,
+  "structures": 270
+ },
+ "male": {
+  "height": 1.715,
+  "shoulders": 0.322,
+  "hips": 0.175,
+  "thigh": 0.422,
+  "shank": 0.399,
+  "upperArm": 0.271,
+  "forearm": 0.248,
+  "trunk": 0.513,
+  "points": 132784,
+  "triangles": 246388,
+  "structures": 270
+ }
+}

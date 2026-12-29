@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12 and newer. Only files/backup may leave the phone: one file with workouts and the like, there only while the person
+  said yes to it (src/data/backup.ts), never the sign-in. Into the cloud only encrypted, so that Google cannot read it.
+  Both sections must stay: without one of them everything goes along.
+-->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="file" path="backup/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="backup/" />
+    </device-transfer>
+</data-extraction-rules>

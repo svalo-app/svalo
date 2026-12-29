@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 9 to 11: only files/backup, and only encrypted. Android 12 and newer: data_extraction_rules. -->
+<full-backup-content>
+    <include domain="file" path="backup/" requireFlags="clientSideEncryption" />
+</full-backup-content>

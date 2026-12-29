@@ -1,0 +1,3168 @@
+{
+ "about": "How repetitions run in time. kinds: seconds are way out, hold, way back, rest; speed names a shape for each way. exercises: the kind of each exercise and what differs from it. Read by tools/timing.mjs. Sources are explained in README, Timing. touch: the turning point is a touch (box, floor, bar, a full stand), so every repetition goes all the way. alternate: the other side follows. versions: what differs for one version.",
+ "shapes": {
+  "lower": {
+   "speed": [
+    2.6,
+    1.2
+   ],
+   "source": "fitted to the measured way down of the dumbbell squat: 3.1 and 1.2, fastest at 72% of the time"
+  },
+  "lift": {
+   "speed": [
+    1.1,
+    1.3,
+    [
+     0.15,
+     0.5,
+     0.2
+    ]
+   ],
+   "source": "between the measured light squat (0.9, 1.2, dip 0.1) and a heavy one"
+  },
+  "drive": {
+   "speed": [
+    1,
+    1.15,
+    [
+     0.4,
+     0.45,
+     0.17
+    ]
+   ],
+   "source": "light squat, with part of the slow spot of a heavy squat: speed falls to a third there at 3 repetitions maximum"
+  },
+  "pull": {
+   "speed": [
+    1.2,
+    1,
+    [
+     0.5,
+     0.28,
+     0.3
+    ]
+   ],
+   "source": "measured deadlift at 70 to 90 percent: builds up slowly, fastest at 60 to 70% of the time"
+  },
+  "even": {
+   "speed": [
+    2,
+    2
+   ],
+   "source": "least jerk, for unhurried movements"
+  },
+  "step": {
+   "speed": [
+    1.6,
+    1.5
+   ],
+   "source": "own"
+  },
+  "swing": {
+   "speed": [
+    1,
+    1
+   ],
+   "source": "pendulum-like, own"
+  },
+  "light up": {
+   "speed": [
+    1.5,
+    0.7
+   ],
+   "source": "fitted to the measured side raise of ten people: quick at the turn, slow at the bottom"
+  },
+  "light down": {
+   "speed": [
+    0.7,
+    1.5
+   ],
+   "source": "as light up, the other way"
+  }
+ },
+ "kinds": {
+  "squat": {
+   "seconds": [
+    1.6,
+    0.08,
+    1.25,
+    0.45
+   ],
+   "speed": [
+    "lower",
+    "drive"
+   ],
+   "source": "squat-curve, falch-time"
+  },
+  "hinge": {
+   "seconds": [
+    1.7,
+    0.1,
+    1.3,
+    0.45
+   ],
+   "speed": [
+    "lower",
+    "drive"
+   ],
+   "source": "own, between squat-curve and videos"
+  },
+  "floor-pull": {
+   "seconds": [
+    1.5,
+    0.45,
+    1.4,
+    0.55
+   ],
+   "speed": [
+    "pull",
+    "lower"
+   ],
+   "source": "deadlift-curve for the speed, seconds own"
+  },
+  "press-down": {
+   "seconds": [
+    1.5,
+    0.12,
+    1.3,
+    0.4
+   ],
+   "speed": [
+    "lower",
+    "drive"
+   ],
+   "source": "bench-time, videos"
+  },
+  "press-up": {
+   "seconds": [
+    1.45,
+    0.3,
+    1.75,
+    0.25
+   ],
+   "speed": [
+    "drive",
+    "lower"
+   ],
+   "source": "videos, press-sticking"
+  },
+  "row": {
+   "seconds": [
+    1.4,
+    0.2,
+    1.9,
+    0.2
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ],
+   "source": "videos"
+  },
+  "pulldown": {
+   "seconds": [
+    1.45,
+    0.2,
+    1.95,
+    0.2
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ],
+   "source": "videos"
+  },
+  "pull-up": {
+   "seconds": [
+    1.35,
+    0.15,
+    1.85,
+    0.35
+   ],
+   "speed": [
+    "drive",
+    "lower"
+   ],
+   "source": "climbers for the way up, videos"
+  },
+  "curl": {
+   "seconds": [
+    1.8,
+    0.2,
+    2.05,
+    0.25
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ],
+   "source": "videos"
+  },
+  "curl-long": {
+   "seconds": [
+    1.5,
+    0.2,
+    2.1,
+    0.2
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ],
+   "source": "videos"
+  },
+  "raise": {
+   "seconds": [
+    1.17,
+    0.13,
+    1.37,
+    0.21
+   ],
+   "speed": [
+    "light up",
+    "light down"
+   ],
+   "source": "people-10: own fit to the median pace of 10 people filmed with a marker system (Zenodo 6527283), side raise"
+  },
+  "open": {
+   "seconds": [
+    1.85,
+    0.12,
+    1.5,
+    0.25
+   ],
+   "speed": [
+    "lower",
+    "lift"
+   ],
+   "source": "own"
+  },
+  "leg-machine": {
+   "seconds": [
+    1.1,
+    0.25,
+    1.5,
+    0.2
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ],
+   "source": "leg-extension"
+  },
+  "leg-press": {
+   "seconds": [
+    1.6,
+    0.08,
+    1.3,
+    0.35
+   ],
+   "speed": [
+    "lower",
+    "drive"
+   ],
+   "source": "squat-curve"
+  },
+  "calf": {
+   "seconds": [
+    0.9,
+    0.35,
+    1.4,
+    0.25
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ],
+   "source": "own"
+  },
+  "bridge": {
+   "seconds": [
+    1.1,
+    0.45,
+    1.4,
+    0.25
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ],
+   "source": "own"
+  },
+  "trunk": {
+   "seconds": [
+    1.25,
+    0.25,
+    1.6,
+    0.25
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ],
+   "source": "own"
+  },
+  "small": {
+   "seconds": [
+    1.0,
+    0.35,
+    1.25,
+    0.3
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ],
+   "source": "own"
+  },
+  "reach": {
+   "seconds": [
+    1.5,
+    0.5,
+    1.5,
+    0.35
+   ],
+   "speed": [
+    "even",
+    "even"
+   ],
+   "source": "own"
+  },
+  "sway-to-side": {
+   "seconds": [
+    1.0,
+    0.06,
+    1.0,
+    0.06
+   ],
+   "speed": [
+    "swing",
+    "swing"
+   ],
+   "source": "own"
+  },
+  "kick": {
+   "seconds": [
+    0.33,
+    0.02,
+    0.33,
+    0.02
+   ],
+   "speed": [
+    "swing",
+    "swing"
+   ],
+   "source": "own"
+  },
+  "lunge": {
+   "seconds": [
+    1.7,
+    0.03,
+    1.34,
+    0.03
+   ],
+   "speed": [
+    "step",
+    "step"
+   ],
+   "source": "people-10: own fit to the median pace of 10 people filmed with a marker system (Zenodo 6527283), front lunge"
+  },
+  "step-up": {
+   "seconds": [
+    1.2,
+    0.35,
+    1.5,
+    0.35
+   ],
+   "speed": [
+    "drive",
+    "lower"
+   ],
+   "source": "own"
+  },
+  "slow-down": {
+   "seconds": [
+    3.0,
+    0.1,
+    1.5,
+    0.5
+   ],
+   "speed": [
+    "lower",
+    "lift"
+   ],
+   "source": "own"
+  },
+  "hold": {
+   "seconds": [
+    1.7,
+    0.15,
+    2.0,
+    0.35
+   ],
+   "speed": [
+    "even",
+    "even"
+   ],
+   "source": "own"
+  }
+ },
+ "exercises": {
+  "45-side-bend": {
+   "kind": "reach",
+   "seconds": [
+    1.5,
+    0.15,
+    1.4,
+    0.3
+   ],
+   "speed": [
+    "lower",
+    "lift"
+   ]
+  },
+  "ab-wheel": {
+   "kind": "slow-down"
+  },
+  "ab-wheel-standing-rollout": {
+   "kind": "slow-down",
+   "seconds": [
+    3.2,
+    0.15,
+    2.2,
+    0.4
+   ]
+  },
+  "alternating-superman": {
+   "kind": "reach",
+   "seconds": [
+    1.2,
+    0.7,
+    1.2,
+    0.4
+   ],
+   "alternate": true
+  },
+  "archer-push-up": {
+   "kind": "press-down",
+   "alternate": true
+  },
+  "arnold-press": {
+   "kind": "press-up"
+  },
+  "around-the-world": {
+   "kind": "raise",
+   "seconds": [
+    1.8,
+    0.2,
+    2,
+    0.3
+   ]
+  },
+  "b-stance-hip-thrust": {
+   "kind": "bridge"
+  },
+  "back-extension": {
+   "kind": "hinge",
+   "seconds": [
+    1.6,
+    0.15,
+    1.4,
+    0.4
+   ]
+  },
+  "back-squat": {
+   "kind": "squat"
+  },
+  "band-external-rotation": {
+   "kind": "raise"
+  },
+  "band-face-pull": {
+   "kind": "row"
+  },
+  "band-glute-kickback": {
+   "kind": "leg-machine"
+  },
+  "band-hip-flexor-march": {
+   "kind": "leg-machine"
+  },
+  "band-leg-extension": {
+   "kind": "leg-machine"
+  },
+  "band-overhead-pallof-press": {
+   "kind": "reach",
+   "seconds": [
+    2.4,
+    0.5,
+    2.4,
+    0.3
+   ],
+   "steps": true
+  },
+  "band-pull-apart": {
+   "kind": "raise"
+  },
+  "band-reverse-fly": {
+   "kind": "raise",
+   "seconds": [
+    1.2,
+    0.25,
+    1.6,
+    0.25
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ]
+  },
+  "band-rotation": {
+   "kind": "reach"
+  },
+  "band-row": {
+   "kind": "row",
+   "kg": 10
+  },
+  "band-seated-hip-abduction": {
+   "kind": "leg-machine"
+  },
+  "band-seated-row": {
+   "kind": "row"
+  },
+  "band-stiff-leg-deadlift": {
+   "kind": "hinge"
+  },
+  "band-terminal-knee-extension": {
+   "kind": "small",
+   "seconds": [
+    0.9,
+    0.6,
+    1.2,
+    0.3
+   ]
+  },
+  "barbell-bulgarian-split-squat": {
+   "kind": "squat"
+  },
+  "barbell-calf-raise": {
+   "kind": "calf"
+  },
+  "barbell-forward-lunge": {
+   "kind": "lunge"
+  },
+  "barbell-front-raise": {
+   "kind": "raise"
+  },
+  "barbell-glute-bridge": {
+   "kind": "bridge"
+  },
+  "barbell-incline-row": {
+   "kind": "row"
+  },
+  "barbell-jefferson-curl": {
+   "kind": "slow-down",
+   "seconds": [
+    5.5,
+    0.6,
+    5.5,
+    0.6
+   ],
+   "speed": [
+    "even",
+    "even"
+   ]
+  },
+  "barbell-lateral-lunge": {
+   "kind": "lunge"
+  },
+  "barbell-pullover": {
+   "kind": "open"
+  },
+  "barbell-rear-delt-row": {
+   "kind": "row"
+  },
+  "barbell-reverse-lunge": {
+   "kind": "lunge"
+  },
+  "barbell-rollout": {
+   "kind": "slow-down"
+  },
+  "barbell-row": {
+   "kind": "row"
+  },
+  "barbell-seated-calf-raise": {
+   "kind": "calf",
+   "touch": true
+  },
+  "barbell-seated-twist": {
+   "kind": "sway-to-side",
+   "seconds": [
+    1.6,
+    0.15,
+    1.6,
+    0.15
+   ],
+   "speed": [
+    "even",
+    "even"
+   ]
+  },
+  "barbell-side-bend": {
+   "kind": "sway-to-side",
+   "seconds": [
+    1.9,
+    0.12,
+    1.9,
+    0.12
+   ],
+   "speed": [
+    "even",
+    "even"
+   ]
+  },
+  "barbell-single-leg-deadlift": {
+   "kind": "hinge",
+   "seconds": [
+    2.1,
+    0.15,
+    1.84,
+    0.1
+   ]
+  },
+  "barbell-split-squat": {
+   "kind": "squat",
+   "touch": true
+  },
+  "barbell-step-up": {
+   "kind": "step-up",
+   "touch": true
+  },
+  "barbell-sumo-deadlift-high-pull": {
+   "kind": "floor-pull",
+   "seconds": [
+    1.6,
+    0.12,
+    1.9,
+    0.4
+   ]
+  },
+  "barbell-wrist-curl": {
+   "kind": "small"
+  },
+  "bear-hold": {
+   "kind": "reach",
+   "seconds": [
+    0.8,
+    2.4,
+    0.9,
+    0.5
+   ]
+  },
+  "behind-the-back-wrist-curl": {
+   "kind": "small"
+  },
+  "behind-the-neck-press": {
+   "kind": "press-up"
+  },
+  "belt-squat": {
+   "kind": "squat"
+  },
+  "bench-dip": {
+   "kind": "press-down"
+  },
+  "bench-knee-tuck": {
+   "kind": "trunk"
+  },
+  "bench-lying-leg-raise": {
+   "kind": "trunk"
+  },
+  "bench-press": {
+   "kind": "press-down"
+  },
+  "bent-over-cable-reverse-fly": {
+   "kind": "raise",
+   "seconds": [
+    1.2,
+    0.25,
+    1.7,
+    0.25
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ]
+  },
+  "biceps-curl": {
+   "kind": "curl",
+   "versions": { "alternating": { "alternate": true }, "hammer-alternating": { "alternate": true } }
+  },
+  "bicycle-crunch": {
+   "kind": "sway-to-side",
+   "seconds": [
+    1.0,
+    0.12,
+    1.0,
+    0.12
+   ]
+  },
+  "bird-dog": {
+   "kind": "reach",
+   "alternate": true
+  },
+  "bodyweight-hip-thrust": {
+   "kind": "bridge"
+  },
+  "bodyweight-single-leg-deadlift": {
+   "kind": "hinge",
+   "seconds": [
+    2.1,
+    0.15,
+    1.84,
+    0.03
+   ]
+  },
+  "bodyweight-squat": {
+   "kind": "squat",
+   "seconds": [
+    1.61,
+    0.04,
+    1.05,
+    0.19
+   ]
+  },
+  "bodyweight-sumo-squat": {
+   "kind": "squat"
+  },
+  "bodyweight-triceps-extension": {
+   "kind": "press-up",
+   "seconds": [
+    1.4,
+    0.25,
+    1.7,
+    0.4
+   ]
+  },
+  "box-jump": { "kind": "jump", "knots": 7, "arms": [0, -0.05, 0.05, 0.04, 0, 0.05, 0], "cut": true, "stages": [{ "do": "rest", "seconds": 0.35, "phase": 0 }, { "do": "dip", "seconds": 0.5, "phase": 1 }, { "do": "push" }, { "do": "air", "height": 0.36, "onto": [0.46, 0.68], "phase": 2 }, { "do": "land", "phase": 3 }, { "do": "rise", "seconds": 0.8 }, { "do": "rest", "seconds": 0.8 }], "phases": [1, 2, 3], "lean": [0, 3, 11, 2, -9, -2, 0] },
+  "box-squat": {
+   "kind": "squat",
+   "seconds": [
+    1.7,
+    0.4,
+    1.25,
+    0.45
+   ],
+   "touch": true
+  },
+  "bradford-press": {
+   "kind": "press-up",
+   "seconds": [
+    1.8,
+    0.12,
+    1.8,
+    0.2
+   ]
+  },
+  "butterfly-sit-up": {
+   "kind": "trunk",
+   "touch": true,
+   "seconds": [
+    1.4,
+    0.25,
+    1.7,
+    0.25
+   ]
+  },
+  "cable-bench-press": {
+   "kind": "press-down"
+  },
+  "cable-calf-raise": {
+   "kind": "calf",
+   "touch": true
+  },
+  "cable-chest-press": {
+   "kind": "press-up"
+  },
+  "cable-concentration-curl": {
+   "kind": "curl"
+  },
+  "cable-cross-body-triceps-extension": {
+   "kind": "curl"
+  },
+  "cable-curl": {
+   "kind": "curl"
+  },
+  "cable-deadlift": {
+   "kind": "leg-machine",
+   "seconds": [
+    1.4,
+    0.35,
+    1.6,
+    0.25
+   ],
+   "speed": [
+    "drive",
+    "lower"
+   ]
+  },
+  "cable-fly": {
+   "kind": "raise",
+   "seconds": [
+    1.35,
+    0.2,
+    1.85,
+    0.3
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ]
+  },
+  "cable-front-raise": {
+   "kind": "raise"
+  },
+  "cable-glute-kickback": {
+   "kind": "leg-machine"
+  },
+  "cable-hip-abduction": {
+   "kind": "leg-machine"
+  },
+  "cable-hip-adduction": {
+   "kind": "leg-machine"
+  },
+  "cable-hip-flexion": {
+   "kind": "leg-machine"
+  },
+  "cable-incline-bench-press": {
+   "kind": "press-down"
+  },
+  "cable-kickback": {
+   "kind": "curl"
+  },
+  "cable-preacher-curl": {
+   "kind": "curl"
+  },
+  "cable-pull-through": {
+   "kind": "leg-machine",
+   "seconds": [
+    1.2,
+    0.4,
+    1.6,
+    0.2
+   ],
+   "speed": [
+    "drive",
+    "lower"
+   ]
+  },
+  "cable-pullover": {
+   "kind": "pulldown"
+  },
+  "cable-rear-delt-row": {
+   "kind": "row"
+  },
+  "cable-reverse-curl": {
+   "kind": "curl"
+  },
+  "cable-reverse-fly": {
+   "kind": "raise",
+   "seconds": [
+    1.35,
+    0.2,
+    1.85,
+    0.3
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ]
+  },
+  "cable-rotation": {
+   "kind": "raise",
+   "seconds": [
+    1.35,
+    0.2,
+    1.85,
+    0.3
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ]
+  },
+  "cable-seated-crunch": {
+   "kind": "trunk"
+  },
+  "cable-seated-twist": {
+   "kind": "reach"
+  },
+  "cable-shoulder-press": {
+   "kind": "press-up"
+  },
+  "cable-shrug": {
+   "kind": "small"
+  },
+  "cable-side-bend": {
+   "kind": "reach",
+   "seconds": [
+    1.5,
+    0.15,
+    1.4,
+    0.3
+   ]
+  },
+  "cable-skullcrusher": {
+   "kind": "open"
+  },
+  "cable-squat-to-row": { "kind": "squat", "seconds": [2, 0.2, 2.2, 0.3], "speed": ["drive", "lower"] },
+  "cable-torso-rotation": {
+   "kind": "reach"
+  },
+  "cable-wrist-curl": {
+   "kind": "small"
+  },
+  "cable-y-raise": {
+   "kind": "raise",
+   "seconds": [
+    1.4,
+    0.25,
+    1.7,
+    0.3
+   ]
+  },
+  "calf-raise": {
+   "kind": "calf"
+  },
+  "captains-chair": {
+   "kind": "trunk"
+  },
+  "captains-chair-leg-raise": {
+   "kind": "trunk"
+  },
+  "cat-cow": {
+   "kind": "reach",
+   "seconds": [
+    2.0,
+    0.4,
+    2.0,
+    0.4
+   ]
+  },
+  "chest-supported-row": {
+   "kind": "row"
+  },
+  "chin-up": {
+   "kind": "pull-up",
+   "negatives": {
+    "marks": [
+     0.5,
+     5.5,
+     6.65,
+     7.9
+    ],
+    "bottom": 5.6
+   }
+  },
+  "clamshell": {
+   "kind": "leg-machine"
+  },
+  "concentration-curl": {
+   "kind": "curl"
+  },
+  "copenhagen-plank": {
+   "kind": "hold"
+  },
+  "cossack-squat": {
+   "kind": "squat",
+   "seconds": [
+    1.8,
+    0.15,
+    1.6,
+    0.4
+   ]
+  },
+  "cross-body-hammer-curl": {
+   "kind": "curl",
+   "seconds": [
+    1.4,
+    0.2,
+    1.7,
+    0.2
+   ],
+   "alternate": true
+  },
+  "cross-body-mountain-climber": {
+   "kind": "kick",
+   "seconds": [
+    0.45,
+    0.06,
+    0.45,
+    0.06
+   ],
+   "alternate": true
+  },
+  "crossover-curl": {
+   "kind": "curl"
+  },
+  "crossover-pulldown": {
+   "kind": "pulldown"
+  },
+  "crunch": {
+   "kind": "trunk",
+   "touch": true
+  },
+  "cuban-press": { "kind": "press-up", "seconds": [2.2, 0.25, 2.4, 0.3], "steps": true, "speed": ["even", "even"] },
+  "curtsy-lunge": {
+   "kind": "lunge"
+  },
+  "dead-bug": {
+   "kind": "reach",
+   "alternate": true
+  },
+  "dead-hang": {
+   "kind": "hold"
+  },
+  "deadlift": {
+   "kind": "floor-pull"
+  },
+  "decline-crunch": {
+   "kind": "trunk",
+   "touch": true
+  },
+  "decline-dumbbell-fly": {
+   "kind": "open"
+  },
+  "decline-twisting-sit-up": {
+   "kind": "trunk",
+   "seconds": [
+    1.4,
+    0.25,
+    1.8,
+    0.3
+   ],
+   "alternate": true
+  },
+  "deficit-deadlift": {
+   "kind": "floor-pull"
+  },
+  "depth-jump": {
+   "kind": "jump",
+   "knots": 10,
+   "cut": true,
+   "start": [
+    0.4,
+    -0.42
+   ],
+   "stages": [
+    {
+     "do": "rest",
+     "seconds": 0.4,
+     "phase": 0
+    },
+    {
+     "do": "step",
+     "seconds": 0.45,
+     "phase": 1
+    },
+    {
+     "do": "drop",
+     "onto": [
+      0,
+      0
+     ]
+    },
+    {
+     "do": "land",
+     "phase": 2
+    },
+    {
+     "do": "push"
+    },
+    {
+     "do": "air",
+     "height": 0.32,
+     "onto": [
+      0,
+      0.1
+     ],
+     "phase": 3
+    },
+    {
+     "do": "land"
+    },
+    {
+     "do": "rise",
+     "seconds": 0.75
+    },
+    {
+     "do": "rest",
+     "seconds": 0.7
+    }
+   ],
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "lean": [
+    0,
+    9,
+    -3,
+    0,
+    3,
+    0,
+    -3,
+    0,
+    0,
+    0
+   ]
+  },
+  "diamond-push-up": {
+   "kind": "press-down"
+  },
+  "dip": {
+   "kind": "press-down",
+   "negatives": {
+    "marks": [
+     0.5,
+     5.5,
+     7.5,
+     8.7
+    ],
+    "bottom": 5.6
+   }
+  },
+  "donkey-calf-raise": {
+   "kind": "calf",
+   "touch": true
+  },
+  "donkey-kick": {
+   "kind": "leg-machine"
+  },
+  "drag-curl": {
+   "kind": "curl"
+  },
+  "dragon-flag": {
+   "kind": "slow-down"
+  },
+  "dumbbell-alternating-hammer-curl-to-press": {
+   "kind": "squat",
+   "seconds": [
+    2.6,
+    0.2,
+    2.8,
+    0.15
+   ],
+   "speed": [
+    "even",
+    "even"
+   ],
+   "steps": true,
+   "alternate": true
+  },
+  "dumbbell-bench-press": {
+   "kind": "press-down"
+  },
+  "dumbbell-box-squat": {
+   "kind": "squat",
+   "seconds": [
+    1.7,
+    0.3,
+    1.25,
+    0.45
+   ],
+   "touch": true
+  },
+  "dumbbell-calf-raise": {
+   "kind": "calf",
+   "touch": true
+  },
+  "dumbbell-cossack-squat": {
+   "kind": "squat",
+   "seconds": [
+    1.8,
+    0.15,
+    1.6,
+    0.4
+   ]
+  },
+  "dumbbell-curtsy-lunge": {
+   "kind": "lunge"
+  },
+  "dumbbell-decline-press": {
+   "kind": "press-down"
+  },
+  "dumbbell-deficit-push-up": {
+   "kind": "press-down"
+  },
+  "dumbbell-floor-fly": {
+   "kind": "open",
+   "touch": true
+  },
+  "dumbbell-floor-press": {
+   "kind": "press-down",
+   "seconds": [
+    1.5,
+    0.35,
+    1.3,
+    0.4
+   ],
+   "touch": true
+  },
+  "dumbbell-fly": {
+   "kind": "open"
+  },
+  "dumbbell-front-squat": {
+   "kind": "squat"
+  },
+  "dumbbell-glute-bridge": {
+   "kind": "bridge"
+  },
+  "dumbbell-hip-thrust": {
+   "kind": "bridge"
+  },
+  "dumbbell-lateral-lunge": {
+   "kind": "lunge",
+   "seconds": [
+    1.6,
+    0.05,
+    1.4,
+    0.17
+   ]
+  },
+  "dumbbell-lunge-to-curl": {
+   "kind": "squat",
+   "seconds": [
+    3,
+    0.2,
+    3,
+    0.25
+   ],
+   "speed": [
+    "even",
+    "even"
+   ],
+   "steps": true,
+   "alternate": true
+  },
+  "dumbbell-pistol-squat": {
+   "kind": "squat"
+  },
+  "dumbbell-pullover": {
+   "kind": "open"
+  },
+  "dumbbell-push-press": {
+   "kind": "drive",
+   "seconds": [
+    1.2,
+    0.35,
+    1.5,
+    0.4
+   ],
+   "speed": [
+    "drive",
+    "lower"
+   ],
+   "times": [
+    [
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.45
+    ],
+    [
+     0.48,
+     0.7
+    ],
+    [
+     1,
+     1.2
+    ]
+   ]
+  },
+  "dumbbell-rear-delt-row": {
+   "kind": "row"
+  },
+  "dumbbell-reverse-curl": {
+   "kind": "curl"
+  },
+  "dumbbell-romanian-deadlift": {
+   "kind": "hinge"
+  },
+  "dumbbell-row": {
+   "kind": "row"
+  },
+  "dumbbell-seated-calf-raise": {
+   "kind": "calf"
+  },
+  "dumbbell-seated-curl-to-press": {
+   "kind": "squat",
+   "seconds": [
+    3,
+    0.25,
+    3.2,
+    0.2
+   ],
+   "speed": [
+    "even",
+    "even"
+   ],
+   "steps": true
+  },
+  "dumbbell-side-plank-rear-delt-fly": {
+   "kind": "raise",
+   "seconds": [
+    1.7,
+    0.25,
+    1.9,
+    0.25
+   ]
+  },
+  "dumbbell-single-leg-hip-thrust": {
+   "kind": "bridge"
+  },
+  "dumbbell-skullcrusher": {
+   "kind": "open"
+  },
+  "dumbbell-squat": {
+   "kind": "squat"
+  },
+  "dumbbell-squat-to-curl": {
+   "kind": "squat",
+   "seconds": [
+    2.6,
+    0.2,
+    2.9,
+    0.15
+   ],
+   "speed": [
+    "even",
+    "even"
+   ],
+   "steps": true
+  },
+  "dumbbell-squeeze-press": {
+   "kind": "press-down"
+  },
+  "dumbbell-step-up-to-curl": {
+   "kind": "squat",
+   "seconds": [
+    3.2,
+    0.2,
+    3.4,
+    0.3
+   ],
+   "speed": [
+    "even",
+    "even"
+   ],
+   "steps": true,
+   "touch": true
+  },
+  "dumbbell-stiff-leg-deadlift": {
+   "kind": "hinge"
+  },
+  "dumbbell-thruster": {
+   "kind": "drive",
+   "seconds": [
+    1.3,
+    0.25,
+    2.0,
+    0.1
+   ],
+   "speed": [
+    "drive",
+    "lower"
+   ],
+   "times": [
+    [
+     0,
+     0
+    ],
+    [
+     0.5,
+     0.65
+    ],
+    [
+     0.72,
+     0.9
+    ],
+    [
+     1,
+     1.3
+    ]
+   ]
+  },
+  "dumbbell-upright-row": {
+   "kind": "row"
+  },
+  "dumbbell-woodchop": {
+   "kind": "reach",
+   "seconds": [
+    1.3,
+    0.2,
+    1.6,
+    0.3
+   ]
+  },
+  "ez-bar-curl": {
+   "kind": "curl"
+  },
+  "ez-bar-overhead-extension": {
+   "kind": "curl"
+  },
+  "ez-bar-preacher-curl": {
+   "kind": "curl"
+  },
+  "ez-bar-reverse-curl": {
+   "kind": "curl"
+  },
+  "ez-bar-spider-curl": {
+   "kind": "curl"
+  },
+  "farmers-hold": {
+   "kind": "hold"
+  },
+  "feet-elevated-glute-bridge": {
+   "kind": "bridge",
+   "touch": true
+  },
+  "fire-hydrant": {
+   "kind": "leg-machine"
+  },
+  "flexed-arm-hang": {
+   "kind": "hold"
+  },
+  "floor-back-extension": {
+   "kind": "trunk"
+  },
+  "floor-press": {
+   "kind": "press-down",
+   "seconds": [
+    1.5,
+    0.35,
+    1.3,
+    0.4
+   ],
+   "touch": true
+  },
+  "floor-split-squat": {
+   "kind": "squat",
+   "touch": true
+  },
+  "flutter-kick": {
+   "kind": "kick"
+  },
+  "forearm-rotation": {
+   "kind": "reach",
+   "seconds": [
+    1.6,
+    0.3,
+    1.6,
+    0.3
+   ]
+  },
+  "forward-lunge": {
+   "kind": "lunge"
+  },
+  "frog-crunch": {
+   "kind": "trunk",
+   "touch": true
+  },
+  "frog-pump": {
+   "kind": "bridge",
+   "seconds": [
+    0.8,
+    0.4,
+    0.9,
+    0.15
+   ],
+   "touch": true
+  },
+  "front-lever": {
+   "kind": "hold"
+  },
+  "front-raise": {
+   "kind": "raise"
+  },
+  "front-squat": {
+   "kind": "squat"
+  },
+  "ghd-hip-extension": {
+   "kind": "hinge"
+  },
+  "ghd-sit-up": {
+   "kind": "slow-down",
+   "seconds": [
+    2.4,
+    0.15,
+    1.5,
+    0.4
+   ]
+  },
+  "glute-bridge": {
+   "kind": "bridge"
+  },
+  "glute-bridge-march": {
+   "kind": "reach",
+   "seconds": [
+    1.2,
+    0.4,
+    1.2,
+    0.4
+   ],
+   "alternate": true
+  },
+  "glute-ham-raise": {
+   "kind": "slow-down",
+   "seconds": [
+    2.4,
+    0.15,
+    1.7,
+    0.5
+   ]
+  },
+  "goblet-squat": {
+   "kind": "squat"
+  },
+  "good-morning": {
+   "kind": "hinge"
+  },
+  "gorilla-row": {
+   "kind": "row",
+   "alternate": true,
+   "touch": true
+  },
+  "hack-squat": {
+   "kind": "leg-press"
+  },
+  "hack-squat-calf-raise": {
+   "kind": "calf"
+  },
+  "half-kneeling-cable-chop": {
+   "kind": "reach"
+  },
+  "half-kneeling-cable-lift": {
+   "kind": "reach"
+  },
+  "half-kneeling-high-row": {
+   "kind": "pulldown"
+  },
+  "hamstring-walkout": {
+   "kind": "slow-down",
+   "seconds": [
+    2.7,
+    0.3,
+    2.7,
+    0.3
+   ],
+   "steps": true,
+   "touch": true
+  },
+  "handstand-push-up": {
+   "kind": "press-down"
+  },
+  "hanging-knee-raise": {
+   "kind": "trunk"
+  },
+  "hanging-leg-raise": {
+   "kind": "trunk"
+  },
+  "hanging-oblique-knee-raise": {
+   "kind": "trunk",
+   "alternate": true
+  },
+  "hanging-twisting-leg-raise": {
+   "kind": "trunk",
+   "alternate": true
+  },
+  "heel-touch": {
+   "kind": "reach",
+   "seconds": [
+    0.8,
+    0.2,
+    0.8,
+    0.1
+   ],
+   "alternate": true
+  },
+  "high-cable-curl": {
+   "kind": "curl"
+  },
+  "high-plank": {
+   "kind": "hold"
+  },
+  "hindu-push-up": {
+   "kind": "press-down",
+   "keyed": {
+    "marks": [
+     0.25,
+     1.65,
+     2.95,
+     4.5
+    ],
+    "bottom": 1.65
+   }
+  },
+  "hip-abduction": {
+   "kind": "leg-machine"
+  },
+  "hip-adduction": {
+   "kind": "leg-machine"
+  },
+  "hip-thrust": {
+   "kind": "bridge"
+  },
+  "hollow-hold": {
+   "kind": "hold"
+  },
+  "hollow-rock": {
+   "kind": "sway-to-side",
+   "seconds": [
+    0.75,
+    0.05,
+    0.75,
+    0.05
+   ]
+  },
+  "incline-cable-curl": {
+   "kind": "curl"
+  },
+  "incline-cable-fly": {
+   "kind": "open"
+  },
+  "incline-curl": {
+   "kind": "curl",
+   "versions": { "alternating": { "alternate": true } }
+  },
+  "incline-dumbbell-triceps-extension": {
+   "kind": "open"
+  },
+  "incline-front-raise": {
+   "kind": "raise"
+  },
+  "incline-hammer-curl": {
+   "kind": "curl",
+   "versions": { "alternating": { "alternate": true } }
+  },
+  "incline-reverse-fly": {
+   "kind": "raise",
+   "seconds": [
+    0.95,
+    0.35,
+    1.4,
+    0.21
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ]
+  },
+  "incline-scapular-press": {
+   "kind": "small"
+  },
+  "incline-scapular-push-up": {
+   "kind": "small"
+  },
+  "incline-shrug": {
+   "kind": "small"
+  },
+  "incline-side-plank": {
+   "kind": "hold"
+  },
+  "incline-skullcrusher": {
+   "kind": "open"
+  },
+  "incline-straight-arm-pulldown": {
+   "kind": "pulldown"
+  },
+  "incline-straight-leg-hip-raise": {
+   "kind": "trunk",
+   "seconds": [
+    1.6,
+    0.25,
+    2.1,
+    0.25
+   ]
+  },
+  "incline-y-raise": {
+   "kind": "raise"
+  },
+  "inverted-row": {
+   "kind": "row",
+   "negatives": {
+    "marks": [
+     0.4,
+     5.4,
+     6.8,
+     9.15
+    ],
+    "bottom": 6
+   }
+  },
+  "jm-press": {
+   "kind": "press-down"
+  },
+  "jump-lunge": {
+   "kind": "jump",
+   "knots": 5,
+   "alternate": true,
+   "stages": [
+    {
+     "do": "push",
+     "phase": 1
+    },
+    {
+     "do": "air",
+     "height": 0.2,
+     "phase": 2
+    },
+    {
+     "do": "land",
+     "phase": 3
+    }
+   ],
+   "phases": [
+    1,
+    2,
+    3
+   ]
+  },
+  "jumping-jack": {
+   "kind": "jump",
+   "knots": 9,
+   "stages": [
+    {
+     "do": "land",
+     "phase": 0
+    },
+    {
+     "do": "push"
+    },
+    {
+     "do": "air",
+     "height": 0.06,
+     "phase": 1
+    },
+    {
+     "do": "land",
+     "phase": 2
+    },
+    {
+     "do": "push"
+    },
+    {
+     "do": "air",
+     "height": 0.06,
+     "phase": 3
+    }
+   ],
+   "phases": [
+    1,
+    2,
+    3
+   ]
+  },
+  "kettlebell-bottoms-up-press": {
+   "kind": "press-up",
+   "seconds": [
+    1.8,
+    0.35,
+    2,
+    0.4
+   ]
+  },
+  "kettlebell-deadlift": {
+   "kind": "floor-pull"
+  },
+  "kettlebell-floor-press": {
+   "kind": "press-down",
+   "seconds": [
+    1.5,
+    0.35,
+    1.3,
+    0.4
+   ],
+   "touch": true
+  },
+  "kettlebell-front-squat": {
+   "kind": "squat"
+  },
+  "kettlebell-hip-flexion": {
+   "kind": "leg-machine"
+  },
+  "kettlebell-press": {
+   "kind": "press-up"
+  },
+  "kettlebell-reverse-lunge": {
+   "kind": "lunge"
+  },
+  "kettlebell-romanian-deadlift": {
+   "kind": "hinge"
+  },
+  "kettlebell-row": {
+   "kind": "row"
+  },
+  "kettlebell-sumo-high-pull": {
+   "kind": "floor-pull",
+   "seconds": [
+    1.8,
+    0.1,
+    1.9,
+    0.3
+   ]
+  },
+  "kettlebell-swing": {
+   "kind": "swing",
+   "seconds": [
+    0.58,
+    0.2,
+    0.66,
+    0.16
+   ],
+   "speed": [
+    "swing",
+    "swing"
+   ],
+   "arms": [
+    0.1,
+    -0.1
+   ]
+  },
+  "kettlebell-thruster": {
+   "kind": "drive",
+   "seconds": [
+    1.3,
+    0.25,
+    2.3,
+    0.1
+   ],
+   "speed": [
+    "drive",
+    "lower"
+   ],
+   "times": [
+    [
+     0,
+     0
+    ],
+    [
+     0.5,
+     0.65
+    ],
+    [
+     0.72,
+     0.9
+    ],
+    [
+     1,
+     1.3
+    ]
+   ]
+  },
+  "kettlebell-windmill": {
+   "kind": "slow-down",
+   "seconds": [
+    2.6,
+    0.3,
+    2.2,
+    0.4
+   ]
+  },
+  "kneeling-band-pulldown": {
+   "kind": "pulldown"
+  },
+  "kneeling-high-row": {
+   "kind": "pulldown"
+  },
+  "kneeling-overhead-triceps-extension": {
+   "kind": "curl"
+  },
+  "kneeling-rear-delt-row": {
+   "kind": "row",
+   "kg": 12
+  },
+  "kneeling-rope-crunch": {
+   "kind": "trunk",
+   "seconds": [2.1, 0.45, 2.7, 0.4]
+  },
+  "kneeling-side-plank": {
+   "kind": "hold"
+  },
+  "l-sit": {
+   "kind": "hold"
+  },
+  "l-sit-pull-up": {
+   "kind": "pull-up"
+  },
+  "landmine-press": {
+   "kind": "press-up"
+  },
+  "landmine-reverse-lunge": {
+   "kind": "lunge"
+  },
+  "landmine-romanian-deadlift": {
+   "kind": "hinge"
+  },
+  "landmine-rotation": {
+   "kind": "sway-to-side",
+   "seconds": [
+    1.5,
+    0.12,
+    1.5,
+    0.12
+   ],
+   "speed": [
+    "even",
+    "even"
+   ]
+  },
+  "landmine-squat": {
+   "kind": "squat"
+  },
+  "landmine-throw": {
+   "kind": "throw",
+   "keyed": {
+    "marks": [
+     0.4,
+     0.8,
+     1.2,
+     2.0
+    ],
+    "bottom": 0.8,
+    "air": [
+     0.8,
+     1.2
+    ]
+   }
+  },
+  "lat-pulldown": {
+   "kind": "pulldown"
+  },
+  "lateral-lunge": {
+   "kind": "lunge",
+   "seconds": [
+    1.52,
+    0.03,
+    1.35,
+    0.17
+   ]
+  },
+  "lateral-raise": {
+   "kind": "raise"
+  },
+  "lateral-step-up": {
+   "kind": "step-up",
+   "touch": true
+  },
+  "lateral-to-front-raise": {
+   "kind": "raise",
+   "keyed": {
+    "marks": [
+     0.2,
+     1.5,
+     2.65,
+     4.4
+    ],
+    "bottom": 2.65
+   }
+  },
+  "leg-extension": {
+   "kind": "leg-machine"
+  },
+  "leg-press": {
+   "kind": "leg-press"
+  },
+  "leg-press-calf-raise": {
+   "kind": "calf"
+  },
+  "long-lever-plank": {
+   "kind": "hold"
+  },
+  "low-to-high-woodchop": {
+   "kind": "reach",
+   "kg": 12
+  },
+  "lying-cable-curl": {
+   "kind": "curl"
+  },
+  "lying-cable-reverse-fly": {
+   "kind": "raise",
+   "seconds": [
+    1.3,
+    0.25,
+    1.8,
+    0.25
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ]
+  },
+  "lying-leg-curl": {
+   "kind": "leg-machine"
+  },
+  "lying-leg-raise": {
+   "kind": "trunk"
+  },
+  "lying-neck-curl": {
+   "kind": "small",
+   "seconds": [
+    1.4,
+    0.5,
+    1.7,
+    0.3
+   ]
+  },
+  "lying-reverse-fly": {
+   "kind": "raise",
+   "seconds": [
+    0.95,
+    0.35,
+    1.4,
+    0.21
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ]
+  },
+  "lying-windshield-wiper": {
+   "kind": "sway-to-side",
+   "seconds": [
+    2,
+    0.15,
+    2,
+    0.15
+   ],
+   "speed": [
+    "even",
+    "even"
+   ]
+  },
+  "machine-back-extension": {
+   "kind": "trunk",
+   "touch": true
+  },
+  "machine-chest-press": {
+   "kind": "press-up"
+  },
+  "machine-crunch": {
+   "kind": "trunk",
+   "touch": true
+  },
+  "machine-decline-press": {
+   "kind": "press-up"
+  },
+  "machine-dip": {
+   "kind": "press-up"
+  },
+  "machine-donkey-calf-raise": {
+   "kind": "calf"
+  },
+  "machine-glute-kickback": {
+   "kind": "leg-machine"
+  },
+  "machine-high-row": {
+   "kind": "row"
+  },
+  "machine-incline-press": {
+   "kind": "press-up"
+  },
+  "machine-pulldown": {
+   "kind": "pulldown"
+  },
+  "machine-pullover": {
+   "kind": "pulldown"
+  },
+  "machine-row": {
+   "kind": "row"
+  },
+  "machine-shoulder-press": {
+   "kind": "press-up"
+  },
+  "machine-torso-rotation": {
+   "kind": "reach",
+   "seconds": [
+    1.7,
+    0.3,
+    2.0,
+    0.3
+   ]
+  },
+  "machine-triceps-extension": {
+   "kind": "curl"
+  },
+  "mcgill-curl-up": {
+   "kind": "small",
+   "seconds": [
+    1.1,
+    1.4,
+    1.2,
+    0.4
+   ]
+  },
+  "meadows-row": {
+   "kind": "row"
+  },
+  "mountain-climber": {
+   "kind": "kick",
+   "seconds": [
+    0.3,
+    0.03,
+    0.3,
+    0.03
+   ],
+   "alternate": true
+  },
+  "neutral-grip-pull-up": {
+   "kind": "pull-up"
+  },
+  "neutral-wrist-curl": {
+   "kind": "small"
+  },
+  "nordic-curl": {
+   "kind": "slow-down",
+   "negatives": {
+    "marks": [
+     0.4,
+     5.85,
+     6.1,
+     8.45
+    ],
+    "bottom": 5.95
+   }
+  },
+  "oblique-crunch": {
+   "kind": "trunk",
+   "alternate": true
+  },
+  "one-arm-cable-curl": {
+   "kind": "curl"
+  },
+  "one-arm-cable-row": {
+   "kind": "row"
+  },
+  "one-arm-dumbbell-bench-press": {
+   "kind": "press-down"
+  },
+  "one-arm-dumbbell-row": {
+   "kind": "row"
+  },
+  "one-arm-kettlebell-swing": {
+   "kind": "swing",
+   "seconds": [
+    0.58,
+    0.2,
+    0.66,
+    0.16
+   ],
+   "speed": [
+    "swing",
+    "swing"
+   ],
+   "arms": [
+    0.1,
+    -0.1
+   ]
+  },
+  "one-arm-low-cable-row": {
+   "kind": "row"
+  },
+  "one-arm-overhead-extension": {
+   "kind": "curl-long"
+  },
+  "one-arm-pulldown": {
+   "kind": "pulldown"
+  },
+  "one-arm-push-up": {
+   "kind": "press-down"
+  },
+  "one-arm-pushdown": {
+   "kind": "curl"
+  },
+  "one-arm-shoulder-press": {
+   "kind": "press-up"
+  },
+  "one-arm-smith-row": {
+   "kind": "row"
+  },
+  "overhead-press": {
+   "kind": "press-up"
+  },
+  "overhead-squat": {
+   "kind": "squat"
+  },
+  "overhead-triceps-extension": {
+   "kind": "curl-long"
+  },
+  "pallof-press": {
+   "kind": "reach"
+  },
+  "parallel-bar-leg-raise": {
+   "kind": "trunk"
+  },
+  "patrick-step-up": {
+   "kind": "squat",
+   "touch": true
+  },
+  "pec-deck": {
+   "kind": "raise",
+   "seconds": [
+    1.35,
+    0.2,
+    1.85,
+    0.3
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ]
+  },
+  "pendlay-row": {
+   "kind": "floor-pull",
+   "seconds": [
+    1.0,
+    0.08,
+    1.0,
+    0.6
+   ]
+  },
+  "pike-push-up": {
+   "kind": "press-down"
+  },
+  "pistol-squat": {
+   "kind": "squat",
+   "seconds": [
+    2.0,
+    0.1,
+    1.6,
+    0.5
+   ],
+   "negatives": {
+    "marks": [
+     0.4,
+     4.8,
+     6.2,
+     8.75
+    ],
+    "bottom": 5.4
+   }
+  },
+  "plank": {
+   "kind": "hold"
+  },
+  "plank-jack": {
+   "kind": "kick",
+   "seconds": [
+    0.32,
+    0.12,
+    0.32,
+    0.12
+   ]
+  },
+  "plank-shoulder-tap": {
+   "kind": "reach",
+   "seconds": [
+    1.1,
+    0.15,
+    1.1,
+    0.3
+   ],
+   "alternate": true
+  },
+  "plank-up-down": {
+   "kind": "reach",
+   "seconds": [
+    2.5,
+    0.2,
+    2.5,
+    0.3
+   ],
+   "speed": [
+    "even",
+    "even"
+   ],
+   "alternate": true
+  },
+  "plate-front-raise": {
+   "kind": "raise"
+  },
+  "plate-neck-curl": {
+   "kind": "small",
+   "seconds": [
+    1.5,
+    0.4,
+    1.8,
+    0.3
+   ]
+  },
+  "plate-neck-extension": {
+   "kind": "small",
+   "seconds": [
+    1.5,
+    0.4,
+    1.8,
+    0.3
+   ]
+  },
+  "plate-pinch": {
+   "kind": "hold"
+  },
+  "plate-svend-press": {
+   "kind": "press-up"
+  },
+  "pogo-jump": {
+   "kind": "jump",
+   "knots": 5,
+   "stages": [
+    {
+     "do": "land",
+     "phase": 0
+    },
+    {
+     "do": "push",
+     "phase": 1
+    },
+    {
+     "do": "air",
+     "height": 0.08,
+     "phase": 2
+    }
+   ],
+   "phases": [
+    0,
+    1,
+    2
+   ]
+  },
+  "preacher-curl": {
+   "kind": "curl"
+  },
+  "preacher-hammer-curl": {
+   "kind": "curl"
+  },
+  "prone-flutter-kick": {
+   "kind": "sway-to-side",
+   "seconds": [
+    0.5,
+    0.03,
+    0.5,
+    0.03
+   ]
+  },
+  "prone-neck-extension": {
+   "kind": "small",
+   "seconds": [
+    1.4,
+    0.5,
+    1.7,
+    0.3
+   ]
+  },
+  "prone-y-raise": {
+   "kind": "raise"
+  },
+  "pseudo-planche-push-up": {
+   "kind": "press-down"
+  },
+  "pull-up": {
+   "kind": "pull-up",
+   "negatives": {
+    "marks": [
+     0.5,
+     5.5,
+     6.65,
+     7.9
+    ],
+    "bottom": 5.6
+   }
+  },
+  "push-press": {
+   "kind": "drive",
+   "seconds": [
+    1.2,
+    0.35,
+    1.5,
+    0.4
+   ],
+   "speed": [
+    "drive",
+    "lower"
+   ],
+   "times": [
+    [
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.45
+    ],
+    [
+     0.48,
+     0.7
+    ],
+    [
+     1,
+     1.2
+    ]
+   ]
+  },
+  "push-up": {
+   "kind": "press-down",
+   "negatives": {
+    "marks": [
+     0.4,
+     5.75,
+     6.15,
+     8.5
+    ],
+    "bottom": 5.95
+   }
+  },
+  "push-up-plus": {
+   "kind": "press-down",
+   "seconds": [
+    1.7,
+    0.12,
+    1.6,
+    0.4
+   ]
+  },
+  "rack-pull": {
+   "kind": "floor-pull"
+  },
+  "renegade-row": {
+   "kind": "row",
+   "alternate": true,
+   "touch": true
+  },
+  "reverse-crunch": {
+   "kind": "trunk"
+  },
+  "reverse-curl": {
+   "kind": "curl"
+  },
+  "reverse-fly": {
+   "kind": "raise",
+   "seconds": [
+    0.81,
+    0.35,
+    1.26,
+    0.21
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ]
+  },
+  "reverse-grip-bench-press": {
+   "kind": "press-down"
+  },
+  "reverse-grip-dumbbell-row": {
+   "kind": "row"
+  },
+  "reverse-grip-pushdown": {
+   "kind": "curl"
+  },
+  "reverse-hyperextension": {
+   "kind": "leg-machine"
+  },
+  "reverse-lunge": {
+   "kind": "lunge"
+  },
+  "reverse-nordic-curl": {
+   "kind": "slow-down"
+  },
+  "reverse-plank": {
+   "kind": "hold"
+  },
+  "reverse-plank-with-leg-lift": { "kind": "reach", "seconds": [1.3, 0.2, 1.3, 0.35], "alternate": true, "speed": ["even", "even"] },
+  "reverse-wrist-curl": {
+   "kind": "small"
+  },
+  "ring-bulgarian-split-squat": {
+   "kind": "squat"
+  },
+  "ring-chest-fly": {
+   "kind": "open"
+  },
+  "ring-curl": {
+   "kind": "curl"
+  },
+  "ring-dip": {
+   "kind": "press-down"
+  },
+  "ring-face-pull": {
+   "kind": "row"
+  },
+  "ring-fallout": {
+   "kind": "slow-down"
+  },
+  "ring-knee-tuck": {
+   "kind": "trunk"
+  },
+  "ring-leg-curl": {
+   "kind": "leg-machine",
+   "seconds": [
+    1.4,
+    0.25,
+    1.8,
+    0.3
+   ]
+  },
+  "ring-pike": {
+   "kind": "trunk"
+  },
+  "ring-pistol-squat": {
+   "kind": "squat"
+  },
+  "ring-pull-up": {
+   "kind": "pull-up"
+  },
+  "ring-push-up": {
+   "kind": "press-down"
+  },
+  "ring-row": {
+   "kind": "row",
+   "negatives": {
+    "marks": [
+     0.4,
+     5.4,
+     6.8,
+     9.15
+    ],
+    "bottom": 6
+   }
+  },
+  "ring-support-hold": {
+   "kind": "hold"
+  },
+  "ring-triceps-extension": {
+   "kind": "open"
+  },
+  "ring-y-raise": {
+   "kind": "raise"
+  },
+  "romanian-deadlift": {
+   "kind": "hinge"
+  },
+  "rope-face-pull": {
+   "kind": "row",
+   "kg": 10
+  },
+  "rope-pushdown": {
+   "kind": "curl"
+  },
+  "rotary-calf": {
+   "kind": "calf"
+  },
+  "russian-twist": {
+   "kind": "sway-to-side"
+  },
+  "scaption-raise": {
+   "kind": "raise"
+  },
+  "scapular-dip": {
+   "kind": "small"
+  },
+  "scapular-pull-up": {
+   "kind": "small"
+  },
+  "scapular-push-up": {
+   "kind": "small"
+  },
+  "scissor-kick": {
+   "kind": "sway-to-side",
+   "seconds": [
+    0.6,
+    0.04,
+    0.6,
+    0.04
+   ],
+   "alternate": true
+  },
+  "seal-row": {
+   "kind": "row"
+  },
+  "seated-barbell-press": {
+   "kind": "press-up"
+  },
+  "seated-cable-reverse-fly": {
+   "kind": "raise",
+   "seconds": [
+    1.2,
+    0.25,
+    1.7,
+    0.25
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ]
+  },
+  "seated-cable-row": {
+   "kind": "row"
+  },
+  "seated-calf-raise": {
+   "kind": "calf"
+  },
+  "seated-curl": {
+   "kind": "curl",
+   "versions": { "alternating": { "alternate": true } }
+  },
+  "seated-dumbbell-press": {
+   "kind": "press-up"
+  },
+  "seated-front-raise": {
+   "kind": "raise"
+  },
+  "seated-good-morning": {
+   "kind": "hinge"
+  },
+  "seated-hammer-curl": {
+   "kind": "curl",
+   "versions": { "alternating": { "alternate": true } }
+  },
+  "seated-knee-tuck": {
+   "kind": "trunk",
+   "seconds": [
+    1.1,
+    0.25,
+    1.4,
+    0.2
+   ]
+  },
+  "seated-lateral-raise": {
+   "kind": "raise"
+  },
+  "seated-leg-curl": {
+   "kind": "leg-machine"
+  },
+  "seated-leg-raise": {
+   "kind": "trunk"
+  },
+  "seated-overhead-dumbbell-extension": {
+   "kind": "curl-long"
+  },
+  "shrimp-squat": {
+   "kind": "squat",
+   "seconds": [
+    2.0,
+    0.12,
+    1.6,
+    0.5
+   ],
+   "touch": true
+  },
+  "shrug": {
+   "kind": "small"
+  },
+  "side-bend": {
+   "kind": "reach",
+   "seconds": [
+    1.5,
+    0.15,
+    1.4,
+    0.3
+   ],
+   "speed": [
+    "lower",
+    "lift"
+   ]
+  },
+  "side-lying-external-rotation": {
+   "kind": "raise",
+   "seconds": [
+    1.35,
+    0.2,
+    1.85,
+    0.3
+   ],
+   "speed": [
+    "lift",
+    "lower"
+   ]
+  },
+  "side-lying-hip-adduction": {
+   "kind": "leg-machine"
+  },
+  "side-lying-lateral-raise": {
+   "kind": "raise"
+  },
+  "side-lying-leg-raise": {
+   "kind": "leg-machine"
+  },
+  "side-plank": {
+   "kind": "hold"
+  },
+  "side-plank-dip": {
+   "kind": "trunk",
+   "seconds": [
+    1.4,
+    0.15,
+    1.2,
+    0.35
+   ],
+   "speed": [
+    "lower",
+    "lift"
+   ]
+  },
+  "side-plank-leg-raise": {
+   "kind": "leg-machine"
+  },
+  "side-plank-rotation": {
+   "kind": "reach",
+   "seconds": [
+    2.1,
+    0.4,
+    2.1,
+    0.4
+   ]
+  },
+  "single-leg-back-extension": {
+   "kind": "hinge",
+   "seconds": [
+    1.6,
+    0.15,
+    1.4,
+    0.4
+   ]
+  },
+  "single-leg-calf-raise": {
+   "kind": "calf"
+  },
+  "single-leg-deadlift": {
+   "kind": "hinge",
+   "seconds": [
+    2.1,
+    0.15,
+    1.84,
+    0.03
+   ]
+  },
+  "single-leg-extension": {
+   "kind": "leg-machine"
+  },
+  "single-leg-glute-bridge": {
+   "kind": "bridge"
+  },
+  "single-leg-hack-squat-calf-raise": {
+   "kind": "calf"
+  },
+  "single-leg-hip-thrust": {
+   "kind": "bridge"
+  },
+  "single-leg-lowering": {
+   "kind": "reach",
+   "seconds": [
+    1.9,
+    0.25,
+    1.4,
+    0.3
+   ],
+   "alternate": true
+  },
+  "single-leg-lying-leg-curl": {
+   "kind": "leg-machine"
+  },
+  "single-leg-press": {
+   "kind": "leg-press"
+  },
+  "single-leg-press-calf-raise": {
+   "kind": "calf"
+  },
+  "sissy-squat": {
+   "kind": "squat",
+   "seconds": [
+    2.0,
+    0.1,
+    1.6,
+    0.5
+   ]
+  },
+  "sit-to-stand": {
+   "kind": "step-up",
+   "seconds": [
+    1.4,
+    0.35,
+    1.6,
+    0.4
+   ],
+   "touch": true
+  },
+  "sit-up": {
+   "kind": "trunk",
+   "touch": true
+  },
+  "sit-up-throw": {
+   "kind": "throw",
+   "ball": { "release": 0.48, "catch": 0.94, "bounce": 0.6, "seconds": [0.4, 1.5] }
+  },
+  "ski-erg": {
+   "kind": "pulldown",
+   "seconds": [0.62, 0.02, 1.06, 0.02],
+   "speed": ["swing", "swing"]
+  },
+  "skullcrusher": {
+   "kind": "open"
+  },
+  "sliding-leg-curl": {
+   "kind": "slow-down",
+   "seconds": [
+    2.2,
+    0.2,
+    1.5,
+    0.4
+   ]
+  },
+  "sliding-reverse-lunge": {
+   "kind": "lunge",
+   "seconds": [
+    2.0,
+    0.08,
+    1.6,
+    0.25
+   ]
+  },
+  "smith-back-shrug": {
+   "kind": "small"
+  },
+  "smith-bench-press": {
+   "kind": "press-down"
+  },
+  "smith-bulgarian-split-squat": {
+   "kind": "squat"
+  },
+  "smith-close-grip-bench-press": {
+   "kind": "press-down"
+  },
+  "smith-deadlift": {
+   "kind": "floor-pull"
+  },
+  "smith-decline-press": {
+   "kind": "press-down"
+  },
+  "smith-front-squat": {
+   "kind": "squat"
+  },
+  "smith-good-morning": {
+   "kind": "hinge"
+  },
+  "smith-hip-thrust": {
+   "kind": "bridge"
+  },
+  "smith-incline-press": {
+   "kind": "press-down"
+  },
+  "smith-reverse-lunge": {
+   "kind": "lunge"
+  },
+  "smith-romanian-deadlift": {
+   "kind": "hinge"
+  },
+  "smith-row": {
+   "kind": "row"
+  },
+  "smith-shoulder-press": {
+   "kind": "press-up"
+  },
+  "smith-shrug": {
+   "kind": "small"
+  },
+  "smith-squat": {
+   "kind": "squat"
+  },
+  "smith-sumo-squat": {
+   "kind": "squat"
+  },
+  "smith-upright-row": {
+   "kind": "row"
+  },
+  "snatch-grip-deadlift": {
+   "kind": "floor-pull"
+  },
+  "spanish-squat": {
+   "kind": "squat"
+  },
+  "spider-curl": {
+   "kind": "curl"
+  },
+  "spiderman-push-up": {
+   "kind": "press-down",
+   "alternate": true
+  },
+  "split-squat": {
+   "kind": "squat"
+  },
+  "squat-thrust": {
+   "kind": "kick",
+   "speed": [
+    "even",
+    "even"
+   ],
+   "seconds": [
+    2.0,
+    0.3,
+    1.9,
+    0.35
+   ],
+   "steps": true
+  },
+  "standing-cable-crunch": {
+   "kind": "trunk",
+   "kg": 10
+  },
+  "standing-cable-row": {
+   "kind": "row"
+  },
+  "standing-external-rotation": {
+   "kind": "small",
+   "seconds": [
+    1.3,
+    0.35,
+    1.6,
+    0.3
+   ]
+  },
+  "standing-hip-abduction": {
+   "kind": "leg-machine"
+  },
+  "standing-leg-curl": {
+   "kind": "leg-machine"
+  },
+  "step-up": {
+   "kind": "step-up",
+   "touch": true
+  },
+  "sternum-chin-up": {
+   "kind": "pull-up"
+  },
+  "stiff-leg-deadlift": {
+   "kind": "hinge"
+  },
+  "straight-arm-pulldown": {
+   "kind": "pulldown"
+  },
+  "straight-bar-dip": {
+   "kind": "press-down"
+  },
+  "suitcase-deadlift": {
+   "kind": "floor-pull"
+  },
+  "sumo-squat": {
+   "kind": "squat"
+  },
+  "superman": {
+   "kind": "reach",
+   "seconds": [
+    1.5,
+    3,
+    1.5,
+    0.6
+   ]
+  },
+  "t-bar-row": {
+   "kind": "row"
+  },
+  "tate-press": {
+   "kind": "open"
+  },
+  "thruster": {
+   "kind": "drive",
+   "seconds": [
+    1.3,
+    0.25,
+    2.0,
+    0.1
+   ],
+   "speed": [
+    "drive",
+    "lower"
+   ],
+   "times": [
+    [
+     0,
+     0
+    ],
+    [
+     0.5,
+     0.65
+    ],
+    [
+     0.72,
+     0.9
+    ],
+    [
+     1,
+     1.3
+    ]
+   ]
+  },
+  "tibialis-raise": {
+   "kind": "calf",
+   "seconds": [
+    0.7,
+    0.4,
+    1.1,
+    0.25
+   ]
+  },
+  "toes-to-bar": {
+   "kind": "trunk",
+   "touch": true
+  },
+  "trap-bar-shrug": {
+   "kind": "small"
+  },
+  "triceps-kickback": {
+   "kind": "curl"
+  },
+  "triceps-pushdown": {
+   "kind": "curl"
+  },
+  "tuck-crunch": {
+   "kind": "trunk"
+  },
+  "tuck-front-lever": {
+   "kind": "hold"
+  },
+  "upright-row": {
+   "kind": "row"
+  },
+  "v-sit": {
+   "kind": "hold"
+  },
+  "v-up": {
+   "kind": "trunk"
+  },
+  "vertical-jump": {
+   "kind": "jump",
+   "knots": 7,
+   "arms": [
+    0,
+    -0.05,
+    0.04,
+    0.02,
+    0,
+    0.05,
+    0
+   ],
+   "stages": [
+    {
+     "do": "dip",
+     "seconds": 0.5,
+     "phase": 1
+    },
+    {
+     "do": "push"
+    },
+    {
+     "do": "air",
+     "height": 0.32,
+     "phase": 2
+    },
+    {
+     "do": "land",
+     "phase": 3
+    },
+    {
+     "do": "rise",
+     "seconds": 0.75
+    },
+    {
+     "do": "rest",
+     "seconds": 0.7,
+     "phase": 0
+    }
+   ],
+   "phases": [
+    1,
+    2,
+    3,
+    0
+   ]
+  },
+  "waiter-curl": {
+   "kind": "curl"
+  },
+  "wall-push-up": {
+   "kind": "press-down",
+   "touch": true
+  },
+  "wall-sit": {
+   "kind": "hold"
+  },
+  "wall-sit-march": {
+   "kind": "reach",
+   "seconds": [
+    1.0,
+    0.35,
+    1.0,
+    0.35
+   ],
+   "alternate": true
+  },
+  "wall-slide": {
+   "kind": "reach"
+  },
+  "weighted-crunch": {
+   "kind": "trunk",
+   "touch": true
+  },
+  "weighted-decline-sit-up": {
+   "kind": "trunk",
+   "seconds": [
+    1.5,
+    0.25,
+    2,
+    0.3
+   ],
+   "touch": true
+  },
+  "weighted-plank": {
+   "kind": "hold"
+  },
+  "weighted-russian-twist": {
+   "kind": "sway-to-side",
+   "seconds": [
+    1.1,
+    0.08,
+    1.1,
+    0.08
+   ]
+  },
+  "weighted-sit-up": {
+   "kind": "trunk",
+   "touch": true
+  },
+  "wide-push-up": {
+   "kind": "press-down"
+  },
+  "woodchop": {
+   "kind": "reach",
+   "kg": 12
+  },
+  "wrist-curl": {
+   "kind": "small"
+  },
+  "wrist-roller": {
+   "kind": "reach",
+   "seconds": [
+    6,
+    0.4,
+    6,
+    0.4
+   ],
+   "kg": 5
+  },
+  "z-press": {
+   "kind": "press-up"
+  },
+  "zercher-squat": {
+   "kind": "squat"
+  }
+ }
+}

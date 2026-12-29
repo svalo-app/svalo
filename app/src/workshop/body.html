@@ -1,0 +1,23 @@
+<main>
+<div class="stage"><canvas id="cv" tabindex="0" aria-label="Moving figure. Drag to turn it."></canvas><div id="wait">Getting the figure ready</div>
+<button id="chip" type="button" hidden></button>
+<div class="views"><button type="button" class="btn" data-yaw="0">Front</button><button type="button" class="btn" data-yaw="90">Side</button><button type="button" class="btn" data-yaw="180">Back</button><button type="button" class="btn" id="body">Woman</button><button type="button" class="btn" id="old" aria-pressed="false">Original</button></div>
+<div class="foot"><div id="phase"></div><div class="play"><button type="button" class="btn" id="play">Pause</button><input type="range" id="pos" min="0" max="1000" value="0" aria-label="Place in the movement"><button type="button" class="btn" id="slow" aria-pressed="false" title="Quarter speed">¼</button></div></div></div>
+<div id="panel">
+<section><button type="button" class="btn small" id="leave" hidden>Back to Svalo</button><h1>Movement workshop</h1><p class="dim">Pick the exercise that looks most like yours, change its numbers and watch the figure.</p>
+<label class="f">Find an exercise<input type="text" id="find" autocomplete="off" placeholder="For example: cable row"></label><div id="hits" class="row"></div>
+<label class="f">Start from<select id="like"></select></label>
+<label class="f">Name of your exercise<input type="text" id="name" maxlength="60" placeholder="Not named yet" autocomplete="off"></label>
+<div class="row"><button type="button" class="btn" id="undo">Undo</button><button type="button" class="btn" id="redo">Redo</button><button type="button" class="btn" id="reset">Start again</button><button type="button" class="btn" id="openAI">Use your AI</button><button type="button" class="btn" id="openFile">Open a file</button><input type="file" id="file" accept=".json,application/json" hidden></div></section>
+<section id="check" aria-live="polite"><div id="verdict">Not checked yet</div><p class="dim" id="about"></p><ul id="found"></ul><button type="button" class="btn" id="tellAI" hidden>Copy this for your AI</button></section>
+<section><div id="tabs" role="group" aria-label="What to change"></div><div id="fields"></div></section>
+<section><h2>Finished?</h2><p class="dim" id="finish">Send it to us, or save the file. A pull request with the file is the quickest way for us, if you use GitHub.</p><div class="row"><button type="button" class="btn main" id="openSend">Use, send or save</button></div></section>
+<details class="dim"><summary>Sources and licences</summary><p id="credit"></p></details>
+</div>
+</main>
+<dialog id="ai"><h2>Let your AI write the numbers</h2><label class="f">What should the movement look like?<textarea id="wish" rows="3" maxlength="1000" placeholder="For example: like this curl, but the elbows are held out to the sides at shoulder height"></textarea></label>
+<div class="row"><button type="button" class="btn main" id="copyAI">Copy the text for your AI</button></div><label class="f">Paste its answer here<textarea id="answer" rows="6" spellcheck="false"></textarea></label><p id="problemsHead" hidden>This file cannot be used yet. These points are for your AI:</p><ul id="problems"></ul><div class="row"><button type="button" class="btn main" id="useAI">Use it</button><button type="button" class="btn" id="copyProblems" hidden>Copy these problems for your AI</button><button type="button" class="btn" data-close>Close</button></div></dialog>
+<dialog id="send"><h2>Use, send or save your movement</h2><p id="sendState"></p><p id="diffHead"></p><ul id="diffs"></ul><label class="f">How is it done? A link to a video helps us check it.<textarea id="note" rows="3" maxlength="500"></textarea></label>
+<label class="c"><input type="checkbox" id="mine"><span>This is my own work, and Svalo may publish it under its licence.</span></label><label class="f">Name in the credits, only if you want<input type="text" id="by" maxlength="60" autocomplete="off"></label>
+<details><summary>Everything that is sent</summary><pre id="all"></pre></details><div class="row"><button type="button" class="btn main" id="doSend">Use it and send it to us</button><button type="button" class="btn" id="useIt">Only use it in my app</button><button type="button" class="btn" id="save">Save file</button><button type="button" class="btn" id="copyFile">Copy file</button><button type="button" class="btn" data-close>Close</button></div><p class="dim" id="sendNote"></p></dialog>
+<div id="toast" role="status" hidden></div>

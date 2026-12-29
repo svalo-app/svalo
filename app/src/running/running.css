@@ -1,0 +1,6 @@
+.gym-line.run {
+  padding-right: 8px;
+}
+.gym-line.run .row-main {
+  grid-template-columns: 1fr;
+}

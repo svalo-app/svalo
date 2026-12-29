@@ -1,0 +1,82 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
+android {
+    namespace = "app.svalo"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "app.svalo.custom"
+        minSdkVersion rootProject.ext.minSdkVersion
+        def about = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json'))
+        versionCode about.build as int
+        versionName about.version
+        // The official server, whose template links the app opens. The pages get the same address from tools/build.mjs.
+        // The link brings a sign-in back from the browser. Without one the server's own host stands there: Android 11 and older verify all hosts together.
+        def host = new URI(rootProject.file('../android-host.txt').text.trim()).host
+        def link = rootProject.file('../android-link.txt').text.trim()
+        manifestPlaceholders = [svaloHost: host, linkHost: link ? new URI(link).host : host]
+        // The web part that updates itself: whose server, for which version, and the public key of whoever may sign one. An empty key switches it off.
+        def version = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json')).version
+        buildConfigField 'String', 'HOME', '"' + rootProject.file('../android-host.txt').text.trim() + '"'
+        buildConfigField 'String', 'WEB_BASE', '"' + version.split('-')[0] + '"'
+        buildConfigField 'String', 'WEB_KEY', '"' + rootProject.file('../web-key.txt').text.trim() + '"'
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    buildFeatures {
+        buildConfig = true
+    }
+    testOptions {
+        unitTests.includeAndroidResources = true
+        // Twelve versions of Android at once; with less the tests hang at the end.
+        unitTests.all { maxHeapSize = '3g' }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    // Only for ./gradlew test: runs the notification and its service against the code of real Android versions. Not in the app.
+    testImplementation "org.robolectric:robolectric:$robolectricVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+// 1.2.18-2 is a web part for the installed 1.2.18, never a file of its own: phones would not know which one is newer.
+gradle.taskGraph.whenReady { graph ->
+    def version = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json')).version
+    if (version.contains('-') && android.defaultConfig.applicationId == 'app.svalo' && graph.allTasks.any { it.name in ['assembleRelease', 'bundleRelease'] }) {
+        throw new GradleException("$version is only a web part. The official Android file needs a number without a dash.")
+    }
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": [
+      "src/**",
+      "tests/**",
+      "tools/**",
+      "!**/*.json",
+      "!src/old.js",
+      "!src/workout/suggest-rule.js",
+      "!src/together/plates-rule.js"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 130
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "arrowParentheses": "asNeeded"
+    }
+  },
+  "css": {
+    "formatter": {
+      "enabled": true
+    }
+  },
+  // Everything recommended counts, apart from the rules below. Each says why it is off: turn one on again when its reason is gone.
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        // About 700 times something is known to be there that the types can't say, such as the open workout on its own screen.
+        "noNonNullAssertion": "off",
+        // Rules stand together by the part of the screen they draw, not by their strength.
+        "noDescendingSpecificity": "off"
+      },
+      "a11y": {
+        // It asks for a fieldset or an output where a group or a status is meant. Those bring looks and behaviour of their own.
+        "useSemanticElements": "off",
+        // Three places: a tap beside a sheet, on a message or on the body. Each only repeats what a button, Esc or going back does.
+        "useKeyWithClickEvents": "off",
+        "noStaticElementInteractions": "off"
+      },
+      "suspicious": {
+        // Lists such as the plates on a bar have nothing but their place, and are drawn again as a whole.
+        "noArrayIndexKey": "off",
+        "noExplicitAny": "error",
+        // Short ones such as const f = (globalThis.fetch = server()), mostly in tests.
+        "noAssignInExpressions": "off",
+        // On purpose: 100vh for old browsers and then 100dvh, which they skip.
+        "noDuplicateProperties": "off",
+        // Our valueOf in gym/edits.ts says what a field of a machine holds. Nobody means the one every object has.
+        "noShadowRestrictedNames": "off"
+      },
+      "correctness": {
+        // Effects name what should start them again, which is often less than all they read. Following the rule would load the 3D body at every tap.
+        "useExhaustiveDependencies": "off"
+      },
+      "complexity": {
+        // Two places: no movement for people who ask for less of it, and hidden means hidden.
+        "noImportantStyles": "off"
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+[package]
+name = "svalo-server"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.88"
+license = "AGPL-3.0-only"
+description = "The Svalo server: accounts, sync, shared gyms, coach and AI access, in one program with one database file"
+
+[dependencies]
+aes-gcm = "0.11.1"                                      # encrypts the keys of other services
+argon2 = { version = "0.6.0", default-features = false, features = ["alloc"] } # makes guessing passwords slow
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "form", "query", "tokio"] } # web server
+base64 = "0.23.1"                                      # tokens and passkey ids as text
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] } # packs the list of gyms
+getrandom = "0.4.4"                                    # random numbers from the system
+http-body = "1.1"                                       # sends large answers in pieces
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] } # days and weeks where the person is, with its own list of time zones
+jpeg-decoder = { version = "0.3.2", default-features = false, features = ["platform_independent"] } # reads pictures of strangers, this way without unsafe code
+jpeg-encoder = { version = "0.7.1", default-features = false, features = ["std"] } # and writes them anew
+rusqlite = { version = "0.44.0", features = ["bundled"] } # the database, built in
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] } # encrypted connections to other services, among them the mail service
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["float_roundtrip", "raw_value"] } # weights come back exactly as sent
+sha2 = "0.11.3"                                        # tokens are stored as hashes only
+tokio = { version = "1.55.0", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tower-http = { version = "0.7", default-features = false, features = ["fs"] } # serves the app's files where no other web server does
+unicode-normalization = "0.1.26"                      # the same letters typed on another keyboard are the same password
+ureq = { version = "3.6.0", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] } # calls Hevy and Google
+url = "2.5.9"
+webauthn-rs = { version = "0.6.3", features = ["conditional-ui"] } # passkeys, a checked library instead of our own
+webpki-roots = "1.0"                                     # who may vouch for the mail service, the same list as for the others
+
+[dev-dependencies]
+futures-core = "0.3"
+http-body-util = "0.1"
+p256 = { version = "0.14.0", features = ["ecdsa"] }    # signs like a phone does, for the tests
+rcgen = { version = "0.14.12", default-features = false, features = ["ring", "pem"] } # certificates for a pretended mail service
+tokio-stream = "0.1"
+tower = { version = "0.5.3", features = ["util"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+# The tests run four times faster with it, and only the first build is slower
+[profile.dev.package."*"]
+opt-level = 2
+
+# Slow on purpose, and many times slower without this
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

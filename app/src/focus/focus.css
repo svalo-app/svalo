@@ -1,0 +1,77 @@
+.focus .stage {
+  height: min(44vh, 400px);
+}
+.focus .legend {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  left: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 22px;
+  pointer-events: none;
+}
+.focus .legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.focus .legend i {
+  width: 22px;
+  background: var(--stage-rest);
+}
+.focus .told {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  left: 14px;
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.levels button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--sunk);
+  text-align: left;
+}
+.levels i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--stage-rest);
+}
+.levels small {
+  display: block;
+}
+.levels .mine {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.focus .chips i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--stage-rest);
+}
+.focus .split-row {
+  min-height: 44px;
+}
+/* As high as the first pick, so the list below stays where the finger is. */
+.focus .picks-none {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  margin: 0;
+}

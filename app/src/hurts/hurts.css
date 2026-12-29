@@ -1,0 +1,30 @@
+.hurts .stage {
+  height: min(50vh, 440px);
+}
+.hurts .pad {
+  display: grid;
+  gap: 12px;
+}
+main > .hurts-told.question {
+  display: grid;
+  align-items: stretch;
+  gap: 10px;
+}
+.hurts-ask {
+  justify-self: start;
+}
+.hurts-mark {
+  margin-top: 2px;
+}
+.hurts-mark .link {
+  min-height: 40px;
+  padding: 0;
+  margin-inline: 0;
+  text-align: start;
+}
+.hurts-fact {
+  display: block;
+}
+.instead > p {
+  margin: 6px 0 12px;
+}

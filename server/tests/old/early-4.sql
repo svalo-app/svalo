@@ -1,0 +1,137 @@
+-- A database as an early version left it, with made-up people. Never edited: every later version has to open it.
+PRAGMA foreign_keys = OFF;
+BEGIN TRANSACTION;
+CREATE TABLE ai_clients (id TEXT PRIMARY KEY, name TEXT NOT NULL, redirects TEXT NOT NULL, created INTEGER NOT NULL) STRICT, WITHOUT ROWID;
+CREATE TABLE ai_connections (
+  id TEXT PRIMARY KEY, user TEXT NOT NULL REFERENCES users ON DELETE CASCADE, name TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('key', 'app')), client TEXT, history INTEGER NOT NULL,
+  created INTEGER NOT NULL, used INTEGER
+) STRICT, WITHOUT ROWID;
+INSERT INTO "ai_connections" VALUES('DPtY1N4JQ6YFLiwe','b2bba5da-3bb3-4186-9b9c-aa4749be5116','Test AI','key',NULL,1,1798104543831,NULL);
+CREATE TABLE ai_tokens (
+  hash BLOB PRIMARY KEY, connection TEXT NOT NULL REFERENCES ai_connections ON DELETE CASCADE,
+  kind TEXT NOT NULL CHECK (kind IN ('key', 'access', 'refresh')), expires INTEGER, rotated INTEGER
+) STRICT, WITHOUT ROWID;
+INSERT INTO "ai_tokens" VALUES(X'5B057BD6310A908C4681F94B4FD87B03D4CEB7C63050BE2257D7ED9E58EDE8FD','DPtY1N4JQ6YFLiwe','key',NULL,NULL);
+CREATE TABLE coaches (
+  id TEXT PRIMARY KEY, person TEXT NOT NULL REFERENCES users ON DELETE CASCADE,
+  coach TEXT NOT NULL REFERENCES users ON DELETE CASCADE, history INTEGER NOT NULL, since INTEGER NOT NULL,
+  UNIQUE (person, coach), CHECK (person <> coach)
+) STRICT, WITHOUT ROWID;
+INSERT INTO "coaches" VALUES('Yx6HDVIoZ1Yc5jDX','b2bba5da-3bb3-4186-9b9c-aa4749be5116','79c2ec0a-0f8c-49aa-81e9-fffcdd2d371d',1,1798104543827);
+CREATE TABLE feedback (
+  n INTEGER PRIMARY KEY AUTOINCREMENT, user TEXT NOT NULL REFERENCES users ON DELETE CASCADE, id TEXT NOT NULL,
+  at INTEGER NOT NULL, done INTEGER NOT NULL DEFAULT 0, kind TEXT NOT NULL, about TEXT, exercise TEXT, moment REAL,
+  text TEXT NOT NULL, app TEXT NOT NULL, UNIQUE (user, id) -- app: JSON
+) STRICT;
+INSERT INTO "feedback" VALUES(1,'b2bba5da-3bb3-4186-9b9c-aa4749be5116','aaaaaaaa1',1798107163542,0,'app',NULL,NULL,NULL,'try','{}');
+INSERT INTO "feedback" VALUES(2,'79c2ec0a-0f8c-49aa-81e9-fffcdd2d371d','petr-0001',1798100000000,1,'app',NULL,NULL,NULL,'Done before details','{}');
+CREATE TABLE friends (
+  user TEXT PRIMARY KEY REFERENCES users ON DELETE CASCADE, id TEXT NOT NULL UNIQUE,
+  minutes INTEGER NOT NULL, since INTEGER NOT NULL -- minutes: from UTC to the person's own day
+) STRICT, WITHOUT ROWID;
+INSERT INTO "friends" VALUES('b2bba5da-3bb3-4186-9b9c-aa4749be5116','friend-eva',60,1798100000000);
+CREATE TABLE gym_edits (
+  n INTEGER PRIMARY KEY, id TEXT NOT NULL UNIQUE, gym TEXT NOT NULL REFERENCES gyms ON DELETE CASCADE,
+  user TEXT REFERENCES users ON DELETE SET NULL, at INTEGER NOT NULL,
+  field TEXT NOT NULL, key TEXT, was TEXT NOT NULL, now TEXT NOT NULL, undone INTEGER NOT NULL DEFAULT 0
+) STRICT;
+INSERT INTO "gym_edits" VALUES(1,'e1','example','b2bba5da-3bb3-4186-9b9c-aa4749be5116',1798104543830,'part','smith','null','"here"',0);
+CREATE TABLE gyms (id TEXT PRIMARY KEY, rev INTEGER NOT NULL UNIQUE, body TEXT NOT NULL) STRICT, WITHOUT ROWID;
+INSERT INTO "gyms" VALUES('example',2,'{"id":"example","name":"Example Gym","place":"Example Street 1","private":false,"answers":{"smith":"here"},"bars":[{"id":"barbell","part":"barbell","kg":20.0},{"id":"ez-bar","part":"ez-bar","kg":10.0},{"id":"trap-bar","part":"trap-bar","kg":25.0}],"empty":{},"ratio":{},"removed":false}');
+CREATE TABLE hevy_keys (
+  user TEXT PRIMARY KEY REFERENCES users ON DELETE CASCADE, sealed BLOB NOT NULL, since INTEGER NOT NULL
+) STRICT, WITHOUT ROWID;
+CREATE TABLE hevy_sent (
+  user TEXT NOT NULL REFERENCES users ON DELETE CASCADE, repeat TEXT NOT NULL, body BLOB NOT NULL,
+  at INTEGER NOT NULL, answer TEXT, PRIMARY KEY (user, repeat)
+) STRICT, WITHOUT ROWID;
+CREATE TABLE invites (
+  hash BLOB PRIMARY KEY, kind TEXT NOT NULL CHECK (kind IN ('join', 'recover', 'coach')),
+  user TEXT REFERENCES users ON DELETE CASCADE,
+  maker TEXT REFERENCES users ON DELETE SET NULL, -- shown to whoever opens it
+  owner INTEGER NOT NULL DEFAULT 0, history INTEGER NOT NULL DEFAULT 0, expires INTEGER NOT NULL
+) STRICT, WITHOUT ROWID;
+INSERT INTO "invites" VALUES(X'926FF74A7EC2BC8C40649CBD94D79277492F2A58D8AFE60E8C1870C9E14CD1FC','join',NULL,'b2bba5da-3bb3-4186-9b9c-aa4749be5116',0,0,1798709343832);
+CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT, WITHOUT ROWID;
+INSERT INTO "meta" VALUES('epoch','H_GBI7iezZP7qB2l');
+INSERT INTO "meta" VALUES('first_gym','added');
+CREATE TABLE notices (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, user TEXT NOT NULL REFERENCES users ON DELETE CASCADE,
+  at INTEGER NOT NULL, read INTEGER NOT NULL DEFAULT 0, undone INTEGER NOT NULL DEFAULT 0,
+  kind TEXT NOT NULL, who TEXT NOT NULL, coach TEXT, template TEXT, template_name TEXT,
+  rev_before INTEGER, rev_after INTEGER
+) STRICT;
+INSERT INTO "notices" VALUES(1,'b2bba5da-3bb3-4186-9b9c-aa4749be5116',1798104543827,0,0,'coach_joined','Petr',NULL,NULL,NULL,NULL,NULL);
+INSERT INTO "notices" VALUES(2,'b2bba5da-3bb3-4186-9b9c-aa4749be5116',1798104543828,0,0,'coach_edit','Petr','79c2ec0a-0f8c-49aa-81e9-fffcdd2d371d','t','Legs by Petr',4,7);
+INSERT INTO "notices" VALUES(3,'b2bba5da-3bb3-4186-9b9c-aa4749be5116',1798104543831,0,0,'ai_joined','Test AI',NULL,NULL,NULL,NULL,NULL);
+CREATE TABLE passkeys (
+  id TEXT PRIMARY KEY, user TEXT NOT NULL REFERENCES users ON DELETE CASCADE,
+  name TEXT NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL, used INTEGER
+) STRICT, WITHOUT ROWID;
+INSERT INTO "passkeys" VALUES('AQEBAQEBAQEBAQEBAQEBAQ','b2bba5da-3bb3-4186-9b9c-aa4749be5116','Phone','{"cred":{"cred_id":"AQEBAQEBAQEBAQEBAQEBAQ","cred":{"type_":"ES256","key":{"EC_EC2":{"curve":"SECP256R1","x":"b_A7lJJBzh2t1DUZ5pYOCoW0GmmgXDKBA6orzhWUyhY","y":"PE91OlW_AdxT9sCwx-7ni0DG_30lqW4igrmJzvccFEo"}}},"counter":0,"transports":null,"user_verified":true,"backup_eligible":false,"backup_state":false,"registration_policy":"required","extensions":{"cred_protect":"Ignored","hmac_create_secret":"NotRequested","appid":"NotRequested","cred_props":"Ignored"},"attestation":{"data":"None","metadata":"None"},"attestation_format":"none"}}',1798104543809,NULL);
+INSERT INTO "passkeys" VALUES('AgICAgICAgICAgICAgICAg','79c2ec0a-0f8c-49aa-81e9-fffcdd2d371d','Phone','{"cred":{"cred_id":"AgICAgICAgICAgICAgICAg","cred":{"type_":"ES256","key":{"EC_EC2":{"curve":"SECP256R1","x":"VQ9HEAPz35fD31Bqx5f2ch-xoft7j2-D0iRJimXIjiQ","y":"E2CT1wEuUJpzcVy9CwCjzA_0tcAbP_oZarH7MnA2uOY"}}},"counter":0,"transports":null,"user_verified":true,"backup_eligible":false,"backup_state":false,"registration_policy":"required","extensions":{"cred_protect":"Ignored","hmac_create_secret":"NotRequested","appid":"NotRequested","cred_props":"Ignored"},"attestation":{"data":"None","metadata":"None"},"attestation_format":"none"}}',1798104543812,NULL);
+CREATE TABLE proposals (
+  id TEXT PRIMARY KEY, user TEXT NOT NULL REFERENCES users ON DELETE CASCADE, who TEXT NOT NULL,
+  connection TEXT, at INTEGER NOT NULL, state TEXT NOT NULL DEFAULT 'open', decided INTEGER,
+  kind TEXT NOT NULL, template TEXT, base INTEGER, name TEXT NOT NULL, gym TEXT NOT NULL, items TEXT NOT NULL, reason TEXT NOT NULL
+) STRICT, WITHOUT ROWID;
+CREATE TABLE records (
+  user TEXT NOT NULL REFERENCES users ON DELETE CASCADE, kind TEXT NOT NULL, id TEXT NOT NULL,
+  rev INTEGER NOT NULL, base INTEGER NOT NULL, body TEXT, by TEXT NOT NULL, session TEXT, at INTEGER NOT NULL,
+  PRIMARY KEY (user, kind, id)
+) STRICT, WITHOUT ROWID;
+INSERT INTO "records" VALUES('79c2ec0a-0f8c-49aa-81e9-fffcdd2d371d','workout','w1',1,0,'{"bodyKg":81.5,"end":1700003600000,"gym":"example","id":"w1","items":[{"coach":"slow","ex":"dip","id":"i1","sets":[{"done":1700000000001,"kg":20,"n":8},{"done":1700000000002,"kg":20,"n":6,"rir":1}]}],"name":"Upper","secretField":"private","start":1700000000000}','me','7OXCM6ygw--m1x54',1798104543825);
+INSERT INTO "records" VALUES('b2bba5da-3bb3-4186-9b9c-aa4749be5116','note','dip',5,0,'{"text":"Handle 3, žluté"}','me','sdrnWRWicVMPD8jN',1798104543821);
+INSERT INTO "records" VALUES('b2bba5da-3bb3-4186-9b9c-aa4749be5116','settings','me',6,0,'{"bodyKg":81.5,"gymId":"example"}','me','sdrnWRWicVMPD8jN',1798104543823);
+INSERT INTO "records" VALUES('b2bba5da-3bb3-4186-9b9c-aa4749be5116','template','t',7,0,'{"id":"t","items":[{"ex":"dip","sets":3}],"name":"Legs by Petr"}','coach',NULL,1798104543828);
+INSERT INTO "records" VALUES('b2bba5da-3bb3-4186-9b9c-aa4749be5116','workout','w1',2,1,'{"bodyKg":81.5,"end":1700003600000,"gym":"example","id":"w1","items":[{"coach":"slow","ex":"back-squat","id":"i1","sets":[{"done":1700000000001,"kg":20,"n":8},{"done":1700000000002,"kg":20,"n":6,"rir":1}]}],"name":"Upper, corrected","secretField":"private","start":1700000000000}','me','sdrnWRWicVMPD8jN',1798104543815);
+INSERT INTO "records" VALUES('b2bba5da-3bb3-4186-9b9c-aa4749be5116','workout','w2',3,0,'{"bodyKg":81.5,"end":1700203600000,"gym":"example","id":"w2","items":[{"coach":"slow","ex":"dip","id":"i1","sets":[{"done":1700200000001,"kg":20,"n":8},{"done":1700200000002,"kg":20,"n":6,"rir":1}]}],"name":"Upper","secretField":"private","start":1700200000000}','me','sdrnWRWicVMPD8jN',1798104543817);
+CREATE TABLE sessions (
+  hash BLOB PRIMARY KEY, id TEXT NOT NULL UNIQUE, user TEXT NOT NULL REFERENCES users ON DELETE CASCADE,
+  device TEXT NOT NULL, created INTEGER NOT NULL, used INTEGER NOT NULL,
+  passkey_at INTEGER                        -- last time a passkey was used in it, null after pairing
+) STRICT, WITHOUT ROWID;
+INSERT INTO "sessions" VALUES(X'A1D2F3654C7A333D76088795C36AFC46F3405D69AA9354F2BBB5C95E0DD15C97','7OXCM6ygw--m1x54','79c2ec0a-0f8c-49aa-81e9-fffcdd2d371d','Phone',1798104543812,1798104543812,1798104543812);
+INSERT INTO "sessions" VALUES(X'F2330CB3E46E84F4128A8638461D6EE90DDDE55CAD73717997D10BB7F8E587BA','sdrnWRWicVMPD8jN','b2bba5da-3bb3-4186-9b9c-aa4749be5116','Phone',1798104543809,1798104543809,1798104543809);
+CREATE TABLE users (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, owner INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL,
+  seq INTEGER NOT NULL DEFAULT 0            -- counts every change to this person's records
+) STRICT, WITHOUT ROWID;
+INSERT INTO "users" VALUES('79c2ec0a-0f8c-49aa-81e9-fffcdd2d371d','Petr',0,1798104543812,1);
+INSERT INTO "users" VALUES('b2bba5da-3bb3-4186-9b9c-aa4749be5116','Eva',1,1798104543809,7);
+CREATE TABLE versions (
+  user TEXT NOT NULL REFERENCES users ON DELETE CASCADE, kind TEXT NOT NULL, id TEXT NOT NULL,
+  rev INTEGER NOT NULL, body TEXT, by TEXT NOT NULL, at INTEGER NOT NULL, replaced INTEGER NOT NULL,
+  PRIMARY KEY (user, kind, id, rev)
+) STRICT, WITHOUT ROWID;
+INSERT INTO "versions" VALUES('b2bba5da-3bb3-4186-9b9c-aa4749be5116','template','t',4,'{"id":"t","items":[{"ex":"back-squat","sets":3},{"ex":"dip","sets":3}],"name":"Legs"}','me',1798104543819,1798104543828);
+INSERT INTO "versions" VALUES('b2bba5da-3bb3-4186-9b9c-aa4749be5116','workout','w1',1,'{"bodyKg":81.5,"end":1700003600000,"gym":"example","id":"w1","items":[{"coach":"slow","ex":"back-squat","id":"i1","sets":[{"done":1700000000001,"kg":20,"n":8},{"done":1700000000002,"kg":20,"n":6,"rir":1}]}],"name":"Upper","secretField":"private","start":1700000000000}','me',1798104543814,1798104543815);
+CREATE INDEX passkeys_user ON passkeys (user);
+CREATE INDEX sessions_user ON sessions (user);
+CREATE UNIQUE INDEX records_rev ON records (user, rev);
+CREATE INDEX versions_replaced ON versions (replaced);
+CREATE INDEX gym_edits_gym ON gym_edits (gym, n);
+CREATE INDEX gym_edits_user ON gym_edits (user);
+CREATE INDEX coaches_coach ON coaches (coach);
+CREATE INDEX notices_user ON notices (user, id);
+CREATE INDEX ai_connections_user ON ai_connections (user);
+CREATE INDEX ai_tokens_connection ON ai_tokens (connection);
+CREATE INDEX proposals_user ON proposals (user, at);
+CREATE INDEX hevy_sent_at ON hevy_sent (at);
+DELETE FROM "sqlite_sequence";
+INSERT INTO "sqlite_sequence" VALUES('notices',3);
+INSERT INTO "sqlite_sequence" VALUES('feedback',2);
+-- What the app added to a message with the person's consent: details as JSON, and a picture of the screen. Both go again by themselves.
+ALTER TABLE feedback ADD COLUMN seen TEXT;
+ALTER TABLE feedback ADD COLUMN done_at INTEGER;
+CREATE TABLE feedback_pictures (
+  n INTEGER PRIMARY KEY REFERENCES feedback ON DELETE CASCADE, jpeg BLOB NOT NULL
+) STRICT;
+
+-- What an AI proposes to change in a gym, as JSON. Only for kind "machine".
+ALTER TABLE proposals ADD COLUMN detail TEXT;
+UPDATE feedback SET seen = '{"facts":{"webgl":true}}', done_at = 1798100000000 WHERE n = 2;
+INSERT INTO feedback_pictures VALUES(1,X'FFD8FFE0');
+COMMIT;
+PRAGMA user_version = 4;

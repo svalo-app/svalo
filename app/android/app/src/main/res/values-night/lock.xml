@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lock_ground">#181b21</color>
+    <color name="lock_ink">#f1f3f6</color>
+    <color name="lock_dim">#a5adb9</color>
+    <color name="lock_sunk">#33a5adb9</color>
+    <color name="lock_action">#f1f3f6</color>
+    <color name="lock_on_action">#101216</color>
+</resources>

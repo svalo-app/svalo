@@ -1,0 +1,19 @@
+# Is the box about the licence ticked? Reads only the text of the pull request, runs nothing from it.
+# Branches inside this repository, such as those of Dependabot, need no tick.
+name: Agreement
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+permissions: {}
+jobs:
+  agreement:
+    name: Agreement
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - if: github.event.pull_request.head.repo.full_name != github.repository
+        env:
+          TEXT: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s' "$TEXT" | grep -qiE '^[[:space:]]*[-*] \[x\] I agree to the terms in CONTRIBUTING\.md: this is my own work, and it may be used as written there\.[[:space:]]*$'; then echo "Ticked."; else
+            echo "::error::Please tick the box about CONTRIBUTING.md in the description of the pull request."; exit 1; fi

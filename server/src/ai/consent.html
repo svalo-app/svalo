@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Connect an AI to Svalo</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style nonce="{{NONCE}}">
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121314);--card:light-dark(#fff,#1d1f21);--text:light-dark(#18191a,#f0f0ee);--soft:light-dark(#5c5f63,#a6aaaf);--line:light-dark(#d9d9d5,#36393c)}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--text);font:17px/1.45 system-ui,sans-serif}
+main{width:100%;max-width:420px;background:var(--card);border-radius:18px;padding:26px}
+h1{font-size:23px;line-height:1.25;margin:0 0 6px;overflow-wrap:anywhere}p{margin:0 0 18px}.soft{color:var(--soft)}b{overflow-wrap:anywhere}
+ul{margin:0 0 18px;padding:0;list-style:none;border-top:1px solid var(--line)}li,label{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:48px;border-bottom:1px solid var(--line)}
+label{margin:-18px 0 22px;cursor:pointer}label+label{margin-top:-22px}label:has(:disabled){color:var(--soft);cursor:default}input{flex:none;width:24px;height:24px;accent-color:var(--text)}
+button{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+code{font:inherit;overflow-wrap:anywhere}.small{font-size:14px;margin-top:-12px}.warn{border:2px solid #d9730d;border-radius:12px;padding:14px 14px 0;margin:0 0 18px}.warn label{margin:8px 0;border:0}
+#yes{background:var(--text);color:var(--card);border:0;margin-bottom:10px}button:disabled{opacity:.5}button:focus-visible,input:focus-visible{outline:3px solid #2b8cff;outline-offset:2px}#say{margin:14px 0 0;min-height:1.45em}[hidden]{display:none}
+</style></head>
+<body><main data-flow="{{FLOW}}">
+<h1>Let {{NAME}} see your training?</h1>
+<p class="soft">It connects through <b>{{HOST}}</b>. Allow this only if you started it yourself.</p>
+<p class="soft small">Full address: <code>{{ADDRESS}}</code></p>
+<p {{LOCAL}}>Any program on this device could be asking. Continue only if you are setting one up right now.</p>
+<div class="warn" {{STRANGE}}><b>Svalo does not know this service.</b> Anyone can use any name. If you came here from a link in a message or an email, do not allow it.
+<label>I am connecting this service myself <input type="checkbox" id="sure"></label></div>
+<ul><li>Gyms, equipment and exercises <span>Read</span></li><li>Templates and favourites <span>Read</span></li><li>Workouts and templates for you <span>Suggest only</span></li></ul>
+<label>Also read your workouts, so that it can plan from them <input type="checkbox" id="history"></label>
+<label>With them, your body weight on those days <input type="checkbox" id="weight" disabled></label>
+<button id="yes">Allow with passkey</button><button id="no">Do not allow</button>
+<p id="say" class="soft" role="status"></p>
+</main>
+<script nonce="{{NONCE}}">
+const el = id => document.getElementById(id), flow = document.querySelector('main').dataset.flow;
+const post = async (path, body) => { const r = await fetch('/api' + path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Svalo': '1' }, body: JSON.stringify(body) }), v = await r.json(); if (!r.ok) throw new Error(v.error?.message ?? 'Something went wrong'); return v; };
+const strange = !document.querySelector('.warn').hidden, busy = on => { el('yes').disabled = on || (strange && !el('sure').checked); el('no').disabled = on; };
+el('sure').addEventListener('change', () => busy(false)); busy(false);
+// body weight stands with the workouts, so it needs them
+const both = () => { el('weight').disabled = !el('history').checked; if (el('weight').disabled) el('weight').checked = false; };
+el('history').addEventListener('change', both); both();
+el('yes').addEventListener('click', async () => {
+  busy(true); el('say').textContent = '';
+  try {
+    const s = await post('/signin/start', {}), credential = await navigator.credentials.get({ publicKey: PublicKeyCredential.parseRequestOptionsFromJSON(s.options) });
+    await post('/signin/finish', { flow: s.flow, credential: credential.toJSON(), device: 'Browser' });
+    location.replace((await post('/oauth/decide', { flow, allow: true, history: el('history').checked, weight: el('weight').checked })).to);
+  } catch (e) { el('say').textContent = e.name === 'NotAllowedError' ? 'The passkey was not used. Try again.' : e.message; busy(false); }
+});
+el('no').addEventListener('click', async () => {
+  busy(true);
+  try { const { to } = await post('/oauth/decide', { flow, allow: false }); if (to) return location.replace(to); } catch { /* the answer is the same */ }
+  el('say').textContent = 'Nothing was connected. You can close this page.';
+});
+</script></body></html>

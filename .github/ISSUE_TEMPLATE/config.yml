@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A weak spot in security
+    url: https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability
+    about: Please not here, where everybody reads along. Use "Report a vulnerability" in this repository's Security tab.

@@ -1,0 +1,165 @@
+/* The only place with colours, named by their role. Neutral chrome; colour only ever means "how hard a muscle or a set worked". The kettlebell brings its own. */
+:root {
+  color-scheme: light;
+  --ground: #e9ebee;
+  --surface: #fff;
+  --sunk: #dde0e5;
+  --line: #cbd0d7;
+  --ink: #14171c;
+  --dim: #59616d;
+  --action: #14171c;
+  --on-action: #fff;
+  /* What a person chose, on the main button, the open tab and ticked sets. JavaScript writes these for another colour than gold: shared/accent.ts */
+  --accent-dark: #e9b44c;
+  --accent-light: #e9b44c;
+  --on-accent-dark: #14171c;
+  --on-accent-light: #14171c;
+  --accent-edge-dark: transparent;
+  --accent-edge-light: var(--ink);
+  --accent-mark-dark: #e9b44c;
+  --accent-mark-light: var(--ink);
+  --accent: var(--accent-light);
+  --on-accent: var(--on-accent-light);
+  --accent-edge: var(--accent-edge-light);
+  --accent-mark: var(--accent-mark-light);
+  /* the ones on offer: for the dark theme, for the light one */
+  --offer-gold: #e9b44c #e9b44c;
+  --offer-none: #f1f3f6 #14171c;
+  --offer-violet: #9b7bff #5b3fd6;
+  --offer-blue: #5c8dff #1f4fd8;
+  --offer-teal: #2fb5b0 #0c6e6b;
+  /* --ground and --surface of each theme, to know how well a colour is seen there */
+  --grounds-dark: #101216 #1a1d23;
+  --grounds-light: #e9ebee #ffffff;
+  /* on none of the effort scales, and apart from "got stronger" for colour-blind eyes too */
+  --danger: #9c0a72;
+  /* got stronger */
+  --up: #0b6b4b;
+  --rest: #c9cfd8;
+  /* the dark ground behind the 3D body, the same in both themes */
+  --stage: #101216;
+  --on-stage: #f1f3f6;
+  --stage-dim: #b9c0cb;
+  /* a muscle without work, as body-viewer draws it */
+  --stage-rest: #80858f;
+  --stage-sunk: #262a32e6;
+  --stage-clear: #101216f2;
+  /* the small pictures in What is new: shapes in the background, and the one thing that matters */
+  --stage-shape: #363c46;
+  --stage-show: #e9b44c;
+  --stage-violet: #9b7bff;
+  --stage-blue: #5c8dff;
+  --stage-teal: #2fb5b0;
+  /* got stronger, on the body and on the picture to share; on none of the effort scales */
+  /* the selected muscle; cyan is on none of the effort scales */
+  --pick: #4fe6ff;
+  /* the same colour for what matters as usual, beside what matters more */
+  --pick-usual: #5a8f9f;
+  /* marks on the effort colours */
+  --on-light: #14171c;
+  --on-deep: #fff;
+  /* on a colour somebody chose, where --on-light is not dark enough */
+  --on-any: #000;
+  /* dots that tell the person's own bands apart */
+  --band-yellow: #f2c94c;
+  --band-orange: #f2994a;
+  --band-red: #d64545;
+  --band-green: #3c9a5f;
+  --band-blue: #3f7fd6;
+  --band-purple: #8a5cc2;
+  --band-black: #2b2f36;
+  --band-grey: #8f97a3;
+  /* sliders for a colour of one's own */
+  --hues: linear-gradient(90deg, #df2020, #dfdf20, #20df20, #20dfdf, #2020df, #df20df, #df2020);
+  --shade-dark: #000;
+  --shade-light: #fff;
+  /* the kettlebell with glasses, the same in both themes */
+  --bell-gold: #e9b44c;
+  --bell-shade: #f0802f;
+  --bell-shine: #fff3d6;
+  --bell-paper: #f1f3f6;
+  --bell-crease: #8d96a3;
+  --bell-glass: #c4dcf5;
+  --bell-line: #000;
+  /* a code to scan, the same in both themes: many cameras read only dark on light */
+  --code-ground: #fff;
+  --code-ink: #000;
+  /* the map of a gym */
+  --map-land: #f1f2f4;
+  --map-green: #d9e8d3;
+  --map-water: #b9d3e8;
+  --map-built: #e6e8ec;
+  --map-house: #d5d9df;
+  --map-edge: #c3c9d1;
+  --map-road: #ffffff;
+  --map-main: #f7e3b5;
+  --map-path: #7b8390;
+  --map-rail: #9aa2ae;
+  --map-text: #2b313a;
+  --map-halo: #ffffff;
+  --shadow: #0005;
+  --scrim: #0009;
+  --font: "Barlow Semi Condensed", system-ui, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #101216;
+  --surface: #1a1d23;
+  --sunk: #262a32;
+  --line: #363c46;
+  --ink: #f1f3f6;
+  --dim: #a5adb9;
+  --action: #f1f3f6;
+  --on-action: #101216;
+  --accent: var(--accent-dark);
+  --on-accent: var(--on-accent-dark);
+  --accent-edge: var(--accent-edge-dark);
+  --accent-mark: var(--accent-mark-dark);
+  --danger: #ff8ad6;
+  --up: #5fd3a8;
+  --rest: #3b434f;
+  --map-land: #1a1d23;
+  --map-green: #1f2c25;
+  --map-water: #1c3145;
+  --map-built: #1f232a;
+  --map-house: #2a2f38;
+  --map-edge: #14171c;
+  --map-road: #3b424e;
+  --map-main: #5b513a;
+  --map-path: #98a1ae;
+  --map-rail: #59616d;
+  --map-text: #d5dae2;
+  --map-halo: #14171c;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    color-scheme: dark;
+    --ground: #101216;
+    --surface: #1a1d23;
+    --sunk: #262a32;
+    --line: #363c46;
+    --ink: #f1f3f6;
+    --dim: #a5adb9;
+    --action: #f1f3f6;
+    --on-action: #101216;
+    --accent: var(--accent-dark);
+    --on-accent: var(--on-accent-dark);
+    --accent-edge: var(--accent-edge-dark);
+    --accent-mark: var(--accent-mark-dark);
+    --danger: #ff8ad6;
+    --up: #5fd3a8;
+    --rest: #3b434f;
+    --map-land: #1a1d23;
+    --map-green: #1f2c25;
+    --map-water: #1c3145;
+    --map-built: #1f232a;
+    --map-house: #2a2f38;
+    --map-edge: #14171c;
+    --map-road: #3b424e;
+    --map-main: #5b513a;
+    --map-path: #98a1ae;
+    --map-rail: #59616d;
+    --map-text: #d5dae2;
+    --map-halo: #14171c;
+  }
+}

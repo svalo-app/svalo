@@ -1,0 +1,37 @@
+// What the body shows at the moment: its colours, and what they mean for a muscle. The Body tab and the full screen share it.
+import { useMemo } from 'preact/hooks';
+import { exercise } from '../exercises/exercises';
+import { month, monthStart, period, type Shown } from '../history/periods';
+import { type Lift, lifts } from '../history/strength';
+import { t } from '../i18n/i18n';
+import { history, S } from '../shared/store';
+import { role } from '../workout/effort.js';
+import type { Workout } from '../workout/types';
+import { VERDICTS, verdictOf } from './colours';
+import { look } from './look';
+
+/** Whether an exercise trains a muscle at all, and whether mainly. */
+export const share = (l: Lift, m: string) => role(exercise(l.ex).muscles[m] ?? 0);
+/** This month, or the last one with a workout. */
+export const latest = (list: Workout[]) => monthStart(Math.min(Date.now(), list[0]?.start ?? Date.now()));
+
+export function useShown() {
+  const list = history();
+  const trained = look.side === 'trained';
+  const p = look.period;
+  const now: Shown & { last?: Workout | undefined } = p === 'month' ? month(look.month ?? latest(list)) : period(p);
+  const today = new Date().setHours(0, 0, 0, 0);
+  const all = useMemo(() => (trained ? [] : lifts(list, Date.now())), [list, today, trained]);
+  const strong: Record<string, number> = {};
+  const says: Record<string, string[]> = {};
+  for (const l of all) for (const m in exercise(l.ex).muscles) if (share(l, m) === 1) (says[m] ??= []).push(l.says);
+  const verdict = Object.fromEntries(Object.entries(says).map(([m, l]) => [m, verdictOf(l, S.settings.lower)]));
+  for (const m in verdict) if (verdict[m]) strong[m] = VERDICTS[verdict[m]];
+  const caption = (id: string) => {
+    if (!trained) return verdict[id] ? t(`strong.${verdict[id]}`) : '';
+    const v = now.sets[id] ?? 0;
+    if (v < 0.05) return t('body.not_trained');
+    return t(p === 'year' ? 'body.hard_sets_week' : 'body.hard_sets', { n: Math.round(v * 10) / 10 });
+  };
+  return { list, trained, now, all, strong, caption };
+}

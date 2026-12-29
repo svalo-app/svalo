@@ -1,0 +1,22 @@
+/* All styles in one order: colours, bare elements, shared parts, then one file beside the screens it belongs to. Of two equally strong rules the later one wins,
+   so a folder's own rule may change a shared part, and no folder changes another one's. */
+@import "./theme.css";
+@import "./shared/base.css";
+@import "./shared/parts.css";
+@import "./face/face.css";
+@import "./body/body.css";
+@import "./exercises/exercises.css";
+@import "./workout/workout.css";
+@import "./plans/plans.css";
+@import "./history/history.css";
+@import "./library/library.css";
+@import "./gym/gym.css";
+@import "./together/together.css";
+@import "./focus/focus.css";
+@import "./hurts/hurts.css";
+@import "./running/running.css";
+@import "./sync/sync.css";
+@import "./exchange/exchange.css";
+@import "./settings/settings.css";
+@import "./feedback/feedback.css";
+@import "./shared/wide.css";

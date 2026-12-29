@@ -1,0 +1,119 @@
+/* What was never trained looks different everywhere: a broken line around it. */
+.made-up-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 2px dashed var(--dim);
+  border-radius: 14px;
+}
+.made-up-note p {
+  flex: 1 1 180px;
+}
+.rows.made-up {
+  outline: 2px dashed var(--dim);
+  outline-offset: -2px;
+}
+.cal .on.made-up {
+  background: none;
+  color: inherit;
+  border: 2px dashed var(--dim);
+}
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.cal > * {
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.cal span {
+  height: 26px;
+  color: var(--dim);
+  font-size: 14px;
+}
+.cal > b {
+  color: var(--dim);
+}
+.cal button {
+  border-radius: 12px;
+  text-align: center;
+}
+.cal button.on {
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 700;
+}
+.cal .today {
+  box-shadow:
+    0 0 0 2px var(--ground),
+    0 0 0 4px var(--ink);
+  border-radius: 12px;
+}
+.with-blocks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.with-blocks b {
+  color: var(--ink);
+  font-size: 17px;
+}
+.did {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding-left: 10px;
+}
+.did > span:last-child {
+  display: grid;
+  gap: 1px;
+}
+.up {
+  color: var(--up);
+  font-weight: 600;
+}
+.row-main small.up {
+  color: var(--up);
+}
+.did-facts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.did-facts li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: 9px 2px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: center;
+}
+.did-facts b {
+  color: var(--ink);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.did-facts .up {
+  color: var(--up);
+}
+.did-work li > span {
+  flex: none;
+  padding-right: 12px;
+  font-size: 16px;
+}

@@ -1,0 +1,37 @@
+.qr {
+  display: block;
+  width: min(100%, 320px);
+  margin: 0 auto;
+  border-radius: 10px;
+  background: var(--code-ground);
+  fill: var(--code-ink);
+}
+
+/* Two weights to choose between, beside each other also on a small phone. */
+.two-weights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+}
+.two-weights button {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: start;
+}
+.two-weights button[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.weighed {
+  flex-wrap: wrap;
+}
+.weighed > .two-weights {
+  flex: 1 0 calc(100% - 28px);
+  margin: 0 8px 12px 14px;
+}

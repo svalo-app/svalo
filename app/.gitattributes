@@ -1,0 +1,2 @@
+# GitHub writes the commit into this file when it packs a ZIP, see tools/stamp.mjs.
+commit.txt export-subst

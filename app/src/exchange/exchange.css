@@ -1,0 +1,36 @@
+/* On the narrowest phones the name of the workout needs the room more. */
+@media (max-width: 359px) {
+  .share span {
+    display: none;
+  }
+  .bar .share,
+  .share + .btn {
+    padding-inline: 8px;
+  }
+}
+.counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+.counts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+.counts dt {
+  color: var(--dim);
+  font-size: 14px;
+}
+.counts dd {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+}
+.rows .guesses {
+  flex-basis: 100%;
+  padding: 0 8px 10px 14px;
+}

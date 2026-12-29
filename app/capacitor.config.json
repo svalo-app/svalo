@@ -1,0 +1,7 @@
+{
+  "appId": "app.svalo.custom",
+  "appName": "Svalo Custom",
+  "webDir": "dist-shell",
+  "backgroundColor": "#101216",
+  "android": { "resolveServiceWorkerRequests": false }
+}

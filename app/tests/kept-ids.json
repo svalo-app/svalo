@@ -1,0 +1,2204 @@
+{
+ "exercises": {
+  "45-side-bend": [
+   "body sides"
+  ],
+  "ab-wheel": [
+   "body"
+  ],
+  "ab-wheel-standing-rollout": [
+   "body"
+  ],
+  "alternating-superman": [
+   "body sides"
+  ],
+  "archer-push-up": [
+   "body sides"
+  ],
+  "arnold-press": [
+   "pair"
+  ],
+  "around-the-world": [
+   "pair"
+  ],
+  "b-stance-hip-thrust": [
+   "barbell sides"
+  ],
+  "back-extension": [
+   "body"
+  ],
+  "back-squat": [
+   "barbell",
+   "load: on the back | front of the shoulders",
+   "raised:  | heels",
+   "depth: full | parallel | half | quarter",
+   "rep:  | pause | hold still | slow lowering | explosive | small pulses | push against something fixed"
+  ],
+  "band-external-rotation": [
+   "band sides"
+  ],
+  "band-face-pull": [
+   "band"
+  ],
+  "band-glute-kickback": [
+   "band sides"
+  ],
+  "band-hip-flexor-march": [
+   "band sides"
+  ],
+  "band-leg-extension": [
+   "band sides"
+  ],
+  "band-overhead-pallof-press": [
+   "band sides"
+  ],
+  "band-pull-apart": [
+   "band"
+  ],
+  "band-reverse-fly": [
+   "band"
+  ],
+  "band-rotation": [
+   "band sides"
+  ],
+  "band-row": [
+   "band"
+  ],
+  "band-seated-hip-abduction": [
+   "band"
+  ],
+  "band-seated-row": [
+   "band"
+  ],
+  "band-stiff-leg-deadlift": [
+   "band"
+  ],
+  "band-terminal-knee-extension": [
+   "band sides"
+  ],
+  "bar-knee-raise": [
+   "body"
+  ],
+  "barbell-calf-raise": [
+   "barbell"
+  ],
+  "barbell-curl": [
+   "barbell"
+  ],
+  "barbell-forward-lunge": [
+   "barbell sides"
+  ],
+  "barbell-front-raise": [
+   "barbell"
+  ],
+  "barbell-glute-bridge": [
+   "barbell"
+  ],
+  "barbell-hip-thrust": [
+   "barbell"
+  ],
+  "barbell-incline-row": [
+   "barbell"
+  ],
+  "barbell-jefferson-curl": [
+   "barbell"
+  ],
+  "barbell-lateral-lunge": [
+   "barbell sides"
+  ],
+  "barbell-pullover": [
+   "barbell"
+  ],
+  "barbell-rear-delt-row": [
+   "barbell"
+  ],
+  "barbell-reverse-lunge": [
+   "barbell sides"
+  ],
+  "barbell-rollout": [
+   "body"
+  ],
+  "barbell-row": [
+   "barbell",
+   "grip: overhand | underhand | wide | close",
+   "help:  | chest on a pad",
+   "rep:  | pause | slow lowering | explosive"
+  ],
+  "barbell-seated-calf-raise": [
+   "barbell"
+  ],
+  "barbell-seated-twist": [
+   "barbell sides"
+  ],
+  "barbell-side-bend": [
+   "barbell sides"
+  ],
+  "barbell-single-leg-deadlift": [
+   "barbell sides"
+  ],
+  "barbell-split-squat": [
+   "barbell sides"
+  ],
+  "barbell-step-up": [
+   "barbell sides"
+  ],
+  "barbell-sumo-deadlift-high-pull": [
+   "barbell"
+  ],
+  "barbell-wrist-curl": [
+   "barbell"
+  ],
+  "bayesian-curl": [
+   "stack sides"
+  ],
+  "bear-hold": [
+   "body timed"
+  ],
+  "behind-the-back-wrist-curl": [
+   "barbell"
+  ],
+  "behind-the-neck-press": [
+   "barbell"
+  ],
+  "belt-squat": [
+   "plates"
+  ],
+  "bench-dip": [
+   "body"
+  ],
+  "bench-knee-tuck": [
+   "body"
+  ],
+  "bench-lying-leg-raise": [
+   "body"
+  ],
+  "bench-press": [
+   "barbell",
+   "grip: medium | wide | close",
+   "rep:  | pause | slow lowering | explosive"
+  ],
+  "bent-over-cable-reverse-fly": [
+   "stack"
+  ],
+  "bicycle-crunch": [
+   "body sides"
+  ],
+  "bird-dog": [
+   "body sides"
+  ],
+  "bodyweight-forward-lunge": [
+   "body sides"
+  ],
+  "bodyweight-hip-thrust": [
+   "body"
+  ],
+  "bodyweight-patrick-step-up": [
+   "body sides"
+  ],
+  "bodyweight-single-leg-deadlift": [
+   "body sides"
+  ],
+  "bodyweight-squat": [
+   "body"
+  ],
+  "bodyweight-step-up": [
+   "body sides"
+  ],
+  "bodyweight-sumo-squat": [
+   "body"
+  ],
+  "bodyweight-triceps-extension": [
+   "body",
+   "body: on the floor | hands on a bar"
+  ],
+  "box-jump": [
+   "body"
+  ],
+  "box-squat": [
+   "barbell"
+  ],
+  "bradford-press": [
+   "barbell"
+  ],
+  "butterfly-sit-up": [
+   "body"
+  ],
+  "cable-bench-press": [
+   "stack"
+  ],
+  "cable-calf-raise": [
+   "stack"
+  ],
+  "cable-chest-press": [
+   "stack"
+  ],
+  "cable-concentration-curl": [
+   "stack sides"
+  ],
+  "cable-cross-body-triceps-extension": [
+   "stack"
+  ],
+  "cable-curl": [
+   "stack"
+  ],
+  "cable-deadlift": [
+   "stack"
+  ],
+  "cable-fly": [
+   "stack",
+   "load: at shoulder height | from above | from below",
+   "rep:  | pause | slow lowering"
+  ],
+  "cable-front-raise": [
+   "stack"
+  ],
+  "cable-glute-kickback": [
+   "stack sides"
+  ],
+  "cable-hammer-curl": [
+   "stack"
+  ],
+  "cable-hip-abduction": [
+   "stack sides"
+  ],
+  "cable-hip-adduction": [
+   "stack sides"
+  ],
+  "cable-hip-flexion": [
+   "stack sides"
+  ],
+  "cable-incline-bench-press": [
+   "stack"
+  ],
+  "cable-internal-rotation": [
+   "stack sides"
+  ],
+  "cable-kickback": [
+   "stack sides"
+  ],
+  "cable-lateral-raise": [
+   "stack sides"
+  ],
+  "cable-preacher-curl": [
+   "stack"
+  ],
+  "cable-pull-through": [
+   "stack"
+  ],
+  "cable-pullover": [
+   "stack"
+  ],
+  "cable-rear-delt-row": [
+   "stack"
+  ],
+  "cable-reverse-curl": [
+   "stack"
+  ],
+  "cable-reverse-fly": [
+   "stack"
+  ],
+  "cable-rotation": [
+   "stack sides"
+  ],
+  "cable-seated-crunch": [
+   "stack"
+  ],
+  "cable-seated-twist": [
+   "stack sides"
+  ],
+  "cable-shoulder-press": [
+   "stack"
+  ],
+  "cable-shrug": [
+   "stack"
+  ],
+  "cable-side-bend": [
+   "stack sides"
+  ],
+  "cable-skullcrusher": [
+   "stack"
+  ],
+  "cable-squat-to-row": [
+   "stack"
+  ],
+  "cable-torso-rotation": [
+   "stack sides"
+  ],
+  "cable-upright-row": [
+   "stack"
+  ],
+  "cable-wrist-curl": [
+   "stack"
+  ],
+  "cable-y-raise": [
+   "stack"
+  ],
+  "calf-raise": [
+   "body"
+  ],
+  "captains-chair-leg-raise": [
+   "body"
+  ],
+  "cat-cow": [
+   "body"
+  ],
+  "chest-supported-row": [
+   "plates"
+  ],
+  "chin-up": [
+   "body lifts",
+   "sides: both sides | one side",
+   "grip: shoulder width | wide | close",
+   "help:  | band | feet on a box | machine",
+   "rep:  | pause | hold still | slow lowering | explosive"
+  ],
+  "clamshell": [
+   "body sides"
+  ],
+  "concentration-curl": [
+   "single sides",
+   "grip: underhand | neutral",
+   "rep:  | pause | hold still | slow lowering"
+  ],
+  "copenhagen-plank": [
+   "body timed sides"
+  ],
+  "cossack-squat": [
+   "body sides"
+  ],
+  "cross-body-hammer-curl": [
+   "pair sides"
+  ],
+  "cross-body-mountain-climber": [
+   "body sides"
+  ],
+  "crossover-curl": [
+   "stack"
+  ],
+  "crossover-pulldown": [
+   "stack"
+  ],
+  "crunch": [
+   "body"
+  ],
+  "cuban-press": [
+   "pair"
+  ],
+  "curtsy-lunge": [
+   "body sides"
+  ],
+  "dead-bug": [
+   "body sides"
+  ],
+  "dead-hang": [
+   "body timed"
+  ],
+  "deadlift": [
+   "barbell"
+  ],
+  "decline-bench-press": [
+   "barbell"
+  ],
+  "decline-crunch": [
+   "body"
+  ],
+  "decline-dumbbell-fly": [
+   "pair"
+  ],
+  "decline-push-up": [
+   "body"
+  ],
+  "decline-sit-up": [
+   "body"
+  ],
+  "decline-twisting-sit-up": [
+   "body sides"
+  ],
+  "deficit-deadlift": [
+   "barbell"
+  ],
+  "delts-machine": [
+   "stack"
+  ],
+  "depth-jump": [
+   "body"
+  ],
+  "diamond-push-up": [
+   "body"
+  ],
+  "dip": [
+   "body lifts",
+   "help:  | band | feet on a box | machine",
+   "rep:  | pause | hold still | slow lowering | explosive"
+  ],
+  "donkey-calf-raise": [
+   "body"
+  ],
+  "donkey-kick": [
+   "body sides"
+  ],
+  "drag-curl": [
+   "barbell"
+  ],
+  "dragon-flag": [
+   "body"
+  ],
+  "dumbbell-alternating-hammer-curl-to-press": [
+   "pair sides"
+  ],
+  "dumbbell-bench-press": [
+   "pair",
+   "sides: both sides | one side | alternating",
+   "body: lying | on an incline",
+   "grip: overhand | neutral",
+   "rep:  | pause | hold still | slow lowering | explosive | small pulses | drop and catch"
+  ],
+  "dumbbell-box-squat": [
+   "pair"
+  ],
+  "dumbbell-calf-raise": [
+   "pair"
+  ],
+  "dumbbell-chest-supported-row": [
+   "pair"
+  ],
+  "dumbbell-cossack-squat": [
+   "single sides"
+  ],
+  "dumbbell-curl": [
+   "pair",
+   "sides: both sides | alternating"
+  ],
+  "dumbbell-curtsy-lunge": [
+   "pair sides"
+  ],
+  "dumbbell-decline-press": [
+   "pair"
+  ],
+  "dumbbell-deficit-push-up": [
+   "body"
+  ],
+  "dumbbell-floor-fly": [
+   "pair"
+  ],
+  "dumbbell-floor-press": [
+   "pair"
+  ],
+  "dumbbell-fly": [
+   "pair",
+   "sides: both sides | one side",
+   "body: lying | on an incline",
+   "rep:  | pause | hold still | slow lowering | small pulses"
+  ],
+  "dumbbell-front-squat": [
+   "pair"
+  ],
+  "dumbbell-glute-bridge": [
+   "single"
+  ],
+  "dumbbell-hip-thrust": [
+   "single"
+  ],
+  "dumbbell-lateral-lunge": [
+   "pair sides",
+   "load: at the sides | held in front of the chest"
+  ],
+  "dumbbell-lunge-to-curl": [
+   "pair sides"
+  ],
+  "dumbbell-overhead-extension": [
+   "single"
+  ],
+  "dumbbell-pistol-squat": [
+   "single sides"
+  ],
+  "dumbbell-preacher-curl": [
+   "single sides"
+  ],
+  "dumbbell-pullover": [
+   "single"
+  ],
+  "dumbbell-push-press": [
+   "pair"
+  ],
+  "dumbbell-rear-delt-row": [
+   "pair"
+  ],
+  "dumbbell-reverse-curl": [
+   "pair"
+  ],
+  "dumbbell-romanian-deadlift": [
+   "pair",
+   "sides: both sides | one side",
+   "load: at the sides | on the working side | opposite the working side",
+   "body: standing | staggered feet",
+   "help:  | hand on something for balance",
+   "raised:  | toes",
+   "rep:  | pause | hold still | slow lowering | small pulses"
+  ],
+  "dumbbell-row": [
+   "pair"
+  ],
+  "dumbbell-seated-calf-raise": [
+   "pair"
+  ],
+  "dumbbell-seated-curl-to-press": [
+   "pair"
+  ],
+  "dumbbell-shrug": [
+   "pair"
+  ],
+  "dumbbell-side-plank-rear-delt-fly": [
+   "single sides"
+  ],
+  "dumbbell-single-leg-hip-thrust": [
+   "single sides"
+  ],
+  "dumbbell-skullcrusher": [
+   "pair",
+   "load: one in each hand | one dumbbell in both hands"
+  ],
+  "dumbbell-squat": [
+   "pair"
+  ],
+  "dumbbell-squat-to-curl": [
+   "pair"
+  ],
+  "dumbbell-squeeze-press": [
+   "pair"
+  ],
+  "dumbbell-step-up-to-curl": [
+   "pair sides"
+  ],
+  "dumbbell-stiff-leg-deadlift": [
+   "pair"
+  ],
+  "dumbbell-thruster": [
+   "pair"
+  ],
+  "dumbbell-upright-row": [
+   "pair"
+  ],
+  "dumbbell-woodchop": [
+   "single sides"
+  ],
+  "ez-bar-curl": [
+   "barbell"
+  ],
+  "ez-bar-overhead-extension": [
+   "barbell"
+  ],
+  "ez-bar-preacher-curl": [
+   "barbell"
+  ],
+  "ez-bar-reverse-curl": [
+   "barbell"
+  ],
+  "ez-bar-spider-curl": [
+   "barbell"
+  ],
+  "farmers-hold": [
+   "pair timed"
+  ],
+  "feet-elevated-glute-bridge": [
+   "body"
+  ],
+  "fire-hydrant": [
+   "body sides"
+  ],
+  "flat-goblet-squat": [
+   "single"
+  ],
+  "flexed-arm-hang": [
+   "body timed"
+  ],
+  "floor-back-extension": [
+   "body"
+  ],
+  "floor-press": [
+   "barbell"
+  ],
+  "floor-split-squat": [
+   "pair sides"
+  ],
+  "flutter-kick": [
+   "body timed"
+  ],
+  "forearm-rotation": [
+   "single sides"
+  ],
+  "forward-lunge": [
+   "pair sides",
+   "sides: alternating | one side",
+   "load: at the sides | held in front of the chest | on the working side | opposite the working side",
+   "raised:  | heels | front foot",
+   "rep:  | pause | slow lowering | explosive"
+  ],
+  "frog-crunch": [
+   "body"
+  ],
+  "frog-pump": [
+   "body"
+  ],
+  "front-lever": [
+   "body timed"
+  ],
+  "front-raise": [
+   "pair"
+  ],
+  "ghd-hip-extension": [
+   "body",
+   "sides: both sides | one side",
+   "load: held in front of the chest | on the back",
+   "rep:  | pause | hold still | slow lowering"
+  ],
+  "ghd-sit-up": [
+   "body"
+  ],
+  "glute-bridge": [
+   "body"
+  ],
+  "glute-bridge-march": [
+   "body sides"
+  ],
+  "glute-ham-raise": [
+   "body"
+  ],
+  "goblet-squat": [
+   "single",
+   "help:  | hand on something for balance",
+   "rep:  | pause | hold still | slow lowering | small pulses"
+  ],
+  "good-morning": [
+   "barbell"
+  ],
+  "gorilla-row": [
+   "pair sides"
+  ],
+  "hack-squat": [
+   "plates"
+  ],
+  "hack-squat-calf-raise": [
+   "plates"
+  ],
+  "half-kneeling-cable-chop": [
+   "stack sides"
+  ],
+  "half-kneeling-cable-lift": [
+   "stack sides"
+  ],
+  "half-kneeling-high-row": [
+   "stack sides"
+  ],
+  "hammer-curl": [
+   "pair",
+   "sides: both sides | alternating"
+  ],
+  "hamstring-walkout": [
+   "body",
+   "rep:  | pause | slow lowering"
+  ],
+  "handstand-push-up": [
+   "body lifts"
+  ],
+  "hanging-knee-raise": [
+   "body"
+  ],
+  "hanging-leg-raise": [
+   "body",
+   "sides: both sides | alternating",
+   "rep:  | pause | hold still | slow lowering"
+  ],
+  "hanging-oblique-knee-raise": [
+   "body sides"
+  ],
+  "hanging-twisting-leg-raise": [
+   "body sides"
+  ],
+  "heel-touch": [
+   "body sides"
+  ],
+  "high-cable-curl": [
+   "stack"
+  ],
+  "high-plank": [
+   "body timed"
+  ],
+  "hindu-push-up": [
+   "body"
+  ],
+  "hip-abduction": [
+   "stack"
+  ],
+  "hip-adduction": [
+   "stack"
+  ],
+  "hip-thrust": [
+   "plates"
+  ],
+  "hollow-hold": [
+   "body timed"
+  ],
+  "hollow-rock": [
+   "body"
+  ],
+  "incline-bench-press": [
+   "barbell"
+  ],
+  "incline-cable-curl": [
+   "stack"
+  ],
+  "incline-cable-fly": [
+   "stack"
+  ],
+  "incline-curl": [
+   "pair",
+   "sides: both sides | alternating"
+  ],
+  "incline-dumbbell-press": [
+   "pair"
+  ],
+  "incline-dumbbell-triceps-extension": [
+   "pair"
+  ],
+  "incline-front-raise": [
+   "pair"
+  ],
+  "incline-hammer-curl": [
+   "pair",
+   "sides: both sides | alternating"
+  ],
+  "incline-reverse-fly": [
+   "pair"
+  ],
+  "incline-scapular-press": [
+   "pair"
+  ],
+  "incline-scapular-push-up": [
+   "body"
+  ],
+  "incline-shrug": [
+   "pair",
+   "body: back on the bench | chest on the bench"
+  ],
+  "incline-side-plank": [
+   "body timed sides"
+  ],
+  "incline-skullcrusher": [
+   "barbell"
+  ],
+  "incline-straight-arm-pulldown": [
+   "stack"
+  ],
+  "incline-straight-leg-hip-raise": [
+   "body"
+  ],
+  "incline-y-raise": [
+   "pair"
+  ],
+  "inverted-row": [
+   "body",
+   "sides: both sides | one side",
+   "grip: overhand | underhand | neutral | wide | close",
+   "help:  | feet on a box",
+   "rep:  | pause | hold still | slow lowering | small pulses"
+  ],
+  "jm-press": [
+   "barbell"
+  ],
+  "jump-lunge": [
+   "body sides"
+  ],
+  "jumping-jack": [
+   "body"
+  ],
+  "kettlebell-bottoms-up-press": [
+   "single sides"
+  ],
+  "kettlebell-deadlift": [
+   "single"
+  ],
+  "kettlebell-floor-press": [
+   "pair"
+  ],
+  "kettlebell-front-squat": [
+   "pair"
+  ],
+  "kettlebell-hip-flexion": [
+   "single sides"
+  ],
+  "kettlebell-press": [
+   "single sides"
+  ],
+  "kettlebell-reverse-lunge": [
+   "pair sides"
+  ],
+  "kettlebell-romanian-deadlift": [
+   "single"
+  ],
+  "kettlebell-row": [
+   "pair"
+  ],
+  "kettlebell-sumo-high-pull": [
+   "single"
+  ],
+  "kettlebell-swing": [
+   "single"
+  ],
+  "kettlebell-thruster": [
+   "pair"
+  ],
+  "kettlebell-windmill": [
+   "single sides"
+  ],
+  "kneeling-band-pulldown": [
+   "band sides"
+  ],
+  "kneeling-high-row": [
+   "stack"
+  ],
+  "kneeling-overhead-triceps-extension": [
+   "stack"
+  ],
+  "kneeling-rear-delt-row": [
+   "stack"
+  ],
+  "kneeling-rope-crunch": [
+   "stack",
+   "body: kneeling | sitting on the heels | standing",
+   "rep:  | pause | slow lowering"
+  ],
+  "kneeling-side-plank": [
+   "body timed sides"
+  ],
+  "l-sit": [
+   "body timed"
+  ],
+  "l-sit-pull-up": [
+   "body lifts"
+  ],
+  "landmine-press": [
+   "single"
+  ],
+  "landmine-reverse-lunge": [
+   "single sides"
+  ],
+  "landmine-romanian-deadlift": [
+   "single"
+  ],
+  "landmine-rotation": [
+   "single sides"
+  ],
+  "landmine-squat": [
+   "single"
+  ],
+  "landmine-throw": [
+   "single sides",
+   "load: opposite the working side | on the working side",
+   "body: half kneeling | split stance | standing",
+   "rep:  | explosive"
+  ],
+  "lat-pulldown": [
+   "stack",
+   "grip: wide | close | underhand",
+   "rep:  | pause | slow lowering"
+  ],
+  "lateral-lunge": [
+   "body sides"
+  ],
+  "lateral-raise": [
+   "pair"
+  ],
+  "lateral-step-up": [
+   "body sides",
+   "load: own weight | held in front of the chest | at the sides",
+   "rep:  | pause | slow lowering"
+  ],
+  "lateral-to-front-raise": [
+   "pair"
+  ],
+  "leg-extension": [
+   "stack",
+   "sides: both sides | one side",
+   "rep:  | pause | hold still | slow lowering"
+  ],
+  "leg-press": [
+   "stack"
+  ],
+  "leg-press-calf-raise": [
+   "stack"
+  ],
+  "long-lever-plank": [
+   "body timed"
+  ],
+  "low-to-high-woodchop": [
+   "stack sides"
+  ],
+  "lying-cable-curl": [
+   "stack"
+  ],
+  "lying-cable-reverse-fly": [
+   "stack"
+  ],
+  "lying-leg-curl": [
+   "stack"
+  ],
+  "lying-leg-raise": [
+   "body"
+  ],
+  "lying-neck-curl": [
+   "body"
+  ],
+  "lying-reverse-fly": [
+   "pair"
+  ],
+  "lying-windshield-wiper": [
+   "body sides"
+  ],
+  "machine-back-extension": [
+   "stack"
+  ],
+  "machine-calf-raise": [
+   "stack"
+  ],
+  "machine-chest-press": [
+   "plates"
+  ],
+  "machine-crunch": [
+   "stack"
+  ],
+  "machine-decline-press": [
+   "plates"
+  ],
+  "machine-dip": [
+   "stack"
+  ],
+  "machine-donkey-calf-raise": [
+   "plates"
+  ],
+  "machine-glute-kickback": [
+   "stack sides"
+  ],
+  "machine-high-row": [
+   "plates"
+  ],
+  "machine-incline-press": [
+   "plates"
+  ],
+  "machine-preacher-curl": [
+   "stack"
+  ],
+  "machine-pulldown": [
+   "plates"
+  ],
+  "machine-pullover": [
+   "stack"
+  ],
+  "machine-row": [
+   "plates"
+  ],
+  "machine-shoulder-press": [
+   "plates"
+  ],
+  "machine-torso-rotation": [
+   "stack sides"
+  ],
+  "machine-triceps-extension": [
+   "stack"
+  ],
+  "mcgill-curl-up": [
+   "body"
+  ],
+  "meadows-row": [
+   "single sides"
+  ],
+  "mountain-climber": [
+   "body sides"
+  ],
+  "neutral-grip-pull-up": [
+   "body lifts"
+  ],
+  "neutral-wrist-curl": [
+   "pair"
+  ],
+  "nordic-curl": [
+   "body"
+  ],
+  "oblique-crunch": [
+   "body sides"
+  ],
+  "one-arm-cable-curl": [
+   "stack sides"
+  ],
+  "one-arm-cable-row": [
+   "stack sides"
+  ],
+  "one-arm-dumbbell-curl": [
+   "single sides"
+  ],
+  "one-arm-dumbbell-row": [
+   "single sides"
+  ],
+  "one-arm-kettlebell-swing": [
+   "single sides"
+  ],
+  "one-arm-low-cable-row": [
+   "stack sides"
+  ],
+  "one-arm-overhead-extension": [
+   "single sides"
+  ],
+  "one-arm-pulldown": [
+   "stack sides"
+  ],
+  "one-arm-pushdown": [
+   "stack sides"
+  ],
+  "one-arm-shoulder-press": [
+   "single sides"
+  ],
+  "one-arm-smith-row": [
+   "plates sides"
+  ],
+  "overhead-press": [
+   "barbell",
+   "body: standing | seated",
+   "grip: shoulder width | wide",
+   "rep:  | pause | slow lowering | explosive"
+  ],
+  "overhead-rope-extension": [
+   "stack"
+  ],
+  "overhead-squat": [
+   "barbell"
+  ],
+  "pallof-press": [
+   "band sides",
+   "body: standing | split stance | half kneeling | kneeling",
+   "rep: hold still | slow lowering"
+  ],
+  "parallel-bar-leg-raise": [
+   "body"
+  ],
+  "patrick-step-up": [
+   "pair sides",
+   "load: at the sides | on the working side | opposite the working side",
+   "body: on a step | on the floor",
+   "help:  | hand on something for balance",
+   "rep:  | pause | slow lowering"
+  ],
+  "pec-deck": [
+   "stack"
+  ],
+  "pendlay-row": [
+   "barbell"
+  ],
+  "pike-push-up": [
+   "body"
+  ],
+  "pistol-squat": [
+   "body sides"
+  ],
+  "plank": [
+   "body timed"
+  ],
+  "plank-jack": [
+   "body"
+  ],
+  "plank-shoulder-tap": [
+   "body sides"
+  ],
+  "plank-up-down": [
+   "body sides"
+  ],
+  "plate-front-raise": [
+   "single"
+  ],
+  "plate-neck-curl": [
+   "single"
+  ],
+  "plate-neck-extension": [
+   "single"
+  ],
+  "plate-pinch": [
+   "pair timed"
+  ],
+  "plate-svend-press": [
+   "single"
+  ],
+  "pogo-jump": [
+   "body",
+   "sides: both sides | one side | alternating",
+   "help:  | band"
+  ],
+  "preacher-curl": [
+   "barbell"
+  ],
+  "preacher-hammer-curl": [
+   "pair"
+  ],
+  "prone-flutter-kick": [
+   "body timed"
+  ],
+  "prone-neck-extension": [
+   "body"
+  ],
+  "prone-y-raise": [
+   "body"
+  ],
+  "pseudo-planche-push-up": [
+   "body"
+  ],
+  "pull-up": [
+   "body lifts",
+   "sides: both sides | one side",
+   "grip: shoulder width | wide | close",
+   "help:  | band | feet on a box | machine",
+   "rep:  | pause | hold still | slow lowering | explosive"
+  ],
+  "push-press": [
+   "barbell"
+  ],
+  "push-up": [
+   "body",
+   "sides: both sides | one side",
+   "body: lying | kneeling",
+   "grip: shoulder width | wide | close",
+   "help:  | band",
+   "raised:  | hands",
+   "rep:  | pause | hold still | slow lowering | explosive | small pulses | drop and catch"
+  ],
+  "push-up-plus": [
+   "body"
+  ],
+  "rack-pull": [
+   "barbell"
+  ],
+  "renegade-row": [
+   "pair sides"
+  ],
+  "reverse-crunch": [
+   "body"
+  ],
+  "reverse-curl": [
+   "barbell"
+  ],
+  "reverse-fly": [
+   "pair"
+  ],
+  "reverse-grip-bench-press": [
+   "barbell"
+  ],
+  "reverse-grip-dumbbell-row": [
+   "pair"
+  ],
+  "reverse-grip-pushdown": [
+   "stack"
+  ],
+  "reverse-hyperextension": [
+   "body"
+  ],
+  "reverse-lunge": [
+   "pair sides"
+  ],
+  "reverse-nordic-curl": [
+   "body"
+  ],
+  "reverse-pec-deck": [
+   "stack"
+  ],
+  "reverse-plank": [
+   "body timed"
+  ],
+  "reverse-plank-with-leg-lift": [
+   "body sides"
+  ],
+  "reverse-wrist-curl": [
+   "pair"
+  ],
+  "ring-bulgarian-split-squat": [
+   "body sides"
+  ],
+  "ring-chest-fly": [
+   "body"
+  ],
+  "ring-curl": [
+   "body"
+  ],
+  "ring-dip": [
+   "body lifts"
+  ],
+  "ring-face-pull": [
+   "body"
+  ],
+  "ring-fallout": [
+   "body"
+  ],
+  "ring-knee-tuck": [
+   "body"
+  ],
+  "ring-leg-curl": [
+   "body"
+  ],
+  "ring-pike": [
+   "body"
+  ],
+  "ring-pistol-squat": [
+   "body sides"
+  ],
+  "ring-pull-up": [
+   "body lifts"
+  ],
+  "ring-push-up": [
+   "body"
+  ],
+  "ring-row": [
+   "body"
+  ],
+  "ring-support-hold": [
+   "body timed"
+  ],
+  "ring-triceps-extension": [
+   "body"
+  ],
+  "ring-y-raise": [
+   "body"
+  ],
+  "romanian-deadlift": [
+   "barbell"
+  ],
+  "rope-face-pull": [
+   "stack"
+  ],
+  "rope-pushdown": [
+   "stack"
+  ],
+  "rotary-calf": [
+   "stack"
+  ],
+  "russian-twist": [
+   "single"
+  ],
+  "scaption-raise": [
+   "pair"
+  ],
+  "scapular-dip": [
+   "body lifts"
+  ],
+  "scapular-pull-up": [
+   "body lifts",
+   "sides: both sides | one side | alternating",
+   "grip: overhand | underhand | neutral",
+   "help:  | band | feet on a box",
+   "rep:  | pause | hold still"
+  ],
+  "scapular-push-up": [
+   "body",
+   "sides: both sides | one side | alternating",
+   "body: lying | kneeling",
+   "rep:  | pause | hold still"
+  ],
+  "scissor-kick": [
+   "body timed"
+  ],
+  "seal-row": [
+   "barbell"
+  ],
+  "seated-cable-reverse-fly": [
+   "stack"
+  ],
+  "seated-cable-row": [
+   "stack",
+   "grip: close | wide",
+   "rep:  | pause | slow lowering"
+  ],
+  "seated-calf-raise": [
+   "plates"
+  ],
+  "seated-curl": [
+   "pair",
+   "sides: both sides | alternating"
+  ],
+  "seated-dumbbell-press": [
+   "pair"
+  ],
+  "seated-front-raise": [
+   "pair"
+  ],
+  "seated-good-morning": [
+   "barbell"
+  ],
+  "seated-hammer-curl": [
+   "pair",
+   "sides: both sides | alternating"
+  ],
+  "seated-knee-tuck": [
+   "body"
+  ],
+  "seated-lateral-raise": [
+   "pair"
+  ],
+  "seated-leg-curl": [
+   "stack",
+   "sides: both sides | one side",
+   "rep:  | pause | hold still | slow lowering"
+  ],
+  "seated-leg-raise": [
+   "body"
+  ],
+  "seated-overhead-dumbbell-extension": [
+   "single"
+  ],
+  "shrimp-squat": [
+   "body sides"
+  ],
+  "shrug": [
+   "barbell"
+  ],
+  "side-bend": [
+   "single sides"
+  ],
+  "side-lying-external-rotation": [
+   "single sides"
+  ],
+  "side-lying-hip-adduction": [
+   "body sides"
+  ],
+  "side-lying-lateral-raise": [
+   "single sides"
+  ],
+  "side-lying-leg-raise": [
+   "body sides"
+  ],
+  "side-plank": [
+   "body timed sides"
+  ],
+  "side-plank-dip": [
+   "body sides"
+  ],
+  "side-plank-leg-raise": [
+   "body sides"
+  ],
+  "side-plank-rotation": [
+   "body sides"
+  ],
+  "single-leg-back-extension": [
+   "body sides"
+  ],
+  "single-leg-calf-raise": [
+   "body sides",
+   "load: on the working side | opposite the working side",
+   "help:  | hand on something for balance",
+   "raised:  | toes",
+   "rep:  | pause | hold still | push against something fixed | slow lowering | small pulses"
+  ],
+  "single-leg-glute-bridge": [
+   "body sides"
+  ],
+  "single-leg-hack-squat-calf-raise": [
+   "plates sides"
+  ],
+  "single-leg-hip-thrust": [
+   "body sides"
+  ],
+  "single-leg-lowering": [
+   "body sides"
+  ],
+  "single-leg-lying-leg-curl": [
+   "stack sides"
+  ],
+  "single-leg-press": [
+   "stack sides"
+  ],
+  "single-leg-press-calf-raise": [
+   "stack sides"
+  ],
+  "sissy-squat": [
+   "body"
+  ],
+  "sit-to-stand": [
+   "body"
+  ],
+  "sit-up": [
+   "body"
+  ],
+  "sit-up-throw": [
+   "single"
+  ],
+  "ski-erg": [
+   "body timed"
+  ],
+  "skullcrusher": [
+   "barbell"
+  ],
+  "sliding-leg-curl": [
+   "body"
+  ],
+  "sliding-reverse-lunge": [
+   "body sides"
+  ],
+  "smith-back-shrug": [
+   "plates"
+  ],
+  "smith-bench-press": [
+   "plates"
+  ],
+  "smith-bulgarian-split-squat": [
+   "plates sides"
+  ],
+  "smith-calf-raise": [
+   "plates"
+  ],
+  "smith-close-grip-bench-press": [
+   "plates"
+  ],
+  "smith-deadlift": [
+   "plates"
+  ],
+  "smith-decline-press": [
+   "plates"
+  ],
+  "smith-front-squat": [
+   "plates"
+  ],
+  "smith-good-morning": [
+   "plates"
+  ],
+  "smith-hip-thrust": [
+   "plates"
+  ],
+  "smith-incline-press": [
+   "plates"
+  ],
+  "smith-reverse-lunge": [
+   "plates sides"
+  ],
+  "smith-romanian-deadlift": [
+   "plates"
+  ],
+  "smith-row": [
+   "plates"
+  ],
+  "smith-shoulder-press": [
+   "plates"
+  ],
+  "smith-shrug": [
+   "plates"
+  ],
+  "smith-squat": [
+   "plates"
+  ],
+  "smith-sumo-squat": [
+   "plates"
+  ],
+  "smith-upright-row": [
+   "plates"
+  ],
+  "snatch-grip-deadlift": [
+   "barbell"
+  ],
+  "spanish-squat": [
+   "band timed",
+   "load: at the sides | held in front of the chest",
+   "rep: hold still | pause | slow lowering"
+  ],
+  "spider-curl": [
+   "pair"
+  ],
+  "spiderman-push-up": [
+   "body sides"
+  ],
+  "split-squat": [
+   "pair sides",
+   "load: at the sides | held in front of the chest | on the back | on the working side | opposite the working side",
+   "help:  | hand on something for balance",
+   "raised:  | heels | front foot",
+   "rep:  | pause | hold still | slow lowering | explosive | small pulses | push against something fixed"
+  ],
+  "squat-thrust": [
+   "body"
+  ],
+  "standing-cable-row": [
+   "stack"
+  ],
+  "standing-dumbbell-press": [
+   "pair"
+  ],
+  "standing-external-rotation": [
+   "pair"
+  ],
+  "standing-hip-abduction": [
+   "body sides"
+  ],
+  "standing-leg-curl": [
+   "body sides"
+  ],
+  "step-up": [
+   "pair sides"
+  ],
+  "sternum-chin-up": [
+   "body lifts"
+  ],
+  "stiff-leg-deadlift": [
+   "barbell"
+  ],
+  "straight-arm-pulldown": [
+   "stack"
+  ],
+  "straight-bar-dip": [
+   "body lifts"
+  ],
+  "suitcase-deadlift": [
+   "single sides"
+  ],
+  "sumo-deadlift": [
+   "barbell"
+  ],
+  "sumo-squat": [
+   "single"
+  ],
+  "superman": [
+   "body timed"
+  ],
+  "t-bar-row": [
+   "single"
+  ],
+  "tate-press": [
+   "pair"
+  ],
+  "thruster": [
+   "barbell"
+  ],
+  "tibialis-raise": [
+   "body"
+  ],
+  "toes-to-bar": [
+   "body"
+  ],
+  "trap-bar-deadlift": [
+   "barbell"
+  ],
+  "trap-bar-shrug": [
+   "barbell"
+  ],
+  "triceps-kickback": [
+   "pair"
+  ],
+  "triceps-pushdown": [
+   "stack"
+  ],
+  "tuck-crunch": [
+   "body"
+  ],
+  "tuck-front-lever": [
+   "body timed"
+  ],
+  "upright-row": [
+   "barbell"
+  ],
+  "v-sit": [
+   "body timed"
+  ],
+  "v-up": [
+   "body"
+  ],
+  "vertical-jump": [
+   "body"
+  ],
+  "waiter-curl": [
+   "single"
+  ],
+  "wall-push-up": [
+   "body"
+  ],
+  "wall-sit": [
+   "body timed"
+  ],
+  "wall-sit-march": [
+   "body sides"
+  ],
+  "wall-slide": [
+   "body"
+  ],
+  "weighted-crunch": [
+   "single"
+  ],
+  "weighted-decline-sit-up": [
+   "single"
+  ],
+  "weighted-dip": [
+   "body lifts"
+  ],
+  "weighted-plank": [
+   "single timed"
+  ],
+  "weighted-russian-twist": [
+   "single"
+  ],
+  "weighted-sit-up": [
+   "single"
+  ],
+  "woodchop": [
+   "stack sides"
+  ],
+  "wrist-curl": [
+   "pair"
+  ],
+  "wrist-roller": [
+   "single"
+  ],
+  "z-press": [
+   "barbell"
+  ],
+  "zercher-squat": [
+   "barbell"
+  ]
+ },
+ "parts": [
+  "dumbbells",
+  "bench",
+  "barbell",
+  "flat-rack",
+  "decline-bench",
+  "rack",
+  "smith",
+  "ez-bar",
+  "trap-bar",
+  "kettlebells",
+  "med-ball",
+  "t-bar",
+  "preacher",
+  "seal-bench",
+  "wrist-roller",
+  "cable",
+  "lat-seat",
+  "row-seat",
+  "rope",
+  "single-handle",
+  "wide-bar",
+  "v-bar",
+  "straight-bar",
+  "ankle-cuff",
+  "leg-press",
+  "hack-squat",
+  "lying-leg-curl",
+  "leg-extension",
+  "hip-thrust",
+  "hip-abduction",
+  "hip-adduction",
+  "rotary-calf",
+  "seated-calf",
+  "standing-calf",
+  "donkey-calf",
+  "belt-squat",
+  "glute-kickback",
+  "preacher-machine",
+  "triceps-machine",
+  "delts-machine",
+  "pec-deck",
+  "chest-press",
+  "incline-press",
+  "decline-press",
+  "shoulder-press",
+  "supported-row",
+  "row-machine",
+  "high-row",
+  "pulldown-machine",
+  "pullover-machine",
+  "dip-machine",
+  "crunch-machine",
+  "torso-rotation",
+  "seated-leg-curl",
+  "ghd",
+  "back-extension",
+  "back-machine",
+  "rings",
+  "box",
+  "band",
+  "pull-up-bar",
+  "dip-stand",
+  "assist-machine",
+  "ab-wheel",
+  "dip-belt",
+  "ski-erg"
+ ],
+ "muscles": [
+  "chest",
+  "shoulders_front",
+  "shoulders_side",
+  "shoulders_rear",
+  "rotator_cuff",
+  "traps",
+  "upper_back",
+  "lats",
+  "lower_back",
+  "serratus",
+  "biceps",
+  "triceps",
+  "forearm_flexors",
+  "forearm_extensors",
+  "abs",
+  "obliques",
+  "deep_core",
+  "hip_flexors",
+  "glutes",
+  "quads",
+  "hamstrings",
+  "adductors",
+  "calves",
+  "shins",
+  "hip_abductors",
+  "peroneals",
+  "neck"
+ ],
+ "movement": [
+  "position standing",
+  "position seated",
+  "position kneeling",
+  "position hanging",
+  "position lying",
+  "position on a bench",
+  "position on a machine",
+  "position on the floor",
+  "body.trunk.pitch",
+  "body.trunk.spine",
+  "body.trunk.curl",
+  "body.trunk.neck",
+  "body.trunk.turn",
+  "body.trunk.side",
+  "body.trunk.x",
+  "body.trunk.y",
+  "body.trunk.z",
+  "body.trunk.back.y",
+  "body.trunk.back.z",
+  "body.legs.knee",
+  "body.legs.flexion",
+  "body.legs.abduction",
+  "body.legs.hip",
+  "body.legs.turn",
+  "body.legs.ankle.x",
+  "body.legs.ankle.y",
+  "body.legs.ankle.z",
+  "body.legs.toeOut",
+  "body.legs.heel",
+  "body.legs.foot",
+  "body.legs.shin",
+  "body.legs.shinMax",
+  "body.legs.stand",
+  "body.legs.lean",
+  "body.legs.load",
+  "body.legs.kneesOut",
+  "body.legs.knees.x",
+  "body.legs.knees.y",
+  "body.legs.knees.z",
+  "body.legs.kneel.x",
+  "body.legs.kneel.y",
+  "body.legs.kneel.z",
+  "body.legs.hips.x",
+  "body.legs.hips.y",
+  "body.legs.hips.z",
+  "body.legs.tilt",
+  "body.legs.toes",
+  "body.legs.toesFlat",
+  "body.legs.straight",
+  "body.legs.mode",
+  "body.legs.balance",
+  "body.legs.lead",
+  "body.legs.top",
+  "body.arms.grip.x",
+  "body.arms.grip.y",
+  "body.arms.grip.z",
+  "body.arms.bend",
+  "body.arms.flexion",
+  "body.arms.abduction",
+  "body.arms.wrist",
+  "body.arms.elevation",
+  "body.arms.protraction",
+  "body.arms.width",
+  "body.arms.elbow.x",
+  "body.arms.elbow.y",
+  "body.arms.elbow.z",
+  "body.arms.fold.x",
+  "body.arms.fold.y",
+  "body.arms.fold.z",
+  "body.arms.fold.words",
+  "body.arms.thumb.x",
+  "body.arms.thumb.y",
+  "body.arms.thumb.z",
+  "body.arms.thumb.words",
+  "body.arms.flat.x",
+  "body.arms.flat.y",
+  "body.arms.flat.z",
+  "body.arms.palm.x",
+  "body.arms.palm.y",
+  "body.arms.palm.z",
+  "body.arms.bar.x",
+  "body.arms.bar.y",
+  "body.arms.bar.z",
+  "body.arms.along.ankle",
+  "body.arms.along.knee",
+  "body.arms.along.hip",
+  "body.arms.rail",
+  "body.arms.round",
+  "body.arms.mode",
+  "body.arms.fit",
+  "body.arms.on",
+  "body.arms.frame",
+  "body.arms.ropeSide",
+  "body.arms.open",
+  "body.arms.pinch",
+  "body.arms.lift",
+  "body.cable.pulley.x",
+  "body.cable.pulley.y",
+  "body.cable.pulley.z",
+  "body.cable.rope",
+  "body.cable.end",
+  "body.cable.to",
+  "body.roll.angle",
+  "body.roll.yaw",
+  "body.roll.x",
+  "body.roll.y",
+  "body.roll.z",
+  "prop barbell",
+  "prop barbell.half",
+  "prop barbell.plate",
+  "prop barbell.ez",
+  "prop dumbbells",
+  "prop dumbbells.half",
+  "prop dumbbells.plate",
+  "prop dumbbells.one",
+  "prop safetybar",
+  "prop safetybar.half",
+  "prop safetybar.plate",
+  "prop trapbar",
+  "prop trapbar.rise",
+  "prop kettlebell",
+  "prop kettlebell.mid",
+  "prop kettlebell.swing",
+  "prop goblet",
+  "prop goblet.plate",
+  "prop goblet.cup",
+  "prop ball",
+  "prop ball.r",
+  "prop footbell",
+  "prop wheel",
+  "prop landmine",
+  "prop landmine.pivot.x",
+  "prop landmine.pivot.y",
+  "prop landmine.pivot.z",
+  "prop landmine.plate",
+  "prop landmine.drop",
+  "prop landmine.front",
+  "prop landmine.mid",
+  "prop tbar",
+  "prop tbar.pivot.x",
+  "prop tbar.pivot.y",
+  "prop tbar.pivot.z",
+  "prop tbar.plate",
+  "prop tbar.drop",
+  "prop seat",
+  "prop seat.z",
+  "prop seat.depth",
+  "prop seat.width",
+  "prop seat.drop",
+  "prop seat.base",
+  "prop backrest",
+  "prop backrest.tilt",
+  "prop backrest.height",
+  "prop backrest.off",
+  "prop bench",
+  "prop bench.y",
+  "prop bench.z",
+  "prop bench.width",
+  "prop flatbench",
+  "prop flatbench.length",
+  "prop slant",
+  "prop slant.tilt",
+  "prop slant.from",
+  "prop slant.to",
+  "prop slant.off",
+  "prop slant.width",
+  "prop slant.inset",
+  "prop slant.fork",
+  "prop slant.front",
+  "prop slant.fixed",
+  "prop slant.stand",
+  "prop slant.legless",
+  "prop slab",
+  "prop slab.x",
+  "prop slab.y",
+  "prop slab.z",
+  "prop slab.length",
+  "prop slab.width",
+  "prop box",
+  "prop box.x",
+  "prop box.y",
+  "prop box.z",
+  "prop box.depth",
+  "prop box.width",
+  "prop step",
+  "prop step.x",
+  "prop step.y",
+  "prop step.z",
+  "prop step.depth",
+  "prop step.width",
+  "prop mat",
+  "prop mat.z",
+  "prop mat.depth",
+  "prop mat.width",
+  "prop wedge",
+  "prop wall",
+  "prop wall.z",
+  "prop post",
+  "prop post.x",
+  "prop post.z",
+  "prop cables",
+  "prop cables.from.x",
+  "prop cables.from.y",
+  "prop cables.from.z",
+  "prop cables.to",
+  "prop cables.one",
+  "prop cables.left",
+  "prop cables.thin",
+  "prop tower",
+  "prop tower.z",
+  "prop lowtower",
+  "prop lowtower.z",
+  "prop backtower",
+  "prop backtower.z",
+  "prop latbar",
+  "prop latbar.half",
+  "prop cablebar",
+  "prop cablebar.half",
+  "prop vhandle",
+  "prop anchor",
+  "prop rings",
+  "prop rings.x",
+  "prop rings.y",
+  "prop rings.z",
+  "prop rings.out",
+  "prop footband",
+  "prop kneelband",
+  "prop kneelband.z",
+  "prop hipband",
+  "prop hipband.half",
+  "prop hipband.y",
+  "prop hipband.z",
+  "prop assist",
+  "prop assist.z",
+  "prop highbar",
+  "prop highbar.half",
+  "prop rackbar",
+  "prop rackbar.half",
+  "prop dipbars",
+  "prop sidegrips",
+  "prop grips",
+  "prop grabbar",
+  "prop support",
+  "prop smith",
+  "prop slide",
+  "prop slide.tilt",
+  "prop captain",
+  "prop levers",
+  "prop levers.pivot.x",
+  "prop levers.pivot.y",
+  "prop levers.pivot.z",
+  "prop levers.post",
+  "prop levers.via",
+  "prop levers.reach",
+  "prop levers.low",
+  "prop leglever",
+  "prop leglever.behind",
+  "prop backlever",
+  "prop backlever.x",
+  "prop backlever.y",
+  "prop backlever.z",
+  "prop backlever.off",
+  "prop backlever.reach",
+  "prop hiplever",
+  "prop hiplever.x",
+  "prop hiplever.y",
+  "prop hiplever.z",
+  "prop footplate",
+  "prop footplate.gap",
+  "prop footplate.length",
+  "prop footplate.width",
+  "prop footplate.rail.x",
+  "prop footplate.rail.y",
+  "prop footplate.rail.z",
+  "prop footplate.plates",
+  "prop curlarm",
+  "prop calfarm",
+  "prop armpads",
+  "prop shoulderpads",
+  "prop preacher",
+  "prop rowbench",
+  "prop kneepads",
+  "prop kneepads.sides",
+  "prop kneebar",
+  "prop thighpads",
+  "prop thighpads.inside",
+  "prop rollers",
+  "prop rollers.behind",
+  "prop rollers.leg",
+  "prop ghd",
+  "prop ghd.y",
+  "prop ghd.z",
+  "prop anklepivot",
+  "prop kneeband",
+  "prop kneeband.y",
+  "prop kneeband.z",
+  "prop platehold",
+  "prop rackbell",
+  "prop rackbell.low",
+  "prop rackbells",
+  "prop rackbells.lean",
+  "prop rackbells.one",
+  "prop bells",
+  "prop sidebell",
+  "prop hammerbell",
+  "prop hammerbell.plate",
+  "prop dumbbellends",
+  "prop dumbbellends.plate",
+  "prop hipbell",
+  "prop hipbell.half",
+  "prop hipbell.plate",
+  "prop pinchplates",
+  "prop pinchplates.radius",
+  "prop pinchplates.thick",
+  "prop pinchplates.off",
+  "prop pinchplates.drop",
+  "prop pinchplates.z",
+  "prop landminearc",
+  "prop landminearc.pivot.x",
+  "prop landminearc.pivot.y",
+  "prop landminearc.pivot.z",
+  "prop landminearc.plate",
+  "prop handle",
+  "prop parallelbar",
+  "prop parallelbar.half",
+  "prop pressarm",
+  "prop pullover",
+  "prop pullover.y",
+  "prop pullover.z",
+  "prop sliders",
+  "prop chair",
+  "prop chair.x",
+  "prop chair.y",
+  "prop chair.z",
+  "prop chair.depth",
+  "prop chair.width",
+  "prop ghr",
+  "prop ghr.y",
+  "prop ghr.z",
+  "prop ghdup",
+  "prop ghdup.y",
+  "prop ghdup.z",
+  "prop sidebench",
+  "prop sidebench.off",
+  "prop calfplate",
+  "prop calfplate.tilt",
+  "prop calfplate.width",
+  "prop calfplate.rail",
+  "prop calfplate.plates",
+  "prop calfslide",
+  "prop calfslide.tilt",
+  "prop palmplate",
+  "prop palmplate.radius",
+  "prop palmplate.thick",
+  "prop platecarry",
+  "prop platecarry.thick",
+  "prop platecarry.rim",
+  "prop platecarry.r",
+  "prop platecarry.off",
+  "prop backplate",
+  "prop backplate.y",
+  "prop backplate.off",
+  "prop backplate.r",
+  "prop gobletside",
+  "prop gobletside.plate",
+  "prop topbell",
+  "prop topbell.half",
+  "prop topbell.plate",
+  "prop turnbar",
+  "prop turnbar.half",
+  "prop turnbar.plate",
+  "prop wristroller",
+  "prop smithside",
+  "prop incline",
+  "prop incline.y",
+  "prop incline.z",
+  "prop incline.tilt",
+  "prop incline.length",
+  "prop incline.width",
+  "prop donkey",
+  "prop donkey.y",
+  "prop donkey.z",
+  "prop donkey.along",
+  "prop donkey.pad.y",
+  "prop donkey.pad.z",
+  "prop donkey.pad.depth",
+  "prop donkey.long",
+  "prop beltsquat",
+  "prop beltsquat.y",
+  "prop beltsquat.z",
+  "prop kickback",
+  "prop kickback.y",
+  "prop kickback.z",
+  "prop kickback.tilt",
+  "prop kickback.from",
+  "prop kickback.to",
+  "prop kickback.off",
+  "prop swivel",
+  "prop swivel.drop",
+  "prop swivel.knees",
+  "prop swivel.pad.y",
+  "prop swivel.pad.z",
+  "prop swivel.hand.x",
+  "prop swivel.hand.y",
+  "prop swivel.hand.z",
+  "prop swivel.mast",
+  "prop bands",
+  "prop bands.from.x",
+  "prop bands.from.y",
+  "prop bands.from.z",
+  "prop bands.to",
+  "prop bands.one",
+  "prop bandline",
+  "prop bandline.from.x",
+  "prop bandline.from.y",
+  "prop bandline.from.z",
+  "prop handband",
+  "prop ankleband",
+  "prop ankleband.from.x",
+  "prop ankleband.from.y",
+  "prop ankleband.from.z",
+  "prop ankleband.high",
+  "prop ankleband.right",
+  "prop footpull",
+  "prop footloop",
+  "prop thighloop",
+  "prop thighloop.r",
+  "prop onekneeband",
+  "prop onekneeband.x",
+  "prop onekneeband.y",
+  "prop onekneeband.z",
+  "prop toeslide",
+  "prop footstraps",
+  "prop footstraps.z",
+  "prop footstraps.dz",
+  "prop footstraps.dy",
+  "prop footstraps.w",
+  "prop footstraps.h",
+  "prop footstraps.under",
+  "prop footstraps.left",
+  "prop footrings",
+  "prop footrings.top",
+  "prop footrings.from",
+  "prop footrings.under",
+  "prop calfarm.y",
+  "prop calfarm.z",
+  "prop kneebar.y",
+  "prop kneebar.z"
+ ]
+}

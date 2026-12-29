@@ -1,0 +1,673 @@
+{
+ "names": {
+  "ab-wheel": [
+   "Ab Wheel"
+  ],
+  "arnold-press": [
+   "Arnold Press (Dumbbell)"
+  ],
+  "back-extension": [
+   "Back Extension (Hyperextension)",
+   "Back Extension (Weighted Hyperextension)"
+  ],
+  "back-squat": [
+   "Squat (Barbell)",
+   "Barbell Back Squat"
+  ],
+  "back-squat~load:front of the shoulders": [
+   "Front Squat (Barbell)",
+   "Front Squat"
+  ],
+  "bar-knee-raise": [
+   "Hanging Knee Raise"
+  ],
+  "barbell-calf-raise": [
+   "Standing Calf Raise (Barbell)"
+  ],
+  "barbell-curl": [
+   "Bicep Curl (Barbell)"
+  ],
+  "barbell-forward-lunge": [
+   "Lunge (Barbell)"
+  ],
+  "barbell-hip-thrust": [
+   "Hip Thrust (Barbell)"
+  ],
+  "barbell-row": [
+   "Bent Over Row (Barbell)"
+  ],
+  "barbell-row~grip:underhand": [
+   "Bent Over Row - Underhand (Barbell)"
+  ],
+  "bench-press": [
+   "Bench Press (Barbell)"
+  ],
+  "bench-press~grip:close": [
+   "Bench Press - Close Grip (Barbell)",
+   "Close Grip Bench Press"
+  ],
+  "bench-press~grip:wide": [
+   "Bench Press - Wide Grip (Barbell)"
+  ],
+  "bodyweight-squat": [
+   "Squat (Bodyweight)",
+   "Air Squat"
+  ],
+  "box-squat": [
+   "Box Squat (Barbell)"
+  ],
+  "cable-curl": [
+   "Bicep Curl (Cable)"
+  ],
+  "cable-fly": [
+   "Cable Crossover",
+   "Cable Fly Crossovers",
+   "Chest Fly (Cable)"
+  ],
+  "cable-hammer-curl": [
+   "Hammer Curl (Cable)",
+   "Rope Cable Curl"
+  ],
+  "cable-lateral-raise": [
+   "Lateral Raise (Cable)"
+  ],
+  "cable-pull-through": [
+   "Pull Through (Cable)"
+  ],
+  "cable-reverse-fly": [
+   "Reverse Fly (Cable)",
+   "Rear Delt Reverse Fly (Cable)"
+  ],
+  "cable-upright-row": [
+   "Upright Row (Cable)"
+  ],
+  "calf-raise": [
+   "Standing Calf Raise",
+   "Standing Calf Raise (Bodyweight)"
+  ],
+  "chin-up": [
+   "Chin Up",
+   "Chin Up (Weighted)"
+  ],
+  "chin-up~help:machine": [
+   "Chin Up (Assisted)"
+  ],
+  "concentration-curl": [
+   "Concentration Curl",
+   "Concentration Curl (Dumbbell)"
+  ],
+  "deadlift": [
+   "Deadlift (Barbell)"
+  ],
+  "decline-bench-press": [
+   "Decline Bench Press (Barbell)"
+  ],
+  "delts-machine": [
+   "Lateral Raise (Machine)"
+  ],
+  "dip": [
+   "Triceps Dip",
+   "Chest Dip"
+  ],
+  "dip~help:machine": [
+   "Triceps Dip (Assisted)",
+   "Chest Dip (Assisted)"
+  ],
+  "dumbbell-bench-press": [
+   "Bench Press (Dumbbell)"
+  ],
+  "dumbbell-chest-supported-row": [
+   "Chest Supported Incline Row (Dumbbell)"
+  ],
+  "dumbbell-curl": [
+   "Bicep Curl (Dumbbell)"
+  ],
+  "dumbbell-decline-press": [
+   "Decline Bench Press (Dumbbell)"
+  ],
+  "dumbbell-fly": [
+   "Chest Fly (Dumbbell)",
+   "Flat Chest Fly (Dumbbell)"
+  ],
+  "dumbbell-fly~body:on an incline": [
+   "Incline Chest Fly (Dumbbell)"
+  ],
+  "dumbbell-overhead-extension": [
+   "Overhead Triceps Extension (Dumbbell)"
+  ],
+  "dumbbell-preacher-curl": [
+   "Preacher Curl (Dumbbell)"
+  ],
+  "dumbbell-pullover": [
+   "Pullover (Dumbbell)"
+  ],
+  "dumbbell-romanian-deadlift": [
+   "Romanian Deadlift (Dumbbell)"
+  ],
+  "dumbbell-romanian-deadlift~sides:one side": [
+   "Single Leg Romanian Deadlift (Dumbbell)"
+  ],
+  "dumbbell-row": [
+   "Bent Over Row (Dumbbell)"
+  ],
+  "dumbbell-shrug": [
+   "Shrug (Dumbbell)"
+  ],
+  "ez-bar-curl": [
+   "EZ Bar Biceps Curl"
+  ],
+  "flat-goblet-squat": [
+   "Goblet Squat",
+   "Goblet Squat (Dumbbell)",
+   "Goblet Squat (Kettlebell)"
+  ],
+  "floor-press": [
+   "Floor Press (Barbell)"
+  ],
+  "floor-split-squat": [
+   "Split Squat (Dumbbell)"
+  ],
+  "forward-lunge": [
+   "Lunge (Dumbbell)",
+   "Lunge (Bodyweight)"
+  ],
+  "front-raise": [
+   "Front Raise (Dumbbell)"
+  ],
+  "good-morning": [
+   "Good Morning (Barbell)"
+  ],
+  "hack-squat": [
+   "Hack Squat (Machine)"
+  ],
+  "hammer-curl": [
+   "Hammer Curl (Dumbbell)"
+  ],
+  "hanging-knee-raise": [
+   "Knee Raise (Captain's Chair)",
+   "Knee Raise Parallel Bars"
+  ],
+  "hip-abduction": [
+   "Hip Abduction (Machine)",
+   "Hip Abductor (Machine)"
+  ],
+  "hip-adduction": [
+   "Hip Adduction (Machine)",
+   "Hip Adductor (Machine)"
+  ],
+  "hip-thrust": [
+   "Hip Thrust (Machine)"
+  ],
+  "incline-bench-press": [
+   "Incline Bench Press (Barbell)"
+  ],
+  "incline-curl": [
+   "Incline Curl (Dumbbell)",
+   "Seated Incline Curl (Dumbbell)"
+  ],
+  "incline-dumbbell-press": [
+   "Incline Bench Press (Dumbbell)"
+  ],
+  "inverted-row": [
+   "Inverted Row",
+   "Inverted Row (Bodyweight)"
+  ],
+  "jumping-jack": [
+   "Jumping Jack"
+  ],
+  "kneeling-rope-crunch": [
+   "Cable Crunch",
+   "Crunch (Cable)"
+  ],
+  "l-sit": [
+   "L-Sit Hold"
+  ],
+  "lat-pulldown": [
+   "Lat Pulldown (Cable)",
+   "Lat Pulldown (Machine)",
+   "Lat Pulldown - Wide Grip (Cable)"
+  ],
+  "lat-pulldown~grip:close": [
+   "Lat Pulldown - Close Grip (Cable)"
+  ],
+  "lat-pulldown~grip:underhand": [
+   "Lat Pulldown - Underhand (Cable)",
+   "Reverse Grip Lat Pulldown (Cable)"
+  ],
+  "lateral-raise": [
+   "Lateral Raise (Dumbbell)"
+  ],
+  "leg-extension": [
+   "Leg Extension (Machine)"
+  ],
+  "leg-press": [
+   "Leg Press (Machine)",
+   "Seated Leg Press (Machine)"
+  ],
+  "lying-leg-curl": [
+   "Lying Leg Curl (Machine)"
+  ],
+  "lying-leg-raise": [
+   "Lying Leg Raise"
+  ],
+  "machine-back-extension": [
+   "Back Extension (Machine)"
+  ],
+  "machine-calf-raise": [
+   "Standing Calf Raise (Machine)"
+  ],
+  "machine-chest-press": [
+   "Chest Press (Machine)",
+   "Iso-Lateral Chest Press (Machine)"
+  ],
+  "machine-crunch": [
+   "Crunch (Machine)"
+  ],
+  "machine-high-row": [
+   "Iso-Lateral High Row (Machine)"
+  ],
+  "machine-incline-press": [
+   "Incline Chest Press (Machine)"
+  ],
+  "machine-preacher-curl": [
+   "Preacher Curl (Machine)"
+  ],
+  "machine-row": [
+   "Seated Row (Machine)",
+   "Iso-Lateral Row (Machine)"
+  ],
+  "machine-shoulder-press": [
+   "Shoulder Press (Machine)",
+   "Seated Shoulder Press (Machine)",
+   "Shoulder Press (Machine Plates)"
+  ],
+  "nordic-curl": [
+   "Nordic Hamstrings Curls"
+  ],
+  "one-arm-dumbbell-row": [
+   "Bent Over One Arm Row (Dumbbell)"
+  ],
+  "one-arm-pulldown": [
+   "Lat Pulldown (Single Arm)",
+   "Single Arm Lat Pulldown"
+  ],
+  "overhead-press": [
+   "Overhead Press (Barbell)",
+   "Strict Military Press (Barbell)",
+   "Standing Military Press (Barbell)"
+  ],
+  "overhead-press~body:seated": [
+   "Seated Overhead Press (Barbell)"
+  ],
+  "overhead-rope-extension": [
+   "Overhead Triceps Extension (Cable)"
+  ],
+  "pec-deck": [
+   "Chest Fly (Machine)",
+   "Butterfly (Pec Deck)",
+   "Pec Deck (Machine)"
+  ],
+  "pendlay-row": [
+   "Pendlay Row (Barbell)"
+  ],
+  "pike-push-up": [
+   "Pike Pushup"
+  ],
+  "preacher-curl": [
+   "Preacher Curl (Barbell)"
+  ],
+  "pull-up": [
+   "Pull Up",
+   "Pull Up (Weighted)"
+  ],
+  "pull-up~grip:wide": [
+   "Wide Pull Up"
+  ],
+  "pull-up~help:band": [
+   "Pull Up (Band)"
+  ],
+  "pull-up~help:machine": [
+   "Pull Up (Assisted)"
+  ],
+  "push-press": [
+   "Push Press (Barbell)"
+  ],
+  "push-up": [
+   "Push Up",
+   "Push Up (Weighted)",
+   "Push Up (Bodyweight)"
+  ],
+  "push-up~body:kneeling": [
+   "Push Up (Knees)",
+   "Knee Push Up",
+   "Kneeling Push Up"
+  ],
+  "push-up~grip:close": [
+   "Push Up - Close Grip"
+  ],
+  "rack-pull": [
+   "Rack Pull (Barbell)"
+  ],
+  "reverse-curl": [
+   "Reverse Curl (Barbell)"
+  ],
+  "reverse-fly": [
+   "Reverse Fly (Dumbbell)",
+   "Rear Delt Reverse Fly (Dumbbell)"
+  ],
+  "reverse-lunge": [
+   "Reverse Lunge (Dumbbell)"
+  ],
+  "reverse-pec-deck": [
+   "Reverse Fly (Machine)",
+   "Rear Delt Reverse Fly (Machine)"
+  ],
+  "romanian-deadlift": [
+   "Romanian Deadlift (Barbell)"
+  ],
+  "rope-face-pull": [
+   "Face Pull (Cable)",
+   "Face Pull"
+  ],
+  "rope-pushdown": [
+   "Triceps Rope Pushdown"
+  ],
+  "scapular-pull-up": [
+   "Scapular Pull Ups"
+  ],
+  "seated-cable-row": [
+   "Seated Row (Cable)",
+   "Seated Cable Row - V Grip (Cable)"
+  ],
+  "seated-cable-row~grip:wide": [
+   "Seated Cable Row - Bar Wide Grip",
+   "Seated Wide-Grip Row (Cable)"
+  ],
+  "seated-calf-raise": [
+   "Seated Calf Raise (Plate Loaded)",
+   "Seated Calf Raise (Machine)"
+  ],
+  "seated-dumbbell-press": [
+   "Seated Overhead Press (Dumbbell)",
+   "Seated Shoulder Press (Dumbbell)"
+  ],
+  "seated-lateral-raise": [
+   "Seated Lateral Raise (Dumbbell)"
+  ],
+  "seated-leg-curl": [
+   "Seated Leg Curl (Machine)"
+  ],
+  "shrug": [
+   "Shrug (Barbell)"
+  ],
+  "side-bend": [
+   "Side Bend"
+  ],
+  "single-leg-calf-raise": [
+   "Single Leg Standing Calf Raise",
+   "Single Leg Standing Calf Raise (Bodyweight)"
+  ],
+  "single-leg-press": [
+   "Single Leg Press (Machine)",
+   "Single Leg Press"
+  ],
+  "skullcrusher": [
+   "Skullcrusher (Barbell)",
+   "Lying Triceps Extension (Barbell)"
+  ],
+  "smith-calf-raise": [
+   "Standing Calf Raise (Smith)"
+  ],
+  "smith-incline-press": [
+   "Incline Bench Press (Smith Machine)"
+  ],
+  "smith-shoulder-press": [
+   "Seated Shoulder Press (Smith Machine)"
+  ],
+  "smith-squat": [
+   "Squat (Smith Machine)"
+  ],
+  "spider-curl": [
+   "Spider Curl (Dumbbell)"
+  ],
+  "split-squat": [
+   "Bulgarian Split Squat (Dumbbell)"
+  ],
+  "split-squat~load:on the back": [
+   "Bulgarian Split Squat (Barbell)"
+  ],
+  "standing-dumbbell-press": [
+   "Standing Shoulder Press (Dumbbell)",
+   "Standing Overhead Press (Dumbbell)"
+  ],
+  "step-up": [
+   "Step-up (Dumbbell)"
+  ],
+  "stiff-leg-deadlift": [
+   "Stiff Leg Deadlift (Barbell)",
+   "Straight Leg Deadlift (Barbell)"
+  ],
+  "straight-arm-pulldown": [
+   "Straight Arm Lat Pulldown (Cable)",
+   "Straight Arm Pulldown (Cable)"
+  ],
+  "sumo-deadlift": [
+   "Sumo Deadlift (Barbell)"
+  ],
+  "sumo-squat": [
+   "Sumo Squat (Dumbbell)",
+   "Sumo Squat (Kettlebell)"
+  ],
+  "t-bar-row": [
+   "T Bar Row"
+  ],
+  "thruster": [
+   "Thruster (Barbell)"
+  ],
+  "trap-bar-deadlift": [
+   "Deadlift (Trap Bar)"
+  ],
+  "triceps-kickback": [
+   "Triceps Kickback (Dumbbell)"
+  ],
+  "triceps-pushdown": [
+   "Triceps Pushdown",
+   "Triceps Pushdown (Cable - Straight Bar)"
+  ],
+  "upright-row": [
+   "Upright Row (Barbell)"
+  ],
+  "weighted-dip": [
+   "Triceps Dip (Weighted)",
+   "Chest Dip (Weighted)"
+  ],
+  "weighted-russian-twist": [
+   "Russian Twist (Weighted)"
+  ],
+  "woodchop": [
+   "Cable Wood Chop"
+  ],
+  "wrist-curl": [
+   "Wrist Curl (Dumbbell)"
+  ]
+ },
+ "garmin": {
+  "0.1": "bench-press",
+  "0.3": "floor-press",
+  "0.4": "bench-press~grip:close",
+  "0.6": "dumbbell-bench-press",
+  "0.8": "incline-bench-press",
+  "0.9": "incline-dumbbell-press",
+  "0.13": "dumbbell-bench-press~grip:neutral",
+  "0.21": "dumbbell-bench-press~sides:one side",
+  "0.25": "bench-press~grip:wide",
+  "1.6": "seated-calf-raise",
+  "1.7": "seated-calf-raise",
+  "1.15": "single-leg-calf-raise",
+  "1.16": "single-leg-calf-raise",
+  "1.18": "calf-raise",
+  "1.19": "calf-raise",
+  "4.0": "cable-pull-through",
+  "4.2": "woodchop",
+  "5.18": "ab-wheel",
+  "5.46": "russian-twist",
+  "5.88": "l-sit",
+  "6.0": "bicycle-crunch",
+  "6.1": "kneeling-rope-crunch",
+  "6.13": "flutter-kick",
+  "6.28": "kneeling-rope-crunch",
+  "6.46": "reverse-crunch",
+  "6.64": "kneeling-rope-crunch~body:standing",
+  "6.83": "crunch",
+  "7.0": "dumbbell-curl",
+  "7.3": "barbell-curl",
+  "7.8": "cable-curl",
+  "7.9": "cable-hammer-curl",
+  "7.16": "hammer-curl",
+  "7.18": "wrist-curl",
+  "7.22": "incline-curl",
+  "7.31": "reverse-curl",
+  "7.36": "dumbbell-curl",
+  "7.37": "dumbbell-curl",
+  "7.44": "concentration-curl",
+  "7.46": "dumbbell-curl",
+  "8.0": "deadlift",
+  "8.1": "stiff-leg-deadlift",
+  "8.7": "rack-pull",
+  "8.14": "dumbbell-romanian-deadlift~sides:one side",
+  "8.15": "sumo-deadlift",
+  "8.17": "trap-bar-deadlift",
+  "8.20": "kettlebell-deadlift",
+  "8.23": "romanian-deadlift",
+  "9.0": "cable-fly",
+  "9.2": "dumbbell-fly",
+  "9.3": "dumbbell-fly~body:on an incline",
+  "10.0": "barbell-glute-bridge",
+  "10.1": "barbell-hip-thrust",
+  "10.11": "glute-bridge",
+  "10.23": "kettlebell-swing",
+  "11.1": "dead-bug",
+  "13.29": "superman",
+  "14.10": "front-raise",
+  "14.14": "cable-lateral-raise",
+  "14.34": "lateral-raise",
+  "15.13": "good-morning",
+  "16.1": "hanging-leg-raise",
+  "16.2": "hanging-leg-raise",
+  "16.8": "lying-leg-raise",
+  "16.9": "lying-leg-raise",
+  "17.5": "split-squat",
+  "17.7": "split-squat~load:on the back",
+  "17.18": "split-squat",
+  "17.21": "forward-lunge",
+  "17.81": "forward-lunge",
+  "17.82": "reverse-lunge",
+  "19.34": "mountain-climber",
+  "19.35": "mountain-climber",
+  "19.43": "plank",
+  "19.117": "plank",
+  "20.0": "jump-lunge",
+  "20.7": "depth-jump",
+  "20.33": "box-jump",
+  "21.0": "pull-up~help:band",
+  "21.2": "chin-up~help:band",
+  "21.5": "lat-pulldown~grip:close",
+  "21.13": "lat-pulldown",
+  "21.18": "lat-pulldown~grip:underhand",
+  "21.20": "straight-arm-pulldown",
+  "21.24": "pull-up",
+  "21.25": "lat-pulldown",
+  "21.26": "pull-up~grip:wide",
+  "21.27": "pull-up~grip:wide",
+  "21.38": "pull-up",
+  "21.39": "chin-up",
+  "21.41": "chin-up",
+  "21.42": "pull-up~help:band",
+  "22.11": "push-up~grip:close",
+  "22.33": "push-up~body:kneeling",
+  "22.40": "push-up",
+  "22.69": "push-up~grip:wide",
+  "22.77": "push-up",
+  "22.84": "pike-push-up",
+  "22.85": "push-up~grip:wide",
+  "23.5": "rope-face-pull",
+  "23.13": "one-arm-dumbbell-row",
+  "23.16": "barbell-row~grip:underhand",
+  "23.18": "seated-cable-row",
+  "23.28": "t-bar-row",
+  "23.33": "seated-cable-row~grip:wide",
+  "23.35": "inverted-row",
+  "23.40": "dumbbell-chest-supported-row",
+  "23.45": "barbell-row",
+  "23.46": "barbell-row",
+  "23.47": "dumbbell-row",
+  "23.50": "inverted-row",
+  "24.1": "arnold-press",
+  "24.3": "push-press",
+  "24.4": "overhead-press",
+  "24.14": "overhead-press",
+  "24.16": "overhead-press~body:seated",
+  "24.17": "seated-dumbbell-press",
+  "24.25": "overhead-press",
+  "25.4": "cable-rotation",
+  "25.20": "incline-y-raise",
+  "25.21": "incline-y-raise",
+  "25.33": "cable-internal-rotation",
+  "26.1": "shrug",
+  "26.2": "upright-row",
+  "26.5": "dumbbell-shrug",
+  "27.31": "v-up",
+  "27.34": "sit-up",
+  "27.37": "sit-up",
+  "28.0": "leg-press",
+  "28.6": "back-squat",
+  "28.8": "back-squat~load:front of the shoulders",
+  "28.15": "back-squat~raised:heels",
+  "28.20": "wall-sit",
+  "28.32": "step-up",
+  "28.37": "goblet-squat",
+  "28.100": "bodyweight-squat",
+  "30.0": "bench-dip",
+  "30.2": "dip",
+  "30.5": "overhead-rope-extension",
+  "30.6": "triceps-kickback",
+  "30.15": "dumbbell-overhead-extension",
+  "30.19": "rope-pushdown",
+  "30.39": "triceps-pushdown",
+  "30.40": "weighted-dip"
+ },
+ "garminGroups": {
+  "0": "Bench press",
+  "1": "Calf raise",
+  "2": "Cardio",
+  "3": "Carry",
+  "4": "Chop",
+  "5": "Core",
+  "6": "Crunch",
+  "7": "Curl",
+  "8": "Deadlift",
+  "9": "Fly",
+  "10": "Hip raise",
+  "11": "Hip stability",
+  "12": "Hip swing",
+  "13": "Back extension",
+  "14": "Lateral raise",
+  "15": "Leg curl",
+  "16": "Leg raise",
+  "17": "Lunge",
+  "18": "Olympic lift",
+  "19": "Plank",
+  "20": "Jump",
+  "21": "Pull-up",
+  "22": "Push-up",
+  "23": "Row",
+  "24": "Shoulder press",
+  "25": "Shoulder stability",
+  "26": "Shrug",
+  "27": "Sit-up",
+  "28": "Squat",
+  "29": "Total body",
+  "30": "Triceps extension",
+  "31": "Warm-up"
+ }
+}

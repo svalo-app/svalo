@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The notification of a running workout. The colours are those of src/theme.css. -->
+<resources>
+    <color name="lock_ground">#ffffff</color>
+    <color name="lock_ink">#14171c</color>
+    <color name="lock_dim">#59616d</color>
+    <color name="lock_sunk">#1f59616d</color>
+    <color name="lock_action">#14171c</color>
+    <color name="lock_on_action">#ffffff</color>
+    <style name="LockButton">
+        <item name="android:layout_height">48dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/lock_button</item>
+        <item name="android:textColor">@color/lock_ink</item>
+        <item name="android:textSize">16dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+    </style>
+    <style name="LockStep" parent="LockButton">
+        <item name="android:layout_width">72dp</item>
+        <item name="android:scaleType">center</item>
+    </style>
+    <style name="LockAnswer" parent="LockButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginEnd">4dp</item>
+    </style>
+    <!-- 48 dp for the finger, of which the question takes the upper part. -->
+    <style name="LockAnswerSmall" parent="LockAnswer">
+        <item name="android:background">@drawable/lock_answer</item>
+        <item name="android:paddingTop">18dp</item>
+    </style>
+    <style name="LockNumber">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/lock_ink</item>
+        <item name="android:textSize">22dp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+    </style>
+    <style name="LockText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/lock_dim</item>
+        <item name="android:textSize">14dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+</resources>

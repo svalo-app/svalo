@@ -1,0 +1,4829 @@
+{
+ "note": "Expected answers, written before the rule. allow = acceptable kinds; kg = the only acceptable weight when a weight is given. history is newest first. The groups 'light weights', 'middle steps' and 'real racks' were added later, each before the rule was changed. weights = what the gym has; bigger = the weight offered beside the suggestion, null = none.",
+ "cases": [
+  {
+   "id": "new-exercise",
+   "group": "no basis",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [],
+   "allow": [
+    "none"
+   ],
+   "why": "Nothing is known, so nothing may be said."
+  },
+  {
+   "id": "no-answer",
+   "group": "no basis",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "none"
+   ],
+   "why": "Without the answer about reps left there is no sign of room."
+  },
+  {
+   "id": "band",
+   "group": "no basis",
+   "load": "band",
+   "step": 1,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 2,
+       "n": 12
+      },
+      {
+       "kg": 2,
+       "n": 12
+      },
+      {
+       "kg": 2,
+       "n": 12,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 2,
+       "n": 12
+      },
+      {
+       "kg": 2,
+       "n": 12
+      },
+      {
+       "kg": 2,
+       "n": 12,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "none"
+   ],
+   "why": "Band colours have no kilograms."
+  },
+  {
+   "id": "timed",
+   "group": "no basis",
+   "load": "body",
+   "step": 2.5,
+   "least": 0,
+   "body": 80,
+   "timed": true,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 0,
+       "n": 60
+      },
+      {
+       "kg": 0,
+       "n": 60
+      },
+      {
+       "kg": 0,
+       "n": 60,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 0,
+       "n": 60
+      },
+      {
+       "kg": 0,
+       "n": 60
+      },
+      {
+       "kg": 0,
+       "n": 60,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "none"
+   ],
+   "why": "Seconds are not reps."
+  },
+  {
+   "id": "other-machine",
+   "group": "no basis",
+   "load": "stack",
+   "step": 5,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 50,
+       "n": 10
+      },
+      {
+       "kg": 50,
+       "n": 10
+      },
+      {
+       "kg": 50,
+       "n": 10,
+       "rir": 3
+      }
+     ],
+     "sameMachine": false
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 50,
+       "n": 10
+      },
+      {
+       "kg": 50,
+       "n": 10
+      },
+      {
+       "kg": 50,
+       "n": 10,
+       "rir": 3
+      }
+     ],
+     "sameMachine": false
+    }
+   ],
+   "allow": [
+    "none"
+   ],
+   "why": "50 kg on another machine is a different load."
+  },
+  {
+   "id": "one-good-day",
+   "group": "one workout",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same",
+    "none"
+   ],
+   "why": "ACSM: room must show in two workouts in a row."
+  },
+  {
+   "id": "two-good-days",
+   "group": "normal",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "Room twice, step is 2.5%, inside 2-10%.",
+   "kg": 102.5
+  },
+  {
+   "id": "two-good-days-2-left",
+   "group": "normal",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "The guideline's own trigger: 2 more reps than done, twice.",
+   "kg": 102.5
+  },
+  {
+   "id": "one-left",
+   "group": "normal",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same"
+   ],
+   "why": "One rep of room is room for a rep, not for weight."
+  },
+  {
+   "id": "at-limit",
+   "group": "normal",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 0
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "same",
+    "none"
+   ],
+   "why": "Nothing left, so nothing to add."
+  },
+  {
+   "id": "heavy-low-reps",
+   "group": "normal",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 140,
+       "n": 5
+      },
+      {
+       "kg": 140,
+       "n": 5
+      },
+      {
+       "kg": 140,
+       "n": 5,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 140,
+       "n": 5
+      },
+      {
+       "kg": 140,
+       "n": 5
+      },
+      {
+       "kg": 140,
+       "n": 5,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "Strength work: 1.8% step with room twice.",
+   "kg": 142.5
+  },
+  {
+   "id": "room-only-before",
+   "group": "one workout",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same"
+   ],
+   "why": "The newest workout no longer shows the room."
+  },
+  {
+   "id": "weight-just-raised",
+   "group": "one workout",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 102.5,
+       "n": 8
+      },
+      {
+       "kg": 102.5,
+       "n": 8
+      },
+      {
+       "kg": 102.5,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same"
+   ],
+   "why": "Only one workout at the new weight so far."
+  },
+  {
+   "id": "light-dumbbells",
+   "group": "jump size",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 10
+      },
+      {
+       "kg": 10,
+       "n": 10
+      },
+      {
+       "kg": 10,
+       "n": 10,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 10
+      },
+      {
+       "kg": 10,
+       "n": 10
+      },
+      {
+       "kg": 10,
+       "n": 10,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same"
+   ],
+   "why": "10 to 12 kg is 20% more; 12 possible reps would fall to about 5."
+  },
+  {
+   "id": "light-dumbbells-many-reps",
+   "group": "jump size",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 16
+      },
+      {
+       "kg": 10,
+       "n": 16
+      },
+      {
+       "kg": 10,
+       "n": 16,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 16
+      },
+      {
+       "kg": 10,
+       "n": 16
+      },
+      {
+       "kg": 10,
+       "n": 16,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up",
+    "rep"
+   ],
+   "why": "With 19 possible reps the 20% jump still leaves about 13, but more reps is fine as well.",
+   "kg": 12
+  },
+  {
+   "id": "very-light-dumbbells",
+   "group": "jump size",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 4,
+       "n": 12
+      },
+      {
+       "kg": 4,
+       "n": 12
+      },
+      {
+       "kg": 4,
+       "n": 12,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 4,
+       "n": 12
+      },
+      {
+       "kg": 4,
+       "n": 12
+      },
+      {
+       "kg": 4,
+       "n": 12,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same",
+    "none"
+   ],
+   "why": "4 to 6 kg is 50% more."
+  },
+  {
+   "id": "very-light-many-reps",
+   "group": "jump size",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 4,
+       "n": 20
+      },
+      {
+       "kg": 4,
+       "n": 20
+      },
+      {
+       "kg": 4,
+       "n": 20,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 4,
+       "n": 20
+      },
+      {
+       "kg": 4,
+       "n": 20
+      },
+      {
+       "kg": 4,
+       "n": 20,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "same",
+    "none"
+   ],
+   "why": "50% is too much at any reps, and endless reps help little."
+  },
+  {
+   "id": "heavy-dumbbells",
+   "group": "jump size",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 30,
+       "n": 10
+      },
+      {
+       "kg": 30,
+       "n": 10
+      },
+      {
+       "kg": 30,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 30,
+       "n": 10
+      },
+      {
+       "kg": 30,
+       "n": 10
+      },
+      {
+       "kg": 30,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "30 to 32 kg is 6.7%, room twice.",
+   "kg": 32
+  },
+  {
+   "id": "stack-big-step",
+   "group": "jump size",
+   "load": "stack",
+   "step": 5,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 25,
+       "n": 10
+      },
+      {
+       "kg": 25,
+       "n": 10
+      },
+      {
+       "kg": 25,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 25,
+       "n": 10
+      },
+      {
+       "kg": 25,
+       "n": 10
+      },
+      {
+       "kg": 25,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same"
+   ],
+   "why": "25 to 30 kg is 20% more; 13 possible reps would fall to about 7."
+  },
+  {
+   "id": "stack-normal",
+   "group": "jump size",
+   "load": "stack",
+   "step": 5,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 60,
+       "n": 10
+      },
+      {
+       "kg": 60,
+       "n": 10
+      },
+      {
+       "kg": 60,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 60,
+       "n": 10
+      },
+      {
+       "kg": 60,
+       "n": 10
+      },
+      {
+       "kg": 60,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "60 to 65 kg is 8.3%, room twice.",
+   "kg": 65
+  },
+  {
+   "id": "fine-steps",
+   "group": "jump size",
+   "load": "single",
+   "step": 1,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 10
+      },
+      {
+       "kg": 10,
+       "n": 10
+      },
+      {
+       "kg": 10,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 10
+      },
+      {
+       "kg": 10,
+       "n": 10
+      },
+      {
+       "kg": 10,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "A gym with 1 kg steps: 10% and room twice.",
+   "kg": 11
+  },
+  {
+   "id": "pull-up",
+   "group": "jump size",
+   "load": "body",
+   "step": 2.5,
+   "least": 0,
+   "body": 80,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 0,
+       "n": 8
+      },
+      {
+       "kg": 0,
+       "n": 8
+      },
+      {
+       "kg": 0,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 0,
+       "n": 8
+      },
+      {
+       "kg": 0,
+       "n": 8
+      },
+      {
+       "kg": 0,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "80 kg body plus 2.5 kg is 3.1%.",
+   "kg": 2.5
+  },
+  {
+   "id": "two-weeks-off",
+   "group": "break",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 14,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 18,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up",
+    "same"
+   ],
+   "why": "Strength holds for about three weeks.",
+   "kg": 102.5
+  },
+  {
+   "id": "five-weeks-off",
+   "group": "break",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 35,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 39,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "lighter",
+    "none"
+   ],
+   "why": "After three weeks strength starts to fall. Never more weight."
+  },
+  {
+   "id": "ten-weeks-off",
+   "group": "break",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 70,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 74,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "lighter",
+    "none"
+   ],
+   "why": "Average loss was 14.5% at 7 weeks."
+  },
+  {
+   "id": "year-off",
+   "group": "break",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 365,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 369,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "none"
+   ],
+   "why": "Too long ago to say a number."
+  },
+  {
+   "id": "break-between-the-two",
+   "group": "break",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 60,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same",
+    "none"
+   ],
+   "why": "A workout from before the break does not confirm."
+  },
+  {
+   "id": "break-empty-bar",
+   "group": "break",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 35,
+     "sets": [
+      {
+       "kg": 20,
+       "n": 10
+      },
+      {
+       "kg": 20,
+       "n": 10
+      },
+      {
+       "kg": 20,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 39,
+     "sets": [
+      {
+       "kg": 20,
+       "n": 10
+      },
+      {
+       "kg": 20,
+       "n": 10
+      },
+      {
+       "kg": 20,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "same",
+    "none"
+   ],
+   "why": "Nothing lighter than the bar exists."
+  },
+  {
+   "id": "bad-day",
+   "group": "bad day",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 5
+      },
+      {
+       "kg": 100,
+       "n": 5
+      },
+      {
+       "kg": 100,
+       "n": 5,
+       "rir": 0
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 10,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "same",
+    "none"
+   ],
+   "why": "One bad day is not weaker muscles, so not less weight."
+  },
+  {
+   "id": "bad-day-one-left",
+   "group": "bad day",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 5
+      },
+      {
+       "kg": 100,
+       "n": 5
+      },
+      {
+       "kg": 100,
+       "n": 5,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 9
+      },
+      {
+       "kg": 100,
+       "n": 9
+      },
+      {
+       "kg": 100,
+       "n": 9,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 10,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "same",
+    "none"
+   ],
+   "why": "5 with 1 left after 9 with 2 left: do not chase a sixth rep, go back to normal."
+  },
+  {
+   "id": "after-bad-day",
+   "group": "bad day",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 5
+      },
+      {
+       "kg": 100,
+       "n": 5
+      },
+      {
+       "kg": 100,
+       "n": 5,
+       "rir": 0
+      }
+     ]
+    },
+    {
+     "daysAgo": 10,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same",
+    "none"
+   ],
+   "why": "Good again once; needs another before more weight."
+  },
+  {
+   "id": "fading-once",
+   "group": "bad day",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 10
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 6,
+       "rir": 0
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "same",
+    "none"
+   ],
+   "why": "Sets normally fade, more so with short rests."
+  },
+  {
+   "id": "too-heavy-twice",
+   "group": "too heavy",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 10
+      },
+      {
+       "kg": 100,
+       "n": 7
+      },
+      {
+       "kg": 100,
+       "n": 5,
+       "rir": 0
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 10
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 6,
+       "rir": 0
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "down",
+    "same"
+   ],
+   "why": "Twice in a row at the limit with a large fall.",
+   "kg": 97.5
+  },
+  {
+   "id": "under-target-twice",
+   "group": "too heavy",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 6
+      },
+      {
+       "kg": 100,
+       "n": 6
+      },
+      {
+       "kg": 100,
+       "n": 6,
+       "rir": 0
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 6
+      },
+      {
+       "kg": 100,
+       "n": 6
+      },
+      {
+       "kg": 100,
+       "n": 6,
+       "rir": 0
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "down"
+   ],
+   "why": "Target 8 to 10, stuck at 6 twice.",
+   "kg": 97.5,
+   "target": {
+    "n": [
+     8,
+     10
+    ]
+   }
+  },
+  {
+   "id": "typo-weight-ten-times",
+   "group": "wrong entry",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 1000,
+       "n": 8
+      },
+      {
+       "kg": 1000,
+       "n": 8
+      },
+      {
+       "kg": 1000,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "none"
+   ],
+   "why": "1000 kg cannot be right."
+  },
+  {
+   "id": "typo-weight-last-set",
+   "group": "wrong entry",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 1000,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "none"
+   ],
+   "why": "The last set does not fit the others."
+  },
+  {
+   "id": "typo-weight-too-low",
+   "group": "wrong entry",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 80,
+       "n": 8
+      },
+      {
+       "kg": 80,
+       "n": 8
+      },
+      {
+       "kg": 80,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "none",
+    "same"
+   ],
+   "why": "Typo or a light day; either way no advice from it."
+  },
+  {
+   "id": "typo-reps",
+   "group": "wrong entry",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 80
+      },
+      {
+       "kg": 100,
+       "n": 80
+      },
+      {
+       "kg": 100,
+       "n": 80,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "none"
+   ],
+   "why": "80 reps at 100 kg after 8."
+  },
+  {
+   "id": "wrong-tap-easy",
+   "group": "wrong entry",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 0
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same",
+    "none"
+   ],
+   "why": "0 left, then 3 left at the same work: could be a wrong tap, so no weight."
+  },
+  {
+   "id": "wrong-tap-hard",
+   "group": "wrong entry",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 0
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "same",
+    "none"
+   ],
+   "why": "Costs one workout, nothing worse."
+  },
+  {
+   "id": "negative-or-zero-reps",
+   "group": "wrong entry",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 0
+      },
+      {
+       "kg": 100,
+       "n": 0
+      },
+      {
+       "kg": 100,
+       "n": 0,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "none"
+   ],
+   "why": "Zero reps is no set."
+  },
+  {
+   "id": "pain",
+   "group": "pain",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ],
+     "pain": true
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "none"
+   ],
+   "why": "Pain is no matter for a formula."
+  },
+  {
+   "id": "light-day",
+   "group": "odd workout",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 60,
+       "n": 8
+      },
+      {
+       "kg": 60,
+       "n": 8
+      },
+      {
+       "kg": 60,
+       "n": 8,
+       "rir": 5
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 10,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "none",
+    "same"
+   ],
+   "why": "A planned light day says nothing about progress."
+  },
+  {
+   "id": "back-off-last",
+   "group": "odd workout",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 6
+      },
+      {
+       "kg": 100,
+       "n": 6
+      },
+      {
+       "kg": 70,
+       "n": 12,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 6
+      },
+      {
+       "kg": 100,
+       "n": 6
+      },
+      {
+       "kg": 70,
+       "n": 12,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "none"
+   ],
+   "why": "The answer belongs to the lighter set; nothing is known about the heavy ones."
+  },
+  {
+   "id": "ramp",
+   "group": "odd workout",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 60,
+       "n": 8
+      },
+      {
+       "kg": 80,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 60,
+       "n": 8
+      },
+      {
+       "kg": 80,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "Only the sets done at 100 may change.",
+   "kg": 102.5
+  },
+  {
+   "id": "four-or-more-once",
+   "group": "vague answer",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 60,
+       "n": 10
+      },
+      {
+       "kg": 60,
+       "n": 10
+      },
+      {
+       "kg": 60,
+       "n": 10,
+       "rir": 5
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same",
+    "none"
+   ],
+   "why": "Clearly easy, but known from one workout only."
+  },
+  {
+   "id": "four-or-more-twice",
+   "group": "vague answer",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 60,
+       "n": 10
+      },
+      {
+       "kg": 60,
+       "n": 10
+      },
+      {
+       "kg": 60,
+       "n": 10,
+       "rir": 5
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 60,
+       "n": 10
+      },
+      {
+       "kg": 60,
+       "n": 10
+      },
+      {
+       "kg": 60,
+       "n": 10,
+       "rir": 5
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "Easy twice. One step, not a leap, because 'or more' has no number.",
+   "kg": 62.5
+  },
+  {
+   "id": "target-reps-first",
+   "group": "target",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep"
+   ],
+   "why": "Target 8 to 12: fill the range first.",
+   "target": {
+    "n": [
+     8,
+     12
+    ]
+   }
+  },
+  {
+   "id": "target-top-reached",
+   "group": "target",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 12
+      },
+      {
+       "kg": 100,
+       "n": 12
+      },
+      {
+       "kg": 100,
+       "n": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 12
+      },
+      {
+       "kg": 100,
+       "n": 12
+      },
+      {
+       "kg": 100,
+       "n": 12,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "Top of 8 to 12 twice with room.",
+   "kg": 102.5,
+   "target": {
+    "n": [
+     8,
+     12
+    ]
+   }
+  },
+  {
+   "id": "target-weight-cap",
+   "group": "target",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 10
+      },
+      {
+       "kg": 100,
+       "n": 10
+      },
+      {
+       "kg": 100,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 10
+      },
+      {
+       "kg": 100,
+       "n": 10
+      },
+      {
+       "kg": 100,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same",
+    "none"
+   ],
+   "why": "The plan says at most 100 kg.",
+   "target": {
+    "kg": [
+     90,
+     100
+    ]
+   }
+  },
+  {
+   "id": "leg-press",
+   "group": "normal",
+   "load": "plates",
+   "step": 5,
+   "least": 0,
+   "table": "legPress",
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 120,
+       "n": 12
+      },
+      {
+       "kg": 120,
+       "n": 12
+      },
+      {
+       "kg": 120,
+       "n": 12,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 120,
+       "n": 12
+      },
+      {
+       "kg": 120,
+       "n": 12
+      },
+      {
+       "kg": 120,
+       "n": 12,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "5 on 120 kg is 4.2%, room twice.",
+   "kg": 125
+  },
+  {
+   "id": "fewer-sets",
+   "group": "one workout",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8
+      },
+      {
+       "kg": 100,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same",
+    "none"
+   ],
+   "why": "One set instead of three is easier, so it does not confirm."
+  },
+  {
+   "id": "light-reps-built-up",
+   "group": "light weights",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 15
+      },
+      {
+       "kg": 10,
+       "n": 15
+      },
+      {
+       "kg": 10,
+       "n": 15,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 15
+      },
+      {
+       "kg": 10,
+       "n": 15
+      },
+      {
+       "kg": 10,
+       "n": 15,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "16 possible twice. 12 kg should still allow about 9, so the 20% step is earned with reps.",
+   "kg": 12
+  },
+  {
+   "id": "light-reps-growing",
+   "group": "light weights",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 15
+      },
+      {
+       "kg": 10,
+       "n": 15
+      },
+      {
+       "kg": 10,
+       "n": 15,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 14
+      },
+      {
+       "kg": 10,
+       "n": 14
+      },
+      {
+       "kg": 10,
+       "n": 14,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "Reps went up and the reserve down, but 16 were possible both times.",
+   "kg": 12
+  },
+  {
+   "id": "light-reps-halfway",
+   "group": "light weights",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 12
+      },
+      {
+       "kg": 10,
+       "n": 12
+      },
+      {
+       "kg": 10,
+       "n": 12,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 12
+      },
+      {
+       "kg": 10,
+       "n": 12
+      },
+      {
+       "kg": 10,
+       "n": 12,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep"
+   ],
+   "why": "13 possible: 12 kg would leave under 6. Keep adding reps."
+  },
+  {
+   "id": "light-only-newest-enough",
+   "group": "light weights",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 15
+      },
+      {
+       "kg": 10,
+       "n": 15
+      },
+      {
+       "kg": 10,
+       "n": 15,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 13
+      },
+      {
+       "kg": 10,
+       "n": 13
+      },
+      {
+       "kg": 10,
+       "n": 13,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same"
+   ],
+   "why": "Only one workout shows enough."
+  },
+  {
+   "id": "light-at-limit",
+   "group": "light weights",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 16
+      },
+      {
+       "kg": 10,
+       "n": 16
+      },
+      {
+       "kg": 10,
+       "n": 16,
+       "rir": 0
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 16
+      },
+      {
+       "kg": 10,
+       "n": 16
+      },
+      {
+       "kg": 10,
+       "n": 16,
+       "rir": 0
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "same",
+    "none"
+   ],
+   "why": "Nothing left: no larger step."
+  },
+  {
+   "id": "lateral-raise-enough",
+   "group": "light weights",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 18
+      },
+      {
+       "kg": 6,
+       "n": 18
+      },
+      {
+       "kg": 6,
+       "n": 18,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 18
+      },
+      {
+       "kg": 6,
+       "n": 18
+      },
+      {
+       "kg": 6,
+       "n": 18,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "6 to 8 kg is 33%. 20 possible, so about 10 at 8 kg.",
+   "kg": 8
+  },
+  {
+   "id": "lateral-raise-too-early",
+   "group": "light weights",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 12
+      },
+      {
+       "kg": 6,
+       "n": 12
+      },
+      {
+       "kg": 6,
+       "n": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 12
+      },
+      {
+       "kg": 6,
+       "n": 12
+      },
+      {
+       "kg": 6,
+       "n": 12,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep"
+   ],
+   "why": "14 possible, 8 kg would leave about 5."
+  },
+  {
+   "id": "lateral-raise-4-kg",
+   "group": "light weights",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 4,
+       "n": 15
+      },
+      {
+       "kg": 4,
+       "n": 15
+      },
+      {
+       "kg": 4,
+       "n": 15,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 4,
+       "n": 15
+      },
+      {
+       "kg": 4,
+       "n": 15
+      },
+      {
+       "kg": 4,
+       "n": 15,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep"
+   ],
+   "why": "50% is never one step."
+  },
+  {
+   "id": "cable-small-step-early",
+   "group": "light weights",
+   "load": "stack",
+   "step": 2.5,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 15,
+       "n": 12
+      },
+      {
+       "kg": 15,
+       "n": 12
+      },
+      {
+       "kg": 15,
+       "n": 12,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 15,
+       "n": 12
+      },
+      {
+       "kg": 15,
+       "n": 12
+      },
+      {
+       "kg": 15,
+       "n": 12,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep"
+   ],
+   "why": "15 to 17.5 kg is 17%; about 7 reps would be left."
+  },
+  {
+   "id": "cable-small-step-enough",
+   "group": "light weights",
+   "load": "stack",
+   "step": 2.5,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 15,
+       "n": 14
+      },
+      {
+       "kg": 15,
+       "n": 14
+      },
+      {
+       "kg": 15,
+       "n": 14,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 15,
+       "n": 14
+      },
+      {
+       "kg": 15,
+       "n": 14
+      },
+      {
+       "kg": 15,
+       "n": 14,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "16 possible, about 10 at 17.5 kg.",
+   "kg": 17.5
+  },
+  {
+   "id": "cable-big-step-early",
+   "group": "light weights",
+   "load": "stack",
+   "step": 5,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 15,
+       "n": 12
+      },
+      {
+       "kg": 15,
+       "n": 12
+      },
+      {
+       "kg": 15,
+       "n": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 15,
+       "n": 12
+      },
+      {
+       "kg": 15,
+       "n": 12
+      },
+      {
+       "kg": 15,
+       "n": 12,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep"
+   ],
+   "why": "15 to 20 kg is 33%."
+  },
+  {
+   "id": "middle-dumbbells-enough",
+   "group": "light weights",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 12,
+       "n": 15
+      },
+      {
+       "kg": 12,
+       "n": 15
+      },
+      {
+       "kg": 12,
+       "n": 15,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 12,
+       "n": 15
+      },
+      {
+       "kg": 12,
+       "n": 15
+      },
+      {
+       "kg": 12,
+       "n": 15,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "12 to 14 kg is 17%, 16 possible.",
+   "kg": 14
+  },
+  {
+   "id": "after-the-step",
+   "group": "light weights",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 12,
+       "n": 8
+      },
+      {
+       "kg": 12,
+       "n": 8
+      },
+      {
+       "kg": 12,
+       "n": 8,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 16
+      },
+      {
+       "kg": 10,
+       "n": 16
+      },
+      {
+       "kg": 10,
+       "n": 16,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same"
+   ],
+   "why": "The step worked; build reps again."
+  },
+  {
+   "id": "step-too-big",
+   "group": "light weights",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 12,
+       "n": 4
+      },
+      {
+       "kg": 12,
+       "n": 4
+      },
+      {
+       "kg": 12,
+       "n": 4,
+       "rir": 0
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 16
+      },
+      {
+       "kg": 10,
+       "n": 16
+      },
+      {
+       "kg": 10,
+       "n": 16,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "down"
+   ],
+   "why": "Only 4 reps after a 20% step: go back to 10 kg.",
+   "kg": 10
+  },
+  {
+   "id": "light-target-top",
+   "group": "light weights",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 12
+      },
+      {
+       "kg": 10,
+       "n": 12
+      },
+      {
+       "kg": 10,
+       "n": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 12
+      },
+      {
+       "kg": 10,
+       "n": 12
+      },
+      {
+       "kg": 10,
+       "n": 12,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep"
+   ],
+   "why": "Target 8 to 12 is full, but 12 kg is still too far. Going over the range is the only way there.",
+   "target": {
+    "n": [
+     8,
+     12
+    ]
+   }
+  },
+  {
+   "id": "light-target-earned",
+   "group": "light weights",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 15
+      },
+      {
+       "kg": 10,
+       "n": 15
+      },
+      {
+       "kg": 10,
+       "n": 15,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 15
+      },
+      {
+       "kg": 10,
+       "n": 15
+      },
+      {
+       "kg": 10,
+       "n": 15,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "kg": 12,
+   "why": "Over the range and enough for the step.",
+   "target": {
+    "n": [
+     8,
+     12
+    ]
+   }
+  },
+  {
+   "id": "middle-reps-built-up",
+   "group": "middle steps",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 30,
+       "n": 12
+      },
+      {
+       "kg": 30,
+       "n": 12
+      },
+      {
+       "kg": 30,
+       "n": 12,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 30,
+       "n": 12
+      },
+      {
+       "kg": 30,
+       "n": 12
+      },
+      {
+       "kg": 30,
+       "n": 12,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "30 to 32 kg is 6.7%. 13 possible twice leaves about 10.",
+   "kg": 32
+  },
+  {
+   "id": "middle-only-newest",
+   "group": "middle steps",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 30,
+       "n": 10
+      },
+      {
+       "kg": 30,
+       "n": 10
+      },
+      {
+       "kg": 30,
+       "n": 10,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 30,
+       "n": 7
+      },
+      {
+       "kg": 30,
+       "n": 7
+      },
+      {
+       "kg": 30,
+       "n": 7,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same",
+    "none"
+   ],
+   "why": "Only one workout shows enough."
+  },
+  {
+   "id": "middle-at-limit",
+   "group": "middle steps",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 30,
+       "n": 12
+      },
+      {
+       "kg": 30,
+       "n": 12
+      },
+      {
+       "kg": 30,
+       "n": 12,
+       "rir": 0
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 30,
+       "n": 12
+      },
+      {
+       "kg": 30,
+       "n": 12
+      },
+      {
+       "kg": 30,
+       "n": 12,
+       "rir": 0
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "same",
+    "none"
+   ],
+   "why": "Nothing left."
+  },
+  {
+   "id": "middle-sets-of-5",
+   "group": "middle steps",
+   "load": "barbell",
+   "step": 2.5,
+   "least": 20,
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 40,
+       "n": 5
+      },
+      {
+       "kg": 40,
+       "n": 5
+      },
+      {
+       "kg": 40,
+       "n": 5,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 40,
+       "n": 5
+      },
+      {
+       "kg": 40,
+       "n": 5
+      },
+      {
+       "kg": 40,
+       "n": 5,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same"
+   ],
+   "why": "40 to 42.5 kg is 6.3%; 8 possible reps would fall to about 5, with nothing left."
+  },
+  {
+   "id": "rack-6-to-7",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "The real next weight is 7, not 8. 8 is offered beside it.",
+   "kg": 7,
+   "bigger": 8
+  },
+  {
+   "id": "rack-6-too-early",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 10
+      },
+      {
+       "kg": 6,
+       "n": 10
+      },
+      {
+       "kg": 6,
+       "n": 10,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 10
+      },
+      {
+       "kg": 6,
+       "n": 10
+      },
+      {
+       "kg": 6,
+       "n": 10,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep"
+   ],
+   "why": "11 possible: 7 kg would leave about 4."
+  },
+  {
+   "id": "rack-two-6-to-7",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    2.5,
+    3,
+    4,
+    5,
+    6,
+    7,
+    7.5,
+    8,
+    9,
+    10,
+    12,
+    12.5,
+    14,
+    15,
+    16,
+    17.5,
+    18,
+    20,
+    22,
+    22.5,
+    24,
+    25,
+    26,
+    27.5,
+    28,
+    30,
+    32,
+    32.5,
+    34,
+    35,
+    36,
+    37.5,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "7 before 7.5; 7.5 beside it.",
+   "kg": 7,
+   "bigger": 7.5
+  },
+  {
+   "id": "rack-two-7-to-7.5",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    2.5,
+    3,
+    4,
+    5,
+    6,
+    7,
+    7.5,
+    8,
+    9,
+    10,
+    12,
+    12.5,
+    14,
+    15,
+    16,
+    17.5,
+    18,
+    20,
+    22,
+    22.5,
+    24,
+    25,
+    26,
+    27.5,
+    28,
+    30,
+    32,
+    32.5,
+    34,
+    35,
+    36,
+    37.5,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 7,
+       "n": 13
+      },
+      {
+       "kg": 7,
+       "n": 13
+      },
+      {
+       "kg": 7,
+       "n": 13,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 7,
+       "n": 13
+      },
+      {
+       "kg": 7,
+       "n": 13
+      },
+      {
+       "kg": 7,
+       "n": 13,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "7% step from the second rack.",
+   "kg": 7.5,
+   "bigger": 8
+  },
+  {
+   "id": "rack-9-to-10",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 9,
+       "n": 11
+      },
+      {
+       "kg": 9,
+       "n": 11
+      },
+      {
+       "kg": 9,
+       "n": 11,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 9,
+       "n": 11
+      },
+      {
+       "kg": 9,
+       "n": 11
+      },
+      {
+       "kg": 9,
+       "n": 11,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "11% step, 12 possible. 12 kg is 33%, still offered.",
+   "kg": 10,
+   "bigger": 12
+  },
+  {
+   "id": "rack-10-to-12",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 14
+      },
+      {
+       "kg": 10,
+       "n": 14
+      },
+      {
+       "kg": 10,
+       "n": 14,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 14
+      },
+      {
+       "kg": 10,
+       "n": 14
+      },
+      {
+       "kg": 10,
+       "n": 14,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "Above 10 the rack goes by 2. 14 would be 40%: not offered.",
+   "kg": 12,
+   "bigger": null
+  },
+  {
+   "id": "rack-10-too-early",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 11
+      },
+      {
+       "kg": 10,
+       "n": 11
+      },
+      {
+       "kg": 10,
+       "n": 11,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 10,
+       "n": 11
+      },
+      {
+       "kg": 10,
+       "n": 11
+      },
+      {
+       "kg": 10,
+       "n": 11,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep"
+   ],
+   "why": "Same as before: 12 kg needs more reps."
+  },
+  {
+   "id": "rack-two-12-to-12.5",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    2.5,
+    3,
+    4,
+    5,
+    6,
+    7,
+    7.5,
+    8,
+    9,
+    10,
+    12,
+    12.5,
+    14,
+    15,
+    16,
+    17.5,
+    18,
+    20,
+    22,
+    22.5,
+    24,
+    25,
+    26,
+    27.5,
+    28,
+    30,
+    32,
+    32.5,
+    34,
+    35,
+    36,
+    37.5,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 12,
+       "n": 8
+      },
+      {
+       "kg": 12,
+       "n": 8
+      },
+      {
+       "kg": 12,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 12,
+       "n": 8
+      },
+      {
+       "kg": 12,
+       "n": 8
+      },
+      {
+       "kg": 12,
+       "n": 8,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "4% step: the guideline's trigger is enough.",
+   "kg": 12.5,
+   "bigger": 14
+  },
+  {
+   "id": "rack-break",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 35,
+     "sets": [
+      {
+       "kg": 12,
+       "n": 10
+      },
+      {
+       "kg": 12,
+       "n": 10
+      },
+      {
+       "kg": 12,
+       "n": 10,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 39,
+     "sets": [
+      {
+       "kg": 12,
+       "n": 10
+      },
+      {
+       "kg": 12,
+       "n": 10
+      },
+      {
+       "kg": 12,
+       "n": 10,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "lighter"
+   ],
+   "why": "About 10% less is 10.8; the rack has 10.",
+   "kg": 10,
+   "exact": true
+  },
+  {
+   "id": "rack-too-heavy-twice",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 12,
+       "n": 10
+      },
+      {
+       "kg": 12,
+       "n": 7
+      },
+      {
+       "kg": 12,
+       "n": 5,
+       "rir": 0
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 12,
+       "n": 10
+      },
+      {
+       "kg": 12,
+       "n": 7
+      },
+      {
+       "kg": 12,
+       "n": 5,
+       "rir": 0
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "down"
+   ],
+   "why": "One real weight down.",
+   "kg": 10
+  },
+  {
+   "id": "rack-top",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 40,
+       "n": 10
+      },
+      {
+       "kg": 40,
+       "n": 10
+      },
+      {
+       "kg": 40,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 40,
+       "n": 10
+      },
+      {
+       "kg": 40,
+       "n": 10
+      },
+      {
+       "kg": 40,
+       "n": 10,
+       "rir": 3
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same"
+   ],
+   "why": "The rack ends at 40."
+  },
+  {
+   "id": "rack-bigger-picked-failed",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 8,
+       "n": 3
+      },
+      {
+       "kg": 8,
+       "n": 3
+      },
+      {
+       "kg": 8,
+       "n": 3,
+       "rir": 0
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "down"
+   ],
+   "why": "8 was picked and only 3 reps went: back to 6.",
+   "kg": 6
+  },
+  {
+   "id": "rack-bigger-picked-worked",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 8,
+       "n": 7
+      },
+      {
+       "kg": 8,
+       "n": 7
+      },
+      {
+       "kg": 8,
+       "n": 7,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep",
+    "same"
+   ],
+   "why": "8 was picked and it went: build reps there."
+  },
+  {
+   "id": "rack-target-cap",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13
+      },
+      {
+       "kg": 6,
+       "n": 13,
+       "rir": 1
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "up"
+   ],
+   "why": "The plan ends at 7 kg, so nothing bigger is offered.",
+   "kg": 7,
+   "bigger": null,
+   "target": {
+    "kg": [
+     5,
+     7
+    ]
+   }
+  },
+  {
+   "id": "rack-2-kg",
+   "group": "real racks",
+   "load": "pair",
+   "step": 2,
+   "least": 0,
+   "weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+   ],
+   "history": [
+    {
+     "daysAgo": 3,
+     "sets": [
+      {
+       "kg": 2,
+       "n": 12
+      },
+      {
+       "kg": 2,
+       "n": 12
+      },
+      {
+       "kg": 2,
+       "n": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "sets": [
+      {
+       "kg": 2,
+       "n": 12
+      },
+      {
+       "kg": 2,
+       "n": 12
+      },
+      {
+       "kg": 2,
+       "n": 12,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "allow": [
+    "rep"
+   ],
+   "why": "2 to 3 kg is 50%."
+  }
+ ]
+}

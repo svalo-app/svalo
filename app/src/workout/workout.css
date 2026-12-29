@@ -1,0 +1,1044 @@
+/* A title keeps room for a word: a button beside it goes into the next line instead. In letters, not by its longest word, because a person may write
+ * one of any length. A workout needs its height for the sets. */
+.screen:not(.workout) > .bar {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.screen:not(.workout) > .bar > .bar-text {
+  min-width: 5em;
+}
+.workout > .unsaved {
+  margin: 0 12px 10px;
+}
+.workout .bar-text p {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+}
+.chips.sizes button {
+  min-width: 48px;
+  justify-content: center;
+}
+.home-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 4px 6px 4px 16px;
+}
+.home-bar b {
+  font-size: 24px;
+}
+.home {
+  gap: 26px;
+}
+.home section {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.home section.pair {
+  grid-template-columns: 1fr 1fr;
+}
+.when {
+  position: relative;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* The finger gets 40 px although the words are small. Above them is the name, that can be tapped too. */
+.when::after {
+  content: "";
+  position: absolute;
+  inset: -4px -6px -16px;
+}
+/* The gym and the number of people often stand on a line of their own, and must not cover the words above them. */
+.when:nth-child(n + 2)::after {
+  top: 0;
+  bottom: -16px;
+}
+.regions {
+  display: grid;
+  /* In sizes of the letters: side by side only as long as a name and its number fit. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.7em), 1fr));
+  gap: 8px;
+  font-size: 18px;
+}
+.regions button {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 10px 0 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  font-weight: 600;
+}
+.regions i {
+  align-self: stretch;
+}
+.regions small {
+  font-variant-numeric: tabular-nums;
+}
+.regions button[aria-pressed="true"] {
+  background: var(--action);
+  color: var(--on-action);
+}
+.regions button[aria-pressed="true"] small {
+  color: inherit;
+}
+.strip {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  padding: 0 12px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: none;
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+.strip button {
+  position: relative;
+  flex: none;
+  max-width: 132px;
+  height: 52px;
+  padding: 0 11px;
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dim);
+}
+.strip.tall button {
+  height: 64px;
+}
+.strip button > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.strip small {
+  font-size: 14px;
+  line-height: 1;
+}
+.strip button[aria-current="true"] {
+  background: var(--surface);
+  color: var(--ink);
+}
+/* The list and Add stay where they are, the exercises scroll between them. */
+.strip-row {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+}
+.strip-end {
+  min-width: 60px;
+  height: 52px;
+  padding: 0 6px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+}
+.strip-end:first-child {
+  border-right: 1px solid var(--line);
+}
+.strip-end:last-child {
+  border-left: 1px solid var(--line);
+}
+.strip-end small {
+  font-size: 14px;
+  line-height: 1;
+}
+.strip .joined::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  width: 12px;
+  height: 3px;
+  background: var(--dim);
+}
+.strip.many button {
+  height: auto;
+  min-height: 52px;
+  padding-block: 7px;
+}
+.blocks {
+  display: flex;
+  gap: 3px;
+}
+.blocks i {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px var(--rest);
+}
+.blocks i.on {
+  box-shadow: none;
+}
+.blocks i.drop {
+  width: 7px;
+}
+.lift {
+  display: grid;
+  gap: 12px;
+  padding: 0 16px 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lift-head {
+  display: flex;
+  align-items: center;
+  margin-right: -10px;
+}
+.lift-name {
+  flex: 1;
+  padding: 4px 8px 4px 0;
+}
+.lift-name > button {
+  min-height: 44px;
+  text-align: start;
+}
+.lift-name h2 {
+  font-size: 26px;
+  line-height: 1.05;
+}
+.lift-name span {
+  color: var(--dim);
+  font-size: 15px;
+}
+.super {
+  font-weight: 600;
+  margin-top: -6px;
+}
+.last {
+  font-size: 16px;
+  color: var(--dim);
+  display: grid;
+  gap: 8px;
+}
+.last > button {
+  min-height: 44px;
+}
+.last b {
+  color: var(--ink);
+}
+.sets {
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.sets > li + li {
+  border-top: 1px solid var(--line);
+}
+.sets > li.on {
+  padding: 6px 12px 12px 14px;
+  box-shadow: inset 4px 0 0 var(--ink);
+}
+.set-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 18px;
+}
+.set-head .link {
+  min-height: 44px;
+  font-size: 16px;
+  color: var(--dim);
+}
+.grow {
+  flex: 1;
+}
+.set-row {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 0 14px;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+.set-no {
+  min-width: 22px;
+  color: var(--dim);
+  font-size: 16px;
+}
+.set-main {
+  flex: 1;
+}
+/* 44 px for the finger, and the box itself stands under those of the other sets. */
+.set-box {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  margin-right: -7px;
+  display: grid;
+  place-items: center;
+}
+.tick {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+.tick .icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 3;
+}
+.tick.done {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent-edge);
+}
+.tick.open {
+  box-shadow: inset 0 0 0 2px var(--rest);
+}
+.editor {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 14px;
+}
+.plates-line {
+  padding-top: 6px;
+  text-align: center;
+}
+.dial {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.value {
+  min-width: 100%;
+  text-align: center;
+  font-size: 62px;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.value.word {
+  font-size: 40px;
+  line-height: 62px;
+}
+button.value {
+  border-radius: 12px;
+}
+/* Not known, only recommended: the line under it is open, and the words stand above. */
+.value.idea {
+  text-decoration: underline dashed 2px var(--dim);
+  text-underline-offset: 6px;
+}
+button.value:active {
+  background: var(--sunk);
+}
+.recommended {
+  padding-bottom: 8px;
+  font-size: 16px;
+  color: var(--dim);
+}
+.recommended b {
+  color: var(--ink);
+}
+.unit {
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.25;
+}
+button.unit {
+  text-align: center;
+}
+.pm {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+.pm button {
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--sunk);
+}
+.pm button:active {
+  background: var(--line);
+}
+.left {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 16px;
+}
+.set-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hold {
+  display: grid;
+  justify-items: center;
+  padding: 6px 0;
+}
+.hold b {
+  font-size: 84px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hold span {
+  color: var(--dim);
+}
+.warm {
+  padding: 8px 16px 24px;
+  display: grid;
+  gap: 14px;
+}
+.warm .dial {
+  max-width: 220px;
+  margin: auto;
+  width: 100%;
+}
+.rest {
+  position: relative;
+  overflow: hidden;
+  /* With large letters the time takes a line of its own. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  min-height: 50px;
+  border-radius: 12px;
+  background: var(--sunk);
+}
+.rest i {
+  position: absolute;
+  inset: 0;
+  background: var(--rest);
+  transform-origin: left;
+}
+.rest b {
+  position: relative;
+  flex: 1 0 auto;
+  padding-left: 14px;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.rest button {
+  position: relative;
+  min-width: 50px;
+  min-height: 50px;
+  padding: 0 9px;
+  text-align: center;
+  font-weight: 600;
+}
+.rest.over {
+  background: var(--ink);
+  color: var(--ground);
+}
+.rest.over b {
+  font-size: 20px;
+}
+.ask {
+  display: grid;
+  gap: 8px;
+}
+.ask p {
+  font-size: 20px;
+  text-align: center;
+}
+.answers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.answers button {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  overflow: hidden;
+  padding-bottom: 6px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.answers i {
+  width: 100%;
+  height: 16px;
+}
+.answers button:active {
+  background: var(--sunk);
+}
+.strip-ways {
+  display: flex;
+  gap: 3px;
+}
+.version {
+  display: block;
+  justify-self: start;
+  min-height: 44px;
+  text-align: start;
+  font-size: 16px;
+  color: var(--dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.typed {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  font-size: 60px;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.typed span {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--dim);
+}
+.typed.old {
+  color: var(--dim);
+}
+.typed.idle {
+  opacity: 0.55;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.keys button {
+  height: 58px;
+  border-radius: 12px;
+  background: var(--ground);
+  text-align: center;
+  font-size: 27px;
+  font-weight: 600;
+}
+.keys button:active {
+  background: var(--sunk);
+}
+.sum {
+  text-align: center;
+  font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.bar-pick {
+  justify-content: center;
+}
+.stage.tall {
+  height: 62%;
+}
+.badge {
+  position: relative;
+}
+.badge i {
+  position: absolute;
+  top: 4px;
+  right: 3px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--action);
+  color: var(--on-action);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+.btn.strong {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent-edge);
+}
+.btn.two-lines {
+  display: grid;
+  gap: 0;
+}
+.btn.two-lines small {
+  font-weight: 400;
+  color: var(--dim);
+}
+.one-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.one-line {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* The person's own bands. */
+.dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--of);
+  /* so that black on dark and white on light can be told from the ground */
+  box-shadow: inset 0 0 0 1px var(--dim);
+}
+small .dot {
+  margin-left: 4px;
+}
+.dot.none {
+  display: none;
+}
+.dot.yellow {
+  --of: var(--band-yellow);
+}
+.dot.orange {
+  --of: var(--band-orange);
+}
+.dot.red {
+  --of: var(--band-red);
+}
+.dot.green {
+  --of: var(--band-green);
+}
+.dot.blue {
+  --of: var(--band-blue);
+}
+.dot.purple {
+  --of: var(--band-purple);
+}
+.dot.black {
+  --of: var(--band-black);
+}
+.dot.grey {
+  --of: var(--band-grey);
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.dots button {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border-radius: 10px;
+}
+.dots button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.dots .dot {
+  width: 24px;
+  height: 24px;
+}
+.dots .own {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.mixer {
+  display: grid;
+  gap: 10px;
+}
+.mixer input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  border-radius: 12px;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: inset 0 0 0 1px var(--dim);
+}
+.mixer .hue {
+  background: var(--hues);
+}
+.mixer .light {
+  background: linear-gradient(90deg, var(--shade-dark), var(--of), var(--shade-light));
+}
+.mixer input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 44px;
+  border: 3px solid var(--shade-dark);
+  border-radius: 8px;
+  background: var(--shade-light);
+}
+.mixer input::-moz-range-thumb {
+  width: 8px;
+  height: 38px;
+  border: 3px solid var(--shade-dark);
+  border-radius: 8px;
+  background: var(--shade-light);
+}
+/* Steps with a number and a picture, one thing to do in each. */
+.band-steps {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.band-steps li {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 12px;
+  padding: 12px 12px 12px 0;
+  border-radius: 12px;
+  background: var(--sunk);
+  counter-increment: step;
+}
+.band-steps p {
+  margin: 0;
+}
+.band-steps p::before {
+  content: counter(step) ". ";
+  font-weight: 700;
+}
+.band-steps .field {
+  margin-top: 10px;
+}
+.band-steps svg {
+  width: 104px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.band-steps .far {
+  stroke: var(--dim);
+}
+.band-steps .band {
+  stroke: var(--band-blue);
+}
+/* The tape. */
+.band-steps .mark {
+  stroke: var(--band-orange);
+  stroke-width: 6;
+}
+.band-steps .was {
+  stroke-width: 3;
+  opacity: 0.6;
+}
+.band-steps .iron {
+  stroke-width: 5;
+}
+.which-band {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.which-band span {
+  flex: 0 1 auto;
+}
+.which-band b {
+  flex: 1;
+}
+.body-card {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  min-height: 190px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--stage);
+  color: var(--on-stage);
+  text-align: start;
+  /* in dark mode the screen has the same colour */
+  outline: 1px solid var(--stage-sunk);
+  outline-offset: -1px;
+}
+.body-card > img,
+.body-card > .icon {
+  align-self: center;
+  width: 112px;
+  height: 190px;
+}
+.body-card > .icon {
+  padding: 24px;
+  color: var(--stage-sunk);
+}
+.body-card > span {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  padding: 12px 14px 12px 6px;
+}
+.body-card > span > b {
+  font-size: 20px;
+}
+.body-card small {
+  color: var(--stage-dim);
+}
+/* The path to a first pull-up. */
+.path > ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.path li[aria-current] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.weigh-line,
+.hurts-told {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 12px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+.weigh-line .btn {
+  flex: none;
+}
+@media (max-height: 640px) {
+  .value {
+    font-size: 50px;
+  }
+  .pm button {
+    height: 50px;
+  }
+  .btn.main {
+    min-height: 56px;
+  }
+}
+/* A phone on its side: the rest beside the button, or there is no room left for weight and reps. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .workout > .bar {
+    min-height: 48px;
+    padding-block: 0;
+  }
+  .strip-row .strip {
+    padding-bottom: 6px;
+  }
+  .workout > .dock {
+    display: flex;
+    align-items: center;
+    padding-block: 6px;
+  }
+  .workout > .dock > * {
+    flex: 1;
+  }
+  .workout > .dock > .rest {
+    flex: 0 0 66%;
+  }
+}
+@media (max-height: 680px) {
+  .body-card {
+    min-height: 150px;
+  }
+  .body-card > img {
+    height: 150px;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+}
+/* Home: what to train, and the two buttons that never move. */
+.today > li {
+  display: block;
+  padding: 0;
+}
+.today .row-main {
+  width: 100%;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+}
+/* The day stands beside a short name and below a long one. */
+.today .row-main > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+.today .row-main i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--dim);
+}
+.today [aria-pressed="true"] i {
+  box-shadow: inset 0 0 0 7px var(--ink);
+}
+.inside {
+  display: grid;
+  gap: 6px;
+  padding: 0 14px 4px 48px;
+}
+.inside p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  font-size: 16px;
+}
+.inside p small {
+  color: var(--dim);
+}
+.inside-links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+}
+.start-dock {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+/* Room for two lines always: a longer name must not move the buttons. */
+.start-dock .btn {
+  min-height: calc(2.3em + 18px);
+  padding: 8px 10px;
+  line-height: 1.15;
+}
+.start-dock .main {
+  font-size: 19px;
+}
+.start-dock .main span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+/* The sets of a planned exercise. */
+.begins {
+  color: var(--dim);
+  font-size: 16px;
+}
+.plan-sets {
+  flex: 1 0 100%;
+  display: grid;
+  gap: 6px;
+  padding: 0 0 12px 14px;
+}
+.plan-set {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+}
+.plan-sets.light .plan-set {
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+}
+.plan-set > span {
+  display: grid;
+}
+.plan-set input {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+.plan-set.dim span + span {
+  text-align: center;
+}
+.plan-sets .pair {
+  margin: 4px 8px 0 0;
+}
+@media (max-width: 359px) {
+  .start-dock .main {
+    font-size: 18px;
+  }
+  .start-dock .main .icon,
+  .start-dock small {
+    display: none;
+  }
+}
+
+/* On a wide screen (shared/panes.ts) the open workout: its exercises stand below each other at the side. */
+[data-room="2"] .layer.solo[data-at="workout"] > .screen {
+  display: grid;
+  max-width: 1080px;
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+[data-room="2"] .solo .workout > .bar,
+[data-room="2"] .solo .workout > .unsaved,
+[data-room="2"] .solo.layer .workout > .bar {
+  grid-column: 1 / -1;
+}
+[data-room="2"] .solo .workout > .strip-row {
+  grid-column: 1;
+  grid-row: 3 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  padding: 0 0 12px 12px;
+}
+[data-room="2"] .solo .workout > .scroll {
+  grid-column: 2;
+  grid-row: 3;
+}
+[data-room="2"] .solo .workout > .dock {
+  grid-column: 2;
+  grid-row: 4;
+}
+[data-room="2"] .solo .strip-row .strip {
+  flex: 0 1 auto;
+  flex-direction: column;
+  overflow: hidden auto;
+  padding: 6px 0;
+}
+[data-room="2"] .solo .strip-row .strip button {
+  max-width: none;
+  width: 100%;
+  min-height: 56px;
+  height: auto;
+  padding-block: 8px;
+  font-size: 17px;
+}
+[data-room="2"] .solo .strip .joined::after {
+  top: auto;
+  right: auto;
+  bottom: -8px;
+  left: 18px;
+  width: 3px;
+  height: 12px;
+}
+[data-room="2"] .solo .strip-row .strip-end {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 48px;
+  height: auto;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 10px;
+}
+[data-room="2"] .solo .strip-row .strip-end small {
+  font-size: 16px;
+}
+[data-room="2"] .solo .strip-row .strip {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .strip button:hover,
+  .strip-end:hover {
+    background: var(--sunk);
+  }
+  .keys button:hover {
+    box-shadow: inset 0 0 0 1.5px var(--dim);
+  }
+}

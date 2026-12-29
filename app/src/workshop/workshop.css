@@ -1,0 +1,490 @@
+:root {
+  color-scheme: dark;
+  --bg: #101216;
+  --panel: #171a20;
+  --line: #2d323b;
+  --ink: #f1f3f6;
+  --dim: #a9b0bb;
+  --ok: #8fd6b4;
+  --bad: #ff8ad6;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  overflow-wrap: break-word; /* one long address makes the whole page wider than the phone */
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 16px / 1.45 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+/* What scrolls goes behind the clock and the battery, not through them. */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 8;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  background: var(--bg);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+h1 {
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 650;
+}
+h2 {
+  font-size: 18px;
+  font-weight: 650;
+}
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.dim {
+  color: var(--dim);
+  font-size: 14px;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(400px, 480px);
+  height: 100%;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+.stage canvas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+#wait {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  color: var(--dim);
+  text-align: center;
+  padding: 24px;
+}
+.views {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  gap: 6px;
+}
+.foot {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  gap: 8px;
+}
+#chip {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: #14171cdd;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+}
+#chip.ok {
+  color: var(--ok);
+}
+#chip.bad {
+  color: var(--bad);
+}
+#phase {
+  font-weight: 600;
+  font-size: 18px;
+  text-shadow: 0 1px 4px #000;
+}
+.play {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #171a20e6;
+  border-radius: 12px;
+  padding: 8px 14px 8px 8px;
+}
+.play input {
+  flex: 1;
+}
+#panel {
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  padding: 22px 20px 40px;
+  display: grid;
+  gap: 26px;
+  align-content: start;
+}
+#panel section {
+  display: grid;
+  gap: 12px;
+}
+.when {
+  font-size: 13px;
+  color: var(--dim);
+  margin-bottom: 3px;
+}
+#hits:empty {
+  display: none;
+}
+#hits .btn {
+  font-size: 15px;
+}
+#diffs {
+  padding-left: 20px;
+  font-size: 15px;
+}
+#diffs:empty,
+#diffHead:empty {
+  display: none;
+}
+.btn,
+select,
+textarea,
+input[type="text"],
+.num {
+  min-height: 44px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #1b1f26;
+}
+.btn {
+  padding: 0 14px;
+  cursor: pointer;
+}
+.btn:hover {
+  border-color: #6a7280;
+}
+.btn[aria-pressed="true"],
+.btn.main {
+  background: var(--ink);
+  color: #101216;
+  border-color: var(--ink);
+  font-weight: 600;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.stage .btn {
+  background: #14171cdd;
+}
+.stage .btn[aria-pressed="true"] {
+  background: var(--ink);
+}
+select,
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 8px 12px;
+}
+textarea {
+  resize: vertical;
+  line-height: 1.4;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+label.f {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 15px;
+}
+label.f > * {
+  font-weight: 400;
+}
+#tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+#tabs .btn {
+  padding: 0 1px;
+  font-size: 15px;
+  overflow-wrap: normal;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 2), 1fr);
+  gap: 8px;
+}
+.q {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #20242b;
+}
+.q .t {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: start;
+}
+.q .t b {
+  font-weight: 600;
+}
+.q .t .btn {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 14px;
+  flex: none;
+}
+.q .t .row {
+  flex: none;
+}
+.num {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  overflow: hidden;
+}
+.num button {
+  border: 0;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+.num button:hover {
+  background: #2a2f38;
+}
+.num input {
+  border: 0;
+  background: none;
+  text-align: center;
+  width: 100%;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+.num:focus-within {
+  border-color: #fff;
+}
+.num.new input {
+  font-weight: 700;
+}
+summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-weight: 600;
+}
+#check {
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--panel);
+  display: grid;
+  gap: 8px;
+}
+#verdict {
+  font-weight: 650;
+  font-size: 17px;
+}
+#verdict.ok {
+  color: var(--ok);
+}
+#verdict.bad {
+  color: var(--bad);
+}
+#check ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+#check li button {
+  border: 0;
+  background: #20242c;
+  border-radius: 8px;
+  padding: 9px 12px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+#check li button:hover {
+  background: #2a2f38;
+}
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 22px;
+  width: min(620px, calc(100vw - 24px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #000a;
+}
+dialog[open] {
+  display: grid;
+  gap: 14px;
+}
+dialog label.c {
+  display: flex;
+  gap: 10px;
+  align-items: start;
+  padding: 6px 0;
+}
+dialog input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: #f1f3f6;
+}
+#problems {
+  color: var(--bad);
+  padding-left: 20px;
+}
+#problems:empty {
+  display: none;
+}
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 12px;
+  max-height: 220px;
+  overflow: auto;
+  font-size: 13px;
+}
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #101216;
+  border-radius: 10px;
+  padding: 10px 16px;
+  z-index: 9;
+  max-width: 90vw;
+}
+@media (max-width: 860px) {
+  html,
+  body {
+    height: auto;
+  }
+  main {
+    display: block;
+    height: auto;
+  }
+  .stage {
+    position: sticky;
+    top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); /* below the clock and the battery */
+    height: 46vh;
+    height: 46svh;
+    z-index: 3;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  #panel {
+    border: 0;
+    overflow: visible;
+    padding: 18px 16px 60px;
+  }
+  .views .btn {
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  #phase {
+    font-size: 15px;
+  }
+  .play {
+    padding: 4px 12px 4px 4px;
+  }
+  .q .t {
+    flex-wrap: wrap;
+  }
+  .q .t > :first-child {
+    flex: 1 1 100%;
+  }
+  .q .t .btn {
+    min-height: 44px;
+  }
+  .cols.c3 .num {
+    grid-template-columns: 32px 1fr 32px;
+  }
+  .cols.c3 .num button {
+    padding: 0;
+  }
+}
+#fields,
+.fine {
+  display: grid;
+  gap: 12px;
+}
+.spread {
+  justify-content: space-between;
+  align-items: center;
+}
+#leave {
+  justify-self: start;
+}
+
+#diffHead {
+  font-weight: 600;
+}
+#credit,
+#all,
+#problems li,
+#diffs li {
+  overflow-wrap: anywhere;
+}

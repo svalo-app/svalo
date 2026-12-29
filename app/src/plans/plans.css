@@ -1,0 +1,37 @@
+.plans section {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.plans .rows > li {
+  flex-wrap: wrap;
+}
+/* With large letters the number of sets goes under the name, or a long word would not fit beside it. */
+.plans .rows .row-main {
+  min-width: 7.2em;
+  overflow-wrap: anywhere;
+}
+.plans .rows .stepper {
+  margin-left: auto;
+}
+.plans .chips i {
+  font-style: normal;
+  opacity: 0.7;
+}
+.plans .rows .chips {
+  flex-basis: 100%;
+  padding: 0 14px 12px;
+}
+.plans .bars i {
+  background: var(--ink);
+}
+.plans .bars i.under {
+  background: var(--dim);
+}
+.only-here {
+  display: grid;
+  gap: 4px;
+}
+.plans .note .btn {
+  margin-top: 8px;
+}

@@ -1,0 +1,95 @@
+{
+  "about": "Made-up training log to show the body map. A set is [kilograms, reps] or [kilograms, reps, how many more were possible]; the last is asked on the final set of an exercise, 5 means 4 or more. Dumbbells and stacks: the number shown on them.",
+  "loads": {
+    "about": "Effort per muscle, 0 to 1, for logged exercises that are not in exercises.json yet. Estimates, like the ones there.",
+    "bench-press": { "chest": 0.95, "triceps": 0.6, "shoulders_front": 0.6, "serratus": 0.2 },
+    "barbell-row": { "lats": 0.85, "upper_back": 0.85, "biceps": 0.5, "shoulders_rear": 0.5, "traps": 0.5, "forearm_flexors": 0.4, "lower_back": 0.4 },
+    "calf-raise": { "calves": 0.95, "peroneals": 0.3 }
+  },
+  "workouts": {
+    "legs": { "name": "Leg day", "exercises": [
+      { "exercise": "back-squat", "sets": [[60, 8], [80, 5], [100, 8], [100, 8], [100, 7, 1]] },
+      { "exercise": "romanian-deadlift", "sets": [[60, 8], [90, 10], [90, 10], [90, 9, 2]] },
+      { "exercise": "leg-extension", "sets": [[50, 12], [50, 12], [50, 11, 0]] },
+      { "exercise": "calf-raise", "sets": [[80, 15], [80, 15], [80, 14], [80, 12, 1]] }
+    ] },
+    "push": { "name": "Push day", "exercises": [
+      { "exercise": "bench-press", "sets": [[40, 10], [60, 5], [80, 8], [80, 8], [80, 7, 1]] },
+      { "exercise": "seated-dumbbell-press", "sets": [[22, 10], [22, 9], [22, 8, 1]] },
+      { "exercise": "rope-pushdown", "sets": [[25, 12], [25, 12], [25, 11, 1]] },
+      { "exercise": "kneeling-rope-crunch", "sets": [[35, 15], [35, 15], [35, 13, 2]] }
+    ] },
+    "pull": { "name": "Pull day", "exercises": [
+      { "exercise": "barbell-row", "sets": [[50, 8], [70, 10], [70, 9], [70, 8, 2]] },
+      { "exercise": "lat-pulldown", "sets": [[60, 10], [60, 10], [60, 9, 1]] },
+      { "exercise": "rope-face-pull", "sets": [[20, 15], [20, 15], [20, 14, 3]] },
+      { "exercise": "biceps-curl", "sets": [[30, 10], [30, 10], [30, 9, 0]] }
+    ] },
+    "upper": { "name": "Upper body", "exercises": [
+      { "exercise": "bench-press", "sets": [[40, 8], [75, 8], [75, 8], [75, 8, 3]] },
+      { "exercise": "barbell-row", "sets": [[65, 10], [65, 10], [65, 10, 3]] },
+      { "exercise": "seated-dumbbell-press", "sets": [[20, 10], [20, 10], [20, 10, 3]] },
+      { "exercise": "biceps-curl", "sets": [[27.5, 10], [27.5, 10], [27.5, 10, 2]] }
+    ] },
+    "easy": { "name": "Easy full body", "exercises": [
+      { "exercise": "back-squat", "sets": [[70, 8], [70, 8], [70, 8, 5]] },
+      { "exercise": "bench-press", "sets": [[60, 8], [60, 8], [60, 8, 5]] },
+      { "exercise": "lat-pulldown", "sets": [[45, 10], [45, 10], [45, 10, 5]] }
+    ] }
+  },
+  "weeks": [
+    [["push", 6], ["pull", 4], ["upper", 2], ["legs", 0]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["legs", 1]],
+    [["push", 6], ["pull", 4], ["upper", 2], ["legs", 0]],
+    [["push", 5], ["pull", 3], ["legs", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 6], ["pull", 4], ["upper", 2], ["legs", 0]],
+    [["easy", 3]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["legs", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["legs", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [],
+    [],
+    [["easy", 3]],
+    [["push", 5], ["pull", 3], ["legs", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 6], ["pull", 4], ["upper", 2], ["legs", 0]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["legs", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 6], ["pull", 4], ["upper", 2], ["legs", 0]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["easy", 3]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["legs", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["legs", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["easy", 3]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["legs", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["legs", 1]],
+    [["push", 6], ["pull", 4], ["upper", 2], ["legs", 0]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [],
+    [["easy", 3]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]],
+    [["push", 5], ["pull", 3], ["legs", 1]],
+    [["push", 5], ["pull", 3], ["upper", 1]]
+  ],
+  "weeksAbout": "Newest first, 7 days each: [workout, days before the end of that week]. The newest is the last 7 days."
+}

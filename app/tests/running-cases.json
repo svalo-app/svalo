@@ -1,0 +1,313 @@
+{
+ "about": "What the hint should say, written on 24 December 2026 before the rule. Do not bend a case to make the rule pass. h = hours: runs with minus are past, with plus are planned. sets = hard leg sets in the workout about to start.",
+ "cases": [
+  {
+   "name": "No runs known",
+   "sets": 12,
+   "runs": [],
+   "want": null
+  },
+  {
+   "name": "Upper body day after a race",
+   "sets": 0,
+   "runs": [
+    {
+     "kind": "race",
+     "h": -20,
+     "far": true
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "One light leg exercise after a long run",
+   "sets": 1,
+   "runs": [
+    {
+     "kind": "long",
+     "h": -12
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "Easy run this morning",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "easy",
+     "h": -8
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "Easy run straight before",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "easy",
+     "h": -1
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "Intervals this morning, legs in the evening",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "fast",
+     "h": -10
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "Intervals two hours ago",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "fast",
+     "h": -2
+    }
+   ],
+   "want": "after"
+  },
+  {
+   "name": "Long run this morning",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "long",
+     "h": -9
+    }
+   ],
+   "want": "after"
+  },
+  {
+   "name": "Long run yesterday morning",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "long",
+     "h": -33
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "Long downhill run yesterday morning",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "long",
+     "h": -33,
+     "down": true
+    }
+   ],
+   "want": "after"
+  },
+  {
+   "name": "Downhill run three days ago",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "easy",
+     "h": -72,
+     "down": true
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "Sprints yesterday",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "sprint",
+     "h": -24
+    }
+   ],
+   "want": "after"
+  },
+  {
+   "name": "Sprints three days ago",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "sprint",
+     "h": -70
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "Marathon three days ago",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "race",
+     "h": -72,
+     "far": true
+    }
+   ],
+   "want": "after"
+  },
+  {
+   "name": "10 km race three days ago",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "race",
+     "h": -72
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "Kind not known, last night",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "unknown",
+     "h": -14
+    }
+   ],
+   "want": "ask"
+  },
+  {
+   "name": "Kind not known, a week ago",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "unknown",
+     "h": -160
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "Intervals planned tomorrow morning",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "fast",
+     "h": 13
+    }
+   ],
+   "want": "before"
+  },
+  {
+   "name": "Intervals planned tomorrow, lifting matters more",
+   "sets": 12,
+   "matters": "strength",
+   "runs": [
+    {
+     "kind": "fast",
+     "h": 13
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "Easy run planned tomorrow",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "easy",
+     "h": 13
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "Long run planned in two days",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "long",
+     "h": 38
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "Race in four days",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "race",
+     "h": 96
+    }
+   ],
+   "want": "race"
+  },
+  {
+   "name": "Race in four days, lifting matters more",
+   "sets": 12,
+   "matters": "strength",
+   "runs": [
+    {
+     "kind": "race",
+     "h": 96
+    }
+   ],
+   "want": "race"
+  },
+  {
+   "name": "Race in three weeks",
+   "sets": 12,
+   "runs": [
+    {
+     "kind": "race",
+     "h": 504
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "Long run this morning, legs feel fresh",
+   "sets": 12,
+   "feel": "fresh",
+   "runs": [
+    {
+     "kind": "long",
+     "h": -9
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "No run, legs feel heavy",
+   "sets": 12,
+   "feel": "heavy",
+   "runs": [],
+   "want": "heavy"
+  },
+  {
+   "name": "Race in four days, legs feel fresh",
+   "sets": 12,
+   "feel": "fresh",
+   "runs": [
+    {
+     "kind": "race",
+     "h": 96
+    }
+   ],
+   "want": "race"
+  },
+  {
+   "name": "Kind not known, but legs feel fresh",
+   "sets": 12,
+   "feel": "fresh",
+   "runs": [
+    {
+     "kind": "unknown",
+     "h": -14
+    }
+   ],
+   "want": null
+  }
+ ]
+}

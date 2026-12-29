@@ -1,0 +1,32 @@
+{
+  "about": "Muscle groups shown and logged by the app. 'from' names groups of the body model, 'only' picks single muscles in them (base id without side). 'cover' names tendon sheets that lie over the group and take its colour in the wireframe.",
+  "groups": {
+    "chest": { "name": "Chest", "from": ["chest"] },
+    "shoulders_front": { "name": "Front delts", "from": ["shoulders"], "only": ["deltoid_anterior"] },
+    "shoulders_side": { "name": "Side delts", "from": ["shoulders"], "only": ["deltoid_lateral"] },
+    "shoulders_rear": { "name": "Rear delts", "from": ["shoulders"], "only": ["deltoid_posterior"] },
+    "rotator_cuff": { "name": "Rotator cuff", "from": ["rotator_cuff"] },
+    "traps": { "name": "Traps", "from": ["traps"] },
+    "upper_back": { "name": "Upper back", "from": ["upper_back"] },
+    "lats": { "name": "Lats", "from": ["lats"] },
+    "lower_back": { "name": "Lower back", "from": ["lower_back"] },
+    "serratus": { "name": "Serratus", "from": ["serratus"] },
+    "biceps": { "name": "Biceps", "from": ["biceps"] },
+    "triceps": { "name": "Triceps", "from": ["triceps"] },
+    "forearm_flexors": { "name": "Inner forearm", "from": ["forearm_flexors"] },
+    "forearm_extensors": { "name": "Outer forearm", "from": ["forearm_extensors"] },
+    "abs": { "name": "Abs", "from": ["abs"] },
+    "obliques": { "name": "Obliques", "from": ["obliques"] },
+    "deep_core": { "name": "Deep core", "from": ["deep_core"] },
+    "hip_flexors": { "name": "Hip flexors", "from": ["hip_flexors"] },
+    "glutes": { "name": "Glutes", "from": ["glutes"], "only": ["gluteus_maximus"] },
+    "quads": { "name": "Quads", "from": ["quads"], "cover": ["iliotibial_tract"] },
+    "hamstrings": { "name": "Hamstrings", "from": ["hamstrings"] },
+    "adductors": { "name": "Adductors", "from": ["adductors"] },
+    "calves": { "name": "Calves", "from": ["calves"] },
+    "shins": { "name": "Shins", "from": ["shins"] },
+    "hip_abductors": { "name": "Side hip", "from": ["glutes", "hip_abductors"], "only": ["gluteus_medius", "gluteus_minimus", "tensor_fasciae_latae"] },
+    "peroneals": { "name": "Outer shin", "from": ["peroneals"] },
+    "neck": { "name": "Neck", "from": ["neck"] }
+  }
+}

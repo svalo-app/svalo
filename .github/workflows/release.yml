@@ -1,0 +1,32 @@
+# A new version on main becomes a release here, with the signed Android file that svalo.app already offers.
+# No key and no secret: the file comes from the site, and only one signed with our key is taken (see ../release.mjs).
+# It never runs for a pull request. This is the only workflow that may write, and only its last step gets to.
+# It sleeps until the variable RELEASES of this repository says "on".
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: [app/package.json]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: release
+jobs:
+  release:
+    name: Release
+    # Not while the repository is private: a release can't be changed any more, so everything else has to be ready
+    if: vars.RELEASES == 'on' && github.ref == 'refs/heads/main' && !github.event.repository.fork && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - id: fetch
+        run: node .github/release.mjs fetch "$RUNNER_TEMP/release"
+      - if: steps.fetch.outputs.new == 'true'
+        run: node .github/release.mjs publish "$RUNNER_TEMP/release"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
