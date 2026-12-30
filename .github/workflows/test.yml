@@ -57,11 +57,14 @@ jobs:
       - name: The server knows the same exercises and counts the same
         run: node ../server/tools/catalog.mjs && node ../server/tools/counts.mjs && git diff --exit-code --stat -- ../server
   walks:
-    name: Walks through the app
+    name: Walks through the app (${{ matrix.part }} of 3)
     needs: look
     if: needs.look.outputs.app == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45 # uses every screen as a person does, in a browser the size of a phone
+    strategy:
+      fail-fast: false
+      matrix: { part: [1, 2, 3] }
     defaults: { run: { working-directory: app } }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -72,19 +75,22 @@ jobs:
       - run: npm run build
       # Not one of the app's own packages: only the walks need it.
       - run: npm install --no-save --ignore-scripts --prefix "$RUNNER_TEMP/walks" playwright@1.63.0 && node "$RUNNER_TEMP/walks/node_modules/playwright/cli.js" install --with-deps chromium
-      - run: PLAYWRIGHT="$RUNNER_TEMP/walks/node_modules/playwright" AGAIN=1 npm run test:ui
+      - run: PLAYWRIGHT="$RUNNER_TEMP/walks/node_modules/playwright" PART=${{ matrix.part }}/3 AT_ONCE=2 SLOW=4 AGAIN=1 npm run test:ui
   body-viewer:
-    name: 3D body
+    name: 3D body (${{ matrix.part }})
     needs: look
     if: needs.look.outputs.body == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45 # works out every movement on both bodies
+    timeout-minutes: 90 # works out every movement on both bodies
+    strategy:
+      fail-fast: false
+      matrix: { part: [.test.mjs, check.mjs, clip.mjs] }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22 }
-      - run: npm test
+      - run: npm test -- ${{ matrix.part }}
         working-directory: body-viewer
   server:
     name: Server
