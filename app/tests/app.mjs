@@ -126,6 +126,7 @@ const APART = {
   hurts: 'hurts/today.ts',
   told: 'hurts/told.ts',
   weigh: 'workout/weigh.ts',
+  try: 'workout/try.ts',
   trail: 'feedback/trail.ts',
   seen: 'feedback/seen.ts',
   outbox: 'feedback/outbox.ts',

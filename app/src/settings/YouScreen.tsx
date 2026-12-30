@@ -198,6 +198,7 @@ export function HelpScreen() {
       <main class="scroll pad settings">
         <section>
           <div class="lines">
+            <Line label={t('try.title')} opens="try" onClick={() => go({ at: 'try' })} />
             <Line label={t('feedback')} opens="feedback" onClick={() => go({ at: 'feedback' })} />
             <Line label={t('changes')} value={VERSION} opens="changes" onClick={() => go({ at: 'changes' })} />
             <Line label={t('credits')} opens="credits" onClick={() => go({ at: 'credits' })} />

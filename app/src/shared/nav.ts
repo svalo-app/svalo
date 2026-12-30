@@ -14,6 +14,8 @@ export type Route =
   /** Apps and files from elsewhere. */
   | { at: 'files' }
   | { at: 'help' }
+  /** One made-up set, to see what Svalo does with it. */
+  | { at: 'try' }
   | { at: 'bodyWeight' }
   | { at: 'trash' }
   | { at: 'gym' }

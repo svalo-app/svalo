@@ -60,6 +60,8 @@ interface Props {
   /** Two bodies as a still picture to tap on: a muscle goes to onTap, a joint to onSpot. */
   spots?: Spot[];
   onSpot?: (id: string) => void;
+  /** The two bodies to tap on show hard sets, not what was picked. */
+  worked?: boolean;
   /** One body on the full screen: it grows out of the picture it was opened from, and the view stays on it. */
   full?: { close: number | undefined };
   /** A button for how the body looks. */
@@ -131,6 +133,7 @@ export function Figure({
   open,
   spots,
   onSpot,
+  worked,
   full,
   styled,
   stronger,
@@ -163,6 +166,8 @@ export function Figure({
   const now = useRef({ onTap, open, selected });
   now.current = { onTap, open, selected };
   const active = useActive();
+  // Room for the colour legend, which can be switched while the body stands here.
+  const pad: [number, number] = motion ? PAD : [top, legend && S.settings.legend ? 58 : 8];
   const key = motion?.join() ?? '';
   const [, again] = useState(0);
   const at = picked.get(key) ?? usualPace(motion);
@@ -263,7 +268,7 @@ export function Figure({
         live.current = e;
         box.current.prepend(e.cv);
         e.cv.setAttribute('aria-label', label);
-        e.r.pad = motion ? PAD : [top, legend && S.settings.legend ? 58 : 8];
+        e.r.pad = pad;
         aim(e);
         e.r.bg = STAGE;
         // Standing still it shows the middle of the way, which says more than the start.
@@ -344,6 +349,7 @@ export function Figure({
   const say = (id: string) => (typeof caption === 'function' ? caption(id) : (caption ?? ''));
   const halves = Object.fromEntries(Object.entries(effort).filter(([id]) => isHalf(id)));
   const colours = JSON.stringify([
+    pad,
     effort,
     selected,
     stronger,
@@ -358,17 +364,18 @@ export function Figure({
     const e = live.current;
     if (state !== 'ready' || !e) return;
     const hit = selected && tapped.current?.g === selected ? tapped.current : null;
+    e.r.pad = pad;
     e.r.style = Number(styleNow());
     e.r.ink = S.settings.outline;
     e.r.deep = S.settings.under;
     e.r.look = S.settings.look;
     e.p.paint(ex ? { ...ex.load, ...halves } : effort, {
-      ...(levels ? levelScale() : spots ? pickedScale() : stronger ? strongerScale() : scaleNow()),
+      ...(levels ? levelScale() : spots && !worked ? pickedScale() : stronger ? strongerScale() : scaleNow()),
       selected,
       cell: hit?.cell ?? null,
       side: ex?.side,
       other: ex?.loadOther,
-      work: !(levels || spots || stronger),
+      work: !(levels || (spots && !worked) || stronger),
     });
     tag.current ??= nameTag(tags.current!, () => now.current.onTap?.(null));
     const shown = tag.current;

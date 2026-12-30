@@ -34,6 +34,7 @@ import { SPARE } from './spare.mjs';
 import { START } from './start.mjs';
 import { STAYS } from './stays.mjs';
 import { STRAVA } from './strava.mjs';
+import { TRY } from './try.mjs';
 import { TURNS } from './turns.mjs';
 import { open, shots } from './use.mjs';
 import { VARIANTS } from './variants.mjs';
@@ -264,6 +265,7 @@ const SCENARIOS = {
   ...EDITING,
   ...START,
   ...FINISHED,
+  ...TRY,
   ...WEIGH,
   ...OWN,
   ...LOADING,
@@ -1259,7 +1261,8 @@ const SCENARIOS = {
   'a finger on a text scrolls and selects nothing, but fields and codes can be selected': [
     { height: 560 },
     async ({ page, top, tab, words, press }) => {
-      // The question on the first start leaves the heading below the edge of so small a screen.
+      // The set to try and the question after it leave the heading below the edge of so small a screen.
+      await press('weigh.later');
       await press('weigh.later');
       const picked = () => page.evaluate(() => String(getSelection()));
       const touch = await page.context().newCDPSession(page);
@@ -1398,12 +1401,28 @@ const SCENARIOS = {
       await press('settings');
       await press('settings.style', {}, false);
       assert.equal(await top.getByRole('button', { name: 'Brighter', pressed: true }).count(), 1);
+      // The body above shows each choice, the legend among them.
+      assert.equal(await ink(), glows);
+      await look('preview');
       await press('more.redder');
+      assert.notEqual(await ink(), glows);
+      const legend = top.locator('.switch', { hasText: 'Colour legend on the body' });
+      await legend.click();
+      assert.equal(await top.locator('.legend').count(), 0);
+      await look('preview-without-legend');
+      await legend.click();
+      assert.equal(await top.locator('.legend-row').count(), 1);
       await top.getByRole('radio', { name: 'Lime' }).click();
+      assert.equal(await verdicts(), 'Clearly stronger\nNo clear change');
       await top.getByText('Also show muscles that went lower').click();
+      assert.equal(await verdicts(), 'Clearly stronger\nNo clear change\nClearly lower');
+      await legend.click();
+      await legend.click();
+      assert.equal(await top.locator('.verdicts').count(), 1, 'the legend leaves the picture as it is');
       await top.getByRole('heading', { name: 'Stronger muscles' }).scrollIntoViewIfNeeded();
       await look('settings');
       await top.getByRole('radio', { name: 'Color-blind safe' }).click();
+      assert.equal(await top.locator('.verdicts').count(), 0, 'back to what was trained');
       assert.equal(await top.getByText('More work is').count(), 0, 'this scale runs one way only');
       await top.getByRole('radio', { name: 'Heat', exact: true }).click();
       await back();
@@ -1590,6 +1609,13 @@ const SCENARIOS = {
       await press('licences');
       await top.locator('.licences summary').first().waitFor();
       await tab('home');
+      await press('try.start');
+      await press('done');
+      await top.locator('.answers button').first().click();
+      await page.waitForTimeout(900);
+      assert.equal(await top.locator('.figure canvas').count(), 1);
+      await look('one-set-offline');
+      await press('close');
       await begin(1);
       await next();
       await look('logging-offline');

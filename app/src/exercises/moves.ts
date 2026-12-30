@@ -2,7 +2,7 @@
 // Whoever calls this asks __WORKSHOP__ first: while it is off, nothing of this file is in the build.
 import { motionOf } from '../body/motion';
 import { SHELL } from '../config';
-import { sendQuietly, stillHere, write } from '../feedback/outbox';
+import { howItWent, sendQuietly, write } from '../feedback/outbox';
 import { exercisesNow, languageNow, t } from '../i18n/i18n';
 import { nameOf } from '../i18n/names';
 import { redraw, S, say } from '../shared/store';
@@ -102,7 +102,7 @@ export function takeMove(): string | null {
   const asked =
     got.send === true ? write({ kind: 'exercise', about: 'missing', exercise: o.id, text: '', movement: move }) : o.asked;
   change(o.id, q => ({ ...q, move, ...(asked ? { asked } : {}) }));
-  if (got.send === true) void sendQuietly().then(() => say(t(stillHere(asked!) ? 'feedback.kept' : 'feedback.thanks')));
+  if (got.send === true) void sendQuietly().then(code => say(t(`feedback.${howItWent(asked!, code)}`)));
   return o.id;
 }
 export const dropMove = (o: OwnExercise) => {

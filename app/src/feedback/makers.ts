@@ -1,5 +1,5 @@
-// Reports that go straight to those who make the app, without an account: from an app that somebody built, or from people on somebody else's server. They wait here until they are there, and stay in the list afterwards, because only this phone can take them back.
-import { MAKERS, OFFICIAL } from '../config';
+// Reports that go straight to those who make the app, without an account: from anybody who is not signed in at the makers' own server, and from people on somebody else's. They wait here until they are there, and stay in the list afterwards, because only this phone can take them back.
+import { MAKERS } from '../config';
 import { book } from '../shared/store';
 import { me, onNewPerson, signedIn } from '../sync/account';
 import { hereHost } from '../sync/address';
@@ -31,12 +31,14 @@ export const choice = (): Choice => {
   return kept === 'owner' || kept === 'both' ? kept : 'makers';
 };
 export const choose = (to: Choice) => book.put('account', 'feedback-to', to === 'makers' ? null : { to });
+/** Signed out by the server counts as not signed in: a message to its owner can't go then. */
+export const signedNow = () => !!signedIn() && !signedIn()!.out;
 export function receivers(): To[] {
   if (mayChoose()) return choice() === 'both' ? ['makers', 'owner'] : [choice() as To];
-  // The official app offers a mail instead, and keeps the message until somebody signs in.
-  const signed = !!signedIn() && !signedIn()!.out;
-  return makers() && !OFFICIAL && !signed ? ['makers'] : ['owner'];
+  return makers() && !signedNow() ? ['makers'] : ['owner'];
 }
+/** Whether a message that waits for a sign-in can go now, without an account, to the same people who would read it anyway. */
+export const goesWithout = () => !mayChoose() && receivers().includes('makers');
 
 const all = () => (book.get('account', 'reports') as { list: Report[] } | null)?.list ?? [];
 /** Of those that are there already, only so many stay in the list. */
@@ -46,10 +48,10 @@ function keep(list: Report[]) {
   const left = list.filter(r => !old.includes(r));
   book.put('account', 'reports', left.length ? { list: left } : null);
 }
-/** Of the person who is here, newest first. */
+/** Of the person who is here, newest first. One written before signing in can still be taken back afterwards. */
 export const reports = () =>
   all()
-    .filter(r => !r.gone && r.by === (me()?.id ?? null))
+    .filter(r => !r.gone && (!r.by || r.by === me()?.id))
     .reverse();
 export const reportWaits = (of: string) => all().some(r => r.of === of && !r.sent && !r.gone);
 /** Without anything about who it is. A picture goes along only if the person added it (FeedbackScreen.tsx). */

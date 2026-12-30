@@ -93,7 +93,7 @@ test('who gets it, and who may choose', async () => {
   const cases = [
     // build, address, signed in, may choose, who gets it
     [official, MAKERS, 'eva', false, ['owner']],
-    [official, MAKERS, null, false, ['owner']],
+    [official, MAKERS, null, false, ['makers']],
     [custom, MAKERS, 'eva', false, ['owner']],
     [custom, MAKERS, null, false, ['makers']],
     [official, OWN, 'eva', true, ['makers']],
@@ -102,6 +102,7 @@ test('who gets it, and who may choose', async () => {
     [custom, OWN, null, true, ['makers']],
     [nobody, OWN, 'eva', false, ['owner']],
     // Trials on this computer never reach anybody else
+    [official, 'http://localhost:8080', null, false, ['owner']],
     [custom, 'http://localhost:8080', 'eva', false, ['owner']],
     [custom, 'http://localhost:8080', null, false, ['owner']],
   ];
@@ -148,6 +149,65 @@ test('the makers get the words and what was added, without a name or the server'
   await outbox.sendAll();
   assert.equal(asked.length, 1, 'once');
 });
+test('the official app sends without an account, and says what became of it', async () => {
+  const { outbox, makers } = await site(official, MAKERS);
+  fails = 'offline';
+  const id = outbox.write(MESSAGE);
+  assert.deepEqual(outbox.waiting(), [], 'nothing waits for a sign-in');
+  assert.equal(await outbox.sendQuietly(), 'offline');
+  assert.equal(outbox.howItWent(id, 'offline'), 'kept_offline');
+  assert.equal(outbox.howItWent(id, 'too_many'), 'kept');
+  fails = null;
+  await outbox.sendAll();
+  assert.equal(outbox.howItWent(id), 'thanks');
+  assert.deepEqual(to().at(-1), `PUT ${MAKERS}/api/reports/*`);
+  assert.equal(makers.reports().length, 1);
+});
+test('sent without an account, it can be taken back after signing in', async () => {
+  const storage = smallStorage();
+  const before = await site(official, MAKERS, null, storage);
+  before.outbox.write(MESSAGE);
+  await before.outbox.sendAll();
+  const [{ id }] = before.makers.reports();
+  const { makers } = await site(official, MAKERS, 'eva', storage);
+  assert.deepEqual(
+    makers.reports().map(r => [r.id, r.sent]),
+    [[id, true]],
+  );
+  await makers.takeBack(id);
+  assert.deepEqual([asked.at(-1).method, asked.at(-1).url], ['DELETE', `${MAKERS}/api/reports/${id}`]);
+  assert.deepEqual(makers.reports(), []);
+});
+test('signed out by the server, a message goes without the account', async () => {
+  const { outbox, account, store } = await site(official, MAKERS, 'eva');
+  store.book.put('account', 'me', { ...store.book.get('account', 'me'), out: true });
+  account.openAccount();
+  assert.equal(account.signedIn().out, true);
+  outbox.write(MESSAGE);
+  await outbox.sendAll();
+  assert.deepEqual(to(), [`PUT ${MAKERS}/api/reports/*`]);
+  assert.ok(!JSON.stringify(asked[0].body).includes('eva'));
+});
+test('one from before that waits for a sign-in stays until the person sends it without one', async () => {
+  const { outbox, makers, store } = await site(official, MAKERS);
+  const old = { id: crypto.randomUUID(), at: 1, by: null, message: { ...MESSAGE, nameless: true } };
+  store.book.put('account', 'outbox', { list: [old] });
+  await outbox.sendQuietly();
+  assert.deepEqual([asked.length, outbox.howItWent(old.id)], [0, 'kept_owner']);
+  assert.ok(makers.goesWithout());
+  outbox.sendWithout(old.id);
+  await outbox.sendAll();
+  assert.deepEqual(to(), [`PUT ${MAKERS}/api/reports/*`]);
+  const { picture: _, ...seen } = MESSAGE.seen;
+  assert.deepEqual(asked[0].body, { ...MESSAGE, seen }, 'no picture, and no word about a name');
+  assert.deepEqual([outbox.waiting(), outbox.howItWent(old.id)], [[], 'thanks']);
+  // On somebody else's server it was written to other people.
+  const own = await site(official, OWN);
+  own.makers.choose('owner');
+  const id = own.outbox.write(MESSAGE);
+  await own.outbox.sendAll();
+  assert.deepEqual([own.makers.goesWithout(), own.outbox.howItWent(id)], [false, 'kept_sign_in']);
+});
 test('a server that takes no pictures gets the report without it', async () => {
   const { outbox, makers } = await site(custom, OWN);
   fails = 'invalid';
@@ -184,7 +244,7 @@ test('without an account it goes at once, and the part for the owner waits', asy
   const id = outbox.write(MESSAGE);
   await outbox.sendAll();
   assert.deepEqual(to(), [`PUT ${MAKERS}/api/reports/*`]);
-  assert.ok(outbox.stillHere(id));
+  assert.equal(outbox.howItWent(id), 'kept_owner');
 });
 test('a server that is full is left alone for hours, and a tap asks it again', async () => {
   const { outbox } = await site(custom, OWN, 'eva');

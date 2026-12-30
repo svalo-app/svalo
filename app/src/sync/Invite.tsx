@@ -7,9 +7,10 @@ import { copyText } from '../shared/copy';
 import { replace, tab } from '../shared/nav';
 import { redraw } from '../shared/store';
 import { Icon, Switch } from '../shared/ui';
-import { type Invited, invite, join, joinByKey, look, mayInvite, me, moment, onNewPerson, undecided } from './account';
+import { attempt, type Invited, invite, join, joinByKey, look, mayInvite, me, moment, onNewPerson, undecided } from './account';
 import { ApiError } from './api';
 import { CodeByMail, useWays } from './ByMail';
+import { clients, refreshCoach } from './coaching';
 import { giftLink, isGift, openedLink, sent, used } from './links';
 import { openCode } from './mail';
 import { insideApp, passkeys, usualBrowser } from './passkey';
@@ -97,10 +98,14 @@ export function Inviting() {
 }
 
 /** later: a link back into an account that does not work yet. */
-type Found = { kind: Invited; from: string | null } | { later: number } | 'gone' | 'failed';
-/** An invited person sees only what the invite is for. */
+type Found = { kind: Invited; from: string | null; history: boolean; weight?: boolean } | { later: number } | 'gone' | 'failed';
+/** What a coach will see beside the templates. */
+const sees = (o: { history: boolean; weight?: boolean }) =>
+  o.history && <p>{t(o.weight ? 'coach.offer_weight' : 'coach.offer_history')}</p>;
+/** An invited person sees only what the invite is for. With a coach's link they plan for its sender at once. */
 export function Join({ onOther }: { onOther: () => void }) {
-  const code = sent('join');
+  const plans = !!sent('coach');
+  const code = sent('join') || sent('coach');
   const [busy, run] = useBusy();
   const [name, setName] = useState(openCode('join')?.name ?? '');
   const [mailing, setMailing] = useState(!!openCode('join'));
@@ -120,8 +125,11 @@ export function Join({ onOther }: { onOther: () => void }) {
   /** True while the invite can still be used. */
   const read = async () => {
     try {
-      setWhat(await look(code));
-      return true;
+      const found = await look(code);
+      // The owner of the server alone may invite again: it still works for a coach who has an account.
+      const good = found.kind !== 'coach' || !!found.joins;
+      setWhat(good ? found : 'gone');
+      return good;
     } catch (e) {
       if (e instanceof ApiError && e.code === 'not_yet' && e.when) {
         setWhat({ later: e.when });
@@ -137,6 +145,12 @@ export function Join({ onOther }: { onOther: () => void }) {
   const inside = (withKey = false) => {
     used();
     if (undecided()) return;
+    // The key is shown only once. Everything else can wait: Home asks for a way back as well.
+    if (plans && !withKey)
+      return void attempt(refreshCoach).then(() => {
+        const [first] = clients();
+        replace(first ? { at: 'client', id: first.id } : { at: 'coach' });
+      });
     replace({ at: withKey ? 'spareKey' : askWayBack() ? 'wayBack' : 'gyms', hello: me()!.name });
   };
   const enter = (withKey: boolean) =>
@@ -182,17 +196,20 @@ export function Join({ onOther }: { onOther: () => void }) {
   const back = what.kind === 'recover'; // a link for somebody who lost their passkeys
   const title = back
     ? t('account.recover')
-    : what.from
-      ? t(isGift() ? 'invite.gift_from' : 'account.join_from', { who: what.from })
-      : isGift()
-        ? t('invite.gift')
-        : '';
+    : plans
+      ? t('coach.offer', { who: what.from ?? '?' })
+      : what.from
+        ? t(isGift() ? 'invite.gift_from' : 'account.join_from', { who: what.from })
+        : isGift()
+          ? t('invite.gift')
+          : '';
   return (
     <>
       <section>
         {!back && isGift() && <Icon name="gift" />}
-        {title && <h2>{title}</h2>}
+        {title && <h2 data-own={plans}>{title}</h2>}
         {!back && <p>{t('invite.what', { app: APP_NAME })}</p>}
+        {plans && sees(what)}
         {here || byKey || (byMail && !back) ? (
           <>
             {!back && (
@@ -304,12 +321,16 @@ function Elsewhere({ onHere }: { onHere?: () => void }) {
   );
 }
 /** Somebody opened a coach's link and is not signed in: who asks, and what it takes. */
-export function CoachAsks({ onHere }: { onHere?: (() => void) | undefined }) {
+export function CoachAsks({ onHere, onJoin }: { onHere?: (() => void) | undefined; onJoin?: () => void }) {
   const [who, setWho] = useState<string | null>('');
+  const [joins, setJoins] = useState(false);
   const [gone, setGone] = useState(false);
   useEffect(() => {
     look(sent('coach')).then(
-      a => setWho(a.from),
+      a => {
+        setWho(a.from);
+        setJoins(!!a.joins);
+      },
       e => setGone(e instanceof ApiError && ['forbidden', 'not_found', 'link'].includes(e.code)),
     );
   }, []);
@@ -328,7 +349,13 @@ export function CoachAsks({ onHere }: { onHere?: (() => void) | undefined }) {
       ) : (
         <>
           <p>{t('coach.sign_in_first')}</p>
-          <p class="dim">{t('coach.no_account')}</p>
+          {joins && onJoin ? (
+            <button type="button" class="btn wide" onClick={onJoin}>
+              {t('coach.new_here')}
+            </button>
+          ) : (
+            <p class="dim">{t('coach.no_account')}</p>
+          )}
         </>
       )}
     </section>

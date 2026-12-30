@@ -47,6 +47,7 @@ import { periodColour } from './effort.js';
 import type { Easier as Way } from './light';
 import { inTurn } from './next-template';
 import { myPath, PathRow } from './PathScreen';
+import { TryCard } from './TryScreen';
 import type { Planned, Template } from './types';
 import { WeighCard } from './WeighLine';
 
@@ -98,6 +99,7 @@ export function HomeScreen() {
           <MadeUpCard />
           <FriendsLine />
           <PhoneAppCard />
+          <TryCard />
           <WeighCard />
           <WayBackCard />
           <CloudCard />

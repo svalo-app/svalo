@@ -680,7 +680,9 @@ try {
   // ---- Adam coaches Eva
   await setting(eva, 'coach');
   // Body weight is offered only together with the workouts it stands with.
-  const seen = eva.top.locator('.switch');
+  const seen = eva.top.locator('.switch', {
+    hasText: new RegExp([eva.words('coach.sees_history'), eva.words('coach.sees_weight')].join('|')),
+  });
   assert.equal(await seen.count(), 1);
   await seen.first().click();
   await eva.saw('coach.sees_weight');
@@ -1168,7 +1170,7 @@ try {
   await adam.sheet.locator('textarea').fill('The knees go <b>in</b>.');
   await adam.look('report');
   await adam.press('feedback.send');
-  await adam.saw('feedback.kept');
+  await adam.saw('feedback.kept_offline');
   assert.equal(await adam.page.locator('.kettlebell').count(), 0, 'nothing flew off yet');
   await home(adam);
   await adam.page.context().setOffline(false);

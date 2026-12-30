@@ -133,6 +133,7 @@ import {
   WhenSheet,
 } from './workout/Sheets';
 import { startTimers } from './workout/sound';
+import { TryScreen } from './workout/TryScreen';
 import { WeighSheet } from './workout/WeighLine';
 import { WorkoutScreen } from './workout/WorkoutScreen';
 
@@ -352,6 +353,8 @@ function View({ r }: { r: Route }) {
       return <EmptySheet part={r.part} />;
     case 'aside':
       return <AsideSheet id={r.id} />;
+    case 'try':
+      return <TryScreen />;
     case 'weigh':
       return <WeighSheet id={r.id} />;
     case 'when':

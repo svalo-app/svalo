@@ -38,7 +38,7 @@ export function PhoneAppLine() {
   return <Line label={t(`app.${offer}`)} onClick={() => go({ at: 'phoneApp' })} />;
 }
 /**
- * On the first screen until it is closed. On an iPhone from the first visit on: what is logged in Safari doesn't come along to the Home Screen.
+ * On the first screen until it is closed. On an iPhone from the first visit on: what is logged in the browser doesn't come along to the Home Screen.
  * Elsewhere after joining in the browser. In the app itself at its first start: maybe the workouts are in a browser.
  */
 export function PhoneAppCard() {
@@ -82,10 +82,12 @@ export function PhoneAppScreen() {
 
 /**
  * Where Safari keeps its share button, by its version: from 27 on in the menu left of the address, in 26 behind three dots, before that at the bottom.
- * Other browsers each have it somewhere else. (Apple's iPhone guide, "Turn a website into an app in Safari", December 2026)
+ * Chrome and Firefox have it in the address bar, others each somewhere else, and Brave calls itself Safari.
+ * (Apple's iPhone guide, "Turn a website into an app in Safari", and the help pages of Chrome and Firefox, December 2026)
  */
-function shareIn(a = agent): 'menu' | 'dots' | 'bar' | 'other' {
-  const v = /CriOS|FxiOS|EdgiOS|OPT\/|DuckDuckGo/.test(a) ? 0 : Number(/Version\/(\d+)/.exec(a)?.[1] ?? 0);
+function shareIn(a = agent): 'menu' | 'dots' | 'bar' | 'beside' | 'other' {
+  if (/CriOS|FxiOS/.test(a)) return 'beside';
+  const v = /EdgiOS|OPT\/|DuckDuckGo/.test(a) ? 0 : Number(/Version\/(\d+)/.exec(a)?.[1] ?? 0);
   return !v ? 'other' : v >= 27 ? 'menu' : v === 26 ? 'dots' : 'bar';
 }
 const Drawn = ({ children }: { children: ComponentChildren }) => (
@@ -96,6 +98,8 @@ const Drawn = ({ children }: { children: ComponentChildren }) => (
 /** Nobody can add it for the person: iPhones offer no button for that to a page. */
 function OnIphone() {
   const where = shareIn();
+  // Since iOS 26 Safari's list is short at first, and the arrow opens the rest. Seen on a real iPhone, 30 December 2026.
+  const short = where === 'menu' || where === 'dots';
   const inside = !!signedIn();
   const mine = logged().length;
   const share = (
@@ -121,20 +125,28 @@ function OnIphone() {
                 <Icon name="more" />
               </i>
             )}
-            {(where === 'menu' || where === 'dots') && <Icon name="next" />}
+            {short && <Icon name="next" />}
             {share}
           </Drawn>
-          {(where === 'menu' || where === 'dots') && <small>{t('app.ios_share_direct')}</small>}
+          {short && <small>{t('app.ios_share_direct')}</small>}
         </li>
         <li>
-          <b>{t('app.ios_add')}</b>
+          <b>{t(short ? 'app.ios_add_more' : 'app.ios_add')}</b>
           <Drawn>
+            {short && (
+              <>
+                <i class="mark">
+                  <Icon name="down" />
+                </i>
+                <Icon name="next" />
+              </>
+            )}
             <span>{t('app.ios_add_label')}</span>
             <i class="mark">
               <Icon name="boxed" />
             </i>
           </Drawn>
-          <small>{t('app.ios_add_hidden')}</small>
+          {!short && <small>{t('app.ios_add_hidden')}</small>}
         </li>
         <li>
           <b>{t(where === 'bar' ? 'app.ios_confirm_old' : 'app.ios_confirm')}</b>
@@ -183,7 +195,7 @@ const InSafari = () => (
     </button>
   </>
 );
-/** On the Home Screen, for somebody who began in Safari: iPhones keep the two apart. */
+/** On the Home Screen, for somebody who began in a browser: iPhones keep them apart, and nobody can tell which one it was. */
 const FromSafari = () => (
   <>
     <section>

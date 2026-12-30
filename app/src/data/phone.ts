@@ -86,20 +86,26 @@ export async function requestOutside(o: Outside): Promise<{ status: number; data
 }
 /** Keeps a second copy of everything beside the database, in case the phone clears the web storage. */
 export const writeCopy = (text: string) => (__SHELL__ ? inTurn(() => copy(text)) : Promise.resolve());
+/** Where the phone's own files lie that no backup takes. On Android the rules in res/xml keep everything out but one file; on an iPhone the folder does (Backup.swift). */
+const home = async () => {
+  const { Directory } = await import('@capacitor/filesystem');
+  return apple ? Directory.LibraryNoCloud : Directory.Data;
+};
 async function copy(text: string) {
-  const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem');
+  const { Filesystem, Encoding } = await import('@capacitor/filesystem');
   // Written under another name first, so that a phone that dies halfway leaves the old copy whole.
-  const directory = Directory.Data;
+  const directory = await home();
   await Filesystem.writeFile({ path: `${COPY}.new`, data: text, directory, encoding: Encoding.UTF8 });
   await Filesystem.deleteFile({ path: COPY, directory }).catch(() => {}); // none yet
   await Filesystem.rename({ from: `${COPY}.new`, to: COPY, directory, toDirectory: directory });
 }
 export async function readCopy(): Promise<string | null> {
   if (!__SHELL__) return null;
-  const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem');
+  const { Filesystem, Encoding } = await import('@capacitor/filesystem');
+  const directory = await home();
   for (const path of [COPY, `${COPY}.new`]) {
     try {
-      const { data } = await Filesystem.readFile({ path, directory: Directory.Data, encoding: Encoding.UTF8 });
+      const { data } = await Filesystem.readFile({ path, directory, encoding: Encoding.UTF8 });
       if (typeof data === 'string') return data;
     } catch {
       // Not there; the other name may be.
@@ -107,7 +113,7 @@ export async function readCopy(): Promise<string | null> {
   }
   return null;
 }
-/** The one file Android may take into Google's backup, see res/xml. It is there only while the person said yes. */
+/** The one file that may go into a backup: Google's, see res/xml, or the one an iPhone makes of itself. It is there only while the person said yes. */
 const CLOUD = 'backup/svalo.json';
 /** A file without records. It takes the place of the full one: nothing promises that a missing file is dropped from the last backup. */
 const NOTHING = JSON.stringify({ app: 'svalo', v: 1, at: 0, records: [] });
@@ -122,23 +128,24 @@ const inTurn = (f: () => Promise<void>): Promise<void> => {
 const HALF = 'svalo-cloud.new';
 /** text is asked for only when its turn comes, because the answer may have changed while it waited. '' = nothing may stay there. */
 export async function writeCloud(text: () => string) {
-  if (!__SHELL__ || apple) return; // the backup of an iPhone takes the second copy along, ios/README.md
+  if (!__SHELL__) return;
   await inTurn(async () => {
     const full = text();
     if (!full) return empty();
     const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem');
     const directory = Directory.Data;
-    await Filesystem.writeFile({ path: HALF, data: full, directory, encoding: Encoding.UTF8 });
+    const outside = await home();
+    await Filesystem.writeFile({ path: HALF, data: full, directory: outside, encoding: Encoding.UTF8 });
     await Filesystem.mkdir({ path: 'backup', directory, recursive: true }).catch(() => {}); // there already
     await Filesystem.deleteFile({ path: CLOUD, directory }).catch(() => {}); // none yet
-    await Filesystem.rename({ from: HALF, to: CLOUD, directory, toDirectory: directory });
+    await Filesystem.rename({ from: HALF, to: CLOUD, directory: outside, toDirectory: directory });
   });
 }
 async function empty() {
   const now = await readCloud();
   const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem');
   const directory = Directory.Data;
-  await Filesystem.deleteFile({ path: HALF, directory }).catch(() => {}); // none
+  await Filesystem.deleteFile({ path: HALF, directory: await home() }).catch(() => {}); // none
   if (now === null || now === NOTHING) return;
   // Written straight over it. On a full phone even that can fail, then it is better gone than full.
   await Filesystem.writeFile({ path: CLOUD, data: NOTHING, directory, encoding: Encoding.UTF8 }).catch(() =>
@@ -146,9 +153,9 @@ async function empty() {
   );
 }
 export const emptyCloud = () => writeCloud(() => '');
-/** What Android brought back to a new phone, or what lies there now. */
+/** What a backup brought back to a new phone, or what lies there now. */
 export async function readCloud(): Promise<string | null> {
-  if (!__SHELL__ || apple) return null;
+  if (!__SHELL__) return null;
   const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem');
   try {
     const { data } = await Filesystem.readFile({ path: CLOUD, directory: Directory.Data, encoding: Encoding.UTF8 });
@@ -199,7 +206,8 @@ export async function forgetFiles() {
   if (!__SHELL__) return;
   await emptyCloud();
   const { Filesystem, Directory } = await import('@capacitor/filesystem');
-  for (const path of [COPY, `${COPY}.new`]) await Filesystem.deleteFile({ path, directory: Directory.Data }).catch(() => {}); // none
+  const directory = await home();
+  for (const path of [COPY, `${COPY}.new`]) await Filesystem.deleteFile({ path, directory }).catch(() => {}); // none
   const { files } = await Filesystem.readdir({ path: '', directory: Directory.Cache }).catch(() => ({ files: [] }));
   for (const f of files)
     if (f.name.startsWith('svalo-')) await Filesystem.deleteFile({ path: f.name, directory: Directory.Cache }).catch(() => {});
@@ -310,6 +318,8 @@ export async function onAddress(f: (url: string) => void) {
   const { App } = await import('@capacitor/app');
   await App.addListener('appUrlOpen', ({ url }) => f(url));
 }
+/** The window that was opened last. An older one closes when a new one opens, and that must not end the new round. */
+let signIns = 0;
 /**
  * Opens a page where somebody signs in, and comes back to the app by the address `back`. Android opens the browser, and the way back opens the app.
  * An iPhone shows Safari's own window over the app: Apple refuses apps that send people away to sign in. Passkeys and passwords are the same there.
@@ -322,7 +332,9 @@ export async function openToSignIn(url: string, back: string, gone = () => {}) {
       'SignIn',
     );
     // outside: no such window, so Safari itself was opened, and the way back opens the app.
-    void sheet.open({ url, back }).then(a => (a.url ? arrived(a.url) : a.outside || gone()), gone);
+    const mine = ++signIns;
+    const closed = () => void (mine === signIns && gone());
+    void sheet.open({ url, back }).then(a => (a.url ? arrived(a.url) : a.outside || closed()), closed);
   } else window.open(url, '_blank');
 }
 /** Asks the browser not to clear the storage when space runs low. */

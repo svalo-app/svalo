@@ -36,7 +36,7 @@ jobs:
           xcrun simctl boot "$id"
       - run: >-
           xcodebuild test -project ios/xcode/App/App.xcodeproj -scheme App -destination "id=$PHONE"
-          -derivedDataPath "$RUNNER_TEMP/build" -resultBundlePath "$RUNNER_TEMP/result.xcresult"
+          -onlyUsePackageVersionsFromResolvedFile -derivedDataPath "$RUNNER_TEMP/build" -resultBundlePath "$RUNNER_TEMP/result.xcresult"
       - name: Take the pictures out
         if: always()
         run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/result.xcresult" --output-path "$RUNNER_TEMP/pictures"

@@ -1,10 +1,10 @@
 // How the body looks: a page in the settings, and a sheet over a large body, so that each choice shows on what is looked at.
-import { useLayoutEffect } from 'preact/hooks';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import { SCALES } from '../../../body-viewer/src/colors.js';
 import { STYLES } from '../../../body-viewer/src/renderer.js';
-import { stopsNow, TURNS, UPS, upShade } from '../body/colours';
+import { stopsNow, TURNS, UPS, upShade, VERDICTS } from '../body/colours';
 import { modelOf } from '../body/engine';
-import { Figure } from '../body/Figure';
+import { Figure, Legend, StrongerLegend } from '../body/Figure';
 import { named, t } from '../i18n/i18n';
 import { S, type Settings, say, styleNow, update } from '../shared/store';
 import { Bar, Radio, Seg, Sheet, Switch } from '../shared/ui';
@@ -141,12 +141,32 @@ const SHOWN = {
   quads: 0.8,
   deep_core: 0.9,
 }; // the last one works under another
+/** Up twice, the same twice, and lower once, for those who want to see it. */
+const { up, same, down } = VERDICTS;
+const verdicts = () => ({
+  chest: up,
+  quads: up,
+  abs: same,
+  biceps: same,
+  ...(S.settings.lower ? { shoulders_front: down } : {}),
+});
+/** What got stronger is shown as long as its own two settings were the last ones touched. */
+function useStronger() {
+  const { up, lower, scale, more } = S.settings;
+  const last = useRef({ theirs: `${up} ${lower}`, trained: `${scale} ${more}`, stronger: false });
+  const now = { theirs: `${up} ${lower}`, trained: `${scale} ${more}` };
+  const { theirs, trained, stronger } = last.current;
+  last.current = { ...now, stronger: theirs !== now.theirs || (stronger && trained === now.trained) };
+  return last.current.stronger;
+}
 export function StyleScreen() {
+  const stronger = useStronger();
   return (
     <div class="screen">
       <Bar title={t('settings.style')} />
       <div class="stage tried">
-        <Figure near effort={SHOWN} label={t('settings.style_preview')} />
+        <Figure near legend stronger={stronger} effort={stronger ? verdicts() : SHOWN} label={t('settings.style_preview')} />
+        <div class="stage-foot">{stronger ? <StrongerLegend /> : <Legend unit={t('body.unit')} />}</div>
       </div>
       <main data-app class="scroll pad">
         <Choices />

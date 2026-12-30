@@ -5,7 +5,7 @@ import { CloudCard } from '../settings/Cloud';
 import { copyText } from '../shared/copy';
 import { back, go, type Next, replace, routes } from '../shared/nav';
 import { book, hush, S, say } from '../shared/store';
-import { Bar, IconButton, Line, More, Seg, Sheet } from '../shared/ui';
+import { Bar, IconButton, Line, More, Seg, Sheet, Switch } from '../shared/ui';
 import {
   addPasskey,
   attempt,
@@ -35,13 +35,14 @@ import { Already, CoachAsks, Inviting, Join } from './Invite';
 import { LetIn } from './LetIn';
 import { codeAddress, codeShown, sent, wantsCode } from './links';
 import { Lost, MoveLine, said } from './MoveScreen';
+import { openCode } from './mail';
 import { insideApp, passkeys } from './passkey';
 import { BySpareKey, CameIn, NewHere, SpareKeySection } from './SpareKey';
 import { useBusy, useFresh } from './waits';
 
 export function AccountScreen({ next }: { next?: Next | undefined }) {
   const mine = me() && !signedIn()!.out;
-  const [invited, setInvited] = useState(!!sent('join') && !SHELL);
+  const [invited, setInvited] = useState((!!sent('join') || (!!sent('coach') && !!openCode('join'))) && !SHELL);
   const app = !SHELL && !!sent('app');
   return (
     <div class="screen">
@@ -56,7 +57,7 @@ export function AccountScreen({ next }: { next?: Next | undefined }) {
         ) : invited ? (
           <Join onOther={() => setInvited(false)} />
         ) : (
-          <SignIn next={next} />
+          <SignIn next={next} onJoin={SHELL ? undefined : () => setInvited(true)} />
         )}
       </main>
     </div>
@@ -239,7 +240,7 @@ function ByCode({ at, then }: { at: string; then: () => void }) {
     </section>
   );
 }
-function SignIn({ next }: { next?: Next | undefined }) {
+function SignIn({ next, onJoin }: { next?: Next | undefined; onJoin?: (() => void) | undefined }) {
   const [busy, run] = useBusy();
   const [at, setAt] = useState(serverNow());
   const [typing, setTyping] = useState(false);
@@ -254,7 +255,7 @@ function SignIn({ next }: { next?: Next | undefined }) {
   return (
     <>
       {signedIn()?.out && <p class="warn">{t(signedIn()!.ending ? 'account.maybe_gone' : 'account.ran_out')}</p>}
-      {sent('coach') && <CoachAsks />}
+      {sent('coach') && <CoachAsks {...(onJoin ? { onJoin } : {})} />}
       {wantsCode() && <p class="note">{t('account.code_sign_in')}</p>}
       {!alone && passkeys() && (
         <section>
@@ -328,32 +329,74 @@ export const whenIn = (after: Promise<Came>) =>
 interface Server {
   inviting: 'owner' | 'everyone';
   hosted: boolean;
+  /** Only where the owner has set up that somebody asks, from server 0.3.1. */
+  news?: {
+    on: boolean;
+    from: string;
+    running: string;
+    newer: { version: string; day: string; security: boolean; link: string } | null;
+  };
 }
 /** Only the owner of the server sees this. */
-function WhoInvites() {
+function OwnServer() {
   const [s, set] = useState<Server | null>(null);
   const [busy, run] = useBusy();
   useEffect(() => {
     // An older server does not know it.
     void call<Server>('GET', '/server').then(set, () => {});
   }, []);
-  if (!s || s.hosted) return null;
-  const pick = (inviting: Server['inviting']) =>
-    run(async () => set(await confirmed(() => call<Server>('PATCH', '/server', { inviting }))));
+  if (!s) return null;
+  const change = (what: { inviting: Server['inviting'] } | { news: boolean }) =>
+    run(async () => set(await confirmed(() => call<Server>('PATCH', '/server', what))));
+  const pick = (inviting: Server['inviting']) => change({ inviting });
+  const news = s.news && <ServerNews n={s.news} busy={busy} set={on => change({ news: on })} />;
+  if (s.hosted) return news || null;
+  return (
+    <>
+      {news}
+      <section>
+        <h2>{t('account.who_invites')}</h2>
+        <fieldset disabled={busy}>
+          <Seg
+            label={t('account.who_invites')}
+            value={s.inviting}
+            options={[
+              ['owner', t('account.only_me')],
+              ['everyone', t('account.everyone')],
+            ]}
+            onPick={pick}
+          />
+        </fieldset>
+      </section>
+    </>
+  );
+}
+/** Whether there is a newer server program. The server never installs it by itself. */
+function ServerNews({ n, busy, set }: { n: NonNullable<Server['news']>; busy: boolean; set: (on: boolean) => void }) {
+  const { newer } = n;
   return (
     <section>
-      <h2>{t('account.who_invites')}</h2>
+      <h2>{t('server.yours')}</h2>
+      {newer && (
+        <div class="stack">
+          <b class={newer.security ? 'warn-text' : ''}>
+            {t(newer.security ? 'notice.new_server_repair' : 'notice.new_server', { who: newer.version })}
+          </b>
+          {/* Only ever to GitHub, whatever a server says. */}
+          {newer.link.startsWith('https://github.com/') && (
+            <a class="source" href={newer.link} target="_blank" rel="noreferrer">
+              {t('server.at_github')}
+            </a>
+          )}
+        </div>
+      )}
+      <p class="dim">{t('server.running', { version: n.running })}</p>
       <fieldset disabled={busy}>
-        <Seg
-          label={t('account.who_invites')}
-          value={s.inviting}
-          options={[
-            ['owner', t('account.only_me')],
-            ['everyone', t('account.everyone')],
-          ]}
-          onPick={pick}
-        />
+        <Switch label={t('server.news')} on={n.on} set={set} />
       </fieldset>
+      <p class="dim" data-own>
+        {t('server.news_what', { from: n.from })}
+      </p>
     </section>
   );
 }
@@ -519,7 +562,7 @@ function Mine() {
       <AddressSection />
       {a.me.gymCare && <Line label={t('care.hidden')} onClick={() => go({ at: 'gymHidden' })} />}
       <MoveLine />
-      {a.me.owner && <WhoInvites />}
+      {a.me.owner && <OwnServer />}
       <Inviting />
       <section>
         {leaving === null ? (

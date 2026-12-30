@@ -16,6 +16,16 @@ test('Android and iPhone use the same versions of the plugins', () => {
   assert.equal(theirs.dependencies['@capacitor/ios'], all['@capacitor/core']);
 });
 
+test('Swift packages: one from GitHub, at a commit that is written down, and nothing newer is taken', () => {
+  const at = 'ios/xcode/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved';
+  const { pins } = json(at);
+  assert.deepEqual(
+    pins.map(p => [p.identity, p.state.version, /^[0-9a-f]{40}$/.test(p.state.revision)]),
+    [['ion-ios-filesystem', '2.0.1', true]],
+  );
+  assert.match(read('../.github/workflows/iphone.yml'), /xcodebuild test [^#]*-onlyUsePackageVersionsFromResolvedFile/);
+});
+
 test('a version that Apple takes', () => {
   assert.equal(versionFor('0.3.1-2', 77), 'MARKETING_VERSION = 0.3.1\nCURRENT_PROJECT_VERSION = 77\n');
   assert.match(versionFor('0.3.1', 77, '4'), /CURRENT_PROJECT_VERSION = 77\.4\n/);
@@ -52,7 +62,20 @@ globalThis.Capacitor = {
   PluginHeaders: ['RestAlarm', 'Phone', 'SignIn', 'App', 'Filesystem'].map(name => ({
     name,
     methods: [
-      ...['set', 'clear', 'awake', 'ring', 'iphone', 'open', 'writeFile', 'deleteFile'].map(m => ({ name: m, rtype: 'promise' })),
+      ...[
+        'set',
+        'clear',
+        'awake',
+        'ring',
+        'iphone',
+        'open',
+        'writeFile',
+        'readFile',
+        'deleteFile',
+        'rename',
+        'mkdir',
+        'readdir',
+      ].map(m => ({ name: m, rtype: 'promise' })),
       { name: 'addListener', rtype: 'callback' },
     ],
   })),
@@ -97,7 +120,7 @@ test('signing in: back with the address, closed, or Safari itself', async () => 
   assert.equal(gone.length, 2);
 });
 
-test('the phone rings, says that the rest is over, and nothing goes into a cloud file', async () => {
+test('the phone rings, and says that the rest is over', async () => {
   answer = async () => ({ version: '27.1' });
   calls.length = 0;
   await phone.alarmIn(1000.4, 'Rest timer', 'Rest is over');
@@ -106,8 +129,58 @@ test('the phone rings, says that the rest is over, and nothing goes into a cloud
   await soon();
   assert.deepEqual(calls.at(-1).slice(0, 2), ['RestAlarm', 'ring']);
   assert.deepEqual(await phone.phoneSystem(), { version: '27.1', store: true });
+});
+
+test('an older window that closes late does not end the newer sign-in', async () => {
+  const gone = [];
+  const waiting = [];
+  answer = () => new Promise(f => waiting.push(f));
+  const go = n => phone.openToSignIn('https://my.example/#app=x', 'https://back.example/app', () => gone.push(n));
+  await go(1);
+  await go(2);
+  waiting[0]({});
+  await soon();
+  assert.deepEqual(gone, []);
+  waiting[1]({});
+  await soon();
+  assert.deepEqual(gone, [2]);
+});
+
+test("the iPhone's backup finds the training only after a yes, and an empty file after a no", async () => {
+  const files = new Map();
+  const at = (directory, path) => `${directory}/${path}`;
+  answer = async (p, m, o) => {
+    if (p !== 'Filesystem') return {};
+    const name = at(o.directory, o.path ?? o.from);
+    if (m === 'writeFile') files.set(name, o.data);
+    else if (m === 'mkdir') return {};
+    else if (!files.has(name)) throw new Error('not there');
+    else if (m === 'readFile') return { data: files.get(name) };
+    else if (m === 'deleteFile') files.delete(name);
+    else if (m === 'rename') {
+      files.set(at(o.toDirectory, o.to), files.get(name));
+      files.delete(name);
+    }
+    return {};
+  };
+  // Swift marks Library/NoCloud, and Documents is what the backup takes.
+  assert.match(read('ios/xcode/App/App/Svalo/Backup.swift'), /for name in \["NoCloud", "WebKit", "Cookies", "HTTPStorages"\]/);
+  const taken = () => [...files].filter(([name]) => !name.startsWith('LIBRARY_NO_CLOUD/'));
+  await phone.writeCopy('second copy');
+  assert.equal(await phone.readCopy(), 'second copy');
+  await phone.writeCloud(() => '');
+  assert.deepEqual(taken(), [], 'not asked is a no');
   calls.length = 0;
-  await phone.writeCloud(() => 'everything');
-  assert.equal(await phone.readCloud(), null);
-  assert.deepEqual(calls, []);
+  await phone.writeCloud(() => 'training');
+  assert.deepEqual(taken(), [['DATA/backup/svalo.json', 'training']]);
+  const written = calls.filter(([, m]) => m === 'writeFile').map(([, , o]) => o.directory);
+  assert.deepEqual(written, ['LIBRARY_NO_CLOUD'], 'the unfinished file is out of reach too');
+  assert.equal(await phone.readCloud(), 'training');
+  await phone.writeCloud(() => '');
+  assert.doesNotMatch(taken()[0][1], /training/);
+  await phone.forgetFiles();
+  assert.deepEqual(
+    [...files.keys()].filter(n => n.includes('svalo-copy')),
+    [],
+  );
 });

@@ -42,7 +42,9 @@ const end = async x => {
 };
 const steps = async x => {
   const { page, top, sheet, look, press, words, tab, back } = x;
-  // Nobody said it yet: asked once on Home, and put away for good.
+  // Nobody said it yet: asked once on Home, after the set to try, and put away for good.
+  await top.locator('.question', { hasText: words('try.title') }).waitFor();
+  await press('weigh.later');
   const card = top.locator('.question', { hasText: words('weigh.ask') });
   await card.waitFor();
   await card.scrollIntoViewIfNeeded();
