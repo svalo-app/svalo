@@ -637,7 +637,7 @@ async fn somebody_with_nothing_but_an_address() {
     eva.post("/api/signout", json!({})).await.ok();
     // in again on the same device: nothing new, and no warning
     let flow = w.ask_code(" EVA@example.com", Some(&known), "").await;
-    let mail = w.mail(EVA, "Svalo sign-in code").await;
+    let mail = w.mail(EVA, "Svalo verification code to sign in").await;
     assert!(mail.contains("ten minutes") && mail.contains("only on the device that asked") && !mail.contains("http"), "{mail}");
     let r = w.type_code(&flow, &code_in(&mail).to_lowercase().replace('-', ""), Some(&known), "").await.ok();
     let eva = w.at(&r);
@@ -1995,4 +1995,22 @@ async fn proving_never_uses_up_the_persons_own_codes() {
     }
     w.quiet().await;
     w.by_code(EVA, Some(&known), "").await.ok();
+}
+
+/// One link makes the account and the coach (from 0.3.1), with an address as well as with a passkey.
+#[tokio::test]
+async fn a_coach_joins_by_mail_with_the_clients_link() {
+    let w = world().await;
+    let eva = w.s.person("Eva");
+    w.s.sql(&format!("UPDATE users SET owner = 1 WHERE id = '{}'", eva.id));
+    let made = eva.post("/api/coach/invites", json!({ "history": true, "newcomer": true })).await.ok();
+    let ask = w.s.send("", "POST", "/api/join/mail", json!({ "invite": made["code"], "address": "jana@example.com" })).await.ok();
+    let code = w.code("jana@example.com").await;
+    let body = json!({ "flow": ask["flow"], "code": code, "name": "Jana", "password": null, "device": "Phone", "token": true });
+    let r = w.s.send("", "POST", "/api/join/mail/finish", body).await.ok();
+    let clients = w.at(&r).get("/api/coach").await.ok()["clients"].clone();
+    assert_eq!((clients.as_array().unwrap().len(), &clients[0]["name"], &clients[0]["history"]), (1, &json!("Eva"), &json!(true)));
+    // a plain code opens nothing here
+    let plain = eva.post("/api/coach/invites", json!({ "history": true })).await.ok();
+    w.s.send("", "POST", "/api/join/mail", json!({ "invite": plain["code"], "address": "petr@example.com" })).await.fails("forbidden");
 }

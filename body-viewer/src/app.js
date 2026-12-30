@@ -4,6 +4,7 @@ import { HIDDEN } from './hidden.js';
 import { Renderer, STYLES, INKS } from './renderer.js';
 import { controls } from './controls.js';
 import { label } from './label.js';
+import { limit } from './limit.js';
 import { meter } from './meter.js';
 import { Player } from './player.js';
 import { pick } from './exercises.js';
@@ -111,6 +112,7 @@ async function start() {
   $('wait').remove();
   const scored = scoreLog(log, D),
     num = v => String(Math.round(v * 10) / 10);
+  const rate = limit(r);
   let queued = false,
     framing = null,
     ex,
@@ -134,7 +136,8 @@ async function start() {
   const draw = () => {
       if (!queued) {
         queued = true;
-        requestAnimationFrame(() => {
+        requestAnimationFrame(function next(now) {
+          if (!rate.draw(now)) return requestAnimationFrame(next);
           queued = false;
           const on = framing?.update(S.shown);
           r.draw();
@@ -738,6 +741,7 @@ async function start() {
   enter();
   let last = 0;
   const tick = now => {
+    if (!rate.play(now)) return requestAnimationFrame(tick);
     const dt = Math.min(60, now - last);
     last = now;
     if (S.mode === 'rep' && S.play && !document.hidden) {

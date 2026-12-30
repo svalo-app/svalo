@@ -1,5 +1,5 @@
 import { SHELL } from '../config';
-import { alarmIn, screenOn } from '../data/phone';
+import { alarmIn, ringPhone, screenOn } from '../data/phone';
 import { t } from '../i18n/i18n';
 import { S, savedFirst, update } from '../shared/store';
 import { deskOf, personOf } from '../together/turns';
@@ -17,7 +17,7 @@ export function ready() {
   }
 }
 function ring() {
-  if (!S.settings.sound) return;
+  if (!S.settings.sound || ringPhone()) return;
   try {
     navigator.vibrate?.([200, 100, 200]);
   } catch {
@@ -91,7 +91,7 @@ async function tellPhone() {
   // The rest is of whoever comes next. Their name is for the lock screen only where everything may be shown there.
   const l = clocked();
   const who = l && S.settings.lock === 'full' && personOf(l)?.name;
-  void alarmIn(alarm && alarm - Date.now(), who ? t('turns.rest', { name: who }) : t('settings.rest'));
+  void alarmIn(alarm && alarm - Date.now(), who ? t('turns.rest', { name: who }) : t('settings.rest'), t('lock.over'));
 }
 /** How far the clock was put back since the last look. Forward cannot be told from a phone that was asleep. */
 export function putBack(now: number, steady: number): number {

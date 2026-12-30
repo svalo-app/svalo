@@ -894,6 +894,66 @@ const SCENARIOS = {
       await look('history');
     },
   ],
+  'a fast screen: a moving body is drawn at most 120 times a second, and rests when it stops': [
+    {
+      storage: stored(old),
+      width: 340,
+      height: 640,
+      // A made-up screen with 240 refreshes a second: every refresh of the real one is one of its own, and the clock goes with it.
+      init: () => {
+        const real = window.requestAnimationFrame.bind(window);
+        const start = performance.now();
+        let n = 0;
+        let asked = [];
+        window.refreshes = () => n;
+        performance.now = () => start + (n * 1000) / 240;
+        window.requestAnimationFrame = f => asked.push(f) + n * 1000;
+        window.cancelAnimationFrame = id => {
+          if (Math.floor((id - 1) / 1000) === n) asked[(id - 1) % 1000] = () => {};
+        };
+        const each = () => {
+          n++;
+          const now = asked;
+          asked = [];
+          for (const f of now) f(performance.now());
+          real(each);
+        };
+        real(each);
+        // Drawing itself is left out: a computer without a graphics chip would need minutes.
+        window.drawn = [];
+        const context = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (...a) {
+          const gl = context.apply(this, a);
+          if (a[0] === 'webgl2' && gl)
+            gl.drawElements = () => {
+              if (window.drawn.at(-1) !== n) window.drawn.push(n);
+            };
+          return gl;
+        };
+      },
+    },
+    async ({ page, press, tab }) => {
+      await tab('body');
+      await press('body.full');
+      await press('body.turn');
+      const passed = async k =>
+        page.waitForFunction(to => window.refreshes() > to, k + (await page.evaluate(() => window.refreshes())), {
+          timeout: 60000,
+        });
+      await passed(120);
+      const from = await page.evaluate(() => window.drawn.length);
+      const at = await page.evaluate(() => window.refreshes());
+      await passed(120);
+      const [drawn, now] = await page.evaluate(() => [window.drawn.length, window.refreshes()]);
+      const share = (drawn - from) / (now - at);
+      assert.ok(share > 0.2 && share < 0.55, `${Math.round(share * 240)} pictures a second on a screen of 240 Hz`);
+      await press('body.stop');
+      await passed(60);
+      const still = await page.evaluate(() => window.drawn.length);
+      await passed(60);
+      assert.equal(await page.evaluate(() => window.drawn.length), still, 'a body that stands still is drawn');
+    },
+  ],
   'one frame counter, that covers nothing and is right': [
     { storage: stored(old), width: 340, height: 640 },
     async ({ page, look, press, tab, back }) => {

@@ -1,5 +1,5 @@
 // Keeps the phone's notification and the workout the same. Taps are fetched, saved, and only then forgotten by the phone.
-import { SHELL } from '../config';
+import { APPLE, SHELL } from '../config';
 import { lockClear, lockShow, lockTaken, lockTaps, onLockTap } from '../data/phone';
 import { onUpdate, S, savedFirst, saves, settle, update } from '../shared/store';
 import { hear, lockPlan, type Tap } from './lock';
@@ -53,7 +53,7 @@ const soon = (ms = CALM) => {
 };
 /** Before the first drawing: what was logged while the app was closed. */
 export async function startLock() {
-  if (!SHELL) return;
+  if (!SHELL || APPLE) return;
   // The app must open even if the phone gives no answer; the taps then come a moment later.
   await Promise.race([inLine(takeIn), new Promise(ok => setTimeout(ok, 1000))]);
   onUpdate(() => soon());

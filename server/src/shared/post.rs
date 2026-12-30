@@ -143,13 +143,13 @@ pub enum For {
     Signin,
 }
 pub fn code(to: String, why: For, code: &str) -> Letter {
-    // "verification code" or "sign-in code", and the code right after it: mail programs that offer to copy it seem to look for that.
+    // "verification code", and the code right after it: mail programs that offer to copy it seem to look for that.
     // What it is for stands before it and in the subject, so that whoever never asked sees what somebody tried
     let (subject, first) = match why {
         For::Join => ("Svalo verification code to join", "To join Svalo with this address, type this code."),
         For::Address => ("Svalo verification code for this address", "To use this address for your Svalo, type this code."),
         For::Password => ("Svalo verification code for a new password", "To choose a new password for Svalo, type this code."),
-        For::Signin => ("Svalo sign-in code", "Your sign-in code is:"),
+        For::Signin => ("Svalo verification code to sign in", "To sign in to your Svalo, type this code."),
         For::Prove => ("Svalo verification code for a new device", "To show that your new device is yours, type this code."),
     };
     let time = if matches!(why, For::Signin) { "ten minutes" } else { "one hour" };
@@ -157,11 +157,7 @@ pub fn code(to: String, why: For, code: &str) -> Letter {
     if matches!(why, For::Signin) {
         rules.push_str(" If you asked more than once, only the newest code fits.");
     }
-    let mut parts = vec![Part::words(first)];
-    if !matches!(why, For::Signin) {
-        parts.push(Part::words("Your verification code is:"));
-    }
-    parts.extend([Part::Code(code.to_owned()), Part::Words(rules)]);
+    let mut parts = vec![Part::words(first), Part::words("Your verification code is:"), Part::Code(code.to_owned()), Part::Words(rules)];
     if matches!(why, For::Address) {
         parts.push(Part::words("Whoever can open this mailbox can get into your Svalo from then on."));
     }

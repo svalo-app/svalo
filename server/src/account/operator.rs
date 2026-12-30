@@ -67,7 +67,7 @@ pub fn report(t: &Transaction) -> Result<Value, Fail> {
         }
     }
     let invites: Vec<Value> = t
-        .prepare("SELECT n, owner, expires FROM invites WHERE kind = 'join' AND expires > ?1 ORDER BY n")?
+        .prepare("SELECT n, owner, expires FROM invites WHERE n IS NOT NULL AND expires > ?1 ORDER BY n")?
         .query_map([at], |r| Ok(json!({ "n": r.get::<_, i64>(0)?, "owner": r.get::<_, bool>(1)?, "expires": r.get::<_, i64>(2)? })))?
         .collect::<Result<_, _>>()?;
     Ok(json!({ "v": 1, "version": env!("CARGO_PKG_VERSION"), "at": at, "waits": true, "people": people, "invites": invites }))
@@ -76,7 +76,7 @@ pub fn report(t: &Transaction) -> Result<Value, Fail> {
 /// By its number, never by its code: what is typed here ends up in the log of the machine.
 pub fn uninvite(t: &Transaction, n: &str) -> Result<Value, Fail> {
     let n: i64 = n.parse().map_err(|_| Fail::invalid("This is not the number of an invite"))?;
-    if t.execute("DELETE FROM invites WHERE kind = 'join' AND n = ?1 AND expires > ?2", params![n, now()])? == 0 {
+    if t.execute("DELETE FROM invites WHERE n = ?1 AND expires > ?2", params![n, now()])? == 0 {
         return Err(Fail::invalid("No unused invite has this number"));
     }
     Ok(json!({ "ok": true }))

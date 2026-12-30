@@ -140,14 +140,18 @@ pub fn routes() -> Router<Arc<App>> {
 
 /// A one-time link for one new person. The code is behind `#`, which browsers never send to a server. Returns the link and when it ends.
 pub fn invite(t: &Transaction, config: &Config, maker: Option<&str>, owner: bool) -> Result<(String, i64), Fail> {
-    let (code, expires) = (secret::token("")?, now() + INVITE_LIFE);
-    let n = db::meta(t, "invites")?.and_then(|n| n.parse::<i64>().ok()).unwrap_or(0) + 1;
-    db::set_meta(t, "invites", &n.to_string())?;
+    let (code, expires, n) = (secret::token("")?, now() + INVITE_LIFE, number(t)?);
     t.execute(
         "INSERT INTO invites (hash, kind, maker, owner, expires, n) VALUES (?1, 'join', ?2, ?3, ?4, ?5)",
         params![secret::hash(&code), maker, owner, expires, n],
     )?;
     Ok((link(config, &code), expires))
+}
+/// Every unused code that can make an account has a number, also a coach's. By it the owner sees and ends them.
+pub fn number(t: &Transaction) -> Result<i64, Fail> {
+    let n = db::meta(t, "invites")?.and_then(|n| n.parse::<i64>().ok()).unwrap_or(0) + 1;
+    db::set_meta(t, "invites", &n.to_string())?;
+    Ok(n)
 }
 fn link(config: &Config, code: &str) -> String {
     format!("{}/#join={code}", config.origin_text())

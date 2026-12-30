@@ -17,6 +17,7 @@ const PLACES = [
   [/^\.github\//, 'the tests and rules of this repository'],
   [/(^|\/)(package(-lock)?\.json|Cargo\.(toml|lock)|gradle-wrapper\.\w+|\w+\.gradle|gradlew(\.bat)?|build\.rs|gradle\.properties)$/, 'libraries or the build'],
   [/AndroidManifest\.xml$|res\/xml/, 'Android permissions or its backup'],
+  [/^app\/ios\/(build\.mjs|apple\/.*|.*\.(pbxproj|xcconfig|xcscheme|entitlements|plist|xcprivacy|resolved)|.*Package\.swift)$/, 'the build or the rights of the iPhone app'],
   [/^server\/migrations\//, "the server's tables"],
   [/(^|[\/_.-])(auth|account|passkey|session|sign|oauth|pair|token|invite)/i, 'sign-in'],
   [/^app\/src\/(sync|data)\/|sync/, 'saved data or sync'],
@@ -36,7 +37,7 @@ const LINES = [
 /** In a text: what GitHub does not show, or shows so that nobody sees it. An AI reads it all the same. */
 const UNSEEN = /<[!?](?!doctype\b)|\\\w*color\b|\\(h|v)?phantom\b|\stitle\s*=|display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0|opacity\s*:\s*0(?![.\d])|^[\s>]*\[[^\]]*\]:|^[\s>]*(`{3,}|~{3,})\s*[^\s`]+\s+\S|^[\s>]*%%|<[^<>]+\shidden(?=[\s=>])/i;
 /** The only kinds of file that are not text. In any other one a reader would be shown nothing at all. */
-const PICTURE = /\.(png|jpe?g|webp|gif|ico|woff2|bin|jar)$/i;
+const PICTURE = /\.(png|jpe?g|webp|gif|ico|woff2|bin|jar|wav)$/i;
 const at = (f, n) => (n ? `${f}:${n}` : f);
 
 /** files: [{ file, added: [[line number, text]], size, binary, link }]. Gives what has to go, and what to look at. */

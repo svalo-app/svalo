@@ -1,8 +1,8 @@
 // Messages to the owner of the server, kept on the device until the server has them.
-import { APP_NAME, CONTACT, SHELL } from '../config';
+import { APP_NAME, APPLE, CONTACT, SHELL } from '../config';
 import { isOwn, type Movement } from '../exercises/own';
 import { book } from '../shared/store';
-import { androidNow, versionNow } from '../shared/version';
+import { androidNow, systemNow, versionNow } from '../shared/version';
 import { me, onNewPerson, signedIn } from '../sync/account';
 import { serverNow } from '../sync/address';
 import { ApiError, call } from '../sync/api';
@@ -164,8 +164,8 @@ export function systemOf(agent: string, android = '') {
 export function whereNow(language: string, screen: string, fps: number | null): Where {
   const where: Where = {
     version: versionNow(),
-    platform: SHELL ? 'android' : 'web',
-    system: systemOf(navigator.userAgent, androidNow()),
+    platform: APPLE ? 'ios' : SHELL ? 'android' : 'web',
+    system: APPLE ? systemNow() : systemOf(navigator.userAgent, androidNow()),
     language,
     screen: screen.slice(0, 60),
     width: innerWidth,

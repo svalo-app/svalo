@@ -122,14 +122,7 @@ pub async fn invite(State(app): S, p: Person) -> Answer {
     let (link, expires) = app
         .db
         .run(move |t| {
-            if !p.owner {
-                rules::member_may_invite(t, &p.id)?;
-            }
-            if p.owner {
-                p.confirmed_as_owner()?
-            } else {
-                p.confirmed()?
-            }
+            rules::may_invite(t, &p)?;
             super::invite(t, &config, Some(&p.id), false)
         })
         .await?;

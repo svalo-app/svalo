@@ -9,6 +9,7 @@ pub mod feedback;
 pub mod friends;
 pub mod gym;
 pub mod hevy;
+pub mod news;
 pub mod notices;
 pub mod shared;
 pub mod sync;
@@ -68,6 +69,7 @@ pub struct App {
     pub reports: feedback::outside::Doors,
     pub gyms: gym::list::Lists,
     pub rules: Option<Rules>,
+    pub news: news::News,
     /// Answers to renewals of the last minute, for a repeat of the same request.
     pub renewed: Memory<serde_json::Value>,
 }
@@ -97,6 +99,7 @@ impl App {
             reports: feedback::outside::Doors::default(),
             gyms: gym::list::Lists::default(),
             rules,
+            news: news::News::default(),
             refused: Refused::new(config.log_refused),
             config,
             db,
@@ -114,8 +117,9 @@ impl App {
         }))
     }
     /// Once a minute: what a command beside the running server has changed.
-    pub async fn minute(&self) {
+    pub async fn minute(self: &Arc<Self>) {
         self.refused.minute();
+        news::look(self).await;
         let (db, database) = (self.db.clone(), self.config.database.clone());
         if let Ok(Err(why)) = tokio::task::spawn_blocking(move || account::gone::to_disk(&db, &database)).await {
             eprintln!("error: the list of deleted accounts could not be written: {why}");

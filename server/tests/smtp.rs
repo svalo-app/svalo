@@ -181,7 +181,7 @@ fn trying_it_out_sends_an_invented_code_and_shows_the_services_words() {
     let r = try_out(Some(&m), "Eva@example.com").unwrap();
     assert!(r["sent"] == true && r["seconds"].is_f64() && r["answer"] == "250 kept as 42", "{r}");
     let mail = post.mails.lock().unwrap().pop().unwrap();
-    assert!(mail["subject"] == "Svalo sign-in code" && mail["to"][0]["email"] == "eva@example.com");
+    assert!(mail["subject"] == "Svalo verification code to sign in" && mail["to"][0]["email"] == "eva@example.com");
     post.moods.lock().unwrap().push(("AUTH", "535 Authentication credentials invalid"));
     let why = try_out(Some(&m), "eva@example.com").unwrap_err();
     assert!(why.contains("535 at signing in") && why.contains("credentials invalid") && !why.contains(PASSWORD));

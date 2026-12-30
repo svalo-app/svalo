@@ -1,0 +1,11 @@
+node_modules/
+xcode/version.xcconfig
+xcode/App/build/
+xcode/App/App/public/
+xcode/App/App/capacitor.config.json
+xcode/App/App/config.xml
+xcode/App/CapApp-SPM/symlinks/
+xcode/App/CapApp-SPM/.build/
+xcode/capacitor-cordova-ios-plugins/
+xcuserdata/
+DerivedData/

@@ -1,7 +1,7 @@
 // The tab You: who somebody is, with whom and with what they train, the features they can switch on, and what is connected. Settings are a page of their own behind the gear.
 
 import { body } from '../body/engine';
-import { PRIVACY, SHELL, SOURCE, VERSION } from '../config';
+import { APPLE, PRIVACY, SHELL, SOURCE, VERSION } from '../config';
 import { HevyLine } from '../exchange/HevyScreen';
 import { IntervalsLine } from '../exchange/IntervalsScreen';
 import { Exchange } from '../exchange/LoadScreen';
@@ -14,7 +14,7 @@ import { go } from '../shared/nav';
 import { S, update } from '../shared/store';
 import { NotSaved } from '../shared/Trouble';
 import { Bar, Icon, IconButton, Line, Seg, Switch, TellButton } from '../shared/ui';
-import { androidNow, versionNow } from '../shared/version';
+import { systemNow, versionNow } from '../shared/version';
 import { me, signedIn } from '../sync/account';
 import { inUse } from '../workout/bands';
 import { myPath } from '../workout/PathScreen';
@@ -231,7 +231,7 @@ export function HelpScreen() {
               })
             }
           />
-          {SHELL && s.counter !== 'off' && <p class="dim">{t('settings.memory')}</p>}
+          {SHELL && !APPLE && s.counter !== 'off' && <p class="dim">{t('settings.memory')}</p>}
           <button type="button" class="btn" onClick={() => void report()}>
             {t('settings.graphics')}
           </button>
@@ -244,13 +244,7 @@ export function HelpScreen() {
 async function report() {
   const fps = fpsLately();
   await copyText(
-    [
-      (await body()).r.report(),
-      fps && `${Math.round(fps)} FPS`,
-      versionNow(),
-      androidNow() && `Android ${androidNow()}`,
-      navigator.userAgent,
-    ]
+    [(await body()).r.report(), fps && `${Math.round(fps)} FPS`, versionNow(), systemNow(), navigator.userAgent]
       .filter(Boolean)
       .join(', '),
   );

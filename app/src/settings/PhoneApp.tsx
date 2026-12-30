@@ -45,7 +45,7 @@ export function PhoneAppCard() {
   const offer = useOffer();
   const fresh = (SHELL || (onIphone() && installed())) && !signedIn() && !logged().length;
   if (S.settings.appSeen || !(fresh || offer === 'iphone' || (signedIn() && offer))) return null;
-  const iphone = onIphone();
+  const iphone = onIphone() && !SHELL;
   const title = fresh ? (iphone ? 'app.from_safari' : 'app.have_account') : iphone ? 'app.iphone' : 'app.android';
   const why = fresh ? (iphone ? 'app.from_safari_why' : 'app.have_account_why') : iphone ? 'app.iphone_why' : 'app.same_workouts';
   return (

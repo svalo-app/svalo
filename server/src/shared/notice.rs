@@ -48,6 +48,10 @@ pub fn feedback(t: &Transaction, from: &str, name: &str) -> Result<(), Fail> {
         params![from, now(), name],
     )
 }
+/// Something that only whoever owns this server can do something about.
+pub fn owners(t: &Transaction, kind: &str, who: &str) -> Result<(), Fail> {
+    add(t, "INSERT INTO notices (user, at, kind, who) SELECT id, ?1, ?2, ?3 FROM users WHERE owner = 1", params![now(), kind, who])
+}
 /// Lets a coach know that the person took a change back, so that they do not make it again.
 pub fn change_undone(t: &Transaction, coach: &str, (user, person): (&str, &str), template: &str, name: &str) -> Result<(), Fail> {
     // Only one who still has access: the name of the template may be newer than their last look

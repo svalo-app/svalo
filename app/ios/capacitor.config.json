@@ -1,0 +1,8 @@
+{
+  "appId": "app.svalo.custom",
+  "appName": "Svalo Custom",
+  "webDir": "../dist-iphone",
+  "backgroundColor": "#101216",
+  "loggingBehavior": "debug",
+  "ios": { "path": "xcode", "contentInset": "never", "allowsLinkPreview": false }
+}

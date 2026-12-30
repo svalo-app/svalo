@@ -64,4 +64,4 @@ Everything here is in the app now. A star (*) means that it works in our tests, 
 - Exercises in English or Czech, whatever the app speaks
 
 ## Not there yet
-iPhone app in the App Store (an iPhone can add the website to its Home Screen*), watch apps, reading a watch by itself, tempo and pause timers. See the [roadmap](../ROADMAP.md).
+A native iPhone app (on an iPhone, Svalo is added to the Home Screen*; [app/ios](../app/ios/README.md) holds only source that was never built or released, and there is no date), watch apps, reading a watch by itself, tempo and pause timers. See the [roadmap](../ROADMAP.md).

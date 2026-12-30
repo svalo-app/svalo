@@ -1,0 +1,16 @@
+{
+  "name": "svalo-iphone",
+  "private": true,
+  "description": "What the iPhone app is built from beside the pages. Apart from ../package.json, because a web update for Android refuses to be made when a plugin there changes.",
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "@capacitor/app": "9.0.3",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/share": "9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}

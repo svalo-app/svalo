@@ -2,6 +2,8 @@
 export const APP_NAME = 'Svalo Custom';
 /** Set by the build: true inside the Android app, false in the browser. */
 declare const __SHELL__: boolean;
+/** Set by the build: true inside the iPhone app, which is a shell too. */
+declare const __APPLE__: boolean;
 /** Set by the build from android-host.txt: the official server. */
 declare const __HOME__: string;
 /** Set by the build from android-link.txt: the address that brings a sign-in back from the browser. */
@@ -20,6 +22,8 @@ declare const __BUILD__: number;
 /** The page where people make a movement for their own exercise. On for everybody. This word is the whole switch: with false, nothing of it is in the build. */
 export const WORKSHOP_ON = true;
 export const SHELL = typeof __SHELL__ !== 'undefined' && __SHELL__;
+/** The iPhone app. It has no lock screen logging, no backup by Google and gets every new version from the App Store, see ios/README.md. */
+export const APPLE = SHELL && typeof __APPLE__ !== 'undefined' && __APPLE__;
 /** Where the Android app begins. Which server it talks to now is serverNow() in sync/address.ts. */
 export const HOME = typeof __HOME__ === 'undefined' ? '' : __HOME__;
 /** Where the browser hands a sign-in back to the Android app, see sync/browser.ts. '' = never, then a code from the website is typed. */

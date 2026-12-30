@@ -1,6 +1,7 @@
 // The workshop page: start from one of our movements, change numbers, watch, check, send or save.
 
 import { controls } from '../../../body-viewer/src/controls.js';
+import { limit } from '../../../body-viewer/src/limit.js';
 import { readModel } from '../../../body-viewer/src/model.js';
 import { Player } from '../../../body-viewer/src/player.js';
 import { Renderer } from '../../../body-viewer/src/renderer.js';
@@ -163,6 +164,7 @@ export async function boot(assets) {
       })(readModel(raw[`body-${n}`].slice(0), raw[`fibres-${n}`].slice(0))));
   const r = new Renderer($('cv'), model('male')),
     p = new Player(r, model('male'), muscles);
+  const rate = limit(r);
   r.gear = 'outline';
   $('wait').remove();
   $('credit').textContent = r.model.attribution;
@@ -170,7 +172,8 @@ export async function boot(assets) {
   const draw = () => {
     if (!queued) {
       queued = true;
-      requestAnimationFrame(() => {
+      requestAnimationFrame(function next(now) {
+        if (!rate.draw(now)) return requestAnimationFrame(next);
         queued = false;
         r.draw();
       });
@@ -1294,6 +1297,7 @@ export async function boot(assets) {
   size();
   let before = 0;
   const tick = t => {
+    if (!rate.play(t)) return requestAnimationFrame(tick);
     const dt = Math.min(60, t - before);
     before = t;
     if (S.play && S.still === null && !document.hidden && now()) {

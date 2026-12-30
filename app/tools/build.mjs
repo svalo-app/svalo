@@ -1,4 +1,4 @@
-// Builds the app: node tools/build.mjs [shell]. Without "shell" the web version goes to dist/, with it the pages of the Android app to dist-shell/. "workshop" adds the page that is still switched off, for a trial in dist-workshop/.
+// Builds the app: node tools/build.mjs [shell [iphone]]. Without "shell" the web version goes to dist/, with it the pages of the Android app to dist-shell/, with both those of the iPhone app to dist-iphone/. "workshop" adds the page that is still switched off, for a trial in dist-workshop/.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -13,6 +13,8 @@ import { dataWhenAsked } from './when-asked.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const shell = process.argv.includes('shell');
+/** The pages of the iPhone app, see ios/README.md. Without this word nothing of it is in any build. */
+const iphone = shell && process.argv.includes('iphone');
 /** A number for trying it out against a made-up intervals.icu. Such a build goes to a folder of its own, so that it is never published. */
 const trial = shell ? process.env.SVALO_INTERVALS : undefined;
 const { version, build: count } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
@@ -42,7 +44,10 @@ const stamp = /APP_ID: string = 'app\.svalo';/.test(config) ? '' : `custom ${sta
 const on = /WORKSHOP_ON = true/.test(config);
 const workshop = on || process.argv.includes('workshop');
 /** A trial with the page that is still switched off never lands where a version is taken from. */
-const out = join(root, trial ? 'dist-trial' : (shell ? 'dist-shell' : 'dist') + (workshop && !on ? '-workshop' : ''));
+const out = join(
+  root,
+  trial ? 'dist-trial' : (iphone ? 'dist-iphone' : shell ? 'dist-shell' : 'dist') + (workshop && !on ? '-workshop' : ''),
+);
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -188,6 +193,7 @@ const js = await build({
   plugins: [dataWhenAsked],
   define: {
     __SHELL__: String(shell),
+    __APPLE__: String(iphone),
     __HOME__: JSON.stringify(home),
     __LINK__: JSON.stringify(link),
     __NEWS__: JSON.stringify(news),

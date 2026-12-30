@@ -47,7 +47,7 @@ Passkeys follow the browser's own format: pass `options` to `PublicKeyCredential
 
 | Request | Body | Answer |
 |---|---|---|
-| `POST /api/invites/look` | `{ code }` | `{ kind: 'join' \| 'recover' \| 'coach', history, weight, expires, from }`. What a code is for, before using it. `from`: who made it, or null |
+| `POST /api/invites/look` | `{ code }` | `{ kind: 'join' \| 'recover' \| 'coach', history, weight, expires, from, joins }`. What a code is for, before using it. `from`: who made it, or null. `joins` (from 0.3.1): somebody without an account can make one with it. True for `join`, and for a `coach` code made for a newcomer |
 | `POST /api/join/start` | `{ invite, name }` | `{ flow, options }` |
 | `POST /api/join/finish` | `{ flow, credential, device, token? }` | `Session` |
 | `POST /api/signin/start` | `{}` | `{ flow, options }` |
@@ -64,8 +64,8 @@ Passkeys follow the browser's own format: pass `options` to `PublicKeyCredential
 | `DELETE /api/passkeys/{id}` | | Not the last one; not the last way in. Needs a recent passkey |
 | `DELETE /api/devices/{id}` | | Signs that device out. `confirm` with `with: 'own'` if a step waits (`later`, `password.before`) and it is the last other device that could stop it. Say so, and offer to stop the step instead |
 | `POST /api/invites` | `{}` | `{ link, expires }`. One person, 7 days. Needs a recent passkey. Only while `me.mayInvite` is true, else `forbidden`. A member can have 5 unused links, then `invalid` |
-| `GET /api/server` | | `{ inviting: 'owner' \| 'everyone', hosted: boolean }`. Owner of the server only |
-| `PATCH /api/server` | `{ inviting }` | The same. Owner only. `'everyone'` needs a recent passkey. A password (and a code by mail) is not enough: `confirm` with `with: 'passkey'`. Back to `'owner'` cancels the unused links of others. When `hosted`, it stays `'owner'`: hide the switch |
+| `GET /api/server` | | `{ inviting: 'owner' \| 'everyone', hosted: boolean, news? }`. Owner of the server only. `news` (from 0.3.1), see [News of a newer server](#news-of-a-newer-server-from-031) |
+| `PATCH /api/server` | `{ inviting?, news? }`, at least one | The same. Owner only. `'everyone'` needs a recent passkey. A password (and a code by mail) is not enough: `confirm` with `with: 'passkey'`. Back to `'owner'` cancels the unused links of others. When `hosted`, it stays `'owner'`: hide the switch |
 
 ```ts
 interface Session { me: Me; token?: string }
@@ -91,6 +91,9 @@ interface Return { id: string; how: 'spare' | 'link'; device: string; at: number
 An invite link is `https://gym.example.com/#join=CODE`. The code is behind `#`, so it never reaches a server log. The app reads it, then removes it from the address bar.
 
 **Android shell.** A passkey belongs to `gym.example.com`, and the shell's web view has another origin. So the phone signs in with a pairing code: on the website "Add a phone" shows it, the app asks for it. A paired phone has no passkey behind it, so everything that needs a recent one (deleting the account, another phone, AI keys) is done on the website: answer `confirm` there with a link, not a loop. Say beside the code that it must not be read out to anyone. Real passkeys in the shell can come later without changing this interface.
+
+### News of a newer server (from 0.3.1)
+Only on a server whose owner set it up (docs/self-hosting.md). `news` in `GET /api/server` is `{ on, from, running, asked: ms | null, newer: { version, day, security, link } | null }`, and missing where it isn't set up. `from`: the repository at GitHub that is asked. `link`: made by the server from the number, always at github.com. `PATCH /api/server` with `news: false` ends the questions to GitHub at once.
 
 ### Ways back in
 
@@ -648,9 +651,9 @@ A coach is another person on the server. Several are possible.
 
 | Request | Body | Answer |
 |---|---|---|
-| `POST /api/coach/invites` | `{ history, weight? }` | `{ code, expires }`. Needs a recent passkey. Give it to the coach. One use, 7 days |
+| `POST /api/coach/invites` | `{ history, weight?, newcomer? }` | `{ code, expires, newcomer }`. Needs a recent passkey. Give it to the coach. One use, 7 days. `newcomer: true` (from 0.3.1), see [One link for a coach](#one-link-for-a-coach-from-031) |
 | `POST /api/coach/accept` | `{ code }` | `Client` |
-| `GET /api/coach` | | `{ coaches: { id, name, history, weight, hurts, since }[], clients: Client[] }` |
+| `GET /api/coach` | | `{ coaches: { id, name, history, weight, hurts, since }[], clients: Client[], newcomers? }`. `newcomers: true` (from 0.3.1): the server knows `newcomer`. Without it, don't offer that |
 | `PATCH /api/coach/coaches/{id}` | `{ history?, weight?, hurts? }` | `{}`. Switching on needs a recent passkey. What is left out stays as it is. Switching `history` or `weight` off also cancels every code that nobody has used yet. A body with none of the three is `invalid` |
 | `DELETE /api/coach/coaches/{id}` | | Takes the access back at once, and cancels every code that nobody has used yet |
 | `DELETE /api/coach/clients/{id}` | | The coach steps down |
@@ -686,6 +689,12 @@ A coach plans with our exercises and with those of this client, never with their
 
 A coach cannot delete a template, and cannot change a workout, a note or a gym of the person.
 
+### One link for a coach (from 0.3.1)
+With `newcomer: true` a coach's link also makes an account for somebody who has none here: account and connection come in one step, and the code is used up.
+- Only for somebody who may invite (`me.mayInvite`), otherwise `forbidden`. The owner of the server needs a passkey or the spare key: `confirm`. Others have at most 5 open links of both kinds together: `invalid`.
+- Every way to join takes the code as `invite`: `/api/join/start`, `/api/join/key`, `/api/join/mail` and Google. Whoever has an account sends it to `/api/coach/accept` as before.
+- When inviting goes back to the owner alone, a member's open links no longer make an account (`joins` is false then). A coach with an account can still use them.
+
 ## Notices
 
 | Request | Answer |
@@ -703,6 +712,7 @@ interface Notice { id: number; at: number; read: boolean; undone: boolean;
     | 'link_asked'              // whoever runs the server made a link into this account, see me.recover. who: empty
     | 'spare_made'              // a spare key was made or replaced. who: the device it was done on
     | 'password_set' | 'email_set' | 'email_removed' | 'google_added' | 'google_removed' | 'later'
+    | 'new_server' | 'new_server_repair'   // from 0.3.1, to the owner: a newer server is out, who: its version. The second one closes a weak spot and is said again once after a week. Both disappear after the update
     | 'hevy_connected';         // a Hevy key was put in or replaced. who: the device it was done on
   who: string;                  // the coach, the person, the AI, or the new device. Empty for feedback without a name
   template?: { id: string; name: string };
