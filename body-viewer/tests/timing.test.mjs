@@ -18,13 +18,16 @@ const tempo = json('data/tempo.json'),
   FAST = ['jump', 'throw', 'kick'],
   kind = id => tempo.exercises[id].kind,
   male = bodies.find(b => b.name === 'male').sk;
-const run = (sk, ex) =>
+// The whole pose is kept only for jumps: all of them together are more than 2 GB, too much for a small machine.
+const run = (sk, ex, pose = true) =>
     Array.from({ length: frames(ex) }, (_, k) => {
       const { t, x } = frame(ex, k),
         p = solve(sk, ex, t, x);
-      return { p, x, W: sk.world(p.q, p.root).P };
+      return { p: pose ? p : null, W: sk.world(p.q, p.root).P };
     }),
-  done = new Map(all.map(({ name, id, ex }) => [name, { id, ex, n: frames(ex), hz: plan(ex).hz, f: run(male, ex) }]));
+  done = new Map(
+    all.map(({ name, id, ex }) => [name, { id, ex, n: frames(ex), hz: plan(ex).hz, f: run(male, ex, kind(id) === 'jump') }]),
+  );
 test('every exercise has a plan of its own and a believable length', () => {
   // several parts, or slow on purpose, have their own seconds in tempo.json
   const bad = [];
