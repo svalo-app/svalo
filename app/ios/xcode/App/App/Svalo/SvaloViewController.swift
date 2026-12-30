@@ -9,7 +9,7 @@ final class SvaloViewController: CAPBridgeViewController {
         }
         // Every screen of the pages has its own step in the history, so a swipe from the edge goes back as in any other app.
         webView?.allowsBackForwardNavigationGestures = true
-        Backup.leaveOutWebStorage()
+        Backup.leaveOutAllButOne()
         NotificationCenter.default.addObserver(
             self, selector: #selector(left), name: UIApplication.didEnterBackgroundNotification, object: nil)
     }

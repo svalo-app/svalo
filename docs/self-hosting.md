@@ -31,9 +31,10 @@ This gives the pages in `app/dist/` and the program `server/target/release/svalo
 SVALO_ORIGIN=https://gym.example.com
 SVALO_LISTEN=127.0.0.1:8095
 SVALO_DB=/var/lib/svalo/svalo.db
+SVALO_NEWS=on
 ```
 
-It can hold passwords later, so only root may read it:
+`SVALO_NEWS` belongs to [part 7](#7-news-of-a-newer-server). Leave it out if you don't want that. The file can hold passwords later, so only root may read it:
 
 ```
 sudo chown root:root /etc/svalo.env
@@ -58,6 +59,7 @@ ExecStart=/opt/svalo/svalo-server
 WorkingDirectory=/var/lib/svalo
 StateDirectory=svalo
 StateDirectoryMode=0700
+RuntimeDirectory=svalo
 UMask=0077
 Restart=always
 RestartSec=3
@@ -158,6 +160,68 @@ To offer your file on your website, put it beside the pages as `svalo-app.apk`, 
 ```
 
 `versionCode` has to be higher each time, and a file with another id is ignored. The app looks on the server that the person is signed in to. If your file lies elsewhere, write that address into `app/android-news.txt`, for example `https://example.com/app`. It has to answer itself: GitHub's link to the latest release leads elsewhere and doesn't work. For template links to open the app, your site also needs `/.well-known/assetlinks.json` with your app id and the fingerprint of your key, see [Android's guide](https://developer.android.com/training/app-links/verify-android-applinks).
+
+## 7. News of a newer server
+
+Once a day your server's computer asks GitHub whether there is a newer Svalo: `https://api.github.com/repos/svalo-app/svalo/releases`. If so, you, the owner, see a note in the app with the version and a link. Nobody else sees it, and nothing is installed by itself.
+
+GitHub sees the address of your server and the name "Svalo", so it can tell that a Svalo server runs there. Nothing else is sent: not your version, no id, nothing about people.
+
+The server doesn't ask itself. A small timer does, as a user that can't read your database or your settings. `/etc/systemd/system/svalo-news.service`:
+
+```
+[Unit]
+Description=Ask GitHub for a newer Svalo server
+After=network-online.target
+Wants=network-online.target
+# The server puts it there while its owner wants news. Without it nothing is asked
+ConditionPathExists=/run/svalo/news-wanted
+
+[Service]
+Type=oneshot
+User=svalo-news
+Group=svalo-news
+ExecStart=/opt/svalo/svalo-server news /run/svalo/news-wanted /var/lib/svalo-news/news.json
+StateDirectory=svalo-news
+UMask=0022
+TimeoutStartSec=60
+MemoryMax=64M
+InaccessiblePaths=-/etc/svalo.env -/var/lib/svalo
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+```
+
+`/etc/systemd/system/svalo-news.timer`:
+
+```
+[Unit]
+Description=Look every hour whether to ask for a newer Svalo server, which happens once a day
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target
+```
+
+```
+sudo useradd --system --home-dir /var/lib/svalo-news --shell /usr/sbin/nologin svalo-news
+sudo systemctl daemon-reload
+sudo systemctl enable --now svalo-news.timer
+```
+
+The first question goes out an hour after the start at the earliest. To switch it off: Account, "Tell me about new versions". Or leave out `SVALO_NEWS=on` and the timer, then nothing of it is there. A build of your own names its repository with `SVALO_NEWS_FROM=you/your-svalo`.
 
 ## A new version
 

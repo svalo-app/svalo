@@ -16,7 +16,17 @@ import { confirmed, look, note, onNewPerson } from './account';
 import { type Asked, ProposalRow, proposals, refreshProposals } from './ai';
 import { ApiError, about, call, part } from './api';
 import { PastWork } from './ClientPast';
-import { clients, loadClient, loadPast, myCoaches, pastOf, refreshCoach, showHurts, templatesOf } from './coaching';
+import {
+  clients,
+  loadClient,
+  loadPast,
+  myCoaches,
+  newCoachByLink,
+  pastOf,
+  refreshCoach,
+  showHurts,
+  templatesOf,
+} from './coaching';
 import { sync, takeIn } from './engine';
 import { coachLink, codeIn, sent, used } from './links';
 import { type Seen, Sees, SeesNew } from './Sees';
@@ -27,7 +37,9 @@ export function CoachScreen() {
   useFresh(refreshCoach);
   const [busy, run] = useBusy();
   const [sees, setSees] = useState<Seen>({ history: false });
-  const [code, setCode] = useState<{ code: string; expires: number } | null>(null);
+  /** The coach has no account here yet. */
+  const [newcomer, setNewcomer] = useState(false);
+  const [code, setCode] = useState<{ code: string; expires: number; newcomer?: boolean } | null>(null);
   const [got, setGot] = useState('');
   const change = (f: () => Promise<unknown>) =>
     run(async () => {
@@ -82,17 +94,32 @@ export function CoachScreen() {
           {code ? (
             <div class="stack">
               <Give link={coachLink(code.code)} />
-              <small>{t('coach.code_until', { day: date(code.expires, { day: 'numeric', month: 'long' }) })}</small>
+              <small>
+                {t(code.newcomer ? 'coach.link_until' : 'coach.code_until', {
+                  day: date(code.expires, { day: 'numeric', month: 'long' }),
+                })}
+              </small>
             </div>
           ) : (
             <>
               <p class="dim">{t('coach.sees_gym')}</p>
               <SeesNew sees={sees} set={setSees} />
+              {newCoachByLink() && (
+                <>
+                  <Switch label={t('coach.newcomer')} on={newcomer} set={setNewcomer} />
+                  {newcomer && <p class="dim">{t('coach.newcomer_what')}</p>}
+                </>
+              )}
               <button
                 type="button"
                 class="btn"
                 disabled={busy}
-                onClick={() => run(async () => setCode(await confirmed(() => call('POST', '/coach/invites', sees))))}
+                onClick={() =>
+                  run(async () => {
+                    const asks = newCoachByLink() && newcomer ? { ...sees, newcomer } : sees;
+                    setCode(await confirmed(() => call('POST', '/coach/invites', asks)));
+                  })
+                }
               >
                 {t('coach.invite')}
               </button>
@@ -297,6 +324,8 @@ const KINDS = [
   'email_set',
   'email_removed',
   'later',
+  'new_server',
+  'new_server_repair',
 ] as const;
 /** Where a notice leads when it is not about a template. */
 const LEADS: Partial<Record<string, Route>> = {
@@ -309,6 +338,8 @@ const LEADS: Partial<Record<string, Route>> = {
   email_set: { at: 'account' },
   email_removed: { at: 'account' },
   later: { at: 'account' },
+  new_server: { at: 'account' },
+  new_server_repair: { at: 'account' },
 };
 /** A newer server may send kinds this app does not know. */
 const title = (n: Notice) =>

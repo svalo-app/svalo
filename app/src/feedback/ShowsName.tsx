@@ -3,9 +3,8 @@ import { useEffect } from 'preact/hooks';
 import { t } from '../i18n/i18n';
 import { redraw } from '../shared/store';
 import { Seg, Switch } from '../shared/ui';
-import { signedIn } from '../sync/account';
 import { ApiError } from '../sync/api';
-import { type Choice, choice, choose, makersHost, mayChoose, receivers } from './makers';
+import { type Choice, choice, choose, makersHost, mayChoose, receivers, signedNow } from './makers';
 import { askSent, hideName, hidesName, mayHide } from './outbox';
 
 export function WhoReads() {
@@ -32,7 +31,7 @@ export function WhoReads() {
   );
 }
 function ShowsName() {
-  const signed = !!signedIn() && !signedIn()!.out;
+  const signed = signedNow();
   const may = mayHide();
   useEffect(() => {
     // Asked until the server says that it can. An older one, or no connection: no switch.

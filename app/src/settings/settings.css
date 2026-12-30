@@ -119,6 +119,24 @@
 .stage.tried {
   height: 40%;
 }
+/* This body is close and goes on under the legend, which needs a ground of its own to be read. */
+.stage.tried .stage-foot {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  background: var(--stage-clear);
+}
+.stage.tried .legend {
+  max-width: 300px;
+  padding: 6px 16px 8px;
+}
+.stage.tried .verdicts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  max-width: none;
+}
 /* Facts, one under the other. */
 .bullets {
   display: grid;

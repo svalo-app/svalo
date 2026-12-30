@@ -2,7 +2,7 @@
 
 import { useState } from 'preact/hooks';
 import { receivers } from '../feedback/makers';
-import { sendQuietly, stillHere, write } from '../feedback/outbox';
+import { howItWent, sendQuietly, write } from '../feedback/outbox';
 import { WhoReads } from '../feedback/ShowsName';
 import { missing, PARTS } from '../gym/gym';
 import { list, num, t } from '../i18n/i18n';
@@ -473,9 +473,9 @@ export function OwnAskSheet({ id }: { id: string }) {
     run(async () => {
       const asked = write({ kind: 'exercise', about: 'missing', exercise: o.id, text });
       change(o.id, q => ({ ...q, asked }));
-      await sendQuietly();
+      const code = await sendQuietly();
       back();
-      say(t(stillHere(asked) ? 'feedback.kept' : 'feedback.thanks'));
+      say(t(`feedback.${howItWent(asked, code)}`));
     });
   return (
     <Sheet title={t('own.ask')}>

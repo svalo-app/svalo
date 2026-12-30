@@ -29,6 +29,7 @@ const OPEN = new Set<Route['at']>([
   'language',
   'files',
   'help',
+  'try',
   'trash',
   'path',
   'pathStart',

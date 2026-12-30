@@ -57,7 +57,8 @@ const PATHS: Record<string, string> = {
     'M12 3.5a8.5 8.5 0 100 17c1.5 0 2-1 1.5-2.2-.6-1.5.4-2.8 2-2.8h2c1.8 0 3-1.3 3-3.3C20.5 7 16.7 3.5 12 3.5zM8 9h.01M12 7.5h.01M16 9h.01M7 13h.01',
   language: 'M4 5h9M8.5 3v2M11 5c-.5 4-3 7-6.5 8.5M6 8c1 2.5 3 4.5 5.5 5.5M12.5 20.5l4-10 4 10M14 17h5',
   data: 'M12 3v12M7 10l5 5 5-5M4 17v3.5h16V17',
-  /** The next three as iPhones draw them, for the steps to the Home Screen. */
+  /** The next four as iPhones draw them, for the steps to the Home Screen. */
+  down: 'M5 9l7 7 7-7',
   share: 'M12 14.5V3M8.5 6.5L12 3l3.5 3.5M8 10H5.5v10.5h13V10H16',
   menu: 'M4 7h16M4 12h16M4 17h10',
   boxed: 'M7 4h10a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3zM12 8.5v7M8.5 12h7',

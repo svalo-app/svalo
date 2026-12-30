@@ -23,10 +23,12 @@ State: written on 30 December 2026 without a Mac. Never built by Xcode yet, so e
 | Logging on the lock screen | Yes | Not yet. It needs a Live Activity, and its buttons ask for the phone to be unlocked |
 | Signing in | The browser, back by a link | Safari's window over the app. Apple refuses apps that send people away to sign in |
 | New pages by themselves | Yes, signed | No. Only a newer app brings them |
-| Backup | A file for Google, only after a yes | The iPhone's own backup takes `Documents/svalo-copy.json` along: the records, never the sign-in. The web view's storage stays out (`Backup.swift`) |
+| Backup | Google's, only after a yes | The iPhone's own, only after a yes. Asked and answered in the same place. The one file for it is `Documents/backup/svalo.json`, emptied with a no. `Backup.swift` keeps everything else out: the web view's storage with the sign-in, and `Library/NoCloud` with the second copy |
 
 ## Building
 On a Mac with Xcode 27: `npm ci`, `npm ci --prefix ios`, `node ios/build.mjs`, then open `ios/xcode/App/App.xcodeproj`. Node 24, because Capacitor's tool wants it.
+
+Everything of Capacitor's comes from npm and is fixed by `package-lock.json`. One Swift package comes from GitHub, `ion-ios-filesystem`, and `App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` fixes its commit. The workflow builds only with what stands there. After an update of `@capacitor/filesystem`: open the project in Xcode, or run `swift package resolve` in `CapApp-SPM`, read what changed in that library, and put its new `Package.resolved` there.
 
 ## The links that open the app
 Only for your own server and your own Apple team: add `com.apple.developer.associated-domains` to `Svalo.entitlements`, a list with `applinks:<host>` and `webcredentials:<host>`. The two files in `apple/` are those of the official app, so change the app id in them too.

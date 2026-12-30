@@ -17,6 +17,7 @@ Everything here is in the app now. A star (*) means that it works in our tests, 
 - A short week, an easier week, or any past workout again
 
 ## During a workout
+- New here? Try one made-up set: change its weight, and see the body and the next time change. Nothing is saved
 - Weight and reps are filled in, a normal set is one tap. After the last set Svalo asks how many more you could have done
 - A next weight with its reason, used only after a tap
 - Supersets, drop sets, sets by time, negatives, help from a machine
@@ -46,6 +47,7 @@ Everything here is in the app now. A star (*) means that it works in our tests, 
 ## Coach, AI and friends
 - An AI proposes, and you accept or change it
 - A coach can change your templates. You are told and can undo it
+- One link is enough for a coach who has no account yet
 - You end the access of both whenever you like
 - History, body weight and what hurt each have a switch of their own, off at first
 - Friends see on which days you trained, only if both of you switch it on

@@ -3,10 +3,10 @@ import { APP_NAME, APPLE, CONTACT, SHELL } from '../config';
 import { isOwn, type Movement } from '../exercises/own';
 import { book } from '../shared/store';
 import { androidNow, systemNow, versionNow } from '../shared/version';
-import { me, onNewPerson, signedIn } from '../sync/account';
+import { me, onNewPerson } from '../sync/account';
 import { serverNow } from '../sync/address';
 import { ApiError, call } from '../sync/api';
-import { receivers, report, reportWaits, sendReports } from './makers';
+import { receivers, report, reportWaits, sendReports, signedNow } from './makers';
 import type { Seen } from './seen';
 
 export const ABOUT = {
@@ -86,7 +86,23 @@ export function write(message: Message): string {
 }
 /** Whether somebody who should get it does not have it yet. */
 export const stillHere = (id: string) => reportWaits(id) || box().some(w => w.id === id);
+/** What to say about a message after a try to send it: that it is there, or what it waits for. */
+export function howItWent(id: string, code?: string): 'thanks' | 'kept' | 'kept_offline' | 'kept_sign_in' | 'kept_owner' {
+  const theirs = reportWaits(id);
+  if (!stillHere(id)) return 'thanks';
+  if (!theirs && !signedNow()) return receivers().includes('makers') ? 'kept_owner' : 'kept_sign_in';
+  return code === 'offline' ? 'kept_offline' : 'kept';
+}
 export const drop = (id: string) => keep(box().filter(w => w.id !== id));
+/** One that waits for a sign-in goes without one instead, because the person asked for it: without a name, and without the picture, which was made for somebody who may see the name. */
+export function sendWithout(id: string) {
+  const w = box().find(o => o.id === id);
+  if (!w) return;
+  const { picture: _, ...seen } = w.message.seen ?? {};
+  const { seen: __, ...message } = w.message;
+  report(id, Object.keys(seen).length ? { ...message, seen } : message);
+  drop(id);
+}
 
 // What the screen showed does not wait on this device for a person who is gone. Their words do.
 onNewPerson(() =>
@@ -113,7 +129,7 @@ export async function sendAll(asked = true) {
 async function sendMine() {
   let whole = true;
   let refused: ApiError | null = null;
-  if (!signedIn() || signedIn()!.out) return whole;
+  if (!signedNow()) return whole;
   for (const w of waiting()) {
     if (!box().some(o => o.id === w.id)) continue; // taken back while another one was on its way
     // Whoever is signed in from now on is the one who sent it.
@@ -138,12 +154,13 @@ async function sendMine() {
   if (refused) throw refused;
   return whole;
 }
-/** Tried after every sync; what does not go now goes later. */
-export async function sendQuietly() {
+/** Tried after every sync; what does not go now goes later. The code of what went wrong, if something did. */
+export async function sendQuietly(): Promise<string | undefined> {
   try {
     await sendAll(false);
   } catch (e) {
     if (!(e instanceof ApiError)) throw e;
+    return e.code;
   }
 }
 const BROWSERS: Record<string, string> = {

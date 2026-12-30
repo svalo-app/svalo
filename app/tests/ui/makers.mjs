@@ -41,8 +41,8 @@ const TYPES = {
 const page = connect =>
   `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ${connect}; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
 let browser;
-/** One person's browser. connect: where else the website may talk to. */
-async function visit(lang, connect = `${MAKERS}/api/reports/`) {
+/** One person's browser. connect: where else the website may talk to. site: whose website it is. */
+async function visit(lang, connect = `${MAKERS}/api/reports/`, site = OWN) {
   const words = JSON.parse(readFileSync(new URL(`../../src/i18n/${lang}.json`, import.meta.url), 'utf8'));
   const context = await browser.newContext({
     viewport: { width: 360, height: 780 },
@@ -62,7 +62,7 @@ async function visit(lang, connect = `${MAKERS}/api/reports/`) {
   await context.route('**/*', async r => {
     const q = r.request();
     const u = new URL(q.url());
-    if (u.origin === MAKERS) {
+    if (u.origin === MAKERS && u.pathname.startsWith('/api/reports/')) {
       if (x.shut) return r.abort();
       const got = await fetch(`http://127.0.0.1:${PORT}${u.pathname}`, {
         method: q.method(),
@@ -79,7 +79,7 @@ async function visit(lang, connect = `${MAKERS}/api/reports/`) {
       });
       return r.fulfill({ status: got.status, headers: Object.fromEntries(got.headers), body: answer });
     }
-    if (u.origin !== OWN) return r.abort();
+    if (u.origin !== site) return r.abort();
     if (u.pathname.startsWith('/api/'))
       return r.fulfill({ status: 401, contentType: 'application/json', body: '{"error":{"code":"signed_out","message":""}}' });
     const file = join(dist, u.pathname === '/' ? 'index.html' : u.pathname);
@@ -91,7 +91,7 @@ async function visit(lang, connect = `${MAKERS}/api/reports/`) {
   });
   x.page = await context.newPage();
   x.page.setDefaultTimeout(15_000);
-  await x.page.goto(`${OWN}/`);
+  await x.page.goto(`${site}/`);
   await x.page.locator('.screen').first().waitFor();
   x.top = x.page.locator('.layer:not(.below)').last();
   x.sheet = x.page.locator('.sheet').last();
@@ -188,7 +188,7 @@ try {
   await x.page.locator('.tell').first().click();
   await x.sheet.locator('textarea').fill('In the cellar');
   await x.press('feedback.send', x.sheet);
-  await x.see('feedback.kept');
+  await x.see('feedback.kept_offline');
   await x.page.locator('footer button').last().click();
   await x.page
     .getByRole('button', { name: x.t('help') })
@@ -220,6 +220,79 @@ try {
   for (let k = 0; x.asked.filter(a => a.method === 'DELETE').length < 4 && k < 50; k++) await x.page.waitForTimeout(50);
   assert.equal(x.asked.filter(a => a.method === 'DELETE' && a.status === 200).length, 4);
   console.log('ok  one written without a connection went later, and all were taken back');
+
+  // At the makers' own website, without an account
+  for (const lang of ['en', 'cs', 'sk']) {
+    const o = await visit(lang, '', MAKERS);
+    await o.page.locator('.tell').first().click();
+    await o.see('feedback.makers', { to });
+    assert.equal(await o.sheet.locator('.seg').count(), 0, 'nothing to choose');
+    assert.equal(await o.sheet.locator('a[href^="mailto:"]').count(), 0, 'an own build names no address for mail');
+    await o.look('official');
+    o.shut = true;
+    await o.sheet.locator('textarea').fill('Under the ground');
+    await o.press('feedback.send', o.sheet);
+    await o.see('feedback.kept_offline');
+    await o.look('official-offline');
+    // The server takes ten a minute, so only one language goes on to send.
+    o.shut = lang !== 'en';
+    // One from before, when messages waited for a sign-in
+    await o.page.evaluate(
+      () =>
+        new Promise((done, fail) => {
+          const open = indexedDB.open('svalo');
+          open.onerror = () => fail(open.error);
+          open.onsuccess = () => {
+            const db = open.result;
+            const name = db.objectStoreNames[0];
+            const all = db.transaction(name, 'readwrite');
+            const store = all.objectStore(name);
+            all.onabort = () => fail(all.error);
+            all.oncomplete = () => {
+              db.close();
+              done();
+            };
+            store.getAll().onsuccess = e => {
+              const one = e.target.result.find(r => r.id === 'reports');
+              const message = { ...one.body.list[0].message, text: 'From before', seen: { picture: '/9j/', facts: { a: 'b' } } };
+              const id = crypto.randomUUID();
+              store.put(
+                { ...one, id: 'outbox', body: { list: [{ id, at: Date.now() - 36e5, by: null, message }] } },
+                'account/outbox',
+              );
+            };
+          };
+        }),
+    );
+    await o.page.reload();
+    await o.page.locator('footer button').last().click();
+    for (const key of ['help', 'feedback'])
+      await o.page
+        .getByRole('button', { name: o.t(key), exact: key === 'feedback' })
+        .last()
+        .click();
+    await o.see('feedback.waits_sign_in');
+    await o.page.getByText(o.t('feedback.send_without')).scrollIntoViewIfNeeded();
+    await o.look('official-waits');
+    await o.page.waitForFunction(() => document.querySelectorAll('.rows li').length === 2);
+    if (o.shut) {
+      await o.page.context().close();
+      continue;
+    }
+    assert.deepEqual(
+      o.asked.map(a => a.body.text),
+      ['Under the ground'],
+      'the start sent what waited for a connection, and nothing that waits for a sign-in',
+    );
+    await o.press('feedback.send_without');
+    await o.see('feedback.thanks');
+    await o.page.getByText(o.t('feedback.waiting')).waitFor({ state: 'detached' });
+    await o.look('official-sent');
+    const { body } = o.asked[1];
+    assert.deepEqual([o.asked[1].status, body.text, body.seen], [200, 'From before', { facts: { a: 'b' } }]);
+    await o.page.context().close();
+  }
+  console.log("ok  at the makers' own website it goes without an account too, and one from before only after a tap");
 
   const y = await visit('en', '');
   await y.page.locator('.tell').first().click();

@@ -169,7 +169,7 @@ try {
     ['dark', { locale: process.env.CZECH ?? 'cs-CZ', dark: true, width: 340, height: 640 }],
   ]) {
     await fresh();
-    invite('--owner');
+    const owners = invite('--owner');
     const eva = await device(`mail-${name}`, look);
     await eva.passkeys();
     await eva.page.goto(invite());
@@ -376,6 +376,40 @@ try {
     assert.equal(await jan.page.evaluate(() => sessionStorage.length), 0);
     await jan.back();
     console.log(`ok  ${name}: joined with an address, although the page was thrown away meanwhile`);
+
+    // A coach's link brings somebody new the same way, also over a page that was thrown away. From server 0.3.1.
+    await again();
+    const boss = await device(`mail-boss-${name}`, look);
+    await boss.passkeys();
+    await boss.page.goto(owners);
+    await boss.page.getByPlaceholder(boss.words('account.your_name')).fill('Boss');
+    await boss.press('account.create');
+    await boss.saw('mail.why');
+    const plans = await boss.page.evaluate(async () => {
+      const headers = { 'content-type': 'application/json', 'X-Svalo': '1' };
+      const body = JSON.stringify({ history: false, newcomer: true });
+      return (await fetch('/api/coach/invites', { method: 'POST', headers, body })).json();
+    });
+    if (plans.newcomer) {
+      const coach = await device(`mail-coach-${name}`, look);
+      await coach.page.goto(`${origin}/#coach=${plans.code}`);
+      await coach.press('coach.new_here');
+      await coach.page.getByPlaceholder(coach.words('account.your_name')).fill('Petra');
+      await coach.press('mail.join');
+      await coach.type('mail.address', 'petra@example.com');
+      await coach.press('mail.send');
+      code = await codeFor('petra@example.com');
+      await coach.page.goto(origin);
+      await coach.page.getByLabel(coach.words('mail.code')).waitFor();
+      await coach.look('code-again');
+      await coach.type('mail.code', code);
+      await coach.press('mail.join');
+      await coach.saw('template.new'); // the page of the person they plan for
+      await coach.look('plans');
+      await coach.browser.close();
+      console.log(`ok  ${name}: a coach without an account came in with an address and their one link`);
+    }
+    await boss.browser.close();
 
     // Deleting waits, and stops. In the app the code needs no browser.
     await jan.account();

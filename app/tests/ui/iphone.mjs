@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { init, lastCopied, rec, records, visit } from './share.mjs';
 
 const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)';
+const chrome = `${IOS} CriOS/149.0.0.0 Mobile/15E148 Safari/604.1`;
+const edge = `${IOS} Version/18.0 EdgiOS/149.0.0.0 Mobile/15E148 Safari/604.1`;
 const safari = v => `${IOS} Version/${v} Mobile/15E148 Safari/604.1`;
 const start = Date.now() - 2 * 864e5;
 const workout = {
@@ -30,12 +32,13 @@ const onHomeScreen = () => {
   };
 };
 const steps = where => [
-  { userAgent: safari(where.version), ...where.phone },
+  { userAgent: where.agent ?? safari(where.version), ...where.phone },
   async ({ top, look, press, saw, back, tab, words }) => {
     await saw('app.iphone_why');
     await look('home');
     await press('app.iphone', {}, false);
     await saw(where.says);
+    await saw(where.add ?? 'app.ios_add');
     await saw('app.ios_log_there');
     assert.equal(await top.getByText(words('app.ios_take')).count(), 0, 'nothing logged, nothing to take along');
     await look('steps');
@@ -53,10 +56,11 @@ const steps = where => [
 ];
 
 export const IPHONE = {
-  'iPhone, Safari 27: the steps, English, light': steps({ version: '27.2', says: 'app.ios_share_menu' }),
+  'iPhone, Safari 27: the steps, English, light': steps({ version: '27.2', says: 'app.ios_share_menu', add: 'app.ios_add_more' }),
   'iPhone, Safari 26: the steps, Czech, dark, small phone': steps({
     version: '26.1',
     says: 'app.ios_share_dots',
+    add: 'app.ios_add_more',
     phone: { locale: 'cs-CZ', dark: true, width: 340, height: 640 },
   }),
   'iPhone, Safari 18: the steps, Slovak, small phone': steps({
@@ -64,6 +68,8 @@ export const IPHONE = {
     says: 'app.ios_share_bar',
     phone: { locale: 'sk-SK', width: 340, height: 640 },
   }),
+  'iPhone, Chrome: Share is in the address bar': steps({ agent: chrome, says: 'app.ios_share_beside' }),
+  'iPhone, Edge: Share is somewhere in its menu': steps({ agent: edge, says: 'app.ios_share_other' }),
   'iPhone: from svalo.app straight to the steps, with workouts to take along': [
     { userAgent: safari('27.2'), storage: logged },
     async ({ page, top, look, press, saw, back }) => {

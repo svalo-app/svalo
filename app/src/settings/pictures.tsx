@@ -1,8 +1,8 @@
 // The small pictures in What is new: one large thing on dark, the same in both themes, and gold for what matters. Drawn, so they weigh little and work offline.
 // Colour on a body means what it means everywhere: how hard a muscle worked. All numbers are made up.
 import type { ComponentChildren } from 'preact';
-import { css, heat } from '../../../body-viewer/src/colors.js';
-import { S } from '../shared/store';
+import { css } from '../../../body-viewer/src/colors.js';
+import { heatNow } from '../body/colours';
 import { SHAPES } from './shapes';
 
 type Side = keyof typeof SHAPES;
@@ -13,7 +13,7 @@ export function FlatBody({ side, x, y = 0, size = 1, worked = {}, pick }: Fig) {
     <>
       <path class="shape" d={all.all} />
       {Object.entries(worked).map(([m, v]) => (
-        <path key={m} d={all[m]} fill={css(heat(S.settings.scale, v))} />
+        <path key={m} d={all[m]} fill={css(heatNow(v))} />
       ))}
       {pick && <path class="pick" d={all[pick]} />}
     </>

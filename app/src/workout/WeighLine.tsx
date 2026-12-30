@@ -6,6 +6,7 @@ import { back, go } from '../shared/nav';
 import { S, say, update } from '../shared/store';
 import { IconButton, Seg, Sheet, Switch } from '../shared/ui';
 import { undecided } from '../sync/account';
+import { offered } from './try';
 import type { Workout } from './types';
 import { asksWeight, skipWeight, stopAsking, weigh, weighBack } from './weigh';
 import { bodyKnown } from './weight';
@@ -67,14 +68,14 @@ export function WeighSheet({ id }: { id?: string | undefined }) {
     </Sheet>
   );
 }
-/** Once, before the first workout. Not while it is open whose data this is: the account may know the weight. */
+/** Once, before the first workout and after the set to try. Not while it is open whose data this is: the account may know the weight. */
 export function WeighCard() {
   const [kg, set] = useState<number | null>(null);
   const close = () =>
     update(s => {
       s.settings.weighSeen = true;
     });
-  if (bodyKnown || S.settings.weighSeen || S.live || undecided()) return null;
+  if (bodyKnown || S.settings.weighSeen || S.live || undecided() || offered()) return null;
   return (
     <section class="question">
       <h2>{t('weigh.ask')}</h2>

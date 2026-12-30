@@ -12,11 +12,11 @@ import { copyText } from '../shared/copy';
 import { back, go } from '../shared/nav';
 import { redraw, say, sayWithFace } from '../shared/store';
 import { Bar, Icon, IconButton, Line, More, Seg, Sheet, Switch } from '../shared/ui';
-import { me, onNewPerson, signedIn } from '../sync/account';
+import { me, onNewPerson } from '../sync/account';
 import { hereHost } from '../sync/address';
 import { ApiError, call } from '../sync/api';
 import { useBusy, useFresh } from '../sync/waits';
-import { makersHost, mayChoose, type Report, receivers, reports, takeBack } from './makers';
+import { goesWithout, makersHost, mayChoose, type Report, receivers, reports, signedNow, takeBack } from './makers';
 import {
   ABOUT,
   type About,
@@ -24,10 +24,12 @@ import {
   asMail,
   asText,
   drop,
+  howItWent,
   inWords,
   type Message,
   type Sent,
   sendAll,
+  sendWithout,
   stillHere,
   waiting,
   whereNow,
@@ -131,7 +133,6 @@ function Form({
   useEffect(() => {
     if (shot?.page) void draw(shot.page).then(setPicture);
   }, []);
-  const signed = !!me() && !signedIn()!.out;
   const to = receivers();
   const makers = to.includes('makers');
   const toOwner = to.includes('owner');
@@ -155,12 +156,13 @@ function Form({
       try {
         const whole = await sendAll();
         await refresh();
-        if (stillHere(id)) say(t('feedback.kept'));
+        const went = howItWent(id);
+        if (went !== 'thanks') say(t(`feedback.${went}`));
         else if (whole) sayWithFace(t('feedback.thanks'), 'report');
         else say(t('feedback.thanks_no_picture'));
       } catch (e) {
         if (!(e instanceof ApiError)) throw e;
-        say(t(e.code === 'blocked' ? 'error.blocked' : stillHere(id) ? 'feedback.kept' : 'feedback.thanks'));
+        say(t(e.code === 'blocked' ? 'error.blocked' : `feedback.${howItWent(id, e.code)}`));
       }
       onDone?.();
     });
@@ -185,7 +187,7 @@ function Form({
       <button type="button" class="btn main" disabled={busy || !(message.text || (start.exercise && about))} onClick={send}>
         {t('feedback.send')}
       </button>
-      {!signed && !makers && !mayChoose() && CONTACT && (
+      {!signedNow() && !mayChoose() && CONTACT && (
         <>
           <a class="btn" href={asMail(words(message), [...lines(seen, 'errors'), ...lines(seen, 'steps')])}>
             {t('feedback.mail')}
@@ -248,6 +250,20 @@ export function FeedbackScreen() {
   const [busy, run] = useBusy();
   const mine = waiting();
   const theirs = reports();
+  /** What waits for a sign-in goes without one. */
+  const sendNow = async () => {
+    const ids = mine.map(w => w.id);
+    for (const id of ids) sendWithout(id);
+    const code = await sendAll().then(
+      () => undefined,
+      e => {
+        if (!(e instanceof ApiError)) throw e;
+        return e.code;
+      },
+    );
+    redraw();
+    say(t(`feedback.${howItWent(ids.find(stillHere) ?? ids[0]!, code)}`));
+  };
   const row = (r: Report) => (
     <li key={r.id}>
       <Said m={r.message} at={r.at} to={makersHost()} />
@@ -305,6 +321,14 @@ export function FeedbackScreen() {
                 </li>
               ))}
             </ul>
+            {mine.length > 0 && goesWithout() && (
+              <>
+                <p class="dim">{t('feedback.waits_sign_in')}</p>
+                <button type="button" class="btn" disabled={busy} onClick={() => run(sendNow)}>
+                  {t('feedback.send_without')}
+                </button>
+              </>
+            )}
           </section>
         )}
         {sent.length + theirs.filter(r => r.sent).length > 0 && (

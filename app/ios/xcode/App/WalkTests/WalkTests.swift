@@ -45,5 +45,50 @@ final class WalkTests: XCTestCase {
         press("Continue", seconds: 60)
         XCTAssertTrue(app.webViews.staticTexts["Push-up"].firstMatch.waitForExistence(timeout: 20))
         picture("still-there")
+        // Only a finished workout is written into the second copy, and only when the app is left.
+        press("Finish")
+        press("Save the set")
+        sleep(3)
+        XCUIDevice.shared.press(.home)
+        sleep(5)
+        nothingForTheBackup()
+    }
+
+    /// Nobody said yes to the backup here. So a set may lie only in folders that carry the mark "not for the backup", or that no backup ever takes.
+    /// The name of the folder for the second copy comes from Capacitor's library. With another name than the one in Backup.swift this fails.
+    /// A simulator does not lock apps away from each other, so the test can read what the app wrote.
+    private func nothingForTheBackup() {
+        let files = FileManager.default
+        let mine = URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true).resolvingSymlinksInPath()
+        let apps = (try? files.contentsOfDirectory(at: mine.deletingLastPathComponent(), includingPropertiesForKeys: nil)) ?? []
+        let homes = apps.filter { files.fileExists(atPath: $0.appendingPathComponent("Library/NoCloud/svalo-copy.json").path) }
+        XCTAssertEqual(homes.count, 1, "the second copy is not in Library/NoCloud")
+        guard let home = homes.first else { return }
+        for name in ["NoCloud", "WebKit", "Cookies", "HTTPStorages"] {
+            XCTAssertTrue(leftOut(home.appendingPathComponent("Library/\(name)")), "Library/\(name) would go into the backup")
+        }
+        let set = Data("push-up".utf8)
+        let copy = try? Data(contentsOf: home.appendingPathComponent("Library/NoCloud/svalo-copy.json"))
+        XCTAssertNotNil(copy?.range(of: set), "the second copy holds no set, so this test would find nothing")
+        // By hand, folder by folder: one that is left out is not entered.
+        var folders = [home]
+        while let folder = folders.popLast() {
+            let inside = (try? files.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.isDirectoryKey])) ?? []
+            for one in inside {
+                let path = String(one.resolvingSymlinksInPath().path.dropFirst(home.resolvingSymlinksInPath().path.count + 1))
+                if ["tmp", "Library/Caches"].contains(path) || leftOut(one) { continue }
+                if (try? one.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true {
+                    folders.append(one)
+                } else if let data = try? Data(contentsOf: one) {
+                    XCTAssertNil(data.range(of: set), "\(path) would take the training into the backup without a yes")
+                } else {
+                    XCTFail("\(path) could not be read")
+                }
+            }
+        }
+    }
+
+    private func leftOut(_ url: URL) -> Bool {
+        (try? url.resourceValues(forKeys: [.isExcludedFromBackupKey]))?.isExcludedFromBackup == true
     }
 }

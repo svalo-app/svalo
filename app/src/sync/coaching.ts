@@ -11,7 +11,7 @@ import { t } from '../i18n/i18n';
 import { here, S, say, update } from '../shared/store';
 import type { Desk } from '../workout/actions';
 import type { Item, Template, Workout } from '../workout/types';
-import { confirmed, me, note, onNewPerson, signedIn } from './account';
+import { confirmed, mayInvite, me, note, onNewPerson, signedIn } from './account';
 import { ApiError, call, part } from './api';
 import type { Client, ServerRec } from './types';
 
@@ -32,14 +32,18 @@ interface Coach {
   since: number;
 }
 let coaches: Coach[] = [];
+let newcomers = false;
 onNewPerson(() => {
   coaches = [];
+  newcomers = false;
   theirs.clear();
   pasts.clear();
   setGuests('client', []);
 });
 /** Who coaches this person, as the server said last. */
 export const myCoaches = () => coaches;
+/** Whether one link can bring a coach who has no account yet. Servers before 0.3.1 need an invite beside it. */
+export const newCoachByLink = () => newcomers && mayInvite();
 export const clients = () => signedIn()?.clients ?? [];
 /** Everybody the phone knows by name. */
 export const people = () =>
@@ -48,8 +52,9 @@ export const people = () =>
 const seesHurts = (c: Coach) => c.history && c.hurts === true;
 export async function refreshCoach() {
   if (!signedIn()) return;
-  const a = await call<{ coaches: Coach[]; clients: Client[] }>('GET', '/coach');
+  const a = await call<{ coaches: Coach[]; clients: Client[]; newcomers?: boolean }>('GET', '/coach');
   coaches = a.coaches;
+  newcomers = !!a.newcomers;
   const hurtTo = coaches.filter(seesHurts).map(c => c.name);
   note({ clients: a.clients, hurtTo });
   settleHurts();

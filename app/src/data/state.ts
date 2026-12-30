@@ -113,6 +113,8 @@ interface DeviceSettings {
   hevyOpen: boolean;
   /** The first question about the body weight was put away. */
   weighSeen: boolean;
+  /** The made-up set for somebody new was tried or put away. */
+  trySeen: boolean;
   /** The workout in which nobody wants to be asked again. */
   weighSkip: string;
   /** Which glasses the kettlebell wears. Missing: the ones on the icon. */
@@ -239,6 +241,7 @@ const DEVICE = [
   'shareSeen', // gone since 1.2.27, as above
   'hevyOpen',
   'weighSeen',
+  'trySeen',
   'weighSkip',
   'glasses',
   'picture',
@@ -300,6 +303,7 @@ export const fresh = (): State => ({
     fewest: false,
     hevyOpen: false,
     weighSeen: false,
+    trySeen: false,
     weighSkip: '',
   },
   sampleFrom: null,
