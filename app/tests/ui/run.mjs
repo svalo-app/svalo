@@ -1,5 +1,6 @@
 // Uses the built app the way a person does, in a phone-sized Chromium: npm run test:ui [words of a scenario], or list for their names.
 // AGAIN=1 gives those that failed a second try, one after the other: for computers that are slow or busy, such as GitHub's.
+// SLOW=4 waits four times as long for anything, AT_ONCE=2 walks with two browsers instead of three, PART=1/3 takes every third walk.
 // Every step is checked for what must never show: text off the side, raw keys, empty blanks, errors. Pictures go to /tmp or SHOTS.
 
 import assert from 'node:assert/strict';
@@ -1542,7 +1543,11 @@ if (want === 'list') {
   console.log(Object.keys(SCENARIOS).join('\n'));
   process.exit();
 }
-const all = Object.entries(SCENARIOS).filter(([n]) => new RegExp(want).test(n));
+const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
+const all = Object.entries(SCENARIOS)
+  .filter(([n]) => new RegExp(want).test(n))
+  .filter((_, k) => k % parts === part - 1);
+if (!all.length) throw new Error('no walk has this name');
 let failed = [];
 let port = 8430;
 async function run(walk) {
@@ -1558,7 +1563,7 @@ async function run(walk) {
     console.log(`ok      ${name} (${((Date.now() - at) / 1000).toFixed(0)} s)`);
   } catch (e) {
     failed.push(walk);
-    await x?.shot('failed');
+    await x?.shot('failed').catch(() => {}); // a page too busy for a picture must not end the other walks
     console.log(
       `FAILED  ${name}\n        ${String(e.stack ?? e)
         .split('\n')
@@ -1571,7 +1576,7 @@ async function run(walk) {
   }
 }
 await Promise.all(
-  [0, 1, 2].map(async () => {
+  Array.from({ length: Number(process.env.AT_ONCE) || 3 }, async () => {
     for (let s = all.shift(); s; s = all.shift()) await run(s);
   }),
 );

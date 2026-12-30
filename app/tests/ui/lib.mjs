@@ -141,9 +141,10 @@ export async function phone({
   if (!worker) await context.route(/^https:/, r => r.abort());
   const page = await context.newPage();
   // The first picture of the body holds the page up for seconds without a graphics chip, more so with several browsers at once.
-  page.setDefaultTimeout(10_000);
+  const slow = Number(process.env.SLOW) || 1;
+  page.setDefaultTimeout(10_000 * slow);
   // Without a graphics chip the first drawing of the body holds up a reload for seconds.
-  page.setDefaultNavigationTimeout(20_000);
+  page.setDefaultNavigationTimeout(20_000 * slow);
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && errors.push(m.text()));
