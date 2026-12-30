@@ -202,6 +202,8 @@ export const SETTINGS = {
       assert.equal(await top.getByText(words('connected.ai')).count(), 0);
       await press('help', {}, false);
       await top.getByText(words('help.medical')).waitFor();
+      const source = top.getByRole('link', { name: words('source') });
+      assert.equal(await source.getAttribute('href'), 'https://github.com/svalo-app/svalo');
       await look('help');
       await press('changes', {}, false);
       await top.locator('.kettlebell').waitFor();

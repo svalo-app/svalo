@@ -1,7 +1,7 @@
 {
   "name": "svalo",
-  "version": "0.3.0",
-  "build": 74,
+  "version": "0.3.0-1",
+  "build": 75,
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",

@@ -39,7 +39,7 @@ export const CONTACT = OFFICIAL ? 'ahoj@svalo.app' : '';
 /** What happens with people's data at the official server and in its app. Somebody else's server has an operator of its own, who writes their own. */
 export const PRIVACY = OFFICIAL && LINK && (SHELL || globalThis.location?.origin === HOME) ? new URL('/privacy', LINK).href : '';
 /** Where the source of this very app is. Whoever offers a changed Svalo to others owes them theirs, so it is their address that belongs here. '' = no link. */
-export const SOURCE: string = ''; // https://github.com/svalo-app/svalo as soon as it is public
+export const SOURCE: string = 'https://github.com/svalo-app/svalo';
 export const INTERVALS = SHELL && typeof __INTERVALS__ !== 'undefined' ? __INTERVALS__ : '';
 export const VERSION = typeof __VERSION__ === 'undefined' ? 'test' : __VERSION__;
 /** Counted up with every build, for finding faults. */

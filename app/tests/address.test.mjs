@@ -776,8 +776,8 @@ test('only the official app moves, only from another server and only somebody wh
   assert.equal(c.account.canMove(), false, 'an app somebody built knows no official server');
   nothingStrayed();
 });
-test('the address of the source is a whole one, or empty as long as the repository is private', () => {
+test('the app says where its source is', () => {
   const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
   const source = /export const SOURCE: string = '([^']*)'/.exec(read('src/config.ts'))[1];
-  assert.match(source, /^(https:\/\/\S+)?$/);
+  assert.match(source, /^https:\/\/\S+$/, 'the licence asks for it');
 });
