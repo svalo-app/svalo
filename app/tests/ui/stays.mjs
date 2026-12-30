@@ -10,11 +10,18 @@ const PAST = rec('workout', 'push', {
   end: start + 3e6,
   items: [{ id: 'a', ex: 'bench-press', sets: [1, 2, 3].map(() => ({ kg: 60, n: 8, rir: 2, done: 1 })) }],
 });
+/** Waits until everything asked of the graphics is drawn. Without a graphics chip the pulls pile up there, and a picture would have to wait for all of them. */
+const drawn = page =>
+  page
+    .locator('.layer:not(.below) .figure canvas')
+    .evaluate(c => c.getContext('webgl2').readPixels(0, 0, 1, 1, 6408, 5121, new Uint8Array(4)));
 /** How much of the picture is body, in percent; the buttons on it alone are 4. The room behind it is much darker. */
 const share = async page => {
-  const canvas = page.locator('.layer:not(.below) .figure canvas');
   await page.waitForTimeout(150);
-  const shot = (await canvas.screenshot()).toString('base64');
+  await drawn(page);
+  // Of the page, not of the canvas: that would wait until it held still for two pictures in a row, too long on a slow machine.
+  const clip = await page.locator('.layer:not(.below) .figure canvas').boundingBox();
+  const shot = (await page.screenshot({ clip })).toString('base64');
   return page.evaluate(async s => {
     const m = await createImageBitmap(await (await fetch(`data:image/png;base64,${s}`)).blob());
     const c = Object.assign(document.createElement('canvas'), { width: m.width, height: m.height }).getContext('2d');
@@ -54,7 +61,7 @@ async function pull({ page, look }, name, least) {
       ['right', w, 0],
     ]) {
       // One finger moves it up and down, two move it sideways.
-      for (let n = 0; n < 4; n++)
+      for (let n = 0; n < 4; n++) {
         await fingers(k =>
           x
             ? [
@@ -63,6 +70,8 @@ async function pull({ page, look }, name, least) {
               ]
             : [[0, y * k]],
         );
+        await drawn(page);
+      }
       const seen = await share(page);
       await look(`${name}-${near}-${way}`);
       low.push([Math.round(seen), near, way]);
