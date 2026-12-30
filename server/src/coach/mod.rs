@@ -1,7 +1,9 @@
 //! Coaches. A coach may write a person's templates, and read their workouts only while the history switch is on.
 //! There is no request here that changes a workout, and none that removes a template.
 use crate::{
-    App, Asked, At, Body, done,
+    App, Asked, At, Body,
+    account::{self, rules},
+    done,
     exercise::{
         catalog::Catalog,
         own::Known,
@@ -63,19 +65,31 @@ fn access(t: &Transaction, coach: &Person, id: &str) -> Result<Access, Fail> {
     .ok_or_else(Fail::not_found)
 }
 
-async fn invite(State(app): S, p: Person, Body(b): Body<Share>) -> Answer {
+#[derive(Deserialize)]
+struct Invite {
+    #[serde(flatten)]
+    share: Share,
+    /// Whoever opens the link may also make an account with it, and is the coach at once. Only for people who may invite.
+    #[serde(default)]
+    newcomer: bool,
+}
+async fn invite(State(app): S, p: Person, Body(b): Body<Invite>) -> Answer {
     // Opens something for good, a borrowed unlocked phone must not be enough
     p.confirmed()?;
-    let b = b.checked()?;
+    let share = b.share.checked()?;
     app.limits.count(format!("coach invite {}", p.id), 10)?;
     app.db
         .run(move |t| {
-            let (code, expires) = (secret::token("")?, now() + crate::account::INVITE_LIFE);
+            if b.newcomer {
+                rules::may_invite(t, &p)?;
+            }
+            let n = b.newcomer.then(|| account::number(t)).transpose()?;
+            let (code, expires) = (secret::token("")?, now() + account::INVITE_LIFE);
             t.execute(
-                "INSERT INTO invites (hash, kind, user, maker, history, weight, expires) VALUES (?1, 'coach', ?2, ?2, ?3, ?4, ?5)",
-                params![secret::hash(&code), p.id, b.history, b.weight, expires],
+                "INSERT INTO invites (hash, kind, user, maker, history, weight, expires, n) VALUES (?1, 'coach', ?2, ?2, ?3, ?4, ?5, ?6)",
+                params![secret::hash(&code), p.id, share.history, share.weight, expires, n],
             )?;
-            Ok(json!({ "code": code, "expires": expires }))
+            Ok(json!({ "code": code, "expires": expires, "newcomer": b.newcomer }))
         })
         .await
         .map(Json)
@@ -100,15 +114,19 @@ async fn accept(State(app): S, p: Person, Body(b): Body<Accept>) -> Answer {
             if person == p.id {
                 return Err(Fail::invalid("You cannot be your own coach"));
             }
-            t.execute(
-                "INSERT INTO coaches (id, person, coach, history, weight, since) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT (person, coach) DO UPDATE SET history = ?4, weight = ?5, hurts_since = CASE WHEN ?4 THEN hurts_since END",
-                params![secret::id()?, person, p.id, share.history, share.weight, now()],
-            )?;
-            notice::tell(t, &person, "coach_joined", &p.name)?;
+            begin(t, &person, (&p.id, &p.name), share)?;
             clients(t, &p.id, Some(&person))?.pop().ok_or_else(Fail::not_found)
         })
         .await
         .map(Json)
+}
+/// From now on this coach plans for this person.
+pub fn begin(t: &Transaction, person: &str, (coach, name): (&str, &str), share: Share) -> Result<(), Fail> {
+    t.execute(
+        "INSERT INTO coaches (id, person, coach, history, weight, since) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT (person, coach) DO UPDATE SET history = ?4, weight = ?5, hurts_since = CASE WHEN ?4 THEN hurts_since END",
+        params![secret::id()?, person, coach, share.history, share.weight, now()],
+    )?;
+    notice::tell(t, person, "coach_joined", name)
 }
 fn clients(t: &Transaction, coach: &str, only: Option<&str>) -> Result<Vec<Value>, Fail> {
     Ok(t.prepare("SELECT c.id, u.name, c.history, c.weight, c.since, c.hurts_since IS NOT NULL FROM coaches c JOIN users u ON u.id = c.person WHERE c.coach = ?1 AND (?2 IS NULL OR c.person = ?2) ORDER BY u.name")?.query_map(params![coach, only], one)?.collect::<Result<_, _>>()?)
@@ -121,7 +139,7 @@ fn one(r: &rusqlite::Row) -> rusqlite::Result<Value> {
 async fn list(State(app): S, p: Person) -> Answer {
     app.db.run(move |t| {
         let coaches: Vec<Value> = t.prepare("SELECT c.id, u.name, c.history, c.weight, c.since, c.hurts_since IS NOT NULL FROM coaches c JOIN users u ON u.id = c.coach WHERE c.person = ?1 ORDER BY u.name")?.query_map([&p.id], one)?.collect::<Result<_, _>>()?;
-        Ok(json!({ "coaches": coaches, "clients": if p.settled().is_ok() { clients(t, &p.id, None)? } else { vec![] } }))
+        Ok(json!({ "coaches": coaches, "clients": if p.settled().is_ok() { clients(t, &p.id, None)? } else { vec![] }, "newcomers": true }))
     }).await.map(Json)
 }
 #[derive(Deserialize)]

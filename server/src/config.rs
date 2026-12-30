@@ -44,6 +44,8 @@ pub struct Config {
     pub google: Option<GoogleSettings>,
     /// The verified link that opens the Android app. Without it people type a code there, as before.
     pub app_link: Option<Url>,
+    /// Whether the owner hears about newer servers. Without it nobody asks for them.
+    pub news: Option<NewsSettings>,
     /// Opens the keys of other services that people left here. Not part of the database, and so not of its backups.
     pub key_file: PathBuf,
 }
@@ -104,6 +106,18 @@ impl MailSettings {
     }
 }
 #[derive(Clone)]
+pub struct NewsSettings {
+    /// `owner/name` at GitHub, whose releases count here.
+    pub from: String,
+    /// The two files between the server and the command that asks, see `news`.
+    pub wish: PathBuf,
+    pub told: PathBuf,
+}
+/// Where the command `news` asks. Another address is only for tests, and it has to be on this machine or encrypted.
+pub fn github() -> Result<Url, String> {
+    outside("SVALO_NEWS_AT", &std::env::var("SVALO_NEWS_AT").unwrap_or_else(|_| "https://api.github.com".into()))
+}
+#[derive(Clone)]
 pub struct GoogleSettings {
     /// Where the person is sent.
     pub page: Url,
@@ -151,8 +165,18 @@ impl Config {
         if app_link.as_ref().is_some_and(|l| l.scheme() != "https" || l.query().is_some() || l.fragment().is_some()) {
             return Err("SVALO_APP_LINK must be like https://example.com/app".into());
         }
+        let from = get("SVALO_NEWS_FROM").unwrap_or_else(|| "svalo-app/svalo".into());
+        if !crate::news::is_repository(&from) {
+            return Err("SVALO_NEWS_FROM must be like svalo-app/svalo".into());
+        }
+        let news = (on("SVALO_NEWS") && !trial).then(|| NewsSettings {
+            from,
+            wish: get("SVALO_NEWS_WISH").unwrap_or_else(|| "/run/svalo/news-wanted".into()).into(),
+            told: get("SVALO_NEWS_TOLD").unwrap_or_else(|| "/var/lib/svalo-news/news.json".into()).into(),
+        });
         let config = Config {
             mail,
+            news,
             google,
             app_link,
             origin,

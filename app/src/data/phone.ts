@@ -1,6 +1,9 @@
-// What only the installed Android app can do. In the browser every function here does the nearest thing a page can.
+// What only the installed app can do, on Android or an iPhone. In the browser every function here does the nearest thing a page can.
 // The build sets __SHELL__, and leaves the plugins out of the web version.
 declare const __SHELL__: boolean;
+declare const __APPLE__: boolean;
+/** The parts of the iPhone app are in ios/xcode/App/App/Svalo. */
+const apple = typeof __APPLE__ !== 'undefined' && __APPLE__;
 const shell = typeof __SHELL__ !== 'undefined' && __SHELL__;
 const COPY = 'svalo-copy.json';
 
@@ -18,16 +21,22 @@ export async function appBuild(): Promise<number> {
   const { App } = await import('@capacitor/app');
   return Number((await App.getInfo()).build) || 0;
 }
-/** "16", asked from Android itself: what the browser says about it is made up. store: Google Play put the app here, and updates it. */
-export async function androidPhone(): Promise<{ version: string; store: boolean }> {
+/** "16", asked from the phone itself: what the browser says about it is made up. store: Google Play or the App Store put the app here, and updates it. */
+export async function phoneSystem(): Promise<{ version: string; store: boolean }> {
   if (!__SHELL__) return { version: '', store: false };
   const { registerPlugin } = await import('@capacitor/core');
+  // Every iPhone gets its updates from the App Store or TestFlight.
+  if (apple)
+    return {
+      version: (await registerPlugin<{ iphone(): Promise<{ version?: string }> }>('Phone').iphone()).version ?? '',
+      store: true,
+    };
   const a = await registerPlugin<{ android(): Promise<{ version?: string; store?: boolean }> }>('Phone').android();
   return { version: a.version ?? '', store: a.store === true };
 }
 /** Megabytes held by the pages' scripts and by the app around them. The process that draws the pages belongs to Android, and no app may look into it. Null in a browser. */
 export async function memory(): Promise<{ page: number; app: number } | null> {
-  if (!__SHELL__) return null;
+  if (!__SHELL__ || apple) return null; // the pages of an iPhone don't know theirs
   const { registerPlugin } = await import('@capacitor/core');
   const { mb } = await registerPlugin<{ memory(): Promise<{ mb: number }> }>('Phone').memory();
   const heap = (performance as { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize ?? 0;
@@ -113,7 +122,7 @@ const inTurn = (f: () => Promise<void>): Promise<void> => {
 const HALF = 'svalo-cloud.new';
 /** text is asked for only when its turn comes, because the answer may have changed while it waited. '' = nothing may stay there. */
 export async function writeCloud(text: () => string) {
-  if (!__SHELL__) return;
+  if (!__SHELL__ || apple) return; // the backup of an iPhone takes the second copy along, ios/README.md
   await inTurn(async () => {
     const full = text();
     if (!full) return empty();
@@ -139,7 +148,7 @@ async function empty() {
 export const emptyCloud = () => writeCloud(() => '');
 /** What Android brought back to a new phone, or what lies there now. */
 export async function readCloud(): Promise<string | null> {
-  if (!__SHELL__) return null;
+  if (!__SHELL__ || apple) return null;
   const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem');
   try {
     const { data } = await Filesystem.readFile({ path: CLOUD, directory: Directory.Data, encoding: Encoding.UTF8 });
@@ -260,13 +269,14 @@ export async function sendPicture(name: string, b: Blob): Promise<Given> {
     return 'failed';
   }
 }
-/** Puts a picture among the phone's pictures. Android 10 and older would need a permission for that, so there the list of apps opens. */
+/** Puts a picture among the phone's pictures. Android 10 and older would need a permission for that, and an iPhone has "Save Image" in its list, so there the list of apps opens. */
 export async function storePicture(name: string, b: Blob): Promise<Given> {
   if (!__SHELL__) {
     if (await sheetOnIphone(name, b)) return 'sent';
     download(name, b);
     return 'saved';
   }
+  if (apple) return sendPicture(name, b);
   try {
     const { Filesystem, Directory } = await import('@capacitor/filesystem');
     const path = `Pictures/${name}`;
@@ -292,11 +302,28 @@ export async function giveLink(url: string): Promise<boolean> {
     return (e as Error).name === 'AbortError';
   }
 }
-/** Calls f with every address the Android app is opened with, also the one that started it. The address is only text: it is never loaded. */
+let arrived: (url: string) => void = () => {};
+/** Calls f with every address the installed app is opened with, also the one that started it. The address is only text: it is never loaded. */
 export async function onAddress(f: (url: string) => void) {
   if (!__SHELL__) return;
+  arrived = f;
   const { App } = await import('@capacitor/app');
   await App.addListener('appUrlOpen', ({ url }) => f(url));
+}
+/**
+ * Opens a page where somebody signs in, and comes back to the app by the address `back`. Android opens the browser, and the way back opens the app.
+ * An iPhone shows Safari's own window over the app: Apple refuses apps that send people away to sign in. Passkeys and passwords are the same there.
+ * gone: that window was closed without coming back. On Android nobody hears of that.
+ */
+export async function openToSignIn(url: string, back: string, gone = () => {}) {
+  if (__SHELL__ && apple) {
+    const { registerPlugin } = await import('@capacitor/core');
+    const sheet = registerPlugin<{ open(o: { url: string; back: string }): Promise<{ url?: string; outside?: boolean }> }>(
+      'SignIn',
+    );
+    // outside: no such window, so Safari itself was opened, and the way back opens the app.
+    void sheet.open({ url, back }).then(a => (a.url ? arrived(a.url) : a.outside || gone()), gone);
+  } else window.open(url, '_blank');
 }
 /** Asks the browser not to clear the storage when space runs low. */
 export const keepStorage = () => {
@@ -311,7 +338,9 @@ export async function matchBars(theme: 'auto' | 'light' | 'dark') {
 }
 
 interface RestAlarm {
-  set(o: { ms: number; name: string }): Promise<void>;
+  set(o: { ms: number; name: string; over?: string }): Promise<void>;
+  /** Only in the iPhone app. */
+  ring(): Promise<void>;
   clear(): Promise<void>;
   awake(o: { on: boolean }): Promise<void>;
 }
@@ -321,10 +350,16 @@ async function restAlarm(use: (p: RestAlarm) => Promise<void>) {
   plugin ??= registerPlugin<RestAlarm>('RestAlarm');
   await use(plugin).catch(() => {}); // the page still rings while it is on the screen
 }
-/** Rings after this many ms when the app is not on the screen then. null: no more. name: what the phone calls the countdown. */
-export async function alarmIn(ms: number | null, name: string) {
+/** Rings after this many ms when the app is not on the screen then. null: no more. name: what the phone calls the countdown, over: what an iPhone says at its end. */
+export async function alarmIn(ms: number | null, name: string, over: string) {
   if (!__SHELL__) return;
-  await restAlarm(p => (ms == null ? p.clear() : p.set({ ms: Math.max(0, Math.round(ms)), name })));
+  await restAlarm(p => (ms == null ? p.clear() : p.set({ ms: Math.max(0, Math.round(ms)), name, ...(apple ? { over } : {}) })));
+}
+
+/** The sound and the vibration of the page itself. On an iPhone a page cannot vibrate, and the silent switch would mute it, headphones too. False: the page does it. */
+export function ringPhone(): boolean {
+  if (__SHELL__ && apple) void restAlarm(p => p.ring());
+  return shell && apple;
 }
 
 interface LockLog {

@@ -442,6 +442,10 @@ export function Figure({
     let id = 0;
     const tick = (at: number) => {
       if (held.current) return;
+      if (!e.rate.play(at)) {
+        id = requestAnimationFrame(tick);
+        return;
+      }
       if (!document.hidden) {
         if (ex) {
           to(e, reps.current + (Math.max(0, at - before) * pace.current) / (1000 * e.p.length(ex)));

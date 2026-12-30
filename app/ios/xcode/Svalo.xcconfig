@@ -1,0 +1,6 @@
+// What somebody who builds their own iPhone app changes: here, and the addresses in App/Svalo.entitlements.
+PRODUCT_BUNDLE_IDENTIFIER = app.svalo.custom
+// The ten characters of the Apple team, from developer.apple.com under Membership. Not a secret. Can also be given to xcodebuild.
+DEVELOPMENT_TEAM =
+// Written by ../build.mjs from ../../package.json
+#include? "version.xcconfig"

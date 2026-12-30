@@ -96,8 +96,9 @@ The official app replaces its pages by itself, also when it came from Google Pla
 The tools that pack and sign such pages belong to publishing the official app and are not in this repository.
 
 ## On an iPhone
-A web app on the Home Screen, for now instead of one from the App Store (`settings/PhoneApp.tsx`, `npm run test:ui iPhone`). `my.svalo.app/#iphone` opens the steps at once, for the button on svalo.app.
+Svalo for iPhone is a web app on the Home Screen (`settings/PhoneApp.tsx`, `npm run test:ui iPhone`). `my.svalo.app/#iphone` opens the steps at once, for the button on svalo.app.
 - Safari and the Home Screen keep separate data, by Apple's design (WebKit bug 181849), and Safari may delete what a page saved after a week without a visit. So the first screen offers the steps before anything is logged, and people with workouts in Safari get a file to take along.
+- The source of an app for the App Store is in [ios/](ios/README.md). It is on hold, was never built and has no release planned.
 - No page can add itself on an iPhone. The step to the share button follows Safari's version (`shareIn`): Safari 27 has it in the menu left of the address, 26 behind three dots. When Apple moves it again, change it there. Button names are those of Apple's guide in each language.
 - A download inside the Home Screen app opens a page without a way back (WebKit bugs 236943, 290847), so files go to the share sheet there.
 - A page that is not on the screen cannot ring or set an alarm. Only a push from a server could, with a question to the person first: not built.

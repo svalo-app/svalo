@@ -1,6 +1,6 @@
 // Logging from the lock screen: a choice, only in the Android app. Android's own question comes when it is switched on, not before.
 import { useEffect, useState } from 'preact/hooks';
-import { SHELL } from '../config';
+import { APPLE, SHELL } from '../config';
 import { lockAllowed, lockSettings } from '../data/phone';
 import { t } from '../i18n/i18n';
 import { S, type Settings, update } from '../shared/store';
@@ -10,7 +10,7 @@ export function LockChoice() {
   const { lock } = S.settings;
   const [blocked, block] = useState(false);
   useEffect(() => {
-    if (!SHELL) return;
+    if (!SHELL || APPLE) return;
     // Also after coming back from Android's settings.
     const look = () => {
       if (!document.hidden && S.settings.lock !== 'off') void lockAllowed().then(on => block(!on));
@@ -19,7 +19,7 @@ export function LockChoice() {
     document.addEventListener('visibilitychange', look);
     return () => document.removeEventListener('visibilitychange', look);
   }, []);
-  if (!SHELL) return null;
+  if (!SHELL || APPLE) return null;
   const pick = async (v: Settings['lock']) => {
     update(s => {
       s.settings.lock = v;

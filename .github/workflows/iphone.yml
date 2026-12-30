@@ -1,0 +1,45 @@
+# Started by hand. Builds the iPhone app on a rented Mac of GitHub and uses it in a simulator. No secrets, no Apple account.
+# Free in a public repository. In a private one a minute costs 0.062 USD.
+name: iPhone
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: iphone-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  simulator:
+    name: In a simulator
+    runs-on: xcode-27
+    timeout-minutes: 45
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm ci --prefix ios
+      - run: node ios/build.mjs
+      - name: Pick a simulator
+        run: |
+          id=$(xcrun simctl list devices available --json | node -e '
+            const { devices } = JSON.parse(require("fs").readFileSync(0));
+            const all = Object.entries(devices).filter(([os]) => /iOS/.test(os)).flatMap(([os, l]) => l.map(d => ({ ...d, os })));
+            all.sort((a, b) => b.os.localeCompare(a.os, "en", { numeric: true }));
+            const one = all.find(d => /Pro Max/.test(d.name)) ?? all.find(d => /iPhone/.test(d.name));
+            if (!one) throw new Error("no iPhone here");
+            console.error(one.name, one.os);
+            console.log(one.udid);')
+          echo "PHONE=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id"
+      - run: >-
+          xcodebuild test -project ios/xcode/App/App.xcodeproj -scheme App -destination "id=$PHONE"
+          -derivedDataPath "$RUNNER_TEMP/build" -resultBundlePath "$RUNNER_TEMP/result.xcresult"
+      - name: Take the pictures out
+        if: always()
+        run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/result.xcresult" --output-path "$RUNNER_TEMP/pictures"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: pictures, path: "${{ runner.temp }}/pictures", retention-days: 7 }

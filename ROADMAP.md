@@ -30,7 +30,7 @@ These touch saved data, accounts or the way Svalo works, or wait for something. 
 | Reading workouts from Garmin by itself | L | Garmin's permission |
 | F-Droid | M | Help is welcome, ask first |
 | Google Play | M | An account and its checks |
-| iPhone app in the App Store | L | After Android is steady. Until then an iPhone can add the website to its Home Screen, with steps in the app |
+| iPhone app in the App Store | L | No date. On an iPhone, Svalo is added to the Home Screen, with steps in the app. The source of a native app is in [app/ios](app/ios/README.md), never built or released |
 | Watch apps | L | After the phone apps |
 | Tempo and pause timers | M | How to do it without making logging slower |
 

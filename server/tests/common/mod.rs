@@ -41,6 +41,7 @@ pub fn config() -> Config {
         mail: None,
         google: None,
         app_link: None,
+        news: None,
         key_file: std::env::temp_dir().join(format!("svalo-test-{}.key", svalo_server::shared::secret::id().unwrap())),
     }
 }

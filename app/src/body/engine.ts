@@ -2,6 +2,7 @@
 import MUSCLES from '../../../body-viewer/data/muscles.json';
 import STAND from '../../../body-viewer/data/stand.json';
 import { controls } from '../../../body-viewer/src/controls.js';
+import { type Limit, limit } from '../../../body-viewer/src/limit.js';
 import { type Model, readModel, skin } from '../../../body-viewer/src/model.js';
 import { Player } from '../../../body-viewer/src/player.js';
 import { Renderer } from '../../../body-viewer/src/renderer.js';
@@ -23,6 +24,8 @@ export interface Hit {
 export interface Engine {
   cv: HTMLCanvasElement;
   r: Renderer;
+  /** How many pictures a second: every loop that plays asks it before it moves the body. */
+  rate: Limit;
   p: Player;
   /** Puts on the body the person picked. whole: with the triangles that none of our movements show, for one that somebody made. */
   dress(whole?: boolean): Promise<void>;
@@ -138,6 +141,7 @@ async function build(): Promise<Engine> {
   cv.tabIndex = 0;
   cv.setAttribute('role', 'application');
   const r = new Renderer(cv, model);
+  const rate = limit(r);
   let queued = false;
   let gliding = 0;
   /** Where the points of the body are in the pose it was last asked for. */
@@ -147,13 +151,15 @@ async function build(): Promise<Engine> {
     cv,
     r,
     p: new Player(r, model, MUSCLES),
+    rate,
     on: nobody(),
     dress: async () => {},
     kind: () => kinds.get(model) ?? 'male',
     draw() {
       if (queued) return;
       queued = true;
-      requestAnimationFrame(() => {
+      requestAnimationFrame(function next(now) {
+        if (cv.isConnected && !rate.draw(now)) return void requestAnimationFrame(next);
         queued = false;
         if (!cv.isConnected) return;
         const goesOn = e.on.before();

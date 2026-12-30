@@ -6,7 +6,7 @@ use super::{
     ways::{self, Gone},
 };
 use crate::{
-    App, At, Body,
+    App, At, Body, coach,
     config::Config,
     done,
     shared::{
@@ -15,7 +15,9 @@ use crate::{
         fail::Fail,
         post::Warning,
         refused::Kind,
-        secret, text,
+        secret,
+        share::Share,
+        text,
         time::now,
     },
 };
@@ -95,18 +97,35 @@ pub fn wrong_invite(app: &App) -> impl Fn(&Fail) {
         }
     }
 }
-/// The unused invite behind a code: who it is for (recovery only) and whether that person may invite others.
-/// Before its time it says nothing but when that is: no name, and no passkeys.
-fn find_invite(t: &Transaction, code: &str) -> Result<(Option<String>, bool), Fail> {
-    let (user, owner, starts): (_, _, i64) = t
+/// What an unused invite opens.
+enum Opens {
+    /// An account that is there already, for whoever lost every way in.
+    Back { user: String },
+    /// A new one. `plans_for`: the new person becomes the coach of whoever made the link.
+    New { owner: bool, plans_for: Option<(String, Share)> },
+}
+/// Before its time it says nothing but when that is: no name, and no passkeys. A coach's code opens an account only if it has a
+/// number, see `rules::may_invite`. In that row `user` is the client, and never somebody whose account it opens.
+fn find_invite(t: &Transaction, code: &str) -> Result<Opens, Fail> {
+    let gone = || Fail::forbidden("This invite was used already or has expired");
+    let (kind, user, owner, share, starts): (String, Option<String>, bool, Share, i64) = t
         .query_row(
-            "SELECT user, owner, coalesce(starts, 0) FROM invites WHERE hash = ?1 AND kind IN ('join', 'recover') AND expires > ?2 AND stopped = 0",
+            "SELECT kind, user, owner, history, weight, coalesce(starts, 0) FROM invites
+             WHERE hash = ?1 AND (kind IN ('join', 'recover') OR n IS NOT NULL) AND expires > ?2 AND stopped = 0",
             params![secret::hash(code), now()],
-            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, Share { history: r.get(3)?, weight: r.get(4)? }, r.get(5)?)),
         )
         .optional()?
-        .ok_or_else(|| Fail::forbidden("This invite was used already or has expired"))?;
-    if starts > now() { Err(Fail::not_yet(starts)) } else { Ok((user, owner)) }
+        .ok_or_else(gone)?;
+    if starts > now() {
+        return Err(Fail::not_yet(starts));
+    }
+    match (kind.as_str(), user) {
+        ("join", None) => Ok(Opens::New { owner, plans_for: None }),
+        ("coach", Some(client)) => Ok(Opens::New { owner: false, plans_for: Some((client, share)) }),
+        ("recover", Some(user)) => Ok(Opens::Back { user }),
+        _ => Err(gone()),
+    }
 }
 fn save(t: &Transaction, user: &str, name: &str, passkey: &Passkey, back: Option<&str>, made: Option<&str>) -> Result<(), Fail> {
     let id = URL_SAFE_NO_PAD.encode(passkey.cred_id());
@@ -121,9 +140,9 @@ fn save(t: &Transaction, user: &str, name: &str, passkey: &Passkey, back: Option
 }
 /// Is this an invite for somebody new? A link to get back in is for one of the ways that say who made them.
 pub fn new_person(t: &Transaction, code: &str) -> Result<(), Fail> {
-    match find_invite(t, code)?.0 {
-        None => Ok(()),
-        Some(_) => Err(Fail::invalid("With this link, take a passkey or a spare key")),
+    match find_invite(t, code)? {
+        Opens::New { .. } => Ok(()),
+        Opens::Back { .. } => Err(Fail::invalid("With this link, take a passkey or a spare key")),
     }
 }
 /// What somebody will sign in with from now on.
@@ -151,7 +170,10 @@ pub fn enter(
     way: &Way,
     here: Option<&auth::Person>,
 ) -> Result<(Value, String), Fail> {
-    let (invited, owner) = find_invite(t, code)?;
+    let (invited, owner, plans_for) = match find_invite(t, code)? {
+        Opens::Back { user } => (Some(user), false, None),
+        Opens::New { owner, plans_for } => (None, owner, plans_for),
+    };
     let maker: Option<String> = t.query_row("DELETE FROM invites WHERE hash = ?1 RETURNING maker", [secret::hash(code)], |r| r.get(0))?;
     let at = now();
     let (user, back) = if let Some(invited) = &invited {
@@ -163,6 +185,9 @@ pub fn enter(
         let name = text::line("The name", name, 40)?;
         t.execute("INSERT INTO users (id, name, owner, created) VALUES (?1, ?2, ?3, ?4)", params![user, name, owner, at])?;
         crate::shared::notice::joined_by_member(t, maker.as_deref(), &name)?;
+        if let Some((client, share)) = &plans_for {
+            coach::begin(t, client, (user, &name), *share)?;
+        }
         (user, None)
     };
     if invited.is_some() {
@@ -224,8 +249,7 @@ pub async fn join_start(State(app): S, visitor: Visitor, Body(b): Body<JoinStart
     let (invited, known) = app
         .db
         .run(move |t| {
-            let (user, _) = find_invite(t, &code)?;
-            let Some(user) = user else { return Ok((None, vec![])) };
+            let Opens::Back { user } = find_invite(t, &code)? else { return Ok((None, vec![])) };
             let name: String = t.query_row("SELECT name FROM users WHERE id = ?1", [&user], |r| r.get(0))?;
             let known = known(t, &user)?;
             Ok((Some((user, name)), known))
@@ -281,8 +305,8 @@ pub struct Look {
 }
 pub async fn look(State(app): S, visitor: Visitor, Body(b): Body<Look>) -> Result<Json<Value>, Fail> {
     visitor.door(&app, Kind::Join, 20)?;
-    app.db.run(move |t| t.query_row("SELECT i.kind, i.history, i.weight, i.expires, u.name, coalesce(i.starts, 0) FROM invites i LEFT JOIN users u ON u.id = i.maker WHERE i.hash = ?1 AND i.expires > ?2 AND i.stopped = 0", params![secret::hash(&b.code), now()],
-        |r| Ok((r.get::<_, i64>(5)?, json!({ "kind": r.get::<_, String>(0)?, "history": r.get::<_, bool>(1)?, "weight": r.get::<_, bool>(2)?, "expires": r.get::<_, i64>(3)?, "from": r.get::<_, Option<String>>(4)? })))).optional()?
+    app.db.run(move |t| t.query_row("SELECT i.kind, i.history, i.weight, i.expires, u.name, coalesce(i.starts, 0), i.n IS NOT NULL FROM invites i LEFT JOIN users u ON u.id = i.maker WHERE i.hash = ?1 AND i.expires > ?2 AND i.stopped = 0", params![secret::hash(&b.code), now()],
+        |r| Ok((r.get::<_, i64>(5)?, json!({ "kind": r.get::<_, String>(0)?, "history": r.get::<_, bool>(1)?, "weight": r.get::<_, bool>(2)?, "expires": r.get::<_, i64>(3)?, "from": r.get::<_, Option<String>>(4)?, "joins": r.get::<_, bool>(6)? })))).optional()?
         .ok_or_else(|| Fail::forbidden("This invite was used already or has expired"))
         .and_then(|(starts, about)| if starts > now() { Err(Fail::not_yet(starts)) } else { Ok(about) })).await.inspect_err(wrong_invite(&app)).map(Json)
 }

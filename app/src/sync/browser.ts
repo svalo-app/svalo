@@ -1,6 +1,7 @@
 // Signing in to the Android app through the browser, where passkeys and password managers work. See "The Android app through the browser" in docs/api.md.
 // The app keeps a secret and shows the browser only its print. What comes back by the verified link is worth nothing without the secret.
 import { HOME, LINK as SET, SHELL } from '../config';
+import { openToSignIn } from '../data/phone';
 import { go, type Next, routes } from '../shared/nav';
 import { challenge, random } from '../shared/secret';
 import { book, redraw, settle } from '../shared/store';
@@ -43,7 +44,10 @@ export async function openBrowser(at: string, { as, next }: Pick<Round, 'as' | '
   book.put('account', ROUND, { secret, at, began: Date.now(), as, next } satisfies Round);
   const print = await challenge(secret);
   await settle(); // the app may be closed while the browser is open
-  window.open(`${at}/#app=${print}${as ? `&as=${encodeURIComponent(as)}` : ''}`, '_blank');
+  await openToSignIn(`${at}/#app=${print}${as ? `&as=${encodeURIComponent(as)}` : ''}`, LINK, () => {
+    cameBack();
+    redraw();
+  });
   redraw();
   return true;
 }
@@ -133,6 +137,12 @@ async function confirm(): Promise<boolean> {
   return true;
 }
 throughBrowser({ can: () => byBrowser(serverNow()), confirm });
+/** Whoever waits for the confirmation hears that there is none. */
+function cameBack() {
+  const was = hope;
+  hope = null;
+  was?.stop(new ApiError('cancelled'));
+}
 /** So long after coming back to the app the link has arrived, or it never will. */
 const LINGERS = 3000;
 /** Back in the app: the screens say what is missing. Somebody who only came back has not confirmed. */
@@ -145,7 +155,6 @@ export function followBrowser() {
     if (!was) return;
     await wait(LINGERS);
     if (hope !== was || busy) return;
-    hope = null;
-    was.stop(new ApiError('cancelled'));
+    cameBack();
   });
 }

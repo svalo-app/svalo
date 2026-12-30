@@ -16,6 +16,55 @@ const storage = Object.fromEntries([
   template('t1', 'Plan one', 'bench-press'),
   template('t2', 'Plan two', 'back-squat'),
 ]);
+const CLIENTS = [{ id: 'e1', name: 'Eva', history: false, since: 1 }];
+const signed = Object.fromEntries([
+  rec('account', 'me', {
+    me: { id: 'me', name: 'Adam', passkeys: [], devices: [] },
+    cursor: null,
+    notices: 0,
+    proposals: 0,
+    clients: CLIENTS,
+  }),
+]);
+/** A server where Eva lets this person plan, as docs/api.md has it. `wait` holds its answer to a saved template back. */
+async function coaching(page) {
+  const server = { sent: [], wait: 0 };
+  let record = {
+    type: 'template',
+    id: 'h1',
+    rev: 1,
+    body: { id: 'h1', name: 'Her plan', items: [{ ex: 'bench-press', sets: 3 }] },
+  };
+  await page.context().route('**/api/**', async route => {
+    const q = route.request();
+    const path = new URL(q.url()).pathname.replace('/api', '');
+    if (path === '/sync')
+      return route.fulfill({
+        json: {
+          v: 1,
+          results: (q.postDataJSON()?.changes ?? []).map((_, k) => ({ ok: true, rev: k + 1 })),
+          records: [],
+          gyms: [],
+          cursor: '1',
+          more: false,
+          resend: false,
+          notices: 0,
+          proposals: 0,
+        },
+      });
+    if (path === '/coach') return route.fulfill({ json: { coaches: [], clients: CLIENTS } });
+    if (path === '/coach/clients/e1/templates') return route.fulfill({ json: { templates: [record], own: [], gym: null } });
+    if (path === '/coach/clients/e1/templates/h1') {
+      const { base, body } = q.postDataJSON();
+      server.sent.push({ base, body });
+      record = { ...record, rev: record.rev + 1, body };
+      await new Promise(done => setTimeout(done, server.wait));
+      return route.fulfill({ json: { record } });
+    }
+    return route.fulfill({ status: 404, json: { error: { code: 'not_found', message: '' } } });
+  });
+  return server;
+}
 const COMPUTER = { mouse: true, width: 1280, height: 800, init, storage };
 const parts = page => ({
   list: page.locator('.layer.listed'),
@@ -214,6 +263,44 @@ export const WIDE = {
       await page.waitForTimeout(450);
       assert.equal(await depth(), before);
       await list.locator('.row-main', { hasText: 'Plan one b' }).waitFor();
+    },
+  ],
+  'a computer: a coach saves a template while an exercise is picked beside it': [
+    { ...COMPUTER, storage: { ...storage, ...signed } },
+    async x => {
+      const { page, tab, press, words, look, top } = x;
+      const { list, open, depth } = parts(page);
+      const server = await coaching(page);
+      await x.reload();
+      await tab('library');
+      await list.getByRole('button', { name: words('coach.clients'), exact: true }).click();
+      await list.getByText('Eva', { exact: true }).click();
+      const before = await depth();
+      for (const later of [false, true]) {
+        const kept = server.sent.length;
+        await top.locator('.row-main', { hasText: 'Her plan' }).click();
+        await top.locator('.stepper button').last().click();
+        await press('plan.add');
+        assert.equal(await list.locator('h1').innerText(), words('template.edit'));
+        await open.locator('.pick').first().click();
+        if (!later) await look('pick-beside-a-clients-template');
+        // The answer is slow: the page of an exercise is opened on top meanwhile.
+        const save = list.getByRole('button', { name: words('save'), exact: true });
+        server.wait = later ? 700 : 0;
+        await save.click();
+        if (later) await open.locator('.icon-btn.info, [aria-label^="About"]').first().click();
+        // The template and what was open beside it close.
+        await page.waitForFunction(d => history.state?.d === d, before);
+        await page.waitForTimeout(300);
+        assert.equal(server.sent.length, kept + 1, 'sent once');
+        assert.equal(server.sent.at(-1).body.items.length, 1, 'what was only ticked is not in it');
+        assert.equal(await depth(), before);
+        assert.equal(await top.locator('h1').innerText(), 'Eva');
+        assert.equal(await page.locator('.layer.opened h1').innerText(), 'Eva');
+      }
+      const [first, second] = server.sent;
+      assert.deepEqual([second.base, second.body.items[0].sets], [first.base + 1, first.body.items[0].sets + 1]);
+      await look('client-after-saving');
     },
   ],
 };

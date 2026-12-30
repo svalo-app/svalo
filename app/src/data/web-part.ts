@@ -1,5 +1,5 @@
 // The Android app fetches newer pages by itself: all of it happens in Web.java, which checks every file. The page only says what it wants, and that it is up.
-import { HOME } from '../config';
+import { APPLE, HOME } from '../config';
 import { type Pages, pagesIn } from '../settings/newest';
 import { fetchOutside } from './phone';
 
@@ -42,7 +42,7 @@ export function broken() {
 }
 
 async function web<T>(use: (p: Web) => Promise<T>): Promise<T | undefined> {
-  if (!__SHELL__) return undefined;
+  if (!__SHELL__ || APPLE) return undefined;
   const { registerPlugin } = await import('@capacitor/core');
   try {
     return await use(registerPlugin<Web>('Web'));
@@ -79,7 +79,7 @@ export async function lookForPart(tapped = false, now = false) {
 }
 /** changed: something new is known. */
 export async function watchPart(changed: () => void) {
-  if (!__SHELL__) return;
+  if (!__SHELL__ || APPLE) return; // the App Store brings every new version
   news = changed;
   await learn();
   changed();
@@ -87,7 +87,7 @@ export async function watchPart(changed: () => void) {
 }
 /** Once the first screen has stood for a while. */
 export function standsUp() {
-  if (!__SHELL__) return;
+  if (!__SHELL__ || APPLE) return;
   addEventListener('error', broken);
   setTimeout(() => {
     removeEventListener('error', broken);

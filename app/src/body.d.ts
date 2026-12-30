@@ -172,6 +172,14 @@ declare module '*/body-viewer/src/label.js' {
     turned(): void;
   };
 }
+declare module '*/body-viewer/src/limit.js' {
+  export interface Limit {
+    play(now: number): boolean;
+    draw(now: number): boolean;
+    readonly now: { screen: number; every: number };
+  }
+  export function limit(r: object, o?: { most?: number; least?: number; load?: number }): Limit;
+}
 declare module '*/body-viewer/src/meter.js' {
   export const meter: (
     box: HTMLElement,

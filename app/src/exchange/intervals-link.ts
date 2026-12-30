@@ -1,7 +1,7 @@
 // The connection of this one phone to intervals.icu. The token is a record of the kind "account": never synced, never in a file, a copy or Google's backup.
 // Nothing is sent without a tap. Every address that can be asked is in ASKED.
 import { HOME, INTERVALS } from '../config';
-import { requestOutside } from '../data/phone';
+import { openToSignIn, requestOutside } from '../data/phone';
 import { book, redraw, S, settle } from '../shared/store';
 import { me, onGone, undecided } from '../sync/account';
 import { serverNow } from '../sync/address';
@@ -142,7 +142,7 @@ export async function connect() {
   const url = await signInAddress(INTERVALS, HOME, t);
   // The app may be closed while the browser is open.
   await settle();
-  window.open(url, '_blank');
+  await openToSignIn(url, `${HOME}/intervals`, redraw);
 }
 /** Whether an address the app was opened with is the way back from there. done: what became of it. */
 export function comesBack(url: string, done: (after: Promise<boolean>) => void): boolean {

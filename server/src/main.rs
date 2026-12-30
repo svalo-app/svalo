@@ -4,8 +4,8 @@ use std::{path::Path, process::ExitCode, time::Duration};
 use svalo_server::{
     App,
     account::{self, operator},
-    config::Config,
-    feedback, router,
+    config::{self, Config},
+    feedback, news, router,
     shared::{
         db,
         fail::Fail,
@@ -36,6 +36,7 @@ const HELP: &str = "svalo-server <command>
                       and everyone signs in anew. --just-now: the copy is minutes old, sign-ins stay
   moved               needed once after the domain of the passkeys changed on purpose: the old ones are useless then,
                       and everyone needs a link from recover
+  news <wish> <told>  what the timer runs that asks GitHub for a newer server, see SVALO_NEWS. It needs no settings and no database
   mail-test <address> send a mail as somebody gets who signs in, with a code that opens nothing, and say how it went
 Settings are read from the environment, see server/README.md.";
 
@@ -98,6 +99,7 @@ fn run(words: &[&str]) -> Result<(), String> {
             change(&|t| operator::delete(t, &config, id))
         }
         ["drop-reports", hours] => change(&|t| feedback::outside::drop_recent(t, hours)),
+        ["news", wish, told] => news::ask(Path::new(wish), Path::new(told), &config::github()?),
         ["mail-test", to] => {
             println!("{}", post::try_out(Config::from_env()?.mail.as_ref(), to)?);
             Ok(())

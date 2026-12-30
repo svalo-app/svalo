@@ -2,6 +2,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 mod common;
 use common::*;
+use svalo_server::shared::time::now;
 
 #[tokio::test]
 async fn a_coach_edits_a_template_and_the_person_takes_it_back() {
@@ -444,4 +445,134 @@ async fn a_coach_without_history_cannot_count_what_the_person_logs() {
     }
     put(c).await; // and it still fits
     jana.get(&format!("/api/coach/clients/{id}/workouts")).await.fails("forbidden");
+}
+
+// ---- one link for a coach without an account (from 0.3.1)
+
+async fn link(p: &Person<'_>, history: bool) -> Value {
+    p.post("/api/coach/invites", json!({ "history": history, "weight": history, "newcomer": true })).await.ok()["code"].clone()
+}
+fn owner<'a>(s: &'a Server, name: &str) -> Person<'a> {
+    let p = s.person(name);
+    s.sql(&format!("UPDATE users SET owner = 1 WHERE id = '{}'", p.id));
+    p
+}
+async fn look(s: &Server, code: &Value) -> Reply {
+    s.send("", "POST", "/api/invites/look", json!({ "code": code })).await
+}
+#[tokio::test]
+async fn one_link_makes_the_account_and_the_coach() {
+    let s = server();
+    let eva = owner(&s, "Eva");
+    eva.save("template", "t", 0, template("t", "Legs", &["goblet-squat"])).await;
+    let code = link(&eva, true).await;
+    let seen = look(&s, &code).await.ok();
+    assert_eq!(
+        (&seen["kind"], &seen["joins"], &seen["history"], &seen["weight"], &seen["from"]),
+        (&json!("coach"), &json!(true), &json!(true), &json!(true), &json!("Eva"))
+    );
+    let r = Passkey::new(1).join(&s, code.as_str().unwrap(), "Jana").await.ok();
+    let jana = Person { server: &s, id: r["me"]["id"].as_str().unwrap().into(), token: r["token"].as_str().unwrap().into() };
+    // an account of their own, never Eva's, and nothing of the owner in it
+    assert_ne!(jana.id, eva.id);
+    assert_eq!((&r["me"]["name"], &r["me"]["owner"], &r["me"]["mayInvite"]), (&json!("Jana"), &json!(false), &json!(false)));
+    assert_eq!(jana.sync(Value::Null, json!([])).await["records"].as_array().unwrap().len(), 0);
+    let client = jana.get("/api/coach").await.ok()["clients"][0].clone();
+    assert_eq!(
+        (&client["name"], &client["history"], &client["weight"], &client["hurts"]),
+        (&json!("Eva"), &json!(true), &json!(true), &json!(false))
+    );
+    let path = format!("/api/coach/clients/{}/templates", client["id"].as_str().unwrap());
+    assert_eq!(jana.get(&path).await.ok()["templates"][0]["body"]["name"], "Legs");
+    assert_eq!(eva.get("/api/notices").await.ok()["notices"][0]["kind"], "coach_joined");
+    // used up for everybody, in both ways
+    look(&s, &code).await.fails("forbidden");
+    Passkey::new(2).join(&s, code.as_str().unwrap(), "Karel").await.fails("forbidden");
+    s.person("Petr").post("/api/coach/accept", json!({ "code": code })).await.fails("forbidden");
+    assert_eq!(s.count("SELECT count(*) FROM users"), 3);
+}
+#[tokio::test]
+async fn who_has_an_account_takes_the_same_link_and_no_second_one_is_made() {
+    let s = server();
+    let eva = owner(&s, "Eva");
+    let code = link(&eva, false).await;
+    let start = s.send("", "POST", "/api/join/start", json!({ "invite": code, "name": "Karel" })).await.ok();
+    s.person("Jana").post("/api/coach/accept", json!({ "code": code })).await.ok();
+    // somebody who had begun meanwhile comes too late
+    let credential = Passkey::new(3).create(&start["options"], &Lies::default());
+    let late = json!({ "flow": start["flow"], "credential": credential, "device": "Phone", "token": true });
+    s.send("", "POST", "/api/join/finish", late).await.fails("forbidden");
+    assert_eq!((s.count("SELECT count(*) FROM users"), s.count("SELECT count(*) FROM coaches")), (2, 1));
+}
+#[tokio::test]
+async fn a_plain_code_for_a_coach_makes_no_account() {
+    let s = server();
+    let eva = owner(&s, "Eva");
+    for body in [json!({ "history": true }), json!({ "history": true, "newcomer": false })] {
+        let code = eva.post("/api/coach/invites", body).await.ok();
+        assert_eq!(code["newcomer"], false);
+        assert_eq!(look(&s, &code["code"]).await.ok()["joins"], false);
+        Passkey::new(1).join(&s, code["code"].as_str().unwrap(), "Jana").await.fails("forbidden");
+        s.person("Petr").post("/api/coach/accept", json!({ "code": code["code"] })).await.ok();
+    }
+}
+#[tokio::test]
+async fn only_who_may_invite_lets_a_coach_in() {
+    let s = server();
+    let (eva, petr) = (owner(&s, "Eva"), s.person("Petr"));
+    let ask = async || petr.post("/api/coach/invites", json!({ "history": false, "newcomer": true })).await;
+    ask().await.fails("forbidden");
+    assert_eq!(s.count("SELECT count(*) FROM invites"), 0);
+    // the owner needs a passkey for it, as for any invite
+    s.sql(&format!("UPDATE sessions SET passkey_at = NULL WHERE user = '{}'", eva.id));
+    eva.post("/api/coach/invites", json!({ "history": false, "newcomer": true })).await.fails("confirm");
+    s.sql(&format!("UPDATE sessions SET passkey_at = {}, proof = 'password' WHERE user = '{}'", now(), eva.id));
+    eva.post("/api/coach/invites", json!({ "history": false, "newcomer": true })).await.fails("confirm");
+    eva.post("/api/coach/invites", json!({ "history": false })).await.ok();
+    s.sql(&format!("UPDATE sessions SET proof = NULL WHERE user = '{}'", eva.id));
+    eva.send("PATCH", "/api/server", json!({ "inviting": "everyone" })).await.ok();
+    // five unused ones at a time, both kinds together
+    let first = ask().await.ok()["code"].clone();
+    for _ in 0..2 {
+        ask().await.ok();
+        petr.post("/api/invites", json!({})).await.ok();
+    }
+    ask().await.fails("invalid");
+    petr.post("/api/invites", json!({})).await.fails("invalid");
+    petr.post("/api/coach/invites", json!({ "history": false })).await.ok();
+    // back to the owner alone: they make no account any more, and still let a coach in who has one
+    eva.send("PATCH", "/api/server", json!({ "inviting": "owner" })).await.ok();
+    assert_eq!(look(&s, &first).await.ok()["joins"], false);
+    Passkey::new(1).join(&s, first.as_str().unwrap(), "Jana").await.fails("forbidden");
+    s.person("Karel").post("/api/coach/accept", json!({ "code": first })).await.ok();
+}
+#[tokio::test]
+async fn such_a_link_ends_with_the_others() {
+    let s = server();
+    let eva = owner(&s, "Eva");
+    let dead = async |code: &Value| {
+        look(&s, code).await.fails("forbidden");
+        Passkey::new(1).join(&s, code.as_str().unwrap(), "Jana").await.fails("forbidden");
+    };
+    // the person sends their coach away
+    let id = eva.coached_by(&s.person("Petr"), true).await;
+    let code = link(&eva, true).await;
+    let mine = eva.get("/api/coach").await.ok()["coaches"][0]["id"].as_str().unwrap().to_owned();
+    eva.send("DELETE", &format!("/api/coach/coaches/{mine}"), Value::Null).await.ok();
+    dead(&code).await;
+    assert!(!id.is_empty());
+    // whoever runs the server ends it by its number, and signs the person out
+    let code = link(&eva, true).await;
+    let r = s.app.db.look(account::operator::report).map_err(|e| e.message).unwrap();
+    let n = r["invites"][0]["n"].to_string();
+    assert_eq!((r["invites"].as_array().unwrap().len(), &r["invites"][0]["owner"]), (1, &json!(false)));
+    s.app.db.now(|t| account::operator::uninvite(t, &n)).map_err(|e| e.message).unwrap();
+    dead(&code).await;
+    let code = link(&eva, true).await;
+    s.sql(&format!("UPDATE invites SET expires = {}", now() - 1));
+    dead(&code).await;
+    // the account behind it is gone
+    let code = link(&eva, true).await;
+    eva.send("DELETE", "/api/me", Value::Null).await.ok();
+    dead(&code).await;
 }
