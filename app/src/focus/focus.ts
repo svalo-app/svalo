@@ -7,9 +7,13 @@ export interface Focus {
   kinds: Kind[];
   /** Muscles set by hand. They stay when a goal is added or taken away. */
   hand: Record<string, Level>;
+  /** For one or two workouts a week. Never saved here: it is a setting of its own (easyGoals), which older apps keep. */
+  easy?: boolean;
 }
 /** Hard sets a week. 0: no mark, and never listed as a gap. */
 export const MARK: Record<Level, number> = { more: 10, normal: 4, little: 0 };
+/** About the least that still builds muscle. Reachable with one or two workouts for the whole body. */
+const EASY = MARK.normal;
 /** Muscles that everybody finds in the list. Smaller ones join it when a goal asks for them. */
 export const BIG = marksOf(['muscle']);
 /** A tap goes round. */
@@ -33,7 +37,8 @@ export const levels = (f: Focus | null | undefined): Record<string, Level> | nul
 /** The mark of a muscle, 0 for none. usual: for whoever picked nothing. */
 export const markFor = (f: Focus | null | undefined, usual: number) => {
   const l = levels(f);
-  return (muscle: string) => (l ? MARK[l[muscle] ?? 'little'] : usual);
+  const of = (level: Level) => (f?.easy ? Math.min(EASY, MARK[level]) : MARK[level]);
+  return (muscle: string) => (l ? of(l[muscle] ?? 'little') : usual);
 };
 
 /** Nothing picked is no focus, and a level that the goals give anyway need not be kept. */

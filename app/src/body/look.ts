@@ -1,22 +1,28 @@
 // What the Body tab shows. It stays while the app is open.
+import { isSet } from '../focus/focus';
 import type { Period } from '../history/periods';
 import { date, upper } from '../i18n/i18n';
 import { isoDay, isoTime } from '../shared/days';
 import { go } from '../shared/nav';
-import { redraw } from '../shared/store';
+import { redraw, S } from '../shared/store';
 import type { Words } from './share';
 
-export type Side = 'trained' | 'stronger';
-export const SIDES: Side[] = ['trained', 'stronger'];
+export type Side = 'trained' | 'stronger' | 'goals';
+/** The goals stand here only once somebody picked some: who did not is never told that something is missing. */
+export const sides = (): Side[] => (isSet(S.settings.focus) ? ['trained', 'goals', 'stronger'] : ['trained', 'stronger']);
 interface Look {
   side: Side;
   period: Period;
   /** The first moment of the month, null for the latest one with a workout. */
   month: number | null;
+  /** What the goals are compared with: the last seven days, or the average week of the last four. */
+  span: 'week' | 'usual' | null;
   /** The muscle pointed at. */
   muscle: string | null;
 }
-export const look: Look = { side: 'trained', period: 'month', month: null, muscle: null };
+export const look: Look = { side: 'trained', period: 'month', month: null, span: null, muscle: null };
+/** Nobody chose yet: a single week says little where goals are for one or two workouts in it. */
+export const spanNow = () => look.span ?? (S.settings.easyGoals ? 'usual' : 'week');
 /** Changes what is shown, on the tab and on the full screen alike. */
 export function show(what: Partial<Look>) {
   Object.assign(look, what);

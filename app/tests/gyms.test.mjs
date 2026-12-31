@@ -126,8 +126,8 @@ test('what a gym has: the first by its draft, a private one only what was switch
   // A new gym like another one has the same.
   const copy = L.STARTS.find(([k]) => k === 'copy')[1](gym('home'));
   assert.deepEqual(Object.keys(copy).sort(), ['band', 'bench', 'dumbbells', 'pull-up-bar']);
-  assert.deepEqual(L.STARTS.find(([k]) => k === 'none')[1](), {});
-  const parts = new Set(L.PARTS.map(p => p.id));
+  assert.deepEqual(L.STARTS.find(([k]) => k === 'none')[1](), { [L.REST]: 'gone' });
+  const parts = new Set([L.REST, ...L.PARTS.map(p => p.id)]);
   for (const [k, f] of L.STARTS)
     assert.ok(
       Object.keys(f(gym('home'))).every(p => parts.has(p)),

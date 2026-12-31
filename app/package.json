@@ -1,7 +1,7 @@
 {
   "name": "svalo",
-  "version": "0.3.1-1",
-  "build": 77,
+  "version": "0.3.1-2",
+  "build": 79,
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",
@@ -17,6 +17,7 @@
     "test:coach": "node tests/ui/new-coach.mjs",
     "test:makers": "node tests/ui/makers.mjs",
     "test:servers": "node tests/ui/two-servers.mjs",
+    "test:older": "node tests/ui/older.mjs",
     "missing": "node tools/missing.mjs",
     "build": "tsc && node tools/build.mjs",
     "dev": "node tools/serve.mjs",

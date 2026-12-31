@@ -9,6 +9,7 @@ import { exercise } from '../exercises/exercises';
 import { InEnglish } from '../exercises/InEnglish';
 import { Kettlebell } from '../face/Kettlebell';
 import { NO_GYM } from '../gym/gym';
+import { Learn } from '../gym/Learn';
 import { CoachLine } from '../hurts/CoachLine';
 import { change, date, day, facts, locale, num, t, upper } from '../i18n/i18n';
 import { gymName, muscleName, nameOf } from '../i18n/names';
@@ -368,6 +369,7 @@ export function SummaryScreen({ id }: { id: string }) {
           </section>
         )}
         {answered && <p class="pad dim">{answered}</p>}
+        <Learn g={S.gyms.find(g => g.id === w.gym)} workouts={[w]} />
         <TrainedAlong w={w} />
         <SendCard w={w} where="summary" />
         <MuscleMap w={w} />

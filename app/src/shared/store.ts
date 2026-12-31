@@ -1,4 +1,5 @@
 // Everything the app remembers. Change it inside update(), which saves what is different.
+
 import { STYLE } from '../config';
 import { Book } from '../data/book';
 import { emptySmall, openDisk, type Small } from '../data/disk';
@@ -7,6 +8,7 @@ import { isSynced, keyOf, type Rec } from '../data/records';
 import { fresh, join, mend, place, type State, split, touched } from '../data/state';
 import { exercise, record, setOwn } from '../exercises/exercises';
 import { baseId } from '../exercises/versions';
+import type { Focus } from '../focus/focus';
 import { type Answers, type Gym, inside, missing, NO_GYM, only } from '../gym/gym';
 import { sampleHistory } from '../history/sample';
 import { forgetHurts } from '../hurts/today';
@@ -281,6 +283,8 @@ export const best = () => past().best;
 export const musclesIn = (w: Workout) => past().muscles.get(w.id) ?? {};
 /** The same, exercise by exercise. */
 export const workIn = (w: Workout): Work[] => past().work.get(w.id) ?? [];
+/** What matters to the person, with how strictly it is meant. For marks and order; what is saved is settings.focus. */
+export const focusNow = (): Focus | null => (S.settings.focus ? { ...S.settings.focus, easy: !!S.settings.easyGoals } : null);
 /** The muscle style on screen. */
 export const styleNow = () => S.settings.style || STYLE;
 /** A chosen gym that is not here was deleted on another phone, or it comes with a later part of the first sync: until then none is chosen, never another one. */

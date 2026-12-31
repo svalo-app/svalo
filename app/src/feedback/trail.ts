@@ -23,6 +23,7 @@ const OPEN = new Set<Route['at']>([
   'library',
   'gym',
   'plan',
+  'ahead',
   'workout',
   'training',
   'settings',

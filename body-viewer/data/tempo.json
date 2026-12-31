@@ -492,12 +492,11 @@
   "band-overhead-pallof-press": {
    "kind": "reach",
    "seconds": [
-    2.4,
+    3,
     0.5,
-    2.4,
+    3,
     0.3
-   ],
-   "steps": true
+   ]
   },
   "band-pull-apart": {
    "kind": "raise"

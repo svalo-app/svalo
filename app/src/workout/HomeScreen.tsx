@@ -21,7 +21,7 @@ import { PhoneAppCard } from '../settings/PhoneApp';
 import { UpdateCard } from '../settings/UpdateCard';
 import { back, go, tab } from '../shared/nav';
 import { room } from '../shared/panes';
-import { type Draft, gymNow, here, logged, S, say } from '../shared/store';
+import { type Draft, focusNow, gymNow, here, logged, S, say } from '../shared/store';
 import { NotSaved } from '../shared/Trouble';
 import { Bar, Icon, IconButton, Sheet, TellButton } from '../shared/ui';
 import { Asides } from '../sync/AsideSheet';
@@ -139,7 +139,7 @@ const LEAST = 3;
 function BodyCard() {
   const all = regionSets();
   // What matters little to somebody is no gap, but its sets are sets. Where nothing matters more, all parts count.
-  const mark = markFor(S.settings.focus, 1);
+  const mark = markFor(focusNow(), 1);
   const wanted = all.filter(r => region(r.id).muscles.some(mark));
   const gaps = wanted.length ? wanted : all;
   const least = all.some(r => r.sets >= 0.05) ? gaps.sort((a, b) => a.sets - b.sets).slice(0, LEAST) : [];

@@ -133,6 +133,12 @@ for (const s of ['_r', '_l']) {
   for (const p of ['shin', 'foot', 'thigh']) for (const q of ['thigh', 'shin', 'foot']) pairs.push([p + s, q + o]);
   pairs.push(['foot' + s, 'thigh' + s]);
 }
+const GROIN = 0.032; // half the width of the soft parts between the legs, which our bodies don't show: a cable or bar between the legs has to stay clear of them
+const groin = (sk, W) => {
+  const k = sk.index.get('pelvis'),
+    top = add(W.P[k], qrot(W.R[k], [0, -0.11 * sk.size, 0.075 * sk.size]));
+  return [0, 0.02, 0.04, 0.06].map(d => sub(top, [0, d, 0]));
+}; // they hang straight down from the front of the pelvis, 6 cm
 /** One body, ready to be measured. model: from readModel(). */
 export function load(model) {
   const sk = new Skeleton(model),
@@ -211,6 +217,12 @@ export function measure({ sk, S, byPart, next }, ex, most = 24) {
         if (deep > 0.002) put(`${plain(part)} in ${name(e)}`, deep, n, pt);
       }),
     );
+    const soft = groin(sk, W);
+    for (const e of E)
+      if (e.kind === 'tube' && !['pad', 'foam', 'frame', 'mat'].includes(e.m)) {
+        const near = Math.min(...soft.map(c => gapTo(e, c)));
+        if (near < GROIN) put(`${name(e)} at the crotch`, GROIN - near, n, soft[0]);
+      }
     for (let i = 0; i < E.length; i++)
       for (let j = i + 1; j < E.length; j++) {
         const a = E[i],

@@ -112,6 +112,10 @@ export async function phone({
   mouse = false,
   shots,
   port = PORT,
+  /** Runs before the first page is asked for, such as one that answers with other pages. */
+  ways,
+  /** A script and its argument that run on every page before all others, such as the moved clock of moved-day.mjs. */
+  before,
   args = [],
 } = {}) {
   const browser = await chromium.launch(
@@ -130,6 +134,7 @@ export async function phone({
     locale,
     ...(userAgent ? { userAgent } : {}),
   });
+  if (before) await context.addInitScript(...before);
   if (Object.keys(storage).length)
     await context.addInitScript(s => {
       if (location.origin === 'null') return; // an empty page has no storage
@@ -139,6 +144,7 @@ export async function phone({
   if (init) await context.addInitScript(init);
   // No test reaches a real server, whatever the network here allows. With a service worker the browser's own cache is part of the test, and a route would switch it off.
   if (!worker) await context.route(/^https:/, r => r.abort());
+  await ways?.(context);
   const page = await context.newPage();
   // The first picture of the body holds the page up for seconds without a graphics chip, more so with several browsers at once.
   const slow = Number(process.env.SLOW) || 1;

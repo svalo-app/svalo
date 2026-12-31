@@ -142,7 +142,7 @@ test('a full upper body workout still gets recommendations', () => {
   assert.ok(r.length > 0);
 });
 test('a private gym has only what was switched on', () => {
-  const g = { ...twoGyms()[1], id: 'a', answers: {} };
+  const g = { ...twoGyms()[1], id: 'a', answers: { [L.REST]: 'gone' } };
   assert.deepEqual(L.missing(L.exercise('pull-up'), L.inside(g)), ['pull-up-bar']);
   assert.deepEqual(L.missing(L.exercise('push-up'), L.inside(g)), []);
   const [hall] = twoGyms(),

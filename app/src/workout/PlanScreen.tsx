@@ -4,6 +4,7 @@ import { useRef, useState } from 'preact/hooks';
 import { exercise } from '../exercises/exercises';
 import { InEnglish } from '../exercises/InEnglish';
 import { PracticeToo } from '../exercises/Practice';
+import { AheadCard } from '../focus/Ahead';
 import { missing, substitutes } from '../gym/gym';
 import { HurtsLine, HurtsMark } from '../hurts/HurtsScreen';
 import { day, facts, list, num, t, upper } from '../i18n/i18n';
@@ -132,6 +133,7 @@ export function PlanScreen({ desk }: { desk: Desk }) {
         )}
         {goal?.kind === 'client' && <NoPast client={goal.person} />}
         {isToday && d.items.length > 0 && <HurtsLine />}
+        <AheadCard desk={desk} />
         {d.items.length > 0 && (
           <Sortable
             list={d.items}

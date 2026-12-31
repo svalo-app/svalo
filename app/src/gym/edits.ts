@@ -1,7 +1,7 @@
 // Every change to a gym goes through here, so that a shared gym keeps its history and each change can be taken back.
 import { S, update } from '../shared/store';
 import { newId } from '../workout/plan';
-import type { Bar, Gym, GymEdit, GymField } from './gym';
+import { type Bar, type Gym, type GymEdit, type GymField, isOpen, PARTS, REST } from './gym';
 
 const MOST = 200;
 
@@ -102,12 +102,43 @@ export const answered = (g: Gym, spot: Spot): Gym => {
   return next;
 };
 
+const PART = new Set(PARTS.map(p => p.id));
+/** A change that still waits for its day, because it was learned from training. The server has never heard of it. */
+const waiting = (gym: string, spot: Spot) => S.edits.find(e => e.gym === gym && !!e.later && !e.sent && sameSpot(e, spot));
+/** It goes with the next changes after all. */
+const hurry = (gym: string, spot: Spot) => {
+  const e = waiting(gym, spot);
+  if (!e) return;
+  update(s => {
+    s.edits = s.edits.map(o => {
+      if (o.id !== e.id) return o;
+      const { later: _, ...now } = o;
+      return now;
+    });
+  });
+};
+/** Takes back what was learned and not told yet: it leaves no trace. In a private gym there is no list of changes, so the answer simply goes. */
+export function takeBack(gym: string, spot: Spot) {
+  const e = waiting(gym, spot);
+  if (e)
+    update(s => {
+      s.gyms = s.gyms.map(g => (g.id === gym ? apply(g, e.field, e.key ?? '', e.from) : g));
+      s.edits = s.edits.filter(o => o.id !== e.id);
+    });
+}
 /** The change made by typing last. One that took something back is never typed over, or its "from" would be a value that is gone. */
 let typed = '';
 /** Changes one thing in a gym. Typing in the same field again within a minute counts as one change. */
-export function edit(gym: string, field: GymField, key: string, to: unknown) {
-  const g = S.gyms.find(o => o.id === gym);
-  if (!g) return;
+export function edit(gym: string, field: GymField, key: string, to: unknown, later?: number) {
+  const found = S.gyms.find(o => o.id === gym);
+  if (!found || same(valueOf(found, field, key), to)) return;
+  if (field === 'part' && PART.has(key)) {
+    // The first word about a gym nobody knew anything about must not say that everything else is missing.
+    if (isOpen(found) && !found.answers[REST]) edit(gym, 'part', REST, 'here', later);
+    if (!later) hurry(gym, { field, key: REST });
+  }
+  takeBack(gym, { field, key });
+  const g = S.gyms.find(o => o.id === gym)!;
   const from = valueOf(g, field, key);
   if (same(from, to)) return;
   update(s => {
@@ -127,8 +158,18 @@ export function edit(gym: string, field: GymField, key: string, to: unknown) {
       s.edits = same(merged.from, to) ? s.edits.slice(0, -1) : [...s.edits.slice(0, -1), merged];
       return;
     }
-    const e: GymEdit = { id: newId(), gym, field, ...(key ? { key } : {}), from, to, at: Date.now() };
-    typed = e.id;
+    const e: GymEdit = {
+      // Everybody gets the id, so it must not tell when something was learned
+      id: newId(later),
+      gym,
+      field,
+      ...(key ? { key } : {}),
+      from,
+      to,
+      at: Date.now(),
+      ...(later ? { later } : {}),
+    };
+    typed = later ? '' : e.id;
     // Only what the server has already may go.
     const old = s.edits.filter(o => o.sent).slice(0, Math.max(0, s.edits.length + 1 - MOST));
     s.edits = [...s.edits.filter(o => !old.includes(o)), e];
@@ -157,6 +198,7 @@ export function canUndo(e: GymEdit): boolean {
 /** Puts back what was there before this change. It is a change of its own, so it shows in the history too. */
 export function undo(e: GymEdit) {
   if (!canUndo(e)) return;
+  if (e.later && !e.sent) return takeBack(e.gym, e);
   update(s => {
     s.gyms = s.gyms.map(g => (g.id === e.gym ? answered(apply(g, e.field, e.key ?? '', e.from), e) : g));
     s.edits = [

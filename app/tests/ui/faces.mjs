@@ -73,14 +73,26 @@ const steps = motion => async x => {
   await press('exercises');
   const field = top.getByRole('searchbox');
   await field.fill('');
+  // Watched from inside the page: a busy computer types slowly and answers late, and the reading takes only a second.
+  await page.evaluate(() => {
+    const seen = { typed: 0, came: 0, drawn: 0 };
+    window.seen = seen;
+    addEventListener('input', () => Object.assign(seen, { typed: performance.now(), came: 0, drawn: 0 }), true);
+    new MutationObserver(() => {
+      if (!document.querySelector('.layer:not(.below) .follower .kettlebell')) return;
+      seen.came ||= performance.now();
+      seen.drawn++;
+    }).observe(document.body, { subtree: true, childList: true, attributes: true });
+  });
   await field.pressSequentially('zzqx', { delay: 90 });
-  if (motion) assert.equal(await bell.count(), 0, 'not while somebody types');
   const spot = await top.locator('.follower').boundingBox();
   await bell.waitFor();
   if (motion) {
-    // It looks up for 0.35 seconds before it starts to read.
-    assert.ok(await moves(bell), 'it reads');
+    await page.waitForTimeout(1000);
     assert.ok((await comesToRest(page, bell)) < 3000);
+    const { typed, came, drawn } = await page.evaluate(() => window.seen);
+    assert.ok(came - typed > 400, `not while somebody types: ${came - typed} ms after the last letter`);
+    assert.ok(drawn > 5, 'it reads');
     await page.waitForTimeout(200);
   }
   assert.equal(await changes(bell), 0, 'it rests, and costs nothing then');

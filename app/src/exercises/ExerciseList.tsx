@@ -8,7 +8,7 @@ import { byName, day, facts, type Key, list, num, t } from '../i18n/i18n';
 import { englishName, muscleName, nameOf, partName, regionName } from '../i18n/names';
 import { go } from '../shared/nav';
 import { useOpened } from '../shared/nav-context';
-import { favourite, here, isFavourite, lastTime, latest, S } from '../shared/store';
+import { favourite, focusNow, here, isFavourite, lastTime, latest, S } from '../shared/store';
 import { Icon, IconButton } from '../shared/ui';
 import { setsText } from '../shared/words';
 import { type Area, areas, recommend } from '../workout/complement';
@@ -138,7 +138,7 @@ export function ExerciseList({
       fit,
     );
     const sorted = !words && !base && !fav;
-    const order = sorted ? areas(plan, realWeek(), tired(), S.settings.focus) : [];
+    const order = sorted ? areas(plan, realWeek(), tired(), focusNow()) : [];
     const mine = regions.length
       ? order.filter(a => regions.includes(a.region))
       : plan.length
@@ -179,7 +179,20 @@ export function ExerciseList({
         ? mine.map(area => ({ area, all: good.filter(e => !e.own && home(e) === area.region) })).filter(o => o.all.length)
         : null,
     };
-  }, [words, fav, kind, regions.join(), like, S.gymId, plan.length, !!kit, S.own, S.settings.focus, anew.current]);
+  }, [
+    words,
+    fav,
+    kind,
+    regions.join(),
+    like,
+    S.gymId,
+    plan.length,
+    !!kit,
+    S.own,
+    S.settings.focus,
+    S.settings.easyGoals,
+    anew.current,
+  ]);
   const recent = tips.length ? realWeek() : {};
   const so = (sets: number) => (sets ? t('list.so_far', { n: Math.round(sets * 10) / 10 }) : t('list.nothing_yet'));
 
