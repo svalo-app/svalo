@@ -169,8 +169,10 @@ A number that changes during the rep is a list: `[a, b]` runs from the start to 
 | `arms.pinch` | A plate held between the straight thumb and the straight fingers |
 | `arms.width` | Keeps the hands at one place on a bar |
 | `arms.rail` | The bar runs on fixed rails (smith machine): it keeps this `z`, and the body stands or lies so that the hands fit. With `arms.lift` the arms follow instead |
-| `arms.round`, `arms.thumb` | How thick the thing in the fist is. `thumb` can also be `knot` or `end`: the fists follow the way the rope hangs |
+| `arms.round`, `arms.thumb` | How thick the thing in the fist is, one number or a list over the movement. `thumb` can also be `knot` or `end`: the fists follow the way the rope hangs |
 | `arms.slant` | How far a handle may lie across the fist, degrees; 22 if missing, 0 closes the fist straight round it |
+| `arms.cupped` | 0 to 1: the fingers lie along the end of a thick bar and both hands clasp it (landmine). The second hand has to reach the bar too, `apart` in `tools/check.mjs` measures it |
+| `legs.footTurn` | Foot of a free leg turned against the shin, degrees, plus is toes out. `toeOut` does nothing on a free leg |
 | `arms.curl`, `arms.follow` | Open hands hollowed round something big (degrees), and how much they and the dumbbell lean with the chest (0 to 1): the goblet grip. `over` of the dumbbell: how high its upper plate lies above the palms |
 | `arms.along` | The bar slides along the front of the legs, this far from the hip, knee and ankle joints |
 | `arms.along.path` | Instead of a fixed distance: how far in front of the ankle the bar is, evenly spaced over the repetition |
@@ -389,6 +391,10 @@ The numbers are from release 1.1.0 except where they say otherwise.
 | Dead hang | 3.8 and 2.6 | 1.5 and 1.6 |
 
 Tried and left out: drawing the edge up by 3.7 or 4.2 cm instead of 2.6, which leaves 1.6 in a shrug, but bone and torn corners show in a hang; letting the edge follow the blade alone tore the muscle in a hang; moving the edge without letting it follow the trapezius made it come through with raised arms.
+
+**Side of the belly under the broad back muscle** (seen in the kneeling rope crunch). In a deep bend the oblique came out through the latissimus, which looked as if the back muscle had a hole. `tools/tuck.mjs` pushes the points that are hidden under the latissimus at rest further in, on both bodies. Run it last, after `tools/settle.mjs`; the edge that shows is not moved. `tests/fist.test.mjs` measures it.
+
+**Fists.** The fingers were fitted to one bar and the little finger went through most of them by up to a centimetre. The tables STRAIGHT, SLANTED and BACKWARD in `src/solver.js` hold a fitted fist for each thickness and slant; `tests/fist.test.mjs` allows 8.5 mm, the softness of a finger.
 
 **Four faults somebody marked.** `tools/settle.mjs` and `tools/mend.mjs`; `tests/settle.test.mjs` measures the first three, small pictures in `tests/pictures.json` show all four.
 

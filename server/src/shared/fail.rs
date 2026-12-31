@@ -57,6 +57,14 @@ impl Fail {
     pub fn paused() -> Self {
         Self::new(StatusCode::FORBIDDEN, "paused", "This account is paused. Ask whoever runs this server")
     }
+    /// The person took their training to another server, and the copy here is locked. `until`: when it is deleted, if they said so.
+    pub fn moved(to: &str, until: Option<i64>) -> Self {
+        Self::moved_away().with(json!({ "to": to, "until": until }))
+    }
+    /// The same for an AI: where to is only for the person.
+    pub fn moved_away() -> Self {
+        Self::new(StatusCode::FORBIDDEN, "moved", "This account moved to another server, and the copy here can't be changed")
+    }
     pub fn not_found() -> Self {
         Self::new(StatusCode::NOT_FOUND, "not_found", "Not found")
     }

@@ -2014,3 +2014,24 @@ async fn a_coach_joins_by_mail_with_the_clients_link() {
     let plain = eva.post("/api/coach/invites", json!({ "history": true })).await.ok();
     w.s.send("", "POST", "/api/join/mail", json!({ "invite": plain["code"], "address": "petr@example.com" })).await.fails("forbidden");
 }
+
+/// The address of the new server is not in it: a mail program would make a link of it, and whoever holds the phone could write it.
+#[tokio::test]
+async fn a_move_is_told_by_mail_and_once_more_after_a_month() {
+    let w = world().await;
+    let eva = w.joined("Eva", EVA, GOOD).await;
+    w.quiet().await;
+    let to = json!({ "to": "https://evil.example.net" });
+    eva.post("/api/me/moved", to.clone()).await.ok();
+    let first = w.mail(EVA, "moved to another server").await;
+    assert!(first.contains("Nothing is deleted.") && !first.contains("evil"), "{first}");
+    for later in 0..3 {
+        w.s.sql("UPDATE later SET at = at - 2678400000, due = due - 2678400000");
+        w.s.app.tidy().await;
+        let mails = w.quiet().await;
+        assert_eq!(mails.len(), usize::from(later == 0), "{mails:?}");
+    }
+    eva.post("/api/me/moved", json!({ "to": "https://evil.example.net", "delete": true })).await.ok();
+    let last = w.mail(EVA, "moved to another server").await;
+    assert!(last.contains("in 30 days it is deleted") && !last.contains("evil"), "{last}");
+}

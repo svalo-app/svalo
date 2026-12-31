@@ -2199,6 +2199,14 @@
   "prop calfarm.y",
   "prop calfarm.z",
   "prop kneebar.y",
-  "prop kneebar.z"
+  "prop kneebar.z",
+  "body.legs.footTurn",
+  "body.arms.slant",
+  "body.arms.curl",
+  "body.arms.cupped",
+  "body.arms.follow",
+  "prop goblet.over",
+  "prop gobletside.over",
+  "prop gobletside.bar"
  ]
 }

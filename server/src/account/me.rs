@@ -23,6 +23,7 @@ use std::sync::Arc;
 use super::{
     gone,
     later::{self, Step},
+    moved,
     rules::{self, Inviting},
 };
 
@@ -79,7 +80,9 @@ pub fn about_session(t: &Transaction, user: &str, session: &str) -> Result<Value
         })
         .optional()?;
     let later: Vec<Value> = t
-        .prepare("SELECT id, what, arg, device, at, due FROM later WHERE user = ?1 AND what <> 'password' ORDER BY due")?
+        .prepare(
+            "SELECT id, what, arg, device, at, due FROM later WHERE user = ?1 AND what NOT IN ('password', 'moved', 'locked') ORDER BY due",
+        )?
         .query_map([user], |r| {
             Ok(json!({ "id": r.get::<_, String>(0)?, "what": r.get::<_, String>(1)?, "arg": r.get::<_, String>(2)?,
                 "device": r.get::<_, String>(3)?, "at": r.get::<_, i64>(4)?, "due": r.get::<_, i64>(5)? }))
@@ -92,10 +95,11 @@ pub fn about_session(t: &Transaction, user: &str, session: &str) -> Result<Value
             |r| Ok(json!({ "starts": r.get::<_, i64>(0)?, "expires": r.get::<_, i64>(1)? })),
         )
         .optional()?;
-    let may_invite = !new && (owner || !paused && rules::get(t)? == Inviting::Everyone);
+    let moved = moved::about(t, user)?;
+    let may_invite = !new && moved.is_null() && (owner || !paused && rules::get(t)? == Inviting::Everyone);
     Ok(
         json!({ "id": user, "name": name, "owner": owner, "paused": paused, "mayInvite": may_invite, "passkeys": passkeys, "devices": devices,
-        "spareKey": spare, "returns": returns, "recover": recover, "email": email, "password": password, "google": google, "later": later, "gymCare": crate::gym::rules::about(t, user)? }),
+        "spareKey": spare, "returns": returns, "recover": recover, "email": email, "password": password, "google": google, "later": later, "moved": moved, "gymCare": crate::gym::rules::about(t, user)? }),
     )
 }
 pub async fn show(State(app): S, EvenPaused(p): EvenPaused) -> Answer {
@@ -160,7 +164,7 @@ pub fn delete(t: &Transaction, user: &str) -> Result<(), Fail> {
     {
         notice::tell(t, &person, "coach_left", &name)?;
     }
-    t.execute("DELETE FROM invites WHERE maker = ?1", [user])?;
+    rules::end_links(t, user)?;
     t.execute("DELETE FROM users WHERE id = ?1", [user])?;
     gone::note(t, user)
 }
@@ -175,7 +179,8 @@ const EXPORT: &[(&str, &str)] = &[
     ("emailBefore", "SELECT address, until FROM emails_before WHERE user = ?1"),
     ("password", "SELECT created FROM passwords WHERE user = ?1"),
     ("google", "SELECT sub AS number, since FROM googles WHERE user = ?1"),
-    ("later", "SELECT what, device, at, due FROM later WHERE user = ?1"),
+    ("later", "SELECT what, device, at, due FROM later WHERE user = ?1 AND what NOT IN ('moved', 'locked')"),
+    ("moved", "SELECT arg AS address, device, at, iif(what = 'moved', due, NULL) AS due FROM later WHERE user = ?1 AND what IN ('moved', 'locked')"),
     ("knownDevices", "SELECT used FROM known WHERE user = ?1"),
     ("returns", "SELECT how, device, at, until FROM returns WHERE user = ?1"),
     ("records", "SELECT kind, id, rev, body, by, at FROM records WHERE user = ?1 AND body IS NOT NULL ORDER BY kind, id"),

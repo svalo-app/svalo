@@ -15,6 +15,16 @@ const SETS = new RegExp(
   `(?<![\\w.,])(\\d{1,2})\\s*(?:sets?\\s*)?(?:x|×|\\*|of)\\s*(\\d{1,4})${TO}(\\d{1,4}))?${UNIT}(?![\\d])`,
   'i',
 );
+/** 3x40 m, 3x400 metres: no reps and no time, and "m" could be either. */
+const FAR = /^\s*(?:m|km|met(?:re|er)s?|kilomet(?:re|er)s?|ft|feet|yards?|yds?|miles?)\b/i;
+/** 3x1:30 is 3x90 s, also 1:30-2:00. */
+const CLOCK =
+  /((?:x|×|\*|of|sets)\s*)(\d{1,2}):([0-5]\d)(?:\s*(?:-|–|—|to)\s*(\d{1,2}):([0-5]\d))?(?![\d:])(?:\s*(?:minutes?|mins?|m)\b)?/i;
+const inSeconds = (s: string) =>
+  s.replace(CLOCK, (_, x: string, m: string, sec: string, m2?: string, sec2?: string) => {
+    const from = Number(m) * 60 + Number(sec);
+    return `${x}${m2 ? `${from}-${Number(m2) * 60 + Number(sec2)}` : from} s`;
+  });
 const KG = new RegExp(`(?:@\\s*)?(?<![\\w.,])(${N})${TO}(${N}))?\\s*(kgs?|lbs?|pounds)\\b`, 'i');
 /** Said beside the numbers, and nothing to tell the person. */
 const FILLER = /\b(?:reps?|repetitions|sets?|each(?: side| leg| arm)?|per (?:side|leg|arm)|bodyweight|bw|at|with)\b/gi;
@@ -75,6 +85,10 @@ export function meant(name: string): { ex: string; usual?: boolean } | { options
     options = best(words.filter((_, j) => j !== k).join(' '));
   return { options };
 }
+const isFar = (s: string, sets: RegExpExecArray) => !sets[4] && FAR.test(s.slice(sets.index + sets[0].length));
+/** The hints belong to the exercise, not to one line of it: where it stands twice, both are kept. */
+const both = (was: string | undefined, now: string) =>
+  !was || was === now ? now : was.split('; ').includes(now) ? was : cut(`${was}; ${now}`, MOST.words);
 interface Read {
   name: string;
   planned: Omit<Planned, 'ex'>;
@@ -84,9 +98,9 @@ interface Read {
 function read(whole: string): Read | null {
   const turn = TURN.exec(whole);
   const last = TURNS.exec(whole);
-  let s = whole.slice(turn?.[0].length ?? 0, last?.index).replace(BULLET, '');
+  let s = inSeconds(whole.slice(turn?.[0].length ?? 0, last?.index).replace(BULLET, ''));
   const sets = SETS.exec(s);
-  if (!sets) return null;
+  if (!sets || isFar(s, sets)) return null;
   let name = s.slice(0, sets.index);
   let after = s.slice(sets.index + sets[0].length);
   s = name + after;
@@ -156,9 +170,11 @@ export function readPlain(text: string): Received | null {
     const r = read(s);
     if (!r) {
       const plain = s.replace(BULLET, '');
-      if (!link && !items.length && !unclear.length) {
+      const sets = SETS.exec(plain);
+      const far = !!sets && isFar(plain, sets);
+      if (!far && !link && !items.length && !unclear.length) {
         if (!BULLET.test(s) && plain.length <= MOST.name) title = plain;
-      } else if ((link || BULLET.test(s)) && lost.length < 10) lost.push(cut(plain, MOST.name));
+      } else if ((far || link || BULLET.test(s)) && lost.length < 10) lost.push(cut(plain, MOST.name));
       continue;
     }
     if (items.length + unclear.length >= MOST.exercises) {
@@ -172,7 +188,7 @@ export function readPlain(text: string): Received | null {
     if ('ex' in m) {
       items.push(fitting(m.ex, planned));
       if (m.usual) usual.push(m.ex);
-      if (r.words) said[baseId(m.ex)] = r.words;
+      if (r.words) said[baseId(m.ex)] = both(said[baseId(m.ex)], r.words);
     } else unclear.push({ at: items.length, name: cut(r.name, MOST.name), options: m.options, planned, words: r.words });
   }
   if (!items.length && !unclear.length) return null;
@@ -218,7 +234,7 @@ export function settle(r: Received, k: number, ex: string | null): Received {
   return {
     ...r,
     items,
-    ...(u.words ? { said: { ...r.said, [baseId(ex)]: u.words } } : {}),
+    ...(u.words ? { said: { ...r.said, [baseId(ex)]: both(r.said?.[baseId(ex)], u.words) } } : {}),
     // Those written after it stand one further down now.
     unclear: r.unclear!.flatMap((o, j) => (j === k ? [] : [{ ...o, at: o.at + (j > k ? 1 : 0) }])),
   };

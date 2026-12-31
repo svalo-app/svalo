@@ -241,6 +241,7 @@ async fn save(State(app): S, p: Person, At((id, template)): At<(String, String)>
     app.db
         .run(move |t| {
             let a = access(t, &p, &id)?;
+            account::moved::still_here(t, &a.person)?;
             let now = store::get(t, &a.person, Kind::Template, &template)?;
             let items = plan::check(&Known::of(&state.catalog, t, &a.person)?, &Held::by(now.as_ref()), &b.body.items)?;
             let rev = now.as_ref().map_or(Ok(0), |r| number(t, &a.person, r))?;

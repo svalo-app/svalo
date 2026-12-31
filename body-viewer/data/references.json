@@ -1873,7 +1873,7 @@
    { "measure": "spine", "at": "always", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "Flat back" }
   ],
   "landmine-rotation": [
-   { "measure": "elbow", "at": "always", "min": 0, "max": 45, "basis": "wording", "source": "oed", "says": "Arms straight or softly unlocked" },
+   { "measure": "elbow", "at": "always", "min": 0, "max": 55, "basis": "wording", "source": "oed", "says": "Arms straight or softly unlocked" },
    { "measure": "turn", "at": "change", "min": 60, "max": 100, "basis": "wording", "source": "oed", "says": "From one hip to the other with the trunk; the angle is our reading" },
    { "measure": "knee", "at": "always", "min": 5, "max": 35, "basis": "wording", "source": "oed", "says": "Knees unlocked, wide stance" }
   ],

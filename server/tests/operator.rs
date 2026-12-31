@@ -245,6 +245,7 @@ async fn a_paused_person_can_see_to_the_account_and_leave_and_nothing_else() {
     let open = [
         "GET /me",
         "DELETE /me",
+        "POST /me/moved",
         "GET /export",
         "GET /notices",
         "POST /notices/read",
@@ -340,6 +341,124 @@ async fn a_paused_person_can_see_to_the_account_and_leave_and_nothing_else() {
     run(&s, |t| operator::pause(t, &eva.id));
     eva.send("DELETE", "/api/me", Value::Null).await.ok();
     assert_eq!(s.count("SELECT count(*) FROM users"), 1);
+}
+/// The same list for the copy that somebody left behind here. Reading and taking back stay open.
+#[tokio::test]
+async fn whoever_moved_away_can_change_nothing_here_any_more() {
+    let s = server();
+    let (eva, petr) = (s.person("Eva"), s.person("Petr"));
+    eva.save("note", "dip", 0, json!({ "text": "mine" })).await;
+    let ai = eva.key(true).await;
+    let client = eva.coached_by(&petr, true).await;
+    let templates = format!("/api/coach/clients/{client}/templates");
+    petr.send("PUT", &format!("{templates}/t1"), json!({ "base": 0, "body": template("t1", "Before", &["dip"]) })).await.ok();
+    eva.post("/api/me/moved", json!({ "to": "https://my.svalo.app" })).await.ok();
+
+    // Their account, and ways in and out. Also what asks for no sign-in
+    let open = [
+        "POST /me/moved",
+        "POST /notices/read",
+        "POST /passkeys/start",
+        "POST /passkeys/finish",
+        "POST /pair",
+        "POST /spare-key",
+        "POST /returns/{id}/refuse",
+        "POST /recover/stop",
+        "POST /signout",
+        "POST /known",
+        "POST /later/{id}/stop",
+        "POST /password",
+        "POST /email",
+        "POST /email/finish",
+        "POST /email/prove",
+        "POST /email/prove/finish",
+        "POST /app/let-in",
+        // reads, see below
+        "POST /sync",
+        "POST /signin/key",
+        "POST /join/key",
+        "POST /join/start",
+        "POST /join/finish",
+        "POST /signin/start",
+        "POST /signin/finish",
+        "POST /pair/finish",
+        "POST /join/mail",
+        "POST /join/mail/finish",
+        "POST /signin/mail",
+        "POST /signin/mail/finish",
+        "POST /signin/password",
+        "POST /password/forgot",
+        "POST /password/forgot/finish",
+        "POST /email/undo",
+        "POST /google/start",
+        "POST /google/finish",
+        "POST /app/start",
+        "POST /app/finish",
+        "POST /invites/look",
+        "PUT /rooms/{room}/phones/{phone}",
+        "PUT /api/reports/{id}",
+    ];
+    // Each of these only takes something back or away. A new one has to be put here on purpose
+    let takes_back = [
+        "DELETE /me",
+        "DELETE /ai/{id}",
+        "DELETE /api/reports/{id}",
+        "DELETE /coach/clients/{id}",
+        "DELETE /coach/coaches/{id}",
+        "DELETE /devices/{id}",
+        "DELETE /email",
+        "DELETE /feedback/all/{n}",
+        "DELETE /feedback/{id}",
+        "DELETE /google",
+        "DELETE /gym-hidden/{id}",
+        "DELETE /hevy",
+        "DELETE /passkeys/{id}",
+        "DELETE /rooms/{room}",
+        "DELETE /spare-key",
+    ];
+    let all = routes();
+    for route in open.iter().chain(&takes_back) {
+        assert!(all.iter().any(|r| r == route), "{route} is gone");
+    }
+    let mut closed = 0;
+    for route in &all {
+        let (method, path) = route.split_once(' ').unwrap();
+        if method == "GET" || open.contains(&route.as_str()) {
+            continue;
+        }
+        if method == "DELETE" {
+            assert!(takes_back.contains(&route.as_str()), "{route}");
+            continue;
+        }
+        let path = path.replace("{n}", "1").replace("{id}", "1").replace("{edit}", "1").replace("{kind}", "note");
+        let path: String = path.split('/').map(|p| if p.starts_with('{') { "x" } else { p }).collect::<Vec<_>>().join("/");
+        let r = eva.send(method, &format!("/api{path}"), json!({})).await;
+        assert_eq!((r.status.as_u16(), &r.json()["error"]["code"]), (403, &json!("moved")), "{route}: {}", r.text);
+        closed += 1;
+    }
+    assert!(closed > 20, "{closed}");
+    assert_eq!(
+        s.mcp(&ai, "tools/list", json!({})).await.fails("moved")["error"]["to"],
+        serde_json::Value::Null,
+        "where to is only for the person"
+    );
+
+    // Another phone still gets everything, but what it has to say is not taken, and it hears where to
+    assert_eq!(eva.sync(Value::Null, json!([])).await["records"].as_array().unwrap().len(), 2);
+    let new = json!({ "kind": "note", "id": "row", "base": 0, "body": { "text": "late" } });
+    let e = eva.post("/api/sync", json!({ "v": 1, "cursor": null, "changes": [new] })).await.fails("moved");
+    assert_eq!((&e["error"]["to"], &e["error"]["until"]), (&json!("https://my.svalo.app"), &Value::Null));
+    assert_eq!(eva.get("/api/records/count").await.ok(), json!({ "note": 1, "template": 1 }));
+    eva.get("/api/records/deleted").await.ok();
+    assert!(eva.get("/api/export").await.text.contains("\"moved\":[{\"address\":\"https://my.svalo.app\""));
+
+    // The coach reads on, changes nothing, and does not hear where they went
+    petr.get(&templates).await.ok();
+    let r = petr.send("PUT", &format!("{templates}/t2"), json!({ "base": 0, "body": template("t2", "After", &["dip"]) })).await;
+    r.fails("forbidden");
+    assert!(!r.text.contains("svalo.app"), "{}", r.text);
+    eva.send("DELETE", &format!("/api/coach/coaches/{client}"), Value::Null).await.ok();
+    petr.get(&templates).await.fails("not_found");
 }
 /// "GET /me" and so on, as the source declares them.
 fn routes() -> Vec<String> {
@@ -596,4 +715,39 @@ async fn nobody_stands_longer_than_promised_in_the_list_of_deleted_accounts() {
     // Nobody else leaves, and still the database forgets
     s.app.tidy().await;
     assert_eq!(s.app.db.now(|t| Ok(meta(t, "gone")?)).unwrap(), Some(format!("{} new\n", today - 35)));
+}
+
+// ---- links that were still open
+
+/// Whoever lost the server's trust lets nobody else in, neither with an invite nor as a coach.
+#[tokio::test]
+async fn unused_links_end_with_a_pause_a_sign_out_and_a_move() {
+    for how in ["pause", "sign out", "move"] {
+        let s = server();
+        let (eva, petr) = (s.person("Eva"), s.person("Petr"));
+        s.sql("INSERT OR REPLACE INTO meta VALUES ('inviting', 'everyone')");
+        let mut codes = vec![];
+        for p in [&eva, &petr] {
+            let link = p.post("/api/invites", json!({})).await.ok()["link"].as_str().unwrap().to_owned();
+            codes.push(link.split_once("#join=").unwrap().1.to_owned());
+            for newcomer in [true, false] {
+                let code = p.post("/api/coach/invites", json!({ "history": true, "newcomer": newcomer })).await.ok()["code"].clone();
+                codes.push(code.as_str().unwrap().to_owned());
+            }
+        }
+        let back = s.invite("recover", Some(&eva.id), false);
+        match how {
+            "pause" => drop(run(&s, |t| operator::pause(t, &eva.id))),
+            "sign out" => drop(run(&s, |t| operator::sign_out(t, &eva.id, false))),
+            _ => drop(eva.post("/api/me/moved", json!({ "to": "https://my.svalo.app" })).await.ok()),
+        }
+        for (n, code) in codes.iter().enumerate() {
+            let r = s.send("", "POST", "/api/invites/look", json!({ "code": code })).await;
+            if n < 3 { drop(r.fails("forbidden")) } else { drop(r.ok()) }
+        }
+        // A way back into the account itself ends only with the sign-out, as before
+        let r = s.send("", "POST", "/api/invites/look", json!({ "code": back })).await;
+        assert_eq!(r.status.is_success(), how != "sign out", "{how}");
+        assert_eq!(report(&s)["invites"].as_array().unwrap().len(), 2, "{how}: only Petr's");
+    }
 }

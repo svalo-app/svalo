@@ -3,6 +3,7 @@
 use super::{
     back::{REMEMBERED, signed_in_lately},
     later::{self, OPERATOR},
+    rules,
 };
 use crate::{
     config::Config,
@@ -89,6 +90,7 @@ pub fn sign_out(t: &Transaction, id: &str, passkeys: bool) -> Result<Value, Fail
     let devices = t.execute("DELETE FROM sessions WHERE user = ?1", [id])?;
     let ai = t.execute("DELETE FROM ai_connections WHERE user = ?1", [id])?;
     t.execute("DELETE FROM invites WHERE user = ?1", [id])?;
+    rules::end_links(t, id)?;
     // Stolen or not, none of them is trusted any more, and none is left that could stop a step that waits
     t.execute("DELETE FROM known WHERE user = ?1", [id])?;
     // What somebody asked for by mail goes on: whoever runs the server can still stop that
@@ -154,12 +156,13 @@ pub fn keep(t: &Transaction, id: &str) -> Result<Value, Fail> {
     Ok(json!({ "ok": true }))
 }
 
-/// Nothing is deleted, and the person can still sign in, take everything along, and leave.
+/// Nothing is deleted but their unused links, and the person can still sign in, take everything along, and leave.
 pub fn pause(t: &Transaction, id: &str) -> Result<Value, Fail> {
     if is_owner(t, id)? {
         return Err(Fail::invalid("The owner cannot be paused"));
     }
     t.execute("UPDATE users SET paused = coalesce(paused, ?1) WHERE id = ?2", params![now(), id])?;
+    rules::end_links(t, id)?;
     Ok(json!({ "ok": true }))
 }
 pub fn resume(t: &Transaction, id: &str) -> Result<Value, Fail> {

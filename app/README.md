@@ -234,7 +234,7 @@ The Body tab has a third side, Goals, once somebody picked goals or muscles (`sr
 - Made-up workouts have no Share.
 
 ## A workout in words, from an AI or a friend
-`src/library/plain.ts` reads a readable link (`/t#Push;Bench_press_3x8_60kg`), pasted text and what another Android app shares (`MainActivity.asAddress` turns that into `svalo:text#…`). It is looked at first and never saved by itself. An unclear name is a question with the closest ones, the whole list and "Leave it out"; it is never guessed. "Use it today" goes into the plan on Home and into no template.
+`src/library/plain.ts` reads a readable link (`/t#Push;Bench_press_3x8_60kg`), pasted text and what another Android app shares (`MainActivity.asAddress` turns that into `svalo:text#…`). It is looked at first and never saved by itself. An unclear name is a question with the closest ones, the whole list and "Leave it out"; it is never guessed. "Use it today" goes into the plan on Home and into no template. `3x1:30` is 90 seconds; a distance (`3x40 m`) has no place in a set and is said to be not read. Hints belong to the exercise, so one that stands twice keeps both.
 
 `Planned.exact` says that the workout begins with the weight of the plan and not with that of the last time. The person chooses where the two differ (`src/workout/two-weights.ts`). It stands only in a plan for today, never in a template or a finished workout.
 

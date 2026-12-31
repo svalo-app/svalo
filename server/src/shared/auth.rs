@@ -41,6 +41,8 @@ pub struct Person {
     pub owner: bool,
     pub session: String,
     pub paused: bool,
+    /// They took everything to another server: the copy here can be read, but not changed.
+    moved: Option<Moved>,
     /// Came back without the passkey a short time ago: what it grew out of, and until when it counts as new.
     new: Option<(String, i64)>,
     /// When the person last confirmed that it is them, also in another way than with a passkey.
@@ -53,11 +55,30 @@ pub struct Person {
     /// Held until the work is done, and by the answer until it has gone out.
     pub turn: Option<limit::Turn>,
 }
+/// Where somebody went, and when the copy here is deleted.
+#[derive(Clone, Debug)]
+struct Moved {
+    to: String,
+    until: Option<i64>,
+}
+impl Moved {
+    /// The two columns that `JOINED` brings: where to, and until when.
+    const COLUMNS: &str = "m.arg, iif(m.what = 'moved', m.due, NULL)";
+    const JOINED: &str = "LEFT JOIN later m ON m.user = u.id AND m.what IN ('moved', 'locked')";
+    fn read(r: &rusqlite::Row, first: usize) -> rusqlite::Result<Option<Self>> {
+        let until = r.get(first + 1)?;
+        Ok(r.get::<_, Option<String>>(first)?.map(|to| Moved { to, until }))
+    }
+}
 /// Tells `gate` that the browser's cookie has to be prolonged as well.
 #[derive(Clone, Default)]
 struct Prolonged(Arc<AtomicBool>);
 
 impl Person {
+    /// Before anything of theirs is changed, where a request may also only read.
+    pub fn still_here(&self) -> Result<(), Fail> {
+        self.moved.as_ref().map_or(Ok(()), |m| Err(Fail::moved(&m.to, m.until)))
+    }
     /// Not for a new sign-in: these are other people's things.
     pub fn owner_only(&self) -> Result<(), Fail> {
         self.settled()?;
@@ -141,8 +162,8 @@ pub async fn person(app: &App, headers: &HeaderMap, from: &Visitor) -> Result<Op
         let (hash, at) = (secret::hash(&token), now());
         // Also at the first use on a new day, because the day is what whoever runs the server sees
         let later = |used: i64| at - used > HOUR || at / DAY != used / DAY;
-        let found = t.query_row("SELECT u.id, u.name, u.owner, s.id, s.passkey_at, s.used, u.paused IS NOT NULL, b.id, b.until, s.proof, s.way IS NOT NULL FROM sessions s JOIN users u ON u.id = s.user LEFT JOIN returns b ON b.id = s.back AND b.state = 'new' AND b.until > ?3 WHERE s.hash = ?1 AND s.used > ?2", params![hash, at - SESSION_LIFE, at],
-            |r| Ok(Person { new: r.get::<_, Option<String>>(7)?.zip(r.get(8)?), proof: r.get(9)?, weak: r.get(10)?, id: r.get(0)?, name: r.get(1)?, owner: r.get(2)?, session: r.get(3)?, passkey_at: r.get(4)?, paused: r.get(6)?, prolonged: later(r.get(5)?), turn: None })).optional()?;
+        let found = t.query_row(&format!("SELECT u.id, u.name, u.owner, s.id, s.passkey_at, s.used, u.paused IS NOT NULL, b.id, b.until, s.proof, s.way IS NOT NULL, {} FROM sessions s JOIN users u ON u.id = s.user {} LEFT JOIN returns b ON b.id = s.back AND b.state = 'new' AND b.until > ?3 WHERE s.hash = ?1 AND s.used > ?2", Moved::COLUMNS, Moved::JOINED), params![hash, at - SESSION_LIFE, at],
+            |r| Ok(Person { new: r.get::<_, Option<String>>(7)?.zip(r.get(8)?), proof: r.get(9)?, weak: r.get(10)?, id: r.get(0)?, name: r.get(1)?, owner: r.get(2)?, session: r.get(3)?, passkey_at: r.get(4)?, paused: r.get(6)?, moved: Moved::read(r, 11)?, prolonged: later(r.get(5)?), turn: None })).optional()?;
         if found.as_ref().is_some_and(|p| p.prolonged) {
             t.execute("UPDATE sessions SET used = ?1 WHERE hash = ?2", params![at, hash])?;
             // Its mark lasts as long after the last use, not after the sign-in
@@ -156,14 +177,27 @@ pub async fn person(app: &App, headers: &HeaderMap, from: &Visitor) -> Result<Op
     Ok(found)
 }
 
-/// Somebody signed in, also while their account is paused. Only for what they need to see to their account and to leave.
+/// Somebody signed in, also while their account is paused or has moved. Only for what they need to see to their account and to leave.
 /// Everything else asks for a `Person`, so a new request is closed to them unless someone opens it on purpose.
 pub struct EvenPaused(pub Person);
 impl FromRequestParts<Arc<App>> for Person {
     type Rejection = Fail;
     async fn from_request_parts(parts: &mut Parts, app: &Arc<App>) -> Result<Self, Fail> {
+        let EvenMoved(person) = EvenMoved::from_request_parts(parts, app).await?;
+        // Every DELETE that asks for a `Person` only takes something back: a coach, an AI, a friend's look
+        if !matches!(parts.method, Method::GET | Method::HEAD | Method::DELETE) {
+            person.still_here()?;
+        }
+        Ok(person)
+    }
+}
+/// The same for a request that may only read, although it is a POST. It has to ask `still_here` itself before it changes anything.
+pub struct EvenMoved(pub Person);
+impl FromRequestParts<Arc<App>> for EvenMoved {
+    type Rejection = Fail;
+    async fn from_request_parts(parts: &mut Parts, app: &Arc<App>) -> Result<Self, Fail> {
         let EvenPaused(person) = EvenPaused::from_request_parts(parts, app).await?;
-        if person.paused { Err(Fail::paused()) } else { Ok(person) }
+        if person.paused { Err(Fail::paused()) } else { Ok(EvenMoved(person)) }
     }
 }
 impl FromRequestParts<Arc<App>> for EvenPaused {
@@ -238,18 +272,21 @@ pub async fn ai(app: &App, headers: &HeaderMap, from: &Visitor) -> Result<Option
     let Some(token) = bearer(headers).map(str::to_owned) else { return Ok(None) };
     let found = app.db.run(move |t| {
         let at = now();
-        let found = t.query_row("SELECT c.id, c.user, c.name, c.history, c.weight, c.used, u.paused IS NOT NULL FROM ai_tokens k JOIN ai_connections c ON c.id = k.connection JOIN users u ON u.id = c.user WHERE k.hash = ?1 AND k.kind IN ('key', 'access') AND (k.expires IS NULL OR k.expires > ?2)", params![secret::hash(&token), at],
-            |r| Ok((Ai { connection: r.get(0)?, user: r.get(1)?, name: r.get(2)?, share: Share { history: r.get(3)?, weight: r.get(4)? }, turn: None }, r.get::<_, Option<i64>>(5)?, r.get(6)?))).optional()?;
-        if let Some((ai, used, _)) = &found && at - used.unwrap_or(0) > MINUTE { t.execute("UPDATE ai_connections SET used = ?1 WHERE id = ?2", params![at, ai.connection])?; }
-        Ok(found.map(|(ai, _, paused)| (ai, paused)))
+        let found = t.query_row(&format!("SELECT c.id, c.user, c.name, c.history, c.weight, c.used, u.paused IS NOT NULL, {} FROM ai_tokens k JOIN ai_connections c ON c.id = k.connection JOIN users u ON u.id = c.user {} WHERE k.hash = ?1 AND k.kind IN ('key', 'access') AND (k.expires IS NULL OR k.expires > ?2)", Moved::COLUMNS, Moved::JOINED), params![secret::hash(&token), at],
+            |r| Ok((Ai { connection: r.get(0)?, user: r.get(1)?, name: r.get(2)?, share: Share { history: r.get(3)?, weight: r.get(4)? }, turn: None }, r.get::<_, Option<i64>>(5)?, r.get(6)?, Moved::read(r, 7)?))).optional()?;
+        if let Some((ai, used, ..)) = &found && at - used.unwrap_or(0) > MINUTE { t.execute("UPDATE ai_connections SET used = ?1 WHERE id = ?2", params![at, ai.connection])?; }
+        Ok(found.map(|(ai, _, paused, moved)| (ai, paused, moved)))
     }).await?;
-    let Some((mut ai, paused)) = found else {
+    let Some((mut ai, paused, moved)) = found else {
         from.was_wrong(app, Kind::Key)?;
         return Ok(None);
     };
     app.limits.count(format!("ai {}", ai.connection), 120)?;
     if paused {
         return Err(Fail::paused());
+    }
+    if moved.is_some() {
+        return Err(Fail::moved_away());
     }
     let turn = app.turns.wait(&ai.user).await?;
     from.hold(turn.clone());

@@ -7,6 +7,7 @@ pub mod google;
 mod later;
 mod mail;
 mod me;
+pub mod moved;
 pub mod operator;
 pub mod passkeys;
 mod password;
@@ -130,6 +131,7 @@ pub fn routes() -> Router<Arc<App>> {
         .route("/signout", post(devices::sign_out))
         .route("/devices/{id}", delete(devices::remove))
         .route("/me", get(me::show).patch(me::rename).delete(me::leave))
+        .route("/me/moved", post(moved::lock))
         .route("/export", get(me::export))
         .route("/invites", post(me::invite))
         .route("/server", get(rules::show).patch(rules::change))
