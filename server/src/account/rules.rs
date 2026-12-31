@@ -58,6 +58,12 @@ fn member_may_invite(t: &Transaction, member: &str) -> Result<(), Fail> {
     if open >= MOST_LINKS { Err(Fail::invalid("Too many of your invites are still unused")) } else { Ok(()) }
 }
 
+/// The unused links that somebody made: invites, and codes for a coach. Whoever is paused, signed out or gone lets nobody in.
+pub fn end_links(t: &Transaction, maker: &str) -> Result<(), Fail> {
+    t.execute("DELETE FROM invites WHERE maker = ?1", [maker])?;
+    Ok(())
+}
+
 fn settings(t: &Transaction, app: &App) -> Result<Value, Fail> {
     let mut all = json!({ "inviting": get(t)?, "hosted": app.config.hosted });
     if let (Some(all), Some(news)) = (all.as_object_mut(), news::show(t, app.config.news.as_ref())?) {

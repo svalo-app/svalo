@@ -15,6 +15,7 @@ const seg = (p, a, b) => {
 export const LIM = {
   short: 1,
   hand: 1,
+  apart: 5,
   foot: 2.5,
   knee: 40,
   floor: 7,
@@ -66,6 +67,7 @@ export function form(m, sk, ex, still = false) {
     put('short', Math.max(i.short, i.other?.short || 0) * 1000, T); // limb cannot reach its target, mm
     const palm = add(P('hand_r'), qrot(W.R[sk.index.get('hand_r')], i.palm));
     if (!x.change) put('hand', len(sub(palm, i.grip)) * 1000, T); // hand off the handle, mm
+    if (ex.arms.other?.round && !x.change) put('apart', len(sub(i.miss, i.other.miss)) * 1000, T); // both hands on one thing, but only one of them reaches it: the other lies beside it, mm
     for (const [side, legs, f] of [
       ['r', sides[0], i],
       ['l', sides[1], i.other || i],

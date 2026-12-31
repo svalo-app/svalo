@@ -1,6 +1,6 @@
 //! Steps that only a mail or Google confirmed and that somebody could not take back. They wait seven days, and any device can stop them.
 use super::{
-    mail, me,
+    mail, me, moved,
     ways::{self, Gone, Own},
 };
 use crate::{
@@ -66,6 +66,7 @@ pub fn forget_replaced(t: &Transaction, user: &str) -> Result<(), Fail> {
 }
 /// Every hour. What has become impossible meanwhile is dropped.
 pub fn run(t: &Transaction, app: &App) -> Result<(), Fail> {
+    moved::remind(t, app)?;
     let due: Vec<(String, String, String)> = t
         .prepare("DELETE FROM later WHERE due <= ?1 RETURNING user, what, arg")?
         .query_map([now()], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
@@ -95,7 +96,7 @@ pub fn run(t: &Transaction, app: &App) -> Result<(), Fail> {
             }
             "email" if stays(Gone::Email)? => mail::take_away(t, app, &user, false)?,
             "address" if mail::is_free(t, &arg, &user)? => mail::set(t, app, &user, &arg, false)?,
-            "leave" => {
+            "leave" | moved::LEAVES => {
                 me::delete(t, &user)?;
                 app.rooms.forget(&user);
             }

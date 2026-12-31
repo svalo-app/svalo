@@ -31,6 +31,7 @@ The agreement between the app and the server. If something here does not fit the
 | `new_sign_in` | 403 | This device came in without a passkey a short time ago, see [Ways back in](#ways-back-in). `until`: when that ends, missing if the passkey or key that was just used is the new one. Everything else goes on, so say what is closed and until when, and offer the second way in. `until` stands inside `error`, beside `code`. Never sign out because of it |
 | `not_yet` | 403 | A link to get back in that starts later. `starts`, inside `error`: when. Show "This link works from ...", and nothing about whose it is |
 | `paused` | 403 | Whoever runs the server has paused this account. Nothing is deleted. Keep working offline, keep what is not sent yet, say so once, and try again at the next start, not in a loop. Never sign out because of it |
+| `moved` | 403 | From 0.3.2: `{ to, until: ms \| null }` with it. The person moved to another server. Everything that would change something here. Every request of an AI gets it too, without `to` and `until`. Keep what is not sent yet, say so once, offer "Stop, stay here" (see Moving to another server), try again at the next start and not in a loop. Never sign out because of it |
 | `not_found` | 404 | Does not exist, or is not yours. The two are not told apart |
 | `conflict` | 409 | Someone changed it meanwhile |
 | `invalid` | 422 | The content is wrong. `message` says what. Do not send it again unchanged |
@@ -47,7 +48,7 @@ Passkeys follow the browser's own format: pass `options` to `PublicKeyCredential
 
 | Request | Body | Answer |
 |---|---|---|
-| `POST /api/invites/look` | `{ code }` | `{ kind: 'join' \| 'recover' \| 'coach', history, weight, expires, from, joins }`. What a code is for, before using it. `from`: who made it, or null. `joins` (from 0.3.1): somebody without an account can make one with it. True for `join`, and for a `coach` code made for a newcomer |
+| `POST /api/invites/look` | `{ code }` | `{ kind: 'join' \| 'recover' \| 'coach', history, weight, expires, from, joins }`. What a code is for, before using it. `from`: who made it, or null. From 0.3.1 `joins: boolean`: true for `join`, and for a `coach` code that also makes an account |
 | `POST /api/join/start` | `{ invite, name }` | `{ flow, options }` |
 | `POST /api/join/finish` | `{ flow, credential, device, token? }` | `Session` |
 | `POST /api/signin/start` | `{}` | `{ flow, options }` |
@@ -59,13 +60,13 @@ Passkeys follow the browser's own format: pass `options` to `PublicKeyCredential
 | `GET /api/me` | | `Me` |
 | `PATCH /api/me` | `{ name }` | `Me` |
 | `DELETE /api/me` | | Deletes the account and everything in it. Needs a recent passkey. `{ waits: true }` if only Google confirmed it |
-| `GET /api/export` | | Everything stored about the person, as one JSON file. `account` also has `paused` (since when), and `lastDay` and `signedOut`: the day a sign-in that has ended was last used, and the day it ended, each kept for 30 days, else null. Also `spareKeys` (only when they were made) and `returns`. `email`, `emailBefore`, `password` (only when it was made), `google` (the number that stands for the person there), `later` and `knownDevices` |
+| `GET /api/export` | | Everything stored about the person, as one JSON file. `account` also has `paused` (since when), and `lastDay` and `signedOut`: the day a sign-in that has ended was last used, and the day it ended, each kept for 30 days, else null. Also `spareKeys` (only when they were made) and `returns`. `email`, `emailBefore`, `password` (only when it was made), `google` (the number that stands for the person there), `later` and `knownDevices`. From 0.3.2 `moved` |
 | `POST /api/passkeys/start`, `/finish` | `{}`, `{ flow, credential, name }` | Another passkey. Needs a recent passkey |
 | `DELETE /api/passkeys/{id}` | | Not the last one; not the last way in. Needs a recent passkey |
 | `DELETE /api/devices/{id}` | | Signs that device out. `confirm` with `with: 'own'` if a step waits (`later`, `password.before`) and it is the last other device that could stop it. Say so, and offer to stop the step instead |
 | `POST /api/invites` | `{}` | `{ link, expires }`. One person, 7 days. Needs a recent passkey. Only while `me.mayInvite` is true, else `forbidden`. A member can have 5 unused links, then `invalid` |
-| `GET /api/server` | | `{ inviting: 'owner' \| 'everyone', hosted: boolean, news? }`. Owner of the server only. `news` (from 0.3.1), see [News of a newer server](#news-of-a-newer-server-from-031) |
-| `PATCH /api/server` | `{ inviting?, news? }`, at least one | The same. Owner only. `'everyone'` needs a recent passkey. A password (and a code by mail) is not enough: `confirm` with `with: 'passkey'`. Back to `'owner'` cancels the unused links of others. When `hosted`, it stays `'owner'`: hide the switch |
+| `GET /api/server` | | `{ inviting: 'owner' \| 'everyone', hosted: boolean, news? }`. Owner of the server only. From 0.3.1 `news: { on, from, running, asked: ms \| null, newer: { version, day, security, link } \| null }`, missing where it isn't set up (`SVALO_NEWS`). `from`: the repository at GitHub. `link` is made by the server from the number, always at github.com |
+| `PATCH /api/server` | `{ inviting?, news? }`, at least one. `news` from 0.3.1 | The same. Owner only. `news: false` ends the questions to GitHub at once. `'everyone'` needs a recent passkey. A password (and a code by mail) is not enough: `confirm` with `with: 'passkey'`. Back to `'owner'` cancels the unused links of others. When `hosted`, it stays `'owner'`: hide the switch |
 
 ```ts
 interface Session { me: Me; token?: string }
@@ -77,23 +78,22 @@ interface Me { id: string; name: string; owner: boolean;
   // see Ways back in. `back` above: the id of the return it grew out of, while that is new
   spareKey?: { created: number; doubtful: boolean; back: string | null } | null;
   returns?: Return[];
-  recover?: { starts: number; expires: number } | null }   // whoever runs the server made a link into this account
+  recover?: { starts: number; expires: number } | null;    // whoever runs the server made a link into this account
+  // from 0.3.2, see Moving to another server. Missing: the server doesn't know it, so don't offer to lock
+  moved?: { id: string; to: string; device: string; at: number; due: number | null } | null }
 interface Return { id: string; how: 'spare' | 'link'; device: string; at: number; until: number;
   mine: boolean;                // this device came in like that, or was let in by one that did
   refused: boolean;             // somebody said "This wasn't me". Listed only while its records can still be put back
   records: number }             // how many records it changed
 ```
 
-**A paused account** gets `paused` for every request with its sign-in, and for its AIs, except these: `GET` and `DELETE /api/me`, `/api/export`, passkeys, the spare key, `/api/returns/{id}/refuse`, `/api/recover/stop`, `/api/pair`, `/api/signout`, `/api/devices/{id}`, `GET /api/notices` and `/api/notices/read`. Signing in works. So the app still shows Account, export and "Delete account". A coach or friend of a paused person notices nothing; a coach who is paused gets `paused` themselves. Rooms this person opened end within a minute.
+**A paused account** gets `paused` for every request with its sign-in, and for its AIs, except these: `GET` and `DELETE /api/me`, `/api/export`, passkeys, the spare key, `/api/returns/{id}/refuse`, `/api/recover/stop`, `/api/pair`, `/api/signout`, `/api/devices/{id}`, `GET /api/notices` and `/api/notices/read`. Signing in works. From 0.3.2 links they made for others and nobody used end for good. So the app still shows Account, export and "Delete account". A coach or friend of a paused person notices nothing; a coach who is paused gets `paused` themselves. Rooms this person opened end within a minute.
 
-**Signed out by whoever runs the server**, for a stolen phone: all devices get `signed_out`, AIs lose their connection, unused recovery links and coach codes end, rooms within a minute, and on wish the passkeys and the spare key too. Coaches and friends already let in stay, and so do invites the person made for others.
+**Signed out by whoever runs the server**, for a stolen phone: all devices get `signed_out`, AIs lose their connection, unused recovery links and coach codes end, rooms within a minute, and on wish the passkeys and the spare key too. Coaches and friends already let in stay. From 0.3.2 the invites and coach's links that the person made for others and nobody used end too.
 
 An invite link is `https://gym.example.com/#join=CODE`. The code is behind `#`, so it never reaches a server log. The app reads it, then removes it from the address bar.
 
 **Android shell.** A passkey belongs to `gym.example.com`, and the shell's web view has another origin. So the phone signs in with a pairing code: on the website "Add a phone" shows it, the app asks for it. A paired phone has no passkey behind it, so everything that needs a recent one (deleting the account, another phone, AI keys) is done on the website: answer `confirm` there with a link, not a loop. Say beside the code that it must not be read out to anyone. Real passkeys in the shell can come later without changing this interface.
-
-### News of a newer server (from 0.3.1)
-Only on a server whose owner set it up (docs/self-hosting.md). `news` in `GET /api/server` is `{ on, from, running, asked: ms | null, newer: { version, day, security, link } | null }`, and missing where it isn't set up. `from`: the repository at GitHub that is asked. `link`: made by the server from the number, always at github.com. `PATCH /api/server` with `news: false` ends the questions to GitHub at once.
 
 ### Ways back in
 
@@ -292,6 +292,24 @@ What the app has to hold to:
 2. The secret stays on the phone, never in an address, a report, a backup or the log. It is thrown away after `finish`, after 15 minutes, or when a new round begins. It has to survive Android closing the app in between.
 3. Never `svalo://` or any other scheme of one's own.
 4. The page behind `SVALO_APP_LINK`, when it opens in a browser instead: "Open this in the Svalo app", never the code.
+
+### Moving to another server (from 0.3.2)
+
+The copy that stays here is locked, and deleted after 30 days if the person confirmed that. No app uses it yet.
+
+| Method and path | Body | Answer |
+|---|---|---|
+| `POST /api/me/moved` | `{ to, delete?: boolean }` | The same as `GET /api/me`. Locks the account here. `to`: `https://` and a host, a port if needed, nothing after it, plain ASCII (an address with accents as `xn--`), at most 200 characters, not this server: otherwise `invalid`. With `delete: true` it is deleted after 30 days, and that needs a recent passkey, spare key or password: `confirm`; whoever confirmed only by mail or Google gets `confirm` with `with: 'own'`. Without `delete` it stays locked and nothing is ever deleted. A sign-in from the last days gets `new_sign_in`, the owner of the server `forbidden` |
+| `POST /api/later/{id}/stop` | `{}` | As before, with `me.moved.id`: takes the move back. Any device, no confirmation |
+| `GET /api/records/count` | | `{ workout: 780, ... }`, own records without deleted ones. A kind that is missing has none. Equal numbers do not mean equal contents: compare ids and what the new server refused as well |
+
+- **What still works while moved:** every `GET` of a signed-in person, `POST /api/sync` with empty `changes`, every `DELETE` (take back what one shared, delete the account at once with a passkey), signing in and out, passkeys, spare key, export, `/api/later/{id}/stop`. With `changes` in it the whole sync request is refused, so nothing gets lost halfway.
+- **Asked again:** the 30 days don't start anew. Another `to` replaces the address. A later `delete: true` on a lock without an end starts 30 days from then. `delete` can't be taken away alone: stop, and ask again without it.
+- **Order in the app:** first everything is on the new server and compared (`records/count`, ids), then this request, last.
+- New kind of notice `moved`, on every device; `who` is the address. **The address may be a trap:** whoever holds an unlocked phone can write any address there, also a copy of our sign-in page. So "Stop, stay here" comes first, the address is shown in full as text with "Only if you did this yourself", and opening it is never a plain button on another device (security, 30 December). Without a confirmed deletion the notice comes back every 30 days.
+- Mails: one about the lock, and one after 30 days if the copy is still there because nobody confirmed. Neither names the address.
+- `DELETE /api/devices/{id}`: the last other device stays (`confirm` with `with: 'own'`) while a deletion waits, also this one. A lock without an end doesn't count.
+- Coaches keep reading. Saving a workout for somebody who moved is `forbidden`, without saying where they went.
 
 ## Sync
 
@@ -651,15 +669,17 @@ A coach is another person on the server. Several are possible.
 
 | Request | Body | Answer |
 |---|---|---|
-| `POST /api/coach/invites` | `{ history, weight?, newcomer? }` | `{ code, expires, newcomer }`. Needs a recent passkey. Give it to the coach. One use, 7 days. `newcomer: true` (from 0.3.1), see [One link for a coach](#one-link-for-a-coach-from-031) |
+| `POST /api/coach/invites` | `{ history, weight?, newcomer?: true }` | `{ code, expires, newcomer }`. Needs a recent passkey. Give it to the coach. One use, 7 days. From 0.3.1 `newcomer`: whoever has no account here can make one with this code. Only for somebody who may invite (`me.mayInvite`), otherwise `forbidden`. The owner needs a passkey or the spare key for it: `confirm`. Others have at most 5 open links of both kinds together: `invalid` |
 | `POST /api/coach/accept` | `{ code }` | `Client` |
-| `GET /api/coach` | | `{ coaches: { id, name, history, weight, hurts, since }[], clients: Client[], newcomers? }`. `newcomers: true` (from 0.3.1): the server knows `newcomer`. Without it, don't offer that |
+| `GET /api/coach` | | `{ coaches: { id, name, history, weight, hurts, since }[], clients: Client[], newcomers: true }`. `newcomers` from 0.3.1. Missing: the server doesn't know the switch, so don't show it |
 | `PATCH /api/coach/coaches/{id}` | `{ history?, weight?, hurts? }` | `{}`. Switching on needs a recent passkey. What is left out stays as it is. Switching `history` or `weight` off also cancels every code that nobody has used yet. A body with none of the three is `invalid` |
 | `DELETE /api/coach/coaches/{id}` | | Takes the access back at once, and cancels every code that nobody has used yet |
 | `DELETE /api/coach/clients/{id}` | | The coach steps down |
 | `GET /api/coach/clients/{id}/templates` | | `{ templates: (Rec & { undone: boolean })[], more: boolean, gym: Gym, own: ClientsOwn[] }`. `undone`: the person took this coach's last change back. `gym` is the one in use, without its `place`: mark what it does not allow. `own`: the client's custom exercises. If the client has chosen no gym: `gym` has the id `other`, an empty `name`, and every part `here`, so nothing is marked. Say "No gym chosen yet" then |
 | `PUT /api/coach/clients/{id}/templates/{template}` | `{ base, body: Template }` | `{ record: Rec, cannot: [] }`. `cannot` is always empty. Both apps mark what the gym lacks by its equipment. `rev` in these two answers is a number that only says which version it is: it neither grows nor counts anything. Send it back as `base` |
 | `GET /api/coach/clients/{id}/workouts?before=` | | `{ workouts, more }`, up to 50 at a time, fewer when they are large. `forbidden` without the history switch. `bodyKg` in them only with the weight switch, `hurt` only with its own |
+
+**One link for a coach without an account** (from 0.3.1): `/api/join/start`, `/api/join/key`, `/api/join/mail` and Google take a code made with `newcomer` as `invite`. The account and the connection come in one step, and the code is used up. Whoever has an account uses `/api/coach/accept` with the same code. When inviting goes back to the owner alone, a member's open coach links no longer make an account; a coach with an account can still use them, and `joins` is then false.
 
 ```ts
 interface Client { id: string; name: string; history: boolean; weight: boolean; hurts: boolean; since: number }
@@ -689,12 +709,6 @@ A coach plans with our exercises and with those of this client, never with their
 
 A coach cannot delete a template, and cannot change a workout, a note or a gym of the person.
 
-### One link for a coach (from 0.3.1)
-With `newcomer: true` a coach's link also makes an account for somebody who has none here: account and connection come in one step, and the code is used up.
-- Only for somebody who may invite (`me.mayInvite`), otherwise `forbidden`. The owner of the server needs a passkey or the spare key: `confirm`. Others have at most 5 open links of both kinds together: `invalid`.
-- Every way to join takes the code as `invite`: `/api/join/start`, `/api/join/key`, `/api/join/mail` and Google. Whoever has an account sends it to `/api/coach/accept` as before.
-- When inviting goes back to the owner alone, a member's open links no longer make an account (`joins` is false then). A coach with an account can still use them.
-
 ## Notices
 
 | Request | Answer |
@@ -712,8 +726,9 @@ interface Notice { id: number; at: number; read: boolean; undone: boolean;
     | 'link_asked'              // whoever runs the server made a link into this account, see me.recover. who: empty
     | 'spare_made'              // a spare key was made or replaced. who: the device it was done on
     | 'password_set' | 'email_set' | 'email_removed' | 'google_added' | 'google_removed' | 'later'
-    | 'new_server' | 'new_server_repair'   // from 0.3.1, to the owner: a newer server is out, who: its version. The second one closes a weak spot and is said again once after a week. Both disappear after the update
-    | 'hevy_connected';         // a Hevy key was put in or replaced. who: the device it was done on
+    | 'hevy_connected'          // a Hevy key was put in or replaced. who: the device it was done on
+    | 'moved'                   // from 0.3.2, see Moving to another server. who: the address
+    | 'new_server' | 'new_server_repair';   // from 0.3.1, to the owner: a newer server version; repair: it closes a security hole, said again once after a week. who: the version. Both disappear after the update
   who: string;                  // the coach, the person, the AI, or the new device. Empty for feedback without a name
   template?: { id: string; name: string };
   before?: Template | null; after?: Template | null }   // coach_new and coach_edit. null: no longer kept, or there was none

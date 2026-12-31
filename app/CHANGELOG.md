@@ -2,6 +2,14 @@
 
 Everything that changed in Svalo since 0.3.0, the first public version, the newest one first. The short list with pictures is in the app, under You, What is new.
 
+## 0.3.1-3 - 2026-12-31
+
+- 29 movements corrected, among them the landmine exercises, now with both hands clasped round the bar, the waiter curl, the kettlebell hip flexion and the rope crunch. Fingers no longer go through a bar.
+- The lying leg raise and the clamshell are seen from the back, where the muscle that works is.
+- The grey patch at the collarbone is gone.
+- A workout in words: `3x1:30` is read as 90 seconds. A distance such as `3x40 m` is said to be not read, before it became 40 seconds. An exercise that stands twice keeps both hints.
+- Both bodies are new, so this update is about 8 MB. The Android app asks before it downloads it.
+
 ## 0.3.1-2 - 2026-12-31
 
 - Training goals show on the body: Body, Goals says what is still missing, for the last 7 days or on average over 4 weeks, and plans a workout for it.

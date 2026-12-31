@@ -35,6 +35,10 @@ test('the example of the page for AIs, and every name on its list, are understoo
   const page = readFileSync(new URL('../tools/for-ai.txt', import.meta.url), 'utf8');
   const link = /https:\S+\/t#\S+/.exec(page)[0];
   assert.equal(L.checker.checked(link).good, true);
+  // Every piece shown as an example, with sets of its own: Squat_1x5_100kg;Squat_3x8_80kg
+  const pieces = page.match(/(?<![\w/#;~])[A-Z][\w~:,;-]*_\d+x\d[\w~:,;-]*/g);
+  assert.ok(pieces.length >= 4, `${pieces}`);
+  for (const p of pieces) assert.equal(L.checker.checked(`https://my.svalo.app/t#X;${p}`).good, true, p);
   for (const line of exercisesText(L).split('\n').slice(3).filter(Boolean)) {
     const [name, versions] = line.split(' | ');
     const id = name.split(' ')[0];
@@ -66,6 +70,32 @@ test('pounds, minutes and turns', () => {
   assert.ok(r.items[0].ss && r.items[0].ss === r.items[1].ss);
   assert.deepEqual(r.items[2].target.n, [60, 60]);
   assert.equal(r.items[2].ss, undefined);
+});
+test('a time by the clock is read, and a distance is said to be not read, never taken for seconds', () => {
+  const n = s => readPlain(`https://my.svalo.app/t#X;${s}`).items[0].target.n;
+  assert.deepEqual(n('Plank_3x1:30'), [90, 90]);
+  assert.deepEqual(n('Plank_3x1:00-1:30_min'), [60, 90]);
+  assert.deepEqual(n('Plank_3x2min'), [120, 120]);
+  for (const far of ['3x40m', '3x2m', '3x40_metres', '3x1km', '3x20-40_m', '3x100_ft']) {
+    const r = readPlain(`https://my.svalo.app/t#X;Dip_3x8;Farmers_walk_${far}`);
+    assert.equal(r.items.length, 1, far);
+    assert.equal(r.lost.length, 1, far);
+  }
+  const text = readPlain('Farmers walk 3x40m\nDip 3x8');
+  assert.deepEqual(
+    [text.name, text.lost],
+    ['', ['Farmers walk 3x40m']],
+    'neither the name of the workout nor gone without a word',
+  );
+  assert.deepEqual(readPlain('Farmers hold 3x40s, walk 40 m').said, { 'farmers-hold': 'walk 40 m' });
+  assert.deepEqual(n('Dip_3x8_medium_pace'), [8, 8]);
+  assert.deepEqual(readPlain('Dip 3x8 @ 10 kg, rest 1:30').said, { dip: 'rest 1:30' });
+});
+test('an exercise that stands twice keeps both hints, once each', () => {
+  const r = readPlain('Bench press 1x5 100 kg, heavy\nBench press 3x8 80 kg, slow\nBench press 1x12 60 kg, slow');
+  assert.deepEqual(r.said, { 'bench-press': 'heavy; slow' });
+  const asked = readPlain('Bench press 1x5, heavy\nFlurbish press 3x8, slow');
+  assert.deepEqual(settle(asked, 0, 'bench-press').said, { 'bench-press': 'heavy; slow' });
 });
 test('an unclear name is a question, and the answer goes to its place', () => {
   const r = readPlain('Bench press 3x8\nFlurbish press 4x9 20 kg, slow\nPull-up 3x6\nZorgle 2x5');

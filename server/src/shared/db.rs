@@ -117,8 +117,9 @@ pub fn new_epoch(t: &Connection) -> Result<(), Fail> {
 /// Spare keys stay, or some could not come back at all. One that was replaced since works again, so the app offers a new one.
 pub fn put_back(t: &Connection) -> Result<(), Fail> {
     t.execute_batch("DELETE FROM sessions; DELETE FROM invites; DELETE FROM ai_tokens; DELETE FROM ai_connections; DELETE FROM coaches; DELETE FROM friends; DELETE FROM hevy_keys;
-         DELETE FROM known; DELETE FROM later; DELETE FROM emails_before;
+         DELETE FROM known; DELETE FROM emails_before;
          UPDATE spare_keys SET doubtful = 1;")?;
+    t.execute_batch(crate::account::moved::PUT_BACK)?;
     new_epoch(t)
 }
 

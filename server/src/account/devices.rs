@@ -123,10 +123,10 @@ async fn end(app: &Arc<App>, user: String, session: String, away: Option<Away>) 
         })
         .await
 }
-/// While a step waits, somebody with the unlocked phone must not send away the last other device that could stop it.
+/// While a step waits (a lock without an end takes nothing away), somebody with the unlocked phone must not send away the last other device that could stop it.
 fn last_that_could_stop(t: &Transaction, user: &str, session: &str, by: &str) -> Result<(), Fail> {
     let last: bool = t.query_row(
-        "SELECT EXISTS (SELECT 1 FROM later WHERE user = ?1) AND EXISTS (SELECT 1 FROM sessions WHERE user = ?1 AND id = ?2)
+        "SELECT EXISTS (SELECT 1 FROM later WHERE user = ?1 AND what <> 'locked') AND EXISTS (SELECT 1 FROM sessions WHERE user = ?1 AND id = ?2)
              AND NOT EXISTS (SELECT 1 FROM sessions s LEFT JOIN returns r ON r.id = s.back AND r.state = 'new' AND r.until > ?4 WHERE s.user = ?1 AND s.id NOT IN (?2, ?3) AND r.id IS NULL)",
         params![user, session, by, now()],
         |r| r.get(0),

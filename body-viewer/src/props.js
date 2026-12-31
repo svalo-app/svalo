@@ -330,7 +330,7 @@ export function props(sk, ex, pose) {
         /* thrown: the end of the bar flies on its own, about its swivel */ u = unit(sub(o, g)),
         at = k => add(g, mul(u, k)),
         l = len(sub(o, g));
-      tube(at(p.mid ? -0.1 : -0.07), at(0.34), 0.024);
+      tube(at(p.mid ? -0.08 : -0.07), at(0.34), 0.024);
       tube(at(0.3), at(l), 0.014);
       if (p.plate) tube(at(p.front ? -0.3 : 0.24), at(p.front ? -0.25 : 0.29), p.plate, 'plate');
       if (p.front) tube(at(-0.38), at(0.1), 0.024);
@@ -762,9 +762,11 @@ export function props(sk, ex, pose) {
     } // upright to hold on to with the right hand
     else if (p.kind === 'footbell') {
       const o = i.other || i,
-        t = add(o.ankle, qrot(o.foot, S([0, 0.014, 0.1])));
-      kettle((x, k) => flipX(add(t, [x, 0.035 - k, 0])), 0.06);
-    } // kettlebell hanging on the left foot
+        toe = qrot(o.foot, sk.toe),
+        t = add(add(o.ankle, mul(toe, 0.66)), qrot(o.foot, S([0, 0.049, 0]))),
+        c = unit([toe[2], 0, -toe[0]]);
+      kettle((x, k) => flipX(add(t, [c[0] * x, -k, c[2] * x])), 0.055);
+    } // kettlebell hanging on the left foot: its handle lies across the instep, the ball swings free under the sole
     else if (p.kind === 'thighpads')
       both(f => {
         const t = unit(sub(i.knee, i.hip)),

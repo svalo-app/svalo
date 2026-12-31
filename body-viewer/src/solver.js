@@ -34,9 +34,46 @@ const HEEL = sk => sk.anchors.heel_r.offset,
   side = v => [0, v[1], v[2]];
 const FLAT = { index: [-4, 4, 2], middle: [-4, 4, 2], ring: [-4, 4, 2], little: [-4, 4, 2], thumb: [4, 6, 4], open: [-20, -6] }; // palm on the floor
 const CUPPED = c => Object.fromEntries(['index', 'middle', 'ring', 'little'].map(f => [f, [c, c * 1.3, c * 0.7]])); // `arms.curl`: an open hand hollowed round something big, such as the end of a dumbbell
-// joint bends of a hand closed round a handle, degrees
-const FIST = { index: [65, 75, 20], middle: [75, 95, 15], ring: [80, 80, 20], little: [72, 65, 40], thumb: [-13, 9, 53] };
-const ROUND = [-35, 20, 30, 55, -40]; // thumb round a bar 5 cm thick: three bends, how far it stands off, its turn
+/* Joint bends of a hand closed round a handle, degrees, by the radius of the handle in metres: fitted finger by finger until each part touches it (`arms.round`; .0133 is every ordinary handle, .05 a hand laid over the other one on the end of a barbell).
+   thumb: three bends, how far it stands off, its turn. A handle that lies slantwise in the fist asks for other bends: the forefinger closes further and the little finger less, or the other way round. */
+const TILT = 22, // degrees of slant that the second and third table are for
+  STRAIGHT = [
+    [
+      0.0133,
+      { index: [63, 78, 33], middle: [78, 90, 44], ring: [76, 80, 34], little: [71, 66, 40], thumb: [-6, -5, 70, 15, 13] },
+    ],
+    [
+      0.026,
+      { index: [45, 37, 22], middle: [52, 49, 31], ring: [50, 46, 17], little: [46, 42, 25], thumb: [-25, 16, 37, 55, -37] },
+    ],
+    [
+      0.035,
+      { index: [24, 37, 20], middle: [38, 39, 22], ring: [32, 39, 17], little: [36, 29, 25], thumb: [-16, 5, 31, 63, -29] },
+    ],
+    [0.05, { index: [13, 26, 6], middle: [23, 28, 14], ring: [20, 31, 3], little: [25, 24, 3], thumb: [-30, -5, 14, 65, -25] }],
+  ],
+  SLANTED = [
+    [0.0133, { index: [75, 70, 22], middle: [72, 92, 36], ring: [61, 84, 50], little: [41, 51, 31], thumb: [9, 28, 63, 24, 8] }],
+    [
+      0.026,
+      { index: [46, 45, 30], middle: [51, 47, 28], ring: [39, 42, 24], little: [18, 40, 24], thumb: [-19, 22, 36, 65, -60] },
+    ],
+    [0.045, { index: [24, 35, 10], middle: [25, 36, 8], ring: [18, 30, 0], little: [9, 17, 10], thumb: [-12, 5, 24, 65, -9] }],
+  ],
+  BACKWARD = { index: [34, 81, 35], middle: [72, 86, 6], ring: [77, 66, 23], little: [64, 70, 45], thumb: [18, 31, 70, 15, 19] };
+const mix = (a, b, u) => Object.fromEntries(Object.keys(a).map(f => [f, a[f].map((v, i) => v + (b[f][i] - v) * u)]));
+const row = (T, r) => {
+  const n = T.findIndex(([q]) => q >= r),
+    k = n < 0 ? T.length - 1 : Math.max(1, n),
+    [[a, A], [b, B]] = [T[k - 1], T[k]];
+  return mix(A, B, clamp((r - a) / (b - a), 0, 1));
+};
+/** r: radius of the handle, lean: how slantwise it lies, radians. */
+const around = (r, lean) => {
+  const u = clamp(deg(lean) / TILT, -1, 1),
+    A = row(STRAIGHT, r);
+  return u >= 0 ? mix(A, row(SLANTED, r), u) : r > FISTFUL ? A : mix(A, BACKWARD, -u);
+};
 const LOOSE = {
   index: [4, 12, 6],
   middle: [7, 14, 7],
@@ -53,6 +90,7 @@ const PINCH = {
   thumb: [32, -5, 20],
   open: [16, -14],
 }; // `arms.pinch`: a plate held between the straight thumb and the straight fingers
+const ENDWISE = { index: [2, 6, 4], middle: [2, 6, 4], ring: [3, 6, 4], little: [4, 6, 4], thumb: [-30, 0, 0, 60, -40] }; // `arms.cupped`, a share: the end of a bar lies between two flat hands, fingers along it
 const FISTFUL = 0.0133; // radius of the handle a closed fist goes round, metres; `arms.round` is the radius of a thicker one: the fingers open and the palm steps back
 const HOLD = 0.0047; // from 1.2 on the point in the palm lies this much further from the hand, metres; our fingers are fitted to the older place
 const SHRUG = 0.76; // the longer chain lifts the shoulder 1.88 mm a degree where the old joint lifted it 1.43; the heights in the data stay
@@ -424,7 +462,7 @@ function solveEven(sk, ex, t, given, x) {
 
   // ---- arms: written as a function, because a balanced lift needs the hands to find the trunk
   const wrist0 = p('hand_r'),
-    thick = Math.max(0, (ex.arms.round || FISTFUL) - FISTFUL),
+    thick = Math.max(0, (at(ex.arms.round ?? FISTFUL, ta) || FISTFUL) - FISTFUL),
     palm0 = sub(sk.palm, mul(unit(sk.anchors.palm_r.back), thick)),
     thumb0 = mul(sk.anchors.palm_r.along, -1),
     hand0 = sub(p('middle_01_r'), wrist0);
@@ -459,8 +497,10 @@ function solveEven(sk, ex, t, given, x) {
           )
         : null,
       gap = 0,
+      miss = [0, 0, 0], // how far the handle was fetched to a hand that cannot reach it
       rise = 0,
       turnFold = 0,
+      lean = 0, // how slantwise the handle lies in the fist, radians
       lift = 0,
       lastFore;
     const span = len(sk.upper) + len(sk.fore),
@@ -483,8 +523,9 @@ function solveEven(sk, ex, t, given, x) {
         if (!arms.fit && far > most) {
           const [dx, dy, dz] = sub(W, S),
             k = Math.sqrt(Math.max(0, most ** 2 - dx ** 2)) / Math.hypot(dy, dz);
+          miss = [0, dy * (k - 1), dz * (k - 1)];
           W = add(S, [dx, dy * k, dz * k]);
-        } // out of reach: the handle comes to the hand, which keeps its place along a bar
+        } else miss = [0, 0, 0]; // out of reach: the handle comes to the hand, which keeps its place along a bar
         out = limb(sk, 'forearm_r', sk.upper, sk.fore, S, W, pole, [0, 150]);
         out.W = W;
       } else {
@@ -516,8 +557,8 @@ function solveEven(sk, ex, t, given, x) {
         )); /* a fist on a loose rope settles slowly, or it would swing between two places */
         let h = unit(flat(fore, thumb));
         h = qrot(qaxis(thumb, rad(A.wrist || 0)), h); // a handle lies slantwise in a fist; the hand may take it up to 22 degrees straighter or more slanted to spare the wrist
-        const slant = clamp(angle(fore, thumb) - oblique, -rad(arms.slant ?? 22), rad(arms.slant ?? 22));
-        Rh = qmap(qrot(qaxis(face, slant), thumb0), hand0, thumb, h);
+        lean = clamp(angle(fore, thumb) - oblique, -rad(arms.slant ?? 22), rad(arms.slant ?? 22));
+        Rh = qmap(qrot(qaxis(face, lean), thumb0), hand0, thumb, h);
       }
       // the shoulder blade follows a raised arm; the arm keeps its direction
       const local = qmul(qinv(trunk), out.upper),
@@ -533,7 +574,7 @@ function solveEven(sk, ex, t, given, x) {
       }
     }
     grip = add(out.W, qrot(Rh, palm0));
-    return { ...out, S, Rh, grip, knot, scap, thumb, gap, hold };
+    return { ...out, S, Rh, grip, knot, scap, thumb, gap, miss, lean, hold };
   };
 
   // ---- legs and the place of the pelvis
@@ -668,7 +709,7 @@ function solveEven(sk, ex, t, given, x) {
         pelvis = [px, h[1] - r[1], h[2] - r[2]];
       }
       leg.mid = add(hipAt(), qrot(leg.upper, sk.thigh));
-      Rf = qmul(leg.lower, sk.local('foot_r', { dorsiflexion: L.foot || 0 }));
+      Rf = qmul(leg.lower, qmul(qaxis(Y, -rad(L.footTurn || 0)), sk.local('foot_r', { dorsiflexion: L.foot || 0 }))); // footTurn: the foot against the shin, plus = toes out; a free foot points 28 degrees out by itself
     }
   };
   if (arms.rail !== undefined && legs.mode === 'planted' && arms.on === 'chest' && !arms.lift && !given)
@@ -754,7 +795,8 @@ function solveEven(sk, ex, t, given, x) {
   const pron = qaxis(axis, rad(sup));
   set('radius_r', pron);
   set('hand_r', qmul(qinv(pron), need));
-  const loose = Math.max(x.loosen || 0, Math.min(0.7, thick * 56)),
+  const loose = x.loosen || 0,
+    fist = mix(around(at(arms.round ?? FISTFUL, t) || FISTFUL, arm.lean), ENDWISE, at(arms.cupped ?? 0, t)),
     curl = arms.pinch
       ? PINCH
       : arms.flat
@@ -764,25 +806,16 @@ function solveEven(sk, ex, t, given, x) {
         : arms.open
           ? LOOSE
           : loose
-            ? {
-                ...FIST,
-                ...Object.fromEntries(
-                  ['index', 'middle', 'ring', 'little', 'thumb'].map(f => [
-                    f,
-                    FIST[f].map((a, i) => a + (LOOSE[f][i] - a) * loose),
-                  ]),
-                ),
-              }
-            : FIST;
+            ? mix(fist, { ...LOOSE, thumb: [...LOOSE.thumb, ...LOOSE.open] }, loose)
+            : fist;
   for (const f of ['index', 'middle', 'ring', 'little'])
     curl[f].forEach((a, i) => {
       const n = `${f}_0${i + 1}_r`,
         bend = sk.local(n, { flexion: a });
       set(n, i || !arms.open || arms.flat || !CLOSE[f] ? bend : qmul(qaxis(sk.anchors.palm_r.back, rad(CLOSE[f])), bend));
     });
-  const round = arms.pinch || arms.flat || arms.open ? 0 : clamp(thick / 0.0107, 0, 1) * (1 - (x.loosen || 0)),
-    wide = curl.open || [15, 11],
-    T0 = [...curl.thumb, ...wide].map((v, i) => v + (ROUND[i] - v) * round); // the thumb reaches round a thick bar
+  const wide = curl.open || curl.thumb.slice(3).concat(15, 11).slice(0, 2), // how far the thumb stands off, and its turn
+    T0 = [...curl.thumb.slice(0, 3), ...wide];
   set('thumb_01_r', sk.local('thumb_01_r', { flexion: T0[0], abduction: T0[3], rotation: T0[4] }));
   set('thumb_02_r', sk.local('thumb_02_r', { flexion: T0[1] }));
   set('thumb_03_r', sk.local('thumb_03_r', { flexion: T0[2] }));
@@ -849,6 +882,8 @@ function solveEven(sk, ex, t, given, x) {
     turn: T.turn || 0,
     side: T.side || 0,
     short: Math.max(Math.abs(arm.short), Math.abs(leg.short)),
+    miss: arm.miss,
+    lean: arm.lean,
     supination: sup,
     twist,
     wristBend: deg(flexOf('hand_r', qmul(qinv(pron), need))),

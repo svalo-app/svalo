@@ -164,6 +164,13 @@ impl Page {
         (self.list, self.more)
     }
 }
+pub fn count(t: &Transaction, user: &str) -> Result<Value, Fail> {
+    let found = t
+        .prepare("SELECT kind, count(*) FROM records WHERE user = ?1 AND body IS NOT NULL GROUP BY kind")?
+        .query_map([user], |r| Ok((r.get::<_, String>(0)?, json!(r.get::<_, i64>(1)?))))?
+        .collect::<Result<serde_json::Map<_, _>, _>>()?;
+    Ok(Value::Object(found))
+}
 pub fn seq(t: &Transaction, user: &str) -> Result<i64, Fail> {
     Ok(t.query_row("SELECT seq FROM users WHERE id = ?1", [user], |r| r.get(0))?)
 }

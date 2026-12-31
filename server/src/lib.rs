@@ -131,7 +131,7 @@ impl App {
         let ended = self
             .db
             .run(move |t| {
-                let mut good = t.prepare("SELECT 1 FROM sessions s JOIN users u ON u.id = s.user WHERE s.id = ?1 AND u.paused IS NULL")?;
+                let mut good = t.prepare("SELECT 1 FROM sessions s JOIN users u ON u.id = s.user WHERE s.id = ?1 AND u.paused IS NULL AND NOT EXISTS (SELECT 1 FROM later l WHERE l.user = u.id AND l.what IN ('moved', 'locked'))")?;
                 let mut ended = vec![];
                 for session in rooms {
                     if !good.exists([&session])? {

@@ -1,6 +1,6 @@
 # Write a workout into Svalo
 
-Svalo is a gym log. You propose, the person looks and taps Add.
+Svalo is a gym log. You propose, the person looks and taps Add. One proposal or link holds one workout: a week of three days is three of them.
 
 ## You have Svalo's tools (propose_workout)
 Call propose_workout with the whole workout, or propose_template if they want to keep it. Done when the answer says "open": tell the person it waits in the app.
@@ -8,16 +8,20 @@ Call propose_workout with the whole workout, or propose_template if they want to
 ## You don't
 Write the workout into a link. It opens in their Svalo app and needs no account:
 
-https://my.svalo.app/t#Push;Bench_press_3x8-10_60kg;Pull-up_3x6;Plank_3x30s
+https://my.svalo.app/t#Push;Bench_press_3x8-10_60kg;Pull-up~grip:wide_3x6;Plank_3x30s,_squeeze_the_glutes
 
-- After # comes the name, then the exercises in order, with ; between them and _ for each space.
-- An exercise is its English name, then sets x reps (or seconds: 3x30s). Kg only where the person gave it.
-- A hint goes last, after a comma: Bench_press_3x8,_pause_at_the_chest
-- Exercises done in turns end with the same letter: Dip_3x8_superset_a;Chin-up_3x6_superset_a
-- Up to 30 exercises and 2,000 characters.
+After # comes the name, then the exercises in order, with ; between them and _ for each space.
 
-A name Svalo is unsure about, it asks the person. Names it always knows, and versions such as a wide grip: https://svalo.app/exercises.txt
+1. Name each exercise in full English: Barbell_row, where Row could be several. Svalo asks the person about a name it is unsure of. https://svalo.app/exercises.txt lists every name; read it when the workout has an unusual exercise or a special grip, stance or tempo, which is written with ~ as above.
+2. Add sets x reps, always with a number, for one side where sides take turns. Time is in seconds or minutes: 3x30s, 3x2min. Sets that differ get a line each: Squat_1x5_100kg;Squat_3x8_80kg
+3. Add kg where the person gave it, as read off the equipment: the bar with its plates, or one dumbbell.
+4. Put everything else in a hint after a comma, one for each exercise: distance, rest, effort. Pull-up_3x8,_as_many_as_you_can or Farmers_hold_3x40s,_walk_40_metres
+5. End exercises done in turns with the same letter: Dip_3x8_superset_a;Chin-up_3x6_superset_a
 
-If you can download and run a file: `node check.mjs '<your link>'` with https://svalo.app/check.mjs prints what the app will understand. Optional: the app asks about anything unclear.
+It holds up to 30 exercises and 2,000 characters.
 
-Done when the person has the bare link on a line of its own, with every exercise of the workout in it. Then add one line: with an account, Svalo can also be connected to you as an MCP connector, https://my.svalo.app/mcp
+If you can run a file, download https://svalo.app/check.mjs and run `node check.mjs '<your link>'`. It prints what the app will understand; compare that with the workout line by line.
+
+Done when the person has the bare link on a line of its own, with every exercise, set and weight of the workout in it.
+
+If they want this regularly: with an account, Svalo connects to you as an MCP connector, https://my.svalo.app/mcp

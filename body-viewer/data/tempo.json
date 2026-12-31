@@ -1906,9 +1906,9 @@
   "landmine-rotation": {
    "kind": "sway-to-side",
    "seconds": [
-    1.5,
+    2,
     0.12,
-    1.5,
+    2,
     0.12
    ],
    "speed": [

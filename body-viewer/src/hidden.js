@@ -13,6 +13,7 @@ const SPINE = 1, // their spot in muscles.js
   BACK = 0.05, // the same for the muscles along the spine, unless they are selected: from the side one would look at ribs
   RIBS = /^(ribs|intercostals)/, // always under the muscles that a window shows
   DEEPER = 0.03, // so much further away than it is does one see, through glass, what must not cover a hidden muscle
+  UNDERNEATH = 2, // the bit of the stencil that says: here a muscle on top covers what is there
   SMALL = 4, // the picture for it has this many times fewer dots each way
   TAPS = 5; // the blur in shaders.js reaches this many dots far with good quality
 export class Hidden {
@@ -212,7 +213,26 @@ export class Hidden {
       { gl } = r,
       glass = now !== 'stripes';
     if (glass) {
+      const comic = gl.isEnabled(gl.STENCIL_TEST), // the Comic style keeps bit 1 for itself
+        only = on => {
+          gl.stencilMask(on ? 0 : 255);
+          gl.stencilFunc(on ? gl.EQUAL : gl.ALWAYS, on ? UNDERNEATH : 1, on ? UNDERNEATH : 255);
+          if (!on && !comic) gl.disable(gl.STENCIL_TEST);
+          else gl.enable(gl.STENCIL_TEST);
+        };
+      // Where does a muscle on top lie in front of everything solid? Only there is something seen through glass: a bone that lies open, such as the collarbone in front of a window in the back, keeps its colour.
+      gl.enable(gl.STENCIL_TEST);
+      gl.stencilMask(UNDERNEATH);
+      gl.stencilFunc(gl.ALWAYS, UNDERNEATH, UNDERNEATH);
+      gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);
+      gl.colorMask(false, false, false, false);
+      gl.depthMask(false);
+      r.body(r.full, 'show', 6, { cells: sets.top });
+      gl.depthMask(true);
+      gl.colorMask(true, true, true, true);
+      only(true);
       r.body(r.full, 'inside', 0, { cells: sets.rest, glass: 1, back: DEEPER }); // so that what lies on a hidden muscle does not cover it
+      only(false);
       if (sets.ribs) {
         r.body(r.full, 'show', 0, { cells: sets.ribs, glass: 1, back: DEEPER }); // a muscle that is stretched round the chest cuts through the ribs
         r.body(r.full, 'show', 0, { cells: sets.ribs, glass: 3 });
@@ -220,7 +240,9 @@ export class Hidden {
       r.body(r.full, 'inside', 0, { cells: sets.deep, glass: 1 });
       gl.depthFunc(gl.LEQUAL); // parts of them that lie open are there already, but in the dark that the muscle on top leaves
       r.body(r.full, 'show', 0, { cells: sets.deep, glass: 1 });
+      only(true);
       r.body(r.full, 'show', 0, { cells: sets.bone, glass: 1 });
+      only(false);
       gl.depthFunc(gl.LESS);
     }
     gl.colorMask(false, false, false, false);

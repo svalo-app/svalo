@@ -5,7 +5,7 @@ pub mod store;
 use crate::{
     App, Asked, At, Body,
     shared::{
-        auth::Person,
+        auth::{EvenMoved, Person},
         db,
         fail::{Answer, Fail},
         notice,
@@ -31,6 +31,7 @@ pub const KNOWN: [u32; 2] = [1, 1];
 pub fn routes() -> Router<Arc<App>> {
     Router::new() // Read only for a signed-in person, everything else has a much smaller limit
         .route("/sync", post(sync).layer(DefaultBodyLimit::max(4 << 20)))
+        .route("/records/count", get(count))
         .route("/records/deleted", get(deleted))
         .route("/records/restore", post(restore_deleted))
         .route("/records/{kind}/{id}/versions", get(versions))
@@ -76,7 +77,7 @@ fn speaks(v: u32, [oldest, newest]: [u32; 2]) -> Result<(), Fail> {
     };
     Err(who.with(json!({ "sync": [oldest, newest] })))
 }
-async fn sync(State(app): S, p: Person, Body(b): Body<Box<RawValue>>) -> Result<Response, Fail> {
+async fn sync(State(app): S, EvenMoved(p): EvenMoved, Body(b): Body<Box<RawValue>>) -> Result<Response, Fail> {
     let odd = |e: serde_json::Error| Fail::invalid(e.to_string());
     speaks(serde_json::from_str::<Rules>(b.get()).map_err(odd)?.v, KNOWN)?;
     let whole: Outer = serde_json::from_str(b.get()).map_err(odd)?;
@@ -87,6 +88,9 @@ async fn sync(State(app): S, p: Person, Body(b): Body<Box<RawValue>>) -> Result<
     }
     if b.gyms.as_ref().is_some_and(|g| g.len() > 100) {
         return Err(Fail::invalid("At most 100 gyms at once"));
+    }
+    if !b.changes.is_empty() {
+        p.still_here()?;
     }
     let (p, b) = (Arc::new(p), Arc::new(b));
     let (person, all) = (p.clone(), b.clone());
@@ -154,6 +158,10 @@ fn both_ways(t: &Transaction, p: &Person, b: &Outer, only_deletions: bool) -> Re
     }))
 }
 
+/// How many of each kind there are, without deleted ones. A phone that took everything along compares.
+async fn count(State(app): S, p: Person) -> Answer {
+    app.db.run(move |t| store::count(t, &p.id)).await.map(Json)
+}
 async fn versions(State(app): S, p: Person, At((kind, id)): At<(Kind, String)>) -> Result<Response, Fail> {
     app.db.answer(move |t| Ok(json!({ "versions": store::versions(t, &p.id, kind, &id)? }))).await
 }

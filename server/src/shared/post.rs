@@ -220,6 +220,12 @@ pub enum Warning<'a> {
     },
     /// Whoever runs the server was asked to delete the account.
     Leave,
+    /// The person went to another server. Not where to: a mail program would turn that into a link, and anybody with the phone could write it.
+    Moved {
+        deleted: bool,
+    },
+    /// A month after that, where nobody confirmed that the copy may go.
+    StillHere,
 }
 impl Warning<'_> {
     fn letter(&self, to: String) -> Letter {
@@ -257,6 +263,21 @@ impl Warning<'_> {
                 "Somebody asked whoever runs your Svalo to delete your account. In seven days it goes with everything in it. \
                  Any device of yours can stop that until then."
                     .into(),
+            ),
+            Warning::Moved { deleted } => (
+                "Your Svalo moved to another server",
+                format!(
+                    "Somebody said in your Svalo that you moved to another server. The copy here can't be changed any more{}",
+                    if *deleted {
+                        ", and in 30 days it is deleted with everything in it. Any device of yours can stop that until then."
+                    } else {
+                        ". Nothing is deleted. Any device of yours can open it again."
+                    }
+                ),
+            ),
+            Warning::StillHere => (
+                "A copy of your training is still here",
+                "A month ago you moved to another Svalo server. The copy here is locked and stays until you delete your account in the app.".into(),
             ),
             Warning::Later { what } => (
                 "Something changes in your Svalo in seven days",
