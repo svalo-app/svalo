@@ -18,7 +18,7 @@ const rarely = stored([on(3, 'bench-press', 'barbell-row'), on(50, 'back-squat',
 const saved = async page => (await records(page)).find(r => r.kind === 'settings')?.body.focus ?? null;
 
 const steps = calves => async x => {
-  const { page, top, tab, press, look, back } = x;
+  const { page, top, tab, press, look, back, saw } = x;
   const marks = () => top.locator('.bars .scale small').allInnerTexts();
   await tab('body');
   await press('period.week');
@@ -70,6 +70,10 @@ const steps = calves => async x => {
   await look('one-pick-left');
 
   await back();
+  // What was picked is what the body shows next.
+  await saw('goals.missing');
+  await look('goals');
+  await press('body.trained');
   await press('body.least');
   assert.deepEqual((await marks()).sort(), ['10', '4']);
   assert.equal(await top.locator('.bars > button span').first().innerText(), calves);
@@ -123,7 +127,65 @@ const littleIsThere =
     await top.locator('.regions button', { hasText: chest }).waitFor();
     await look('by-muscle-runner');
   };
+/** Goals on the body, and a plan beside them: what is missing, what the plan adds, and how often a template is done. */
+const missing = async x => {
+  const { page, top, tab, press, look, saw, back } = x;
+  await tab('body');
+  const rows = top.locator('.to-goal > *');
+  await press('body.goals');
+  await saw('goals.still');
+  assert.equal(await rows.count(), 14, 'every muscle with a goal is listed');
+  await look('goals');
+  await rows.first().click();
+  assert.equal(await rows.count(), 1);
+  await look('one-muscle');
+  await press('body.all_muscles');
+  await press('goals.average');
+  await look('average');
+  // Once or twice a week: easier goals, in words.
+  await press('change');
+  await press('goals.easy');
+  await look('easier-goals');
+  await press('goals.see');
+  await saw('goals.some');
+  assert.equal(await top.locator('.to-goal b', { hasText: '/' }).count(), 0, 'no numbers to chase');
+  await look('in-words');
+  await rows.first().click();
+  assert.equal(await top.locator('.to-goal b', { hasText: '/' }).count(), 1, 'one muscle says its sets');
+  await press('body.all_muscles');
+  await press('goals.plan');
+  await top.locator('.rows .pick').first().waitFor();
+  await top.locator('.rows .pick').first().click();
+  await top.locator('.dock .btn.main').first().click();
+  await top.locator('.ahead').waitFor();
+  await look('plan-with-the-body');
+  await tab('library');
+  await top.locator('.row-main', { hasText: 'Upper' }).first().click();
+  await top.locator('.ahead').click();
+  assert.equal(await top.locator('.week-row').count(), 2);
+  await look('usual-week');
+  await top.locator('.week-row', { hasText: 'Upper' }).getByRole('button').last().click();
+  await page.waitForTimeout(150);
+  assert.equal((await records(page)).find(r => r.kind === 'template' && r.id === 'u').body.times, 2);
+  await press('goals.after');
+  await look('after');
+  await back();
+};
+const template = (id, name, ...ex) =>
+  rec('template', id, { id, name, made: Date.now() - DAY, items: ex.map(e => ({ ex: e, sets: 3 })) });
+const builder = Object.fromEntries([
+  rec('settings', 'me', { gymId: '', focus: { kinds: ['muscle'], hand: {} } }),
+  template('u', 'Upper', 'push-up', 'dumbbell-bench-press'),
+  template('l', 'Lower', 'back-squat'),
+  ...[on(1, 'bench-press', 'barbell-row'), on(3, 'back-squat')].map(w => rec('workout', w.id, w)),
+]);
 export const FOCUS = {
+  'Goals on the body and beside a plan': [{ storage: builder }, missing],
+  'Goals on the body and beside a plan, in Czech on a small phone with large letters': [
+    { storage: builder, width: 340, dark: true, locale: 'cs-CZ', letters: 1.3 },
+    missing,
+  ],
+
   'What matters to you: a goal, the body, the list, and back': [{ storage: often }, steps('Calves')],
   'What matters to you in Czech, dark, on a small phone': [
     { storage: often, width: 340, dark: true, locale: 'cs-CZ' },

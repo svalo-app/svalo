@@ -1,1 +1,21 @@
-[]
+[
+ {
+  "version": "0.3.1-2",
+  "items": [
+   {
+    "pic": "goals",
+    "en": [
+     "What your goals still need",
+     "Body, Goals shows what is missing this week. A plan or a template shows what it adds."
+    ]
+   },
+   {
+    "pic": "unknown",
+    "en": [
+     "A gym you don't know yet",
+     "Every exercise is offered. After a workout one tap adds what you used to the gym's list."
+    ]
+   }
+  ]
+ }
+]

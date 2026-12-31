@@ -507,7 +507,9 @@ test('a value of a gym in words', () => {
   const { t } = L.i18n;
   const { valueText } = L.gymWords;
   assert.equal(valueText('part', 'here'), t('gym.here'));
-  for (const gone of [undefined, null, '', 'gone']) assert.equal(valueText('part', gone), t('gym.not_here'));
+  assert.equal(valueText('part', 'gone'), t('gym.not_here'));
+  for (const none of [undefined, null, ''])
+    assert.equal(valueText('part', none), t('gym.unlisted'), 'it may be there all the same');
   for (const none of [undefined, null, '']) assert.equal(valueText('address', none), t('log.none'));
   assert.equal(valueText('empty', 15), '15 kg');
 });

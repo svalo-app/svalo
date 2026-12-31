@@ -277,10 +277,13 @@ export function props(sk, ex, pose) {
     else if (p.kind === 'goblet') {
       const n = unit(side0(mul(qrot(i.handR, sk.anchors.palm_r.back), -1))),
         [, y, z] = i.grip,
-        c = y + 0.01,
         at = p.cup
-          ? k => add([0, y, z], mul(n, k + 0.062))
-          : k => [0, c + k, z]; /* cup: it hangs from the palms, which lie under the upper plate */
+          ? k => add([0, y, z], mul(n, k + 0.043))
+          : k =>
+              add(
+                [0, y, z],
+                mul(qrot(i.hold, [0, 1, 0]), k + (p.over ?? 0.01)),
+              ); /* cup: it hangs from the palms, which lie under the upper plate */
       tube(at(-0.04), at(0.03), p.plate, 'weight');
       tube(at(-0.2), at(-0.04), 0.016);
       tube(at(-0.27), at(-0.2), p.plate, 'weight');
@@ -1367,10 +1370,8 @@ export function props(sk, ex, pose) {
         const g = (d > 0 && i.other) || i,
           h = g.grip,
           t = g.thumb,
-          e =
-            p.to === 'feet'
-              ? add(add(g.ankle, qrot(g.foot, S([0, -0.088, 0.05]))), [-0.062 * s, 0, 0])
-              : add(o, [p.one ? 0 : -0.012, 0, 0]),
+          foot = (x, y) => add(g.ankle, qrot(g.foot, S([x, y, 0.045]))),
+          e = p.to === 'feet' ? foot(-0.086, -0.012) : add(o, [p.one ? 0 : -0.012, 0, 0]),
           u = unit(sub(e, h)),
           a = add(h, mul(t, -0.05)),
           b = add(h, mul(t, 0.05)),
@@ -1379,7 +1380,12 @@ export function props(sk, ex, pose) {
         line(f(a), f(c));
         line(f(b), f(c));
         line(f(c), f(e));
-        if (p.to === 'feet') line(f(e), [0, e[1], e[2]]);
+        if (p.to === 'feet') {
+          const way = [e, foot(-0.084, -0.052), foot(-0.074, -0.067), foot(-0.055, -0.071), foot(-0.01, -0.071)];
+          way.slice(1).forEach((q, k) => line(f(way[k]), f(q)));
+          const m = way.at(-1);
+          line(f(m), [0, m[1], m[2]]);
+        } // round the outer edge of the foot, under both arches
       });
       if (p.to === 'post') {
         side = 0;
@@ -1427,10 +1433,11 @@ export function props(sk, ex, pose) {
       of = 'goblet';
       const [, y, z] = i.grip,
         x = i.pelvis[0],
-        at = k => [x, y + 0.01 + k, z];
+        at = k => add([x, y, z], mul(qrot(i.hold, [0, 1, 0]), k + (p.over ?? 0.01)));
       tube(at(-0.04), at(0.03), p.plate, 'weight');
-      tube(at(-0.2), at(-0.04), 0.016);
-      tube(at(-0.27), at(-0.2), p.plate, 'weight');
+      const low = -0.04 - (p.bar ?? 0.16);
+      tube(at(low), at(-0.04), 0.016);
+      tube(at(low - (p.bar ? 0.05 : 0.07)), at(low), p.plate, 'weight');
     } // the goblet dumbbell, where the body moves to one side
     else if (p.kind === 'toeslide') {
       of = 'sliders';

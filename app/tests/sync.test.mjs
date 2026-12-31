@@ -332,9 +332,37 @@ test('answers about a shared gym from two people come together; the later of two
   b.edit('hall', 'part', 'rope', 'gone');
   b.edit('hall', 'part', 'cable', 'gone');
   await sync(a, b, a);
-  const all = { rack: 'here', cable: 'here', rope: 'gone' };
+  const all = { 'rest-unknown': 'here', rack: 'here', cable: 'here', rope: 'gone' };
   for (const p of [a, b]) assert.deepEqual(p.store.S.gyms.find(g => g.id === 'hall').answers, all);
   assert.match(b.store.toast.text, /Iron Hall/);
+});
+test('a server hears of it only when its day has come, and the phone has it until then', async () => {
+  const [p, q] = await two();
+  await p.engine.sync();
+  const had = p.store.S.gyms.find(g => g.id === 'hall').answers;
+  p.edit('hall', 'part', 'rope', 'here', Date.now() + 864e5);
+  await p.engine.sync();
+  const mine = () => p.store.S.edits.filter(e => e.key === 'rope');
+  assert.deepEqual(
+    mine().map(e => !!e.sent),
+    [false],
+  );
+  assert.equal(p.store.S.gyms.find(g => g.id === 'hall').answers.rope, 'here');
+  await q.engine.sync();
+  assert.equal(q.store.S.gyms.find(g => g.id === 'hall').answers.rope, had.rope);
+  const real = Date.now;
+  Date.now = () => real() + 2 * 864e5;
+  try {
+    await p.engine.sync();
+    await q.engine.sync();
+  } finally {
+    Date.now = real;
+  }
+  assert.deepEqual(
+    mine().map(e => !!e.sent),
+    [true],
+  );
+  assert.equal(q.store.S.gyms.find(g => g.id === 'hall').answers.rope, 'here');
 });
 test('signing out keeps everything here, and signing in as somebody else sends it as new', async () => {
   const [a] = await two();

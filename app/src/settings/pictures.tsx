@@ -33,8 +33,29 @@ interface Fig {
   worked?: Record<string, number>;
   pick?: string;
 }
-/** By the name an entry in changes.json gives as `pic`, 160 x 100. Empty while there are no news. */
-const PICTURES: Record<string, () => ComponentChildren> = {};
+/** By the name an entry in changes.json gives as `pic`, 160 x 100. */
+const PICTURES: Record<string, () => ComponentChildren> = {
+  goals: () => (
+    <>
+      <FlatBody side="front" x={38} y={0} pick="quads" />
+      {[100, 62, 34].map((full, k) => (
+        <g key={full}>
+          <rect class="shape" x="80" y={18 + k * 24} width="66" height="14" rx="4" />
+          <rect class={k === 2 ? 'gold' : 'ink'} x="80" y={18 + k * 24} width={full * 0.66} height="14" rx="4" />
+        </g>
+      ))}
+    </>
+  ),
+  unknown: () => (
+    <>
+      <path class="ink line" d="M10 78L62 62L98 88L152 70M62 62L50 20M98 88L118 14" style={{ strokeWidth: 3, opacity: 0.45 }} />
+      <path class="gold" d="M80 88C60 64 50 52 50 36A30 30 0 0 1 110 36C110 52 100 64 80 88Z" />
+      <text class="on-gold" x="80" y="52" font-size="46" text-anchor="middle">
+        ?
+      </text>
+    </>
+  ),
+};
 export const DRAWN = Object.keys(PICTURES);
 
 export const Picture = ({ of }: { of: string }) => (

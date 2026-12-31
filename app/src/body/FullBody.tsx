@@ -3,12 +3,12 @@ import { PERIODS, unitOf } from '../history/periods';
 import { t } from '../i18n/i18n';
 import { back as leave } from '../shared/nav';
 import { IconButton, Seg, TellButton } from '../shared/ui';
-import { Figure, Legend, MuscleUse, StrongerLegend } from './Figure';
-import { look, point, SIDES, show } from './look';
+import { Figure, Legend, MissingLegend, MuscleUse, StrongerLegend } from './Figure';
+import { look, point, show, sides } from './look';
 import { useShown } from './shown';
 
 export function FullBody({ back, close }: { back: boolean; close: number | undefined }) {
-  const { trained, now, strong, caption } = useShown();
+  const { trained, goals, now, strong, caption } = useShown();
   const { side, period, muscle } = look;
   return (
     <div class="screen">
@@ -18,7 +18,8 @@ export function FullBody({ back, close }: { back: boolean; close: number | undef
           styled
           back={back}
           legend
-          stronger={!trained}
+          stronger={!trained && !goals}
+          missing={goals}
           top={66}
           effort={trained ? now.colours : strong}
           selected={muscle}
@@ -31,7 +32,7 @@ export function FullBody({ back, close }: { back: boolean; close: number | undef
           <Seg
             label={t('body.side')}
             value={side}
-            options={SIDES.map(k => [k, t(`body.${k}`)])}
+            options={sides().map(k => [k, t(`body.${k}`)])}
             onPick={k => show({ side: k })}
           />
           <TellButton />
@@ -43,10 +44,16 @@ export function FullBody({ back, close }: { back: boolean; close: number | undef
         <div class="stage-foot">
           {muscle && (
             <button type="button" class="btn small" onClick={leave}>
-              {t(trained ? 'body.sets' : 'strong.muscle')}
+              {t(goals ? 'goals.muscle' : trained ? 'body.sets' : 'strong.muscle')}
             </button>
           )}
-          {trained ? <Legend full={PERIODS[period].full} unit={unitOf(period)} /> : <StrongerLegend />}
+          {trained ? (
+            <Legend full={PERIODS[period].full} unit={unitOf(period)} />
+          ) : goals ? (
+            <MissingLegend />
+          ) : (
+            <StrongerLegend />
+          )}
         </div>
       </main>
     </div>

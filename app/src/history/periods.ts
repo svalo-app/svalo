@@ -40,6 +40,24 @@ export function tired(): Set<string> {
 export const week = () => sums(1)[0]!;
 /** What was really trained, for choosing what comes next. */
 export const realWeek = () => sums(1, logged())[0]!;
+/** The average week of the last four, or of as many as there are since the first workout. */
+export function usualWeek(at = Date.now()): Record<string, number> {
+  const first = history().at(-1)?.start ?? at;
+  const weeks = Math.min(4, Math.max(1, Math.ceil((at - first) / (7 * 864e5))));
+  const out: Record<string, number> = {};
+  for (const o of sums(weeks)) for (const [m, v] of Object.entries(o)) out[m] = (out[m] ?? 0) + v / weeks;
+  return out;
+}
+/** The most hard sets each muscle got in one workout of these days. */
+export function mostAtOnce(days: number): Record<string, number> {
+  const since = new Date().setHours(24, 0, 0, 0) - days * 864e5;
+  const out: Record<string, number> = {};
+  for (const w of history()) {
+    if (w.start < since) break;
+    for (const [m, v] of Object.entries(musclesIn(w))) out[m] = Math.max(out[m] ?? 0, v);
+  }
+  return out;
+}
 /** Hard sets and colour per muscle, and the workouts they come from. */
 export interface Shown {
   sets: Record<string, number>;

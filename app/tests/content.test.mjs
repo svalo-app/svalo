@@ -245,6 +245,9 @@ test('the search finds an exercise by other names, plurals, joined words and wit
   has('dips', 'dip', 'bench-dip');
   has('pull ups', 'pull-up');
   has('pullups', 'pull-up');
+  // A machine that says "Assist dip chin" must not put the dip above it.
+  const first = q => [...L.find(q, ids)].sort((a, b) => L.listed(...b) - L.listed(...a))[0][0];
+  assert.equal(first('chin'), 'chin-up');
   has('bicep curl', 'dumbbell-curl', 'barbell-curl');
   has('benchpress', 'bench-press');
   has('leg extention', 'leg-extension');

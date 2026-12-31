@@ -659,6 +659,26 @@ select,
   padding: 0 16px 10px;
   color: var(--dim);
 }
+.parts .here {
+  width: 100%;
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+}
+.parts .here {
+  flex-wrap: wrap;
+}
+.parts .here > span:first-child {
+  flex: 1 1 min-content;
+}
+.parts .here small {
+  display: block;
+  color: var(--dim);
+}
+.parts .here .chips {
+  flex: none;
+  flex-wrap: nowrap;
+}
 .parts .row-main {
   display: grid;
   flex: 1;

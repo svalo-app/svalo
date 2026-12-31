@@ -2,13 +2,13 @@
 // The text: name | id | street | town | country | day, then the equipment. The id is empty for a private gym. The day is in days since 1970.
 // The equipment is one bit for each of WALL_PARTS, 5 to a letter.
 import { cut, line, READ, type Refused, unwrap, wrap } from '../library/link';
-import { type Gym, has, inside, NO_GYM, only, PARTS, usualBars } from './gym';
+import { type Answers, type Gym, has, isOpen, NO_GYM, only, PARTS, REST, stated, usualBars } from './gym';
 import { MOST_PLACE, soundAddress } from './places';
 
 const FORMAT = 'g1';
 /** The order never changes, and nothing is ever taken out: codes hang on walls for years. New parts go to the end. */
 export const WALL_PARTS =
-  'dumbbells bench barbell flat-rack decline-bench rack smith ez-bar trap-bar kettlebells med-ball t-bar preacher seal-bench wrist-roller cable lat-seat row-seat rope single-handle wide-bar v-bar straight-bar ankle-cuff leg-press hack-squat lying-leg-curl leg-extension hip-thrust hip-abduction hip-adduction rotary-calf seated-calf standing-calf donkey-calf belt-squat glute-kickback preacher-machine triceps-machine delts-machine pec-deck chest-press incline-press decline-press shoulder-press supported-row row-machine high-row pulldown-machine pullover-machine dip-machine crunch-machine torso-rotation seated-leg-curl ghd back-extension back-machine rings box band pull-up-bar dip-stand assist-machine ab-wheel dip-belt ski-erg'.split(
+  'dumbbells bench barbell flat-rack decline-bench rack smith ez-bar trap-bar kettlebells med-ball t-bar preacher seal-bench wrist-roller cable lat-seat row-seat rope single-handle wide-bar v-bar straight-bar ankle-cuff leg-press hack-squat lying-leg-curl leg-extension hip-thrust hip-abduction hip-adduction rotary-calf seated-calf standing-calf donkey-calf belt-squat glute-kickback preacher-machine triceps-machine delts-machine pec-deck chest-press incline-press decline-press shoulder-press supported-row row-machine high-row pulldown-machine pullover-machine dip-machine crunch-machine torso-rotation seated-leg-curl ghd back-extension back-machine rings box band pull-up-bar dip-stand assist-machine ab-wheel dip-belt ski-erg rest-unknown'.split(
     ' ',
   );
 const LETTERS = '0123456789abcdefghijklmnopqrstuv';
@@ -26,7 +26,7 @@ export interface OnWall {
 export const isWall = (code: string) => /^g\d/.test(code);
 
 export function wallCode(g: Gym, now = Date.now()): string {
-  const all = inside(g);
+  const all: Answers = { ...stated(g), [REST]: isOpen(g) ? 'here' : 'gone' };
   const bits = WALL_PARTS.map(id => (has(id, all) ? 1 : 0));
   let kit = '';
   for (let k = 0; k < bits.length; k += 5) kit += LETTERS[bits.slice(k, k + 5).reduce<number>((n, b, j) => n + (b << j), 0)];
@@ -57,7 +57,7 @@ export function readWall(code: string): OnWall | Refused {
   if ((street || town || country) && !soundAddress(address)) return 'wrong';
   if ([...street].length > MOST_PLACE.street || [...town].length > MOST_PLACE.town) return 'wrong';
   if (!/^\d{5}$/.test(at) || !/^[0-9a-v]+$/.test(kit) || kit.length > MOST_LETTERS) return 'wrong';
-  const known = new Set(PARTS.map(p => p.id));
+  const known = new Set([...PARTS.map(p => p.id), REST]);
   const parts = WALL_PARTS.filter((p, k) => known.has(p) && (LETTERS.indexOf(kit[Math.floor(k / 5)] ?? '0') >> (k % 5)) & 1);
   return {
     id,

@@ -7,8 +7,9 @@ import { least } from './weight';
 
 let count = 0;
 /** Sorts by time, and is unique across phones: 6 random letters are 36^6 = 2.2 billion in the same millisecond. */
-export const newId = () =>
-  Date.now().toString(36) +
+/** Begins with a moment, and whoever gets the id can read it. */
+export const newId = (at = Date.now()) =>
+  Math.floor(at).toString(36) +
   (count++ % 36).toString(36) +
   Array.from(crypto.getRandomValues(new Uint8Array(6)), b => (b % 36).toString(36)).join('');
 export const pending = (i: Item) => i.sets.some(s => !s.done);

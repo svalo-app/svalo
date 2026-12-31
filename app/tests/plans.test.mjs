@@ -6,9 +6,9 @@ import { hall } from './ui/hall.mjs';
 
 const { belowMark, helps, letter, merge, minutesOf, mostDays, nothingFor, planFor, templatesOf, weekSets } = L.plans;
 const { clashesOf, FILL, GOALS, KINDS, marksOf, SLOTS } = L.goals;
-const kitOf = start => L.inside({ id: 'x', answers: start ? L.STARTS.find(s => s[0] === start)[1]() : {} });
+const kitOf = start => L.inside({ id: 'x', answers: L.STARTS.find(s => s[0] === start)[1]() });
 const only = (...parts) => L.inside({ id: 'x', answers: L.only(parts) });
-const KITS = { big: kitOf('big'), home: kitOf('home'), nothing: kitOf() };
+const KITS = { big: kitOf('big'), home: kitOf('home'), nothing: kitOf('none') };
 const REAL = new Set(L.EXERCISES.map(e => e.id));
 const legs = d => d.some(i => ['quads', 'hamstrings'].some(m => (L.exercise(i.ex).muscles[m] ?? 0) >= 0.7));
 
