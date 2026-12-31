@@ -18,11 +18,21 @@ import { englishMuscle, muscleName, muscleUse } from '../i18n/names';
 import { countFigure } from '../shared/frames';
 import { go } from '../shared/nav';
 import { useActive } from '../shared/nav-context';
-import { S, styleNow } from '../shared/store';
+import { focusNow, S, styleNow } from '../shared/store';
 import { Icon } from '../shared/ui';
 import { P } from '../workout/effort.js';
 import { APART, type Camera, centerOf } from './camera';
-import { heatNow, levelScale, pickedScale, scaleNow, stopsNow, strongerScale, verdictShade } from './colours';
+import {
+  heatNow,
+  levelScale,
+  levelShades,
+  missingScale,
+  pickedScale,
+  scaleNow,
+  stopsNow,
+  strongerScale,
+  verdictShade,
+} from './colours';
 import { body, type Engine, forget, type Hit, letGo, STAGE } from './engine';
 import { PAD } from './framing';
 import type { Motion } from './motion';
@@ -70,6 +80,8 @@ interface Props {
   stronger?: boolean;
   /** The colours mean how much a muscle matters. */
   levels?: boolean;
+  /** The colours mean how much is missing for the goals. */
+  missing?: boolean;
 }
 /** Where the opened body stood in the picture with two: metres in a pixel, and the pixel its middle was on. */
 let from: { k: number; at: [number, number] } | null = null;
@@ -138,6 +150,7 @@ export function Figure({
   styled,
   stronger,
   levels,
+  missing,
 }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const tags = useRef<HTMLDivElement>(null);
@@ -353,6 +366,7 @@ export function Figure({
     effort,
     selected,
     stronger,
+    missing,
     stronger ? [S.settings.up, S.settings.lower] : scaleNow(),
     styleNow(),
     S.settings.outline,
@@ -370,12 +384,20 @@ export function Figure({
     e.r.deep = S.settings.under;
     e.r.look = S.settings.look;
     e.p.paint(ex ? { ...ex.load, ...halves } : effort, {
-      ...(levels ? levelScale() : spots && !worked ? pickedScale() : stronger ? strongerScale() : scaleNow()),
+      ...(missing
+        ? missingScale()
+        : levels
+          ? levelScale()
+          : spots && !worked
+            ? pickedScale()
+            : stronger
+              ? strongerScale()
+              : scaleNow()),
       selected,
       cell: hit?.cell ?? null,
       side: ex?.side,
       other: ex?.loadOther,
-      work: !(levels || (spots && !worked) || stronger),
+      work: !(missing || levels || (spots && !worked) || stronger),
     });
     tag.current ??= nameTag(tags.current!, () => now.current.onTap?.(null));
     const shown = tag.current;
@@ -630,6 +652,25 @@ export const Legend = ({ full = P.weekFull, unit }: { full?: number; unit: strin
       </div>
     </div>
   ) : null;
+/** What the colours mean on the side of the goals. */
+export function MissingLegend() {
+  if (!S.settings.legend) return null;
+  const { usual, more } = levelShades();
+  return (
+    <div class="legend">
+      <span>{t('goals.missing')}</span>
+      <div class="legend-row">
+        <i style={{ background: REST }} />
+        <i style={{ background: `linear-gradient(90deg,${usual},${more})` }} />
+        <span>{t('goals.nothing')}</span>
+        <span class="ends">
+          <span>{t('goals.little')}</span>
+          <span>{t('goals.everything')}</span>
+        </span>
+      </div>
+    </div>
+  );
+}
 /** What the colours mean on the side of what got stronger. */
 export const StrongerLegend = () =>
   S.settings.legend ? (
@@ -664,7 +705,7 @@ export function Bars({
   const every = Object.keys(MUSCLES.groups).map((g): [string, number] => [g, sets[g] ?? 0]);
   const rows = (
       least
-        ? leastFirst(sets, S.settings.focus, Object.keys(MUSCLES.groups)).map(g => [g, sets[g] ?? 0] as [string, number])
+        ? leastFirst(sets, focusNow(), Object.keys(MUSCLES.groups)).map(g => [g, sets[g] ?? 0] as [string, number])
         : every.filter(([, v]) => v >= 0.05).sort((a, b) => b[1] - a[1])
     ).slice(0, limit),
     box = useRef<HTMLDivElement>(null);

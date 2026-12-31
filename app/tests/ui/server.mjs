@@ -497,6 +497,7 @@ try {
     if (!listed?.gyms?.length) listed = null;
     if (!listed) await wait(1000);
   }
+  assert.deepEqual(listed.gyms[0].here, ['rest-unknown'], 'nobody said what it has, and everybody hears just that');
   const stranger = await person('stranger');
   phones.push(stranger);
   await stranger.press('choose');
@@ -507,7 +508,7 @@ try {
   await stranger.press('gym.train_here');
   await stranger.saw('gym.train_here_now', { gym: 'Fitness MadeUp' });
   const [canDo] = (await stranger.top.locator('.gym-line').innerText()).match(/\d{3}/) ?? [0];
-  assert.ok(Number(canDo) > 400, `the usual big gym with all its equipment, not ${canDo} exercises`);
+  assert.ok(Number(canDo) > 400, `nothing is held back while nobody knows what is there, not ${canDo} exercises`);
   await stranger.browser.close();
   await eva.tab('home');
   await eva.press('change');
@@ -701,7 +702,10 @@ try {
     if (r.request().method() !== 'GET') return r.continue();
     const answer = await r.fetch();
     const body = await answer.json();
-    await r.fulfill({ response: answer, json: { ...body, gym: { id: 'empty', name: 'Home', private: true, answers: {} } } });
+    await r.fulfill({
+      response: answer,
+      json: { ...body, gym: { id: 'empty', name: 'Home', private: true, answers: { 'rest-unknown': 'gone' } } },
+    });
   });
   await adam.press('coach.accept');
   await adam.page.getByText('Our plan').first().waitFor();

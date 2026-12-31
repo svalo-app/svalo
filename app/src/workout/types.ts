@@ -90,6 +90,8 @@ export interface Template {
   id: string;
   name: string;
   items: Planned[];
+  /** Workouts a week, once the person said it. Missing: counted from the history (focus/week.ts). */
+  times?: number;
   /** When it was made; templates are listed in this order. */
   made?: number;
   /** Instructions of whoever sent it by link, by exercise without its version. Apart from the exercises, so that neither a coach nor an AI gets them. */

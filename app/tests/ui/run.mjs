@@ -36,6 +36,7 @@ import { STAYS } from './stays.mjs';
 import { STRAVA } from './strava.mjs';
 import { TRY } from './try.mjs';
 import { TURNS } from './turns.mjs';
+import { UNKNOWN } from './unknown.mjs';
 import { open, shots } from './use.mjs';
 import { VARIANTS } from './variants.mjs';
 import { WANTED } from './wanted.mjs';
@@ -259,6 +260,7 @@ const SCENARIOS = {
   ...RUNNING,
   ...GYMS,
   ...CARE,
+  ...UNKNOWN,
   ...HURTS,
   ...FOCUS,
   ...BANDS,
@@ -1510,7 +1512,7 @@ const SCENARIOS = {
       assert.equal(await top.getByText('The bar is bent').count(), 0, 'nothing is left to be sent');
     },
   ],
-  'a new person says where they train, and a usual big gym is one tap': [
+  'a new person says where they train, and need not know what it has': [
     {},
     async ({ page, top, sheet, look, press, tab, saw, back }) => {
       const possible = async () => Number(/\d+/.exec(await top.locator('.gym-line small').innerText())?.[0] ?? 0);
@@ -1525,7 +1527,7 @@ const SCENARIOS = {
       await look('where');
       await press('gyms.add');
       await look('new-gym');
-      assert.equal(await sheet.getByRole('radio').count(), 3, 'there is no gym to copy yet');
+      assert.equal(await sheet.getByRole('radio').count(), 4, 'there is no gym to copy yet');
       await sheet.locator('input').first().fill('Big one');
       await press('gym.add');
       await saw('gym.equipment');

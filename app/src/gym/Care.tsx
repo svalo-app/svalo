@@ -84,7 +84,7 @@ export function GymReportSheet({ gym, name, edit }: { gym: string; name: string;
   const [text, setText] = useState('');
   const [busy, run] = useBusy();
   // Once for this sheet, so that a second tap after a lost answer is the same report.
-  const [id] = useState(newId);
+  const [id] = useState(() => newId());
   const which = { gym, ...(edit ? { edit } : {}) };
   const mine = edit ? editsOf(gym).find(e => e.id === edit)?.by === undefined : S.gyms.find(g => g.id === gym)?.mine;
   const report = () =>

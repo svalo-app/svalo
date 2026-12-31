@@ -54,6 +54,8 @@ export function warmUpSets(w: Workout, i: Item): { kg: number; reps: number }[] 
 
 /** Hard sets a week from which most of the growth comes. */
 export const WEEK_GOOD = DATA.sets.weekGood.value[0]!;
+/** Hard sets of a muscle past which studies found little or nothing more: in a week, and in one workout (weak: one preprint). They still count. */
+export const PLENTY = { week: DATA.sets.weekGood.value[1]!, workout: DATA.sets.workoutMost.value };
 export const RECOVERY_HOURS = DATA.recovery.value;
 interface Hint {
   note: string;

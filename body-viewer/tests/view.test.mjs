@@ -28,6 +28,25 @@ const muscles = json('data/muscles.json'),
       },
       o,
     );
+// as much or more of the working muscles shows from the other side: counted on pictures of both sides, 30 December 2026
+const FAR = [
+  'dumbbell-romanian-deadlift:staggered',
+  'patrick-step-up:dumbbells',
+  'patrick-step-up:flat',
+  'preacher-curl:dumbbell',
+  'machine-torso-rotation',
+  'single-leg-hack-squat-calf-raise',
+  'single-leg-press-calf-raise',
+];
+test('an exercise for one side is seen from the side that works', () => {
+  for (const [id, v] of all(D)) {
+    const ex = pick(D, id, v),
+      key = v ? `${id}:${v}` : id,
+      yaw = ex.side === 'r' ? -ex.view.yaw : ex.view.yaw;
+    if (ex.side && !FAR.includes(key))
+      assert.ok(yaw > -36 || yaw < -144, `${key}: seen from ${ex.view.yaw}, works on the ${ex.side}`);
+  }
+});
 test('turning goes round the middle of the body, also after moving and zooming', () => {
   for (const { sk } of bodies)
     for (const [id, v] of all(D)) {

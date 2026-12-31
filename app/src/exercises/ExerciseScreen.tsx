@@ -3,11 +3,11 @@ import { Figure, lookedAt, MuscleUse } from '../body/Figure';
 import { useHeight } from '../body/framing';
 import { type Motion, motionOf, negativesOf } from '../body/motion';
 import { takeShot } from '../feedback/seen';
-import { missing, substitutes } from '../gym/gym';
+import { missing, substitutes, unsaid } from '../gym/gym';
 import { day, facts, languageNow, list, num, t } from '../i18n/i18n';
-import { englishName, muscleName, muscleUse, nameOf, partName, plainName, versionName } from '../i18n/names';
+import { englishName, gymName, muscleName, muscleUse, nameOf, partName, plainName, versionName } from '../i18n/names';
 import { go } from '../shared/nav';
-import { favourite, here, isFavourite, logged, noteOf } from '../shared/store';
+import { favourite, gymNow, here, isFavourite, logged, noteOf, S } from '../shared/store';
 import { Bar, IconButton, Seg, Sheet } from '../shared/ui';
 import { setsText } from '../shared/words';
 import { Blocks } from '../workout/Blocks';
@@ -35,6 +35,7 @@ export function ExerciseScreen({ ex, down }: { ex: string; down?: boolean | unde
   const e = exercise(ex);
   const [sel, pick] = useState<string | null>(null);
   const miss = missing(e, here());
+  const open = miss.length ? [] : unsaid(e, gymNow()).filter(id => id !== 'band' || !S.settings.myBands);
   const sub = miss.length ? substitutes(e, here())[0] : undefined;
   const motion =
     motionOf(e) ?? (__WORKSHOP__ && e.own && readyMove(e.id) ? { play: [e.id] as Motion, drawn: 'exact' as const } : undefined);
@@ -125,6 +126,7 @@ export function ExerciseScreen({ ex, down }: { ex: string; down?: boolean | unde
               )}
             </p>
           )}
+          {open.length > 0 && <p class="dim">{t('gym.unsaid', { gym: gymName(gymNow()), parts: list(open.map(partName)) })}</p>}
           <dl class="facts">
             {main.length > 0 && (
               <>

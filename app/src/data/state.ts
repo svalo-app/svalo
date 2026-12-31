@@ -58,6 +58,8 @@ interface OwnSettings extends BodySettings {
   running: Running;
   /** Which muscles matter more, by goal and by hand, once somebody picked. */
   focus: Focus | null;
+  /** Easier goals, in words and as an average, for whoever trains once or twice a week. */
+  easyGoals?: boolean;
 }
 /** Stays on this device. */
 interface DeviceSettings {
@@ -465,6 +467,7 @@ function sane(got: Partial<Settings>): Partial<Settings> {
   for (const k of Object.keys(got) as (keyof Settings)[])
     if (k in USUAL && !['easier', 'path', 'focus'].includes(k) && shape(got[k]) !== shape(USUAL[k])) delete out[k];
   if (out.bands) out.bands = wholeBands(out.bands);
+  if (out.easyGoals !== undefined && typeof out.easyGoals !== 'boolean') delete out.easyGoals;
   if (out.myBands !== undefined && typeof out.myBands !== 'boolean') delete out.myBands;
   if (out.real) out.real = out.real.filter(v => typeof v === 'string');
   if (out.careful) out.careful = out.careful.filter(v => typeof v === 'string');

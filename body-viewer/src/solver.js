@@ -33,6 +33,7 @@ const X = [1, 0, 0],
 const HEEL = sk => sk.anchors.heel_r.offset,
   side = v => [0, v[1], v[2]];
 const FLAT = { index: [-4, 4, 2], middle: [-4, 4, 2], ring: [-4, 4, 2], little: [-4, 4, 2], thumb: [4, 6, 4], open: [-20, -6] }; // palm on the floor
+const CUPPED = c => Object.fromEntries(['index', 'middle', 'ring', 'little'].map(f => [f, [c, c * 1.3, c * 0.7]])); // `arms.curl`: an open hand hollowed round something big, such as the end of a dumbbell
 // joint bends of a hand closed round a handle, degrees
 const FIST = { index: [65, 75, 20], middle: [75, 95, 15], ring: [80, 80, 20], little: [72, 65, 40], thumb: [-13, 9, 53] };
 const ROUND = [-35, 20, 30, 55, -40]; // thumb round a bar 5 cm thick: three bends, how far it stands off, its turn
@@ -448,8 +449,14 @@ function solveEven(sk, ex, t, given, x) {
     const turnIn = v => (own ? qrot(trunk, v) : v),
       pole = turnIn(vec(A.elbow || { z: -1 }, ta));
     if (own && arms.thumb && typeof arms.thumb !== 'string') thumb = turnIn(thumb);
+    const hold = arms.follow ? qpart(trunk, arms.follow) : Q0; // how much the open hands, and what lies in them, lean with the chest
     let Rh = arms.flat
-        ? qmap(hand0, sk.anchors.palm_r.back, unit(vec(arms.flat, ta)), arms.palm ? unit(vec(arms.palm, ta)) : Y)
+        ? qmap(
+            hand0,
+            sk.anchors.palm_r.back,
+            qrot(hold, unit(vec(arms.flat, ta))),
+            qrot(hold, arms.palm ? unit(vec(arms.palm, ta)) : Y),
+          )
         : null,
       gap = 0,
       rise = 0,
@@ -509,7 +516,7 @@ function solveEven(sk, ex, t, given, x) {
         )); /* a fist on a loose rope settles slowly, or it would swing between two places */
         let h = unit(flat(fore, thumb));
         h = qrot(qaxis(thumb, rad(A.wrist || 0)), h); // a handle lies slantwise in a fist; the hand may take it up to 22 degrees straighter or more slanted to spare the wrist
-        const slant = clamp(angle(fore, thumb) - oblique, -rad(22), rad(22));
+        const slant = clamp(angle(fore, thumb) - oblique, -rad(arms.slant ?? 22), rad(arms.slant ?? 22));
         Rh = qmap(qrot(qaxis(face, slant), thumb0), hand0, thumb, h);
       }
       // the shoulder blade follows a raised arm; the arm keeps its direction
@@ -526,7 +533,7 @@ function solveEven(sk, ex, t, given, x) {
       }
     }
     grip = add(out.W, qrot(Rh, palm0));
-    return { ...out, S, Rh, grip, knot, scap, thumb, gap };
+    return { ...out, S, Rh, grip, knot, scap, thumb, gap, hold };
   };
 
   // ---- legs and the place of the pelvis
@@ -751,7 +758,9 @@ function solveEven(sk, ex, t, given, x) {
     curl = arms.pinch
       ? PINCH
       : arms.flat
-        ? FLAT
+        ? arms.curl
+          ? { ...FLAT, ...CUPPED(arms.curl) }
+          : FLAT
         : arms.open
           ? LOOSE
           : loose
@@ -818,6 +827,7 @@ function solveEven(sk, ex, t, given, x) {
     wrist: arm.W,
     grip: arm.grip,
     palm: palm0,
+    hold: arm.hold,
     thumb: arm.thumb,
     knot: arm.knot,
     pulley,

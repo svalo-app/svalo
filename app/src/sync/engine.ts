@@ -114,13 +114,13 @@ export function takeGym(g: SharedGym, sure = false) {
 /** Whether this person's changes may go to others: this server has no rules, or they said yes to them. */
 export const mayTell = () => me()?.gymCare?.rules?.accepted !== false;
 async function sendGyms() {
-  const waiting = S.edits.filter(e => !e.sent);
+  const waiting = S.edits.filter(e => !e.sent && !(e.later && e.later > Date.now()));
   // Rules may be new here, or accepted on another phone. Without a yes the changes stay on this one, and everything else goes on.
   if (waiting.length && !me()?.gymCare?.rules?.accepted) await refreshMe().catch(() => {});
   if (!mayTell()) return;
   for (const id of new Set(waiting.map(e => e.gym))) {
     const mine = waiting.filter(e => e.gym === id);
-    const edits = mine.map(({ gym: _, sent: __, by: ___, undone: ____, at: _____, ...e }) => e);
+    const edits = mine.map(({ gym: _, sent: __, by: ___, undone: ____, at: _____, later: ______, ...e }) => e);
     try {
       const a = await call<{ results: EditResult[]; gym: SharedGym }>('POST', `/gyms/${part(id)}/edits`, { edits });
       const went = new Map(mine.map(e => [e.id, e]));

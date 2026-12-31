@@ -3,13 +3,15 @@ import { useState } from 'preact/hooks';
 import MUSCLES from '../../../body-viewer/data/muscles.json';
 import { LEVEL, levelShades } from '../body/colours';
 import { Figure } from '../body/Figure';
+import { look } from '../body/look';
 import { REGIONS } from '../exercises/exercises';
 import { HALVES } from '../exercises/halves';
 import { t } from '../i18n/i18n';
 import { muscleName } from '../i18n/names';
 import { KINDS, type Kind } from '../plans/goals';
+import { tab } from '../shared/nav';
 import { S, say, update } from '../shared/store';
-import { Bar, Icon, More } from '../shared/ui';
+import { Bar, Icon, More, Seg } from '../shared/ui';
 import {
   BIG,
   type Focus,
@@ -39,10 +41,13 @@ const levelWords = (f: Focus | null, m: string) => {
   return f && m in f.hand ? t('focus.your_pick', { level }) : wantedBy(f, m) ? t('focus.from_goals', { level }) : level;
 };
 
-const put = (f: Focus | null) =>
+const put = (f: Focus | null) => {
   update(s => {
     s.settings.focus = f;
   });
+  // What was just picked is what the body shows next.
+  if (isSet(f)) look.side = 'goals';
+};
 
 export function FocusScreen() {
   const [last, setLast] = useState<string | null>(null);
@@ -133,6 +138,26 @@ export function FocusScreen() {
               <b>{t(`goal.${k}`)}</b> {t(`focus.why_${k}`)}
             </p>
           ))}
+          {isSet(f) && (
+            <>
+              <Seg
+                label={t('goals.how_much')}
+                value={S.settings.easyGoals ? 'easy' : 'full'}
+                options={[
+                  ['easy', t('goals.easy')],
+                  ['full', t('goals.full')],
+                ]}
+                onPick={v => {
+                  update(s => {
+                    s.settings.easyGoals = v === 'easy';
+                  });
+                  // A single week says little where there is one workout in it.
+                  look.span = null;
+                }}
+              />
+              <p class="dim">{t(S.settings.easyGoals ? 'goals.easy_what' : 'goals.full_what')}</p>
+            </>
+          )}
           {f?.kinds.includes('muscle') && raised(f.hand) && <p class="dim">{t('focus.others_normal')}</p>}
         </section>
         <section>
@@ -172,6 +197,13 @@ export function FocusScreen() {
           <p>{t('focus.ours')}</p>
         </More>
       </main>
+      {isSet(f) && (
+        <div class="dock">
+          <button type="button" class="btn main" onClick={() => tab('body')}>
+            {t('goals.see')}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

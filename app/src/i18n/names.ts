@@ -5,7 +5,7 @@ import MUSCLES from '../../../body-viewer/data/muscles.json';
 import { exercise, otherName, REGIONS } from '../exercises/exercises';
 import { isOwn } from '../exercises/own';
 import { baseId, choiceOf, SAY } from '../exercises/versions';
-import { type Gym, PARTS, type Part, RACKS } from '../gym/gym';
+import { type Gym, PARTS, type Part, RACKS, REST } from '../gym/gym';
 import { type ExerciseLanguageId, exercisesNow, named, namedEquipment, namedExercise, t, upper } from './i18n';
 import { APP_LANGUAGES, appLanguage, EXERCISE_LANGUAGES, type Language } from './languages';
 
@@ -24,6 +24,7 @@ export const regionName = (id: string) => named('regions', id, REGIONS.find(r =>
 const part = new Map<string, Part>(PARTS.map(p => [p.id, p]));
 export const partName = (id: string) => {
   if (id === RACKS.fine) return t('gym.dumbbells_fine');
+  if (id === REST) return t('gym.rest');
   if (id === RACKS.second) return t('gym.dumbbells_second');
   return namedEquipment('parts', id, part.get(id)?.name ?? otherName(id) ?? id);
 };

@@ -170,6 +170,8 @@ A number that changes during the rep is a list: `[a, b]` runs from the start to 
 | `arms.width` | Keeps the hands at one place on a bar |
 | `arms.rail` | The bar runs on fixed rails (smith machine): it keeps this `z`, and the body stands or lies so that the hands fit. With `arms.lift` the arms follow instead |
 | `arms.round`, `arms.thumb` | How thick the thing in the fist is. `thumb` can also be `knot` or `end`: the fists follow the way the rope hangs |
+| `arms.slant` | How far a handle may lie across the fist, degrees; 22 if missing, 0 closes the fist straight round it |
+| `arms.curl`, `arms.follow` | Open hands hollowed round something big (degrees), and how much they and the dumbbell lean with the chest (0 to 1): the goblet grip. `over` of the dumbbell: how high its upper plate lies above the palms |
 | `arms.along` | The bar slides along the front of the legs, this far from the hip, knee and ankle joints |
 | `arms.along.path` | Instead of a fixed distance: how far in front of the ankle the bar is, evenly spaced over the repetition |
 | `side`, `arms.other` | One-arm exercise: `side` is the arm that works (`r`), `other` says what the left arm does. Only that side is coloured |

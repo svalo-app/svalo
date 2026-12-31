@@ -18,7 +18,7 @@ import { Say } from './Care';
 import { choose } from './choose';
 import { NEAR, Places, usePlaces } from './finder';
 import { AskMap, Streets } from './GymMap';
-import { has, inside, PARTS, possibleCount } from './gym';
+import { has, inside, isOpen, PARTS, possibleCount, stated } from './gym';
 import { type Had, keepListed, known, listed } from './known';
 import { addSeen, countries, fromList, gymsIn, mineLike, NOWHERE, type Seen, see, seen } from './list';
 import { addGym, metres } from './Place';
@@ -270,6 +270,7 @@ function GymSeen({
   const mine = mineLike(from);
   const g = mine ?? from.gym;
   const all = inside(g);
+  const there = stated(g);
   const train = () => {
     const before = chosenGym();
     const id = mine?.id ?? (from.gym.id || newId());
@@ -285,7 +286,7 @@ function GymSeen({
     });
   };
   const groups = [...new Set(PARTS.map(p => p.group))]
-    .map(name => ({ name, parts: PARTS.filter(p => p.group === name && has(p.id, all)) }))
+    .map(name => ({ name, parts: PARTS.filter(p => p.group === name && has(p.id, there)) }))
     .filter(o => o.parts.length);
   return (
     <div class="screen">
@@ -298,11 +299,12 @@ function GymSeen({
         </div>
         <p>
           {facts(
-            t('gym.possible', { n: possibleCount(all) }),
+            t(isOpen(g) ? 'gym.open' : 'gym.possible', { n: possibleCount(all) }),
             from.day !== undefined && !mine && t('gym.list_of', { day: day(from.day, true) }),
           )}
         </p>
         {mine && <p class="dim">{t('gym.have')}</p>}
+
         {groups.map(o => (
           <section key={o.name}>
             <h3>{groupName(o.name)}</h3>

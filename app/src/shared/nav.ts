@@ -38,6 +38,8 @@ export type Route =
   | { at: 'plans' }
   /** Which muscles matter more. */
   | { at: 'focus' }
+  /** What a plan would add to a week, beside the goals. */
+  | { at: 'ahead'; desk: 'draft' | 'edit' }
   | { at: 'received' }
   | { at: 'buddies' }
   | { at: 'load' }

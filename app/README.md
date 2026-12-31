@@ -117,6 +117,7 @@ A website talks only to the server it came from. The Android app begins with the
 - A newer Android file is looked for at the official server first, then at the own one (`sources()` in `sync/update.ts`). The requests carry the name "Svalo" and nothing about the phone.
 - **Signing in** (`sync/browser.ts` in the app, `sync/LetIn.tsx` on the website, "The Android app through the browser" in the server's `docs/api.md`): the app keeps a secret in `account/round`, opens `/#app=<its hash>` in the browser, and takes a code only by the verified link in `android-link.txt`, only while its own round is open, and only to the server the round began with. A foreign code ends nothing. Confirming works the same way with `&as=<person>`, and whatever was asked for goes on by itself (`confirmed` in `sync/account.ts`). Before a confirmation the sheet `ToBrowserSheet` says where the browser leads, for everything that goes through `confirmed`. If Android closed the app meanwhile, it opens the screen the question came from, and the tap is made once more. It is offered where `GET /api/ways` says `app: true`, which needs `SVALO_APP_LINK` on the server. Everywhere else a code is typed, and "Get the code" opens `/#code` there. `npm run test:browser` tries it with a real server, `tests/browser.test.mjs` with hostile links.
 - `npm run test:servers` tries it with two real servers, `tests/hostile-server.test.mjs` a server that lies and an app killed at every step of a move.
+- `npm run test:older <svalo-server> <dist of an older app>`: two devices of one person, one with the older pages. What only the newer app knows has to come through a save in the older one. Add every new optional field there.
 - An address people use has to keep working: a signed-in app never moves by itself when `android-host.txt` changes.
 
 ## Languages
@@ -205,6 +206,19 @@ The flat body in the History, the 3D body on the workout's own page, four number
 | What went lower is told only to those who switched it on (`lower`) | As on the Body tab |
 | Kilograms moved: weight times reps, two dumbbells and both sides twice; without the body, help, bands and holds | The body's weight is private, and nobody knows the number of a band |
 | How hard each set was moved from here to the exercise's page | A tap on the exercise shows it, and the page stays short |
+
+## Goals and what is missing
+
+The Body tab has a third side, Goals, once somebody picked goals or muscles (`src/focus/`). Whoever picked nothing never sees it, and is never told that something is missing.
+
+- **Colours.** Cyan is the colour of the goals and says what is missing: brighter is more. Heat colours stay work that was done. What is only planned has heat colours in stripes.
+- **Bars.** A full bar is a goal that is reached: 10 hard sets a week for More, 4 for Normal (`MARK` in focus.ts).
+- **Last 7 days or the average of 4 weeks.** Divided by the weeks since the first workout, four at most. Weeks without training count, unlike in the colours of a month.
+- **One or two workouts a week** (`settings.easyGoals`, picked under the goals): no goal asks for more than 4 sets, the average of 4 weeks comes first, and rows say Not yet, Partly or Enough. Numbers stand only on the muscle somebody tapped. One whole-body workout a week reaches 8 of the 14 muscles of Build muscle like that, and none with the full goals (tests/week.test.mjs).
+- **Plenty:** past 11 sets in one workout or 20 in a week (`PLENTY` in workout/defaults.ts). Every set still counts for the goal; the app only says that more adds little.
+- **A plan for today** (`focus/week.ts`): the last 7 days as done, plus the plan. Its sets count like sets with 2 reps in reserve, the same as sets that nobody rated.
+- **A template:** a usual week, every template times how often it is done. That is `Template.times` if the person said it. Otherwise: workouts from it in the last 4 weeks, divided by the weeks since its first one (1 to 4), rounded, at least 1. Made in these 4 weeks and not done yet: 1. Not done for longer: 0.
+- `Template.times` goes to the account with the template. A link to a friend does not carry it. Older apps keep it and don't show it.
 
 ## Sharing a workout
 `src/exchange/strava.ts` writes a finished workout as text that Strava reads, `ShareSheet.tsx` offers it, the picture and a template for a friend. The picture is `src/body/SharePicture.tsx`: `studio.ts` draws the body out of sight, `closeup.ts` decides where the camera stands. There is no connection to Strava. One button Share stands on top of every finished workout, because people did not find it at the end of the page. Good to know:

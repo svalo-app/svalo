@@ -6,7 +6,7 @@ import { day, facts, num, t, time } from '../i18n/i18n';
 import { englishPart, groupName, gymName, partName } from '../i18n/names';
 import { bare } from '../map/names';
 import { back, go, replace, routes } from '../shared/nav';
-import { chosenGym, gymNow, here, S, say, update } from '../shared/store';
+import { chosenGym, gymNow, S, say, update } from '../shared/store';
 import { Fold, Icon, IconButton, Line, NumField, Radio, Sheet, Switch, Bar as TopBar } from '../shared/ui';
 import { me } from '../sync/account';
 import { fetchEdits } from '../sync/engine';
@@ -25,6 +25,7 @@ import {
   type Gym,
   has,
   inside,
+  isOpen,
   PARTS,
   type Part,
   type Placed,
@@ -32,10 +33,13 @@ import {
   possibleCount,
   pulleys,
   RACKS,
+  REST,
   STARTS,
   secondRack,
+  stated,
   usualBars,
 } from './gym';
+import { Learn } from './Learn';
 import { addGym } from './Place';
 import { addressLine, whereIs } from './places';
 import { agreed } from './rules';
@@ -90,7 +94,8 @@ function Equipment() {
       </TopBar>
       <main class="scroll pad">
         {!g.private && <OthersSay g={g} />}
-        <p>{t('gym.possible_of', { n: possible(g), all: OFFERED.length })}</p>
+        <p>{t(isOpen(g) ? 'gym.open' : 'gym.possible_of', { n: possible(g), all: OFFERED.length })}</p>
+        <Learn g={g} workouts={S.mine} />
         <WhereItIs g={g} />
         <WeighHere gym={g.id} />
         {g.private && me() && (
@@ -121,7 +126,9 @@ function Equipment() {
 }
 /** Everything a gym can have, folded: a tap on a group or a few letters lead to one item. */
 function Kit({ g }: { g: Gym }) {
-  const all = here();
+  // Only what the gym itself has: here() also counts the person's own bands and what is there just today.
+  const all = stated(g);
+  const open = isOpen(g);
   const [text, set] = useState('');
   const others = otherIn(g.id);
   const answer = (p: Part, v: 'here' | 'gone' | null) =>
@@ -129,13 +136,13 @@ function Kit({ g }: { g: Gym }) {
     edit(g.id, 'part', p.id, v ?? (waitsFor(g, { field: 'part', key: p.id }) ? beforeMine(g.id, p.id) : null));
   const row = (p: Part) => (
     <li key={p.id}>
-      <Switch
-        label={partName(p.id)}
-        sub={englishPart(p.id)}
-        on={has(p.id, all)}
-        set={v => answer(p, v ? 'here' : g.private ? null : 'gone')}
-      />
+      {open ? (
+        <Here p={p} now={g.answers[p.id]} say={v => answer(p, v)} />
+      ) : (
+        <Switch label={partName(p.id)} sub={englishPart(p.id)} on={has(p.id, all)} set={v => answer(p, v ? 'here' : 'gone')} />
+      )}
       <Mark g={g} id={p.id} />
+      {p.id === 'band' && S.settings.myBands && <small class="mark">{t('gym.own_bands')}</small>}
     </li>
   );
   const own = ({ o, name, on }: (typeof others)[number]) => (
@@ -143,6 +150,12 @@ function Kit({ g }: { g: Gym }) {
       <Switch own label={name} on={on} set={v => setOther(o.id, g.id, v)} />
     </li>
   );
+  /** That this is all, or that there is more than anybody has listed. */
+  const rest = (all: boolean) => {
+    const was = g.answers[REST] ?? null;
+    edit(g.id, 'part', REST, all ? 'gone' : 'here');
+    say(t(all ? 'gym.rest_none_said' : 'gym.rest_more_said'), () => edit(g.id, 'part', REST, was));
+  };
   const count = (parts: Part[]) => parts.filter(p => has(p.id, all)).length;
   const words = bare(text).split(' ').filter(Boolean);
   const like = (name: string) => words.every(w => ` ${bare(name)}`.includes(` ${w}`));
@@ -152,8 +165,8 @@ function Kit({ g }: { g: Gym }) {
   return (
     <Fold
       label={t('gym.equipment')}
-      sub={t('gym.equipment_n', { n: count(PARTS), all: PARTS.length })}
-      open={!count(PARTS) && !g.closed}
+      sub={open ? t('gym.equipment_so_far', { n: count(PARTS) }) : t('gym.equipment_n', { n: count(PARTS), all: PARTS.length })}
+      open={!open && !count(PARTS) && !g.closed}
     >
       <label class="search">
         <Icon name="search" />
@@ -179,7 +192,12 @@ function Kit({ g }: { g: Gym }) {
           {GROUPS.map(n => {
             const parts = PARTS.filter(p => p.group === n);
             return (
-              <Fold key={n} inner label={groupName(n)} value={`${count(parts)} / ${parts.length}`}>
+              <Fold
+                key={n}
+                inner
+                label={groupName(n)}
+                value={open ? `${count(parts) || ''}` : `${count(parts)} / ${parts.length}`}
+              >
                 <ul class="rows parts">{parts.map(row)}</ul>
               </Fold>
             );
@@ -191,8 +209,30 @@ function Kit({ g }: { g: Gym }) {
           )}
         </>
       )}
+      <button type="button" class="btn wide" onClick={() => rest(open)}>
+        {t(open ? 'gym.rest_none' : 'gym.rest_more')}
+      </button>
       {me() && <Line label={t('machine.photo')} sub={t('machine.photo_how')} onClick={() => go({ at: 'ai' })} />}
     </Fold>
+  );
+}
+/** One kind of equipment where not everything is known: there, not there, or no word about it. A second tap takes the word back. */
+function Here({ p, now, say }: { p: Part; now: 'here' | 'gone' | undefined; say: (v: 'here' | 'gone' | null) => void }) {
+  const small = englishPart(p.id);
+  return (
+    <fieldset class="split-row here" aria-label={partName(p.id)}>
+      <span>
+        {partName(p.id)}
+        {small && <small lang="en">{small}</small>}
+      </span>
+      <span class="chips">
+        {(['here', 'gone'] as const).map(v => (
+          <button type="button" key={v} aria-pressed={now === v} onClick={() => say(now === v ? null : v)}>
+            {t(v === 'here' ? 'gym.here' : 'gym.not_here')}
+          </button>
+        ))}
+      </span>
+    </fieldset>
   );
 }
 /** Machines and pulleys nobody has weighed or measured here yet. */
@@ -231,7 +271,7 @@ function Weights({ g }: { g: Gym }) {
           )}
         </section>
       )}
-      {has('dumbbells', inside(g)) && (
+      {has('dumbbells', stated(g)) && (
         <section>
           <h2>{partName('dumbbells')}</h2>
           <Switch label={partName(RACKS.fine)} on={finely(g)} set={v => edit(g.id, 'part', RACKS.fine, v ? 'here' : 'gone')} />
@@ -435,7 +475,7 @@ export function GymNameSheet({ id, place }: { id?: string | undefined; place?: P
   const old = S.gyms.find(g => g.id === id);
   const now = gymNow();
   const [text, set] = useState(old ? gymName(old) : (place?.name ?? ''));
-  const [from, setFrom] = useState<(typeof STARTS)[number][0]>('big');
+  const [from, setFrom] = useState<(typeof STARTS)[number][0]>('open');
   const [busy, run] = useBusy();
   const [made, setMade] = useState<{ g: Gym; like: Like[] } | null>(null);
   const save = () => {
@@ -502,6 +542,7 @@ export function GymNameSheet({ id, place }: { id?: string | undefined; place?: P
             options={STARTS.filter(([k]) => k !== 'copy' || chosenGym()).map(([k]) => ({
               id: k,
               name: t(`gym.start_${k}`, { gym: gymName(now) }),
+              ...(k === 'open' ? { sub: t('gym.start_open_what') } : {}),
             }))}
             onPick={setFrom}
           />

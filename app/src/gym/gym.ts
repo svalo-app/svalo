@@ -8,7 +8,7 @@ export interface Part {
   name: string;
   group: string;
 }
-/** What people switched on or off. A part without an answer is not there. */
+/** What people switched on or off. A part without an answer is not there, or not known yet in a gym that isOpen. */
 export type Answers = Record<string, 'here' | 'gone'>;
 export interface Gym {
   id: string;
@@ -109,6 +109,8 @@ export interface GymEdit {
   undone?: boolean;
   /** The server has it. */
   sent?: boolean;
+  /** Learned from training: others get it no sooner than this. */
+  later?: number;
 }
 const BARS = ['barbell', 'ez-bar', 'trap-bar'];
 /** Usual weights, to be corrected on the spot. */
@@ -134,16 +136,33 @@ export const oldHome = (): Gym => ({
   empty: {},
   ratio: {},
 });
+/** Kept as an answer like the racks: "here" while there may be more in a gym than is listed, "gone" once somebody said that this is all. */
+export const REST = 'rest-unknown';
+/** Whether a part without an answer is not known yet, and not missing. Also where nobody has ever said anything about any part. */
+export const isOpen = (g: Pick<Gym, 'answers'>) =>
+  g.answers[REST] === 'here' || (g.answers[REST] !== 'gone' && !PARTS.some(p => g.answers[p.id]));
 /** What to begin a new private gym with. */
-export const STARTS: ['big' | 'home' | 'none' | 'copy', (g: Gym) => Answers][] = [
+export const STARTS: ['open' | 'big' | 'home' | 'none' | 'copy', (g: Gym) => Answers][] = [
+  ['open', () => only([REST])],
   ['big', () => only(BIG_GYM)],
   ['home', () => only(HOME_BASICS)],
-  ['none', () => ({})],
-  ['copy', g => only(PARTS.filter(p => has(p.id, inside(g))).map(p => p.id))],
+  ['none', () => ({ [REST]: 'gone' })],
+  [
+    'copy',
+    g => {
+      const all = g.id === NO_GYM.id ? g.answers : stated(g);
+      const own = only(PARTS.filter(p => has(p.id, all)).map(p => p.id));
+      if (isOpen(g)) return { ...own, [REST]: 'here' };
+      return Object.keys(own).length ? own : { [REST]: 'gone' };
+    },
+  ],
 ];
-/** The answers with every gap closed, ready for has() and missing(). */
+/** What somebody said is there. To show or to pass on: what is not known is not in it. */
+export const stated = (g: Gym): Answers => Object.fromEntries(PARTS.map(p => [p.id, g.answers[p.id] ?? 'gone'] as const));
+/** What can be used, with every gap closed, ready for has() and missing(). What is not known counts as there. */
 export const inside = (g: Gym): Answers => {
-  const all = Object.fromEntries(PARTS.map(p => [p.id, g.answers[p.id] ?? 'gone'] as const));
+  const gap = isOpen(g) ? 'here' : 'gone';
+  const all = Object.fromEntries(PARTS.map(p => [p.id, g.answers[p.id] ?? gap] as const));
   const more = otherParts(g.id === NO_GYM.id ? undefined : g.id);
   return more.length ? { ...all, ...Object.fromEntries(more.map(p => [p, 'here' as const])) } : all;
 };
@@ -276,16 +295,23 @@ export function possibleAs(e: Exercise, a: Answers): Exercise | null {
   return null;
 }
 export const possibleCount = (a: Answers) => OFFERED.filter(e => possibleAs(e, a)).length;
-/** Bars this gym has, all or only those an exercise can be done with. */
+/** What an exercise needs and nobody knows about here yet. */
+export const unsaid = (e: Exercise, g: Gym): string[] =>
+  isOpen(g)
+    ? e.needs
+        .filter(n => !n.some(id => g.answers[id] === 'here'))
+        .flatMap(n => n.filter(id => part.has(id) && !g.answers[id]).slice(0, 1))
+    : [];
+/** Bars this gym has: all that are listed, or those an exercise can be done with. */
 export const barsIn = (g: Gym, e?: Exercise) => {
-  const a = inside(g);
+  const a = e ? inside(g) : stated(g);
   return g.bars.filter(b => has(b.part, a) && (!e || e.needs.some(n => n.includes(b.part))));
 };
 export const barKind = (e: Exercise) => e.needs.flat().find(p => BARS.includes(p)) ?? 'barbell';
 /** The part that carries the load. */
 export const machine = (e: Exercise) => e.needs[0]?.[0] ?? '';
 export const plateMachines = (g: Gym) => {
-  const a = inside(g);
+  const a = stated(g);
   return [...new Set(EXERCISES.filter(e => e.load === 'plates').map(machine))].filter(id => has(id, a));
 };
 /** What makers print for the empty machine in kg, lightest and heaviest. A help for a guess, never filled in. */
@@ -303,7 +329,7 @@ export const EMPTY_STATED: Record<string, [number, number]> = {
 };
 /** Parts whose weight runs over a pulley, so that the stack may not be what the hand feels. */
 export const pulleys = (g: Gym) => {
-  const a = inside(g);
+  const a = stated(g);
   return [...new Set(EXERCISES.filter(e => e.load === 'stack').map(machine))].filter(id => has(id, a));
 };
 /** The bar for a new set: the same as last time if this gym has it. */

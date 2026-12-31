@@ -58,6 +58,17 @@ export function levelScale() {
   Object.defineProperty(SCALES, LEVELS, { configurable: true, value: { name: '', hint: '', stops: [usual, usual, more] } });
   return { scale: LEVELS, turned: false };
 }
+const MISSING = 'missing';
+/** What is missing for the goals, in the colour of the goals: brighter means more is missing. On none of the effort scales either. */
+export function missingScale() {
+  const { usual, more } = levelShades();
+  Object.defineProperty(SCALES, MISSING, { configurable: true, value: { name: '', hint: '', stops: [usual, more] } });
+  return { scale: MISSING, turned: false };
+}
+export function missingNow(v: number) {
+  const { scale, turned } = missingScale();
+  return heat(scale, v, false, turned);
+}
 /** One verdict for a muscle with several lifts. Risen counts most. What went lower is told only to those who asked. */
 export function verdictOf(says: string[], lower: boolean): keyof typeof VERDICTS | null {
   if (says.includes('up')) return 'up';

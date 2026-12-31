@@ -19,7 +19,7 @@ import {
 import { date, day, list, num, t, upper } from '../i18n/i18n';
 import { nameOf, regionName } from '../i18n/names';
 import { go } from '../shared/nav';
-import { history, S } from '../shared/store';
+import { focusNow, history, S } from '../shared/store';
 import { Icon, Seg } from '../shared/ui';
 import { plan } from '../workout/actions';
 import { WEEK_GOOD } from '../workout/defaults';
@@ -108,9 +108,7 @@ function Muscle({ of, p, now, clear, ask }: { of: string; p: Period; now: Shown;
 }
 /** The mark says how much a week does for growth, so it stands only where a week is shown. */
 const markOf = (p: Period) =>
-  PERIODS[p].weeks && !rarely()
-    ? { of: markFor(S.settings.focus, WEEK_GOOD), at: (sets: number) => periodColour([sets]) }
-    : undefined;
+  PERIODS[p].weeks && !rarely() ? { of: markFor(focusNow(), WEEK_GOOD), at: (sets: number) => periodColour([sets]) } : undefined;
 /** For whoever comes now and then, instead of marks. */
 const LastTrained = () => (
   <section class="last-trained">

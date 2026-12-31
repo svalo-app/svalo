@@ -26,6 +26,7 @@ import { FeedbackScreen, InboxScreen, ReportSheet } from './feedback/FeedbackScr
 import { sendQuietly } from './feedback/outbox';
 import { tellNow } from './feedback/seen';
 import { fault, follow as followSteps, screenShown } from './feedback/trail';
+import { AheadScreen } from './focus/Ahead';
 import { FocusScreen } from './focus/FocusScreen';
 import { GymHiddenScreen, GymReportSheet, GymRulesSheet } from './gym/Care';
 import { FindGymScreen, GymSeenScreen } from './gym/FindGym';
@@ -219,6 +220,8 @@ function View({ r }: { r: Route }) {
       return <ReadyScreen />;
     case 'focus':
       return <FocusScreen />;
+    case 'ahead':
+      return <AheadScreen desk={r.desk} />;
     case 'plans':
       return <PlansScreen />;
     case 'received':
