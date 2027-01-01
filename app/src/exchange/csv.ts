@@ -94,4 +94,6 @@ const setOf = (r: Row, weight: string | undefined, seconds: string | undefined, 
   seconds: number(seconds) || null,
   ...(kind === 'failure' ? { rir: 0 } : left(number(r.rpe))),
   ...(kind === 'drop' ? { drop: true as const } : {}),
+  ...(number(r.metres) ? { m: number(r.metres)! } : {}),
+  ...(number(r.calories) ? { kcal: number(r.calories)! } : {}),
 });

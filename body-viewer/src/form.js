@@ -27,7 +27,7 @@ export const LIM = {
   seat: 30,
 };
 /** The same for a kind of movement from data/tempo.json: quick ones may turn a joint faster. */
-export const limits = kind => (['jump', 'throw', 'kick'].includes(kind) ? { ...LIM, jump: 36 } : LIM);
+export const limits = kind => (['jump', 'throw', 'kick', 'clean'].includes(kind) ? { ...LIM, jump: 36 } : LIM);
 const HELP = ['footband', 'kneelband', 'hipband']; // bands that carry a part of the body must run round it, not through it
 // A bar behind the neck needs more turning out of the arms than the joint rules give (16 to 18 degrees more): drawn back blades turn the arms too, and the rules do not count that.
 const BEHIND = 14,

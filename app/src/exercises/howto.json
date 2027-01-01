@@ -121,6 +121,23 @@
    ]
   }
  },
+ "band-chest-press": {
+  "from": "ours",
+  "steps": [
+   "Put the band round your upper back, under the armpits, an end in each hand beside the chest.",
+   "Stand with one foot in front of the other, trunk firm.",
+   "Press both hands forward until the arms are long.",
+   "Come back slowly until the hands are beside the chest again."
+  ]
+ },
+ "band-curl": {
+  "from": "ours",
+  "steps": [
+   "Stand on the middle of the band with both feet, an end in each hand, palms forward.",
+   "Elbows at your sides. Curl both hands to the shoulders without leaning back.",
+   "Lower slowly until the arms are long. If the band goes slack at the bottom, grip it shorter."
+  ]
+ },
  "band-external-rotation": {
   "from": "ours",
   "steps": [
@@ -155,6 +172,14 @@
    "Stand firmly on one end of the loop with the other foot.",
    "Pull the knee up until the thigh is about level, toes pulled up so the band stays on.",
    "Lower the foot slowly. Change legs after the set."
+  ]
+ },
+ "band-lateral-raise": {
+  "from": "ours",
+  "steps": [
+   "Stand on the middle of the band with both feet, an end in each hand beside the thighs.",
+   "Elbows slightly bent and kept that way. Raise both arms out to the sides, elbows first.",
+   "Stop at shoulder height, then lower slowly against the pull. Do not lean back or shrug."
   ]
  },
  "band-leg-extension": {
@@ -247,6 +272,15 @@
    "Let it bend again slowly. Change legs after the set."
   ]
  },
+ "band-triceps-pushdown": {
+  "from": "ours",
+  "steps": [
+   "Loop the band over a high bar or a door anchor. Face it and take one side of the band in each hand.",
+   "Elbows at your sides, trunk leaning in slightly, forearms up.",
+   "Push down until the arms are completely straight. Only the forearms move.",
+   "Let the forearms rise slowly to chest height."
+  ]
+ },
  "bar-knee-raise": {
   "from": "open/hanging-knee-raise",
   "steps": [
@@ -254,6 +288,16 @@
    "Brace your core and flex your hips to raise both bent knees up toward your chest.",
    "At the top, curl your pelvis slightly upward to fully contract your abs.",
    "Lower your legs slowly back to the hanging starting position without swinging."
+  ]
+ },
+ "bar-muscle-up": {
+  "from": "ours",
+  "steps": [
+   "Hang from the bar with hands about shoulder width apart and straight arms. Tighten belly and legs.",
+   "Pull hard, leaning back a little, so that the bar comes to the lower chest or stomach and not to the chin.",
+   "Lean the chest quickly over the bar. Both elbows go over it at the same time.",
+   "Press down until the arms are straight and the bar is at the hips.",
+   "Go back the same way slowly: down to the bottom of the dip, round the bar, into the hang."
   ]
  },
  "barbell-calf-raise": {
@@ -734,6 +778,16 @@
    "Press straight back over the head and lower it to the front. That is one repetition."
   ]
  },
+ "burpee": {
+  "from": "ours",
+  "steps": [
+   "Stand with the feet about shoulder width apart. Squat down and put the hands flat on the floor in front of the feet.",
+   "Jump both feet back into a high plank, body in one line from head to heels.",
+   "Do one push-up. To make it easier leave it out, or step the feet instead of jumping.",
+   "Jump the feet back in towards the hands.",
+   "Jump straight up with the arms overhead, land softly with bent knees and go on."
+  ]
+ },
  "butterfly-sit-up": {
   "from": "ours",
   "steps": [
@@ -1171,6 +1225,16 @@
    "Turn onto your other side and repeat the movement."
   ]
  },
+ "clean": {
+  "from": "ours",
+  "steps": [
+   "Stand with the bar over the middle of the feet, hands just outside the legs, shoulders a little in front of the bar, back flat.",
+   "Push the floor away and lift the bar close to the legs, arms long until it is past the knees.",
+   "With the bar at the thighs, straighten hips, knees and ankles hard and shrug. Then pull yourself down and turn the elbows round under the bar.",
+   "Catch the bar on the front of the shoulders and sit straight on into a full front squat, elbows high.",
+   "Stand up, let the bar down to the thighs and put it on the floor."
+  ]
+ },
  "concentration-curl": {
   "from": "open/dumbbell-concentration-curl",
   "steps": [
@@ -1560,6 +1624,15 @@
    "Drive through your front foot to return to standing and alternate legs on each repetition."
   ]
  },
+ "dumbbell-deadlift": {
+  "from": "ours",
+  "steps": [
+   "Stand with feet about hip width apart, a dumbbell beside each foot.",
+   "Push the hips back, bend the knees and take the handles. Back flat, arms long.",
+   "Push the floor away. Hips and shoulders rise together, dumbbells close to the legs.",
+   "Stand tall, then go down the same way: hips back first, then the knees."
+  ]
+ },
  "dumbbell-decline-press": {
   "from": "open/dumbbell-decline-bench-press",
   "steps": [
@@ -1887,6 +1960,16 @@
     ]
    ]
   }
+ },
+ "dumbbell-snatch": {
+  "from": "ours",
+  "steps": [
+   "Stand over the dumbbell, feet a little wider than the hips. Squat down and take it in one hand, arm long, back flat.",
+   "Push the floor away and stand up hard. The dumbbell stays close to the body.",
+   "When you are long, shrug and pull the elbow high, then turn the arm under the dumbbell.",
+   "Catch it on a straight arm with the knees slightly bent. Stand up.",
+   "Lower it to the shoulder, then to the floor between the feet. Do all repetitions, then change arms."
+  ]
  },
  "dumbbell-squat": {
   "from": "open/dumbbell-squat",
@@ -2350,6 +2433,16 @@
    "Press up until the arms are straight. The heels slide on the wall."
   ]
  },
+ "hang-power-clean": {
+  "from": "ours",
+  "steps": [
+   "Stand tall with the bar at the thighs, hands just outside the legs.",
+   "Push the hips back until the bar is just above the knees, back flat, arms long.",
+   "Straighten hips, knees and ankles hard and shrug. Then pull the elbows up and turn them round under the bar.",
+   "Catch the bar on the front of the shoulders with soft knees and high elbows. Stand up.",
+   "Let the bar down to the thighs with soft knees and begin again."
+  ]
+ },
  "hanging-knee-raise": {
   "from": "open/captains-chair-knee-raise",
   "steps": [
@@ -2737,6 +2830,15 @@
    "Drive explosively upward through both feet while swinging your arms to propel yourself off the floor.",
    "Switch your leg positions smoothly in midair so your back leg comes forward and your front leg moves back.",
    "Land softly directly into the opposite lunge, absorbing the impact through your hips and knees, and continue alternating sides on each jump."
+  ]
+ },
+ "jump-rope": {
+  "from": "ours",
+  "steps": [
+   "Hold the handles at hip height, a little in front of the body, elbows close to the ribs. The rope hangs behind your heels.",
+   "Turn the rope over your head with the wrists. The arms stay nearly still.",
+   "Hop on the balls of the feet, only just high enough for the rope: 2 to 5 cm.",
+   "Land softly with slightly bent knees and go straight into the next hop."
   ]
  },
  "jumping-jack": {
@@ -3808,6 +3910,26 @@
    ]
   }
  },
+ "power-clean": {
+  "from": "ours",
+  "steps": [
+   "Stand with the bar over the middle of the feet, hands just outside the legs, shoulders a little in front of the bar, back flat.",
+   "Push the floor away and lift the bar close to the legs. The back keeps its angle and the arms stay long until the bar is past the knees.",
+   "With the bar at the thighs, straighten hips, knees and ankles hard and shrug. Then pull the elbows up and turn them round under the bar.",
+   "Catch the bar on the front of the shoulders with high elbows, thighs above level. Stand up.",
+   "Let the bar down to the thighs, then bend hips and knees and put it on the floor."
+  ]
+ },
+ "power-snatch": {
+  "from": "ours",
+  "steps": [
+   "Stand with the bar over the middle of the feet. Take it so wide that it touches the crease of your hips when you stand. Shoulders a little in front of the bar, back flat.",
+   "Push the floor away and lift the bar close to the legs. The back keeps its angle and the arms stay long until the bar is past the knees.",
+   "With the bar at the hips, straighten hips, knees and ankles hard and shrug. Then pull the elbows high and out and drop under the bar.",
+   "Catch it on straight arms over the middle of the feet, knees half bent, thighs above level. Stand up.",
+   "Let the bar down to the hips with soft knees, then put it on the floor."
+  ]
+ },
  "preacher-curl": {
   "from": "open/barbell-preacher-curl",
   "steps": [
@@ -3896,6 +4018,16 @@
     ]
    ]
   }
+ },
+ "push-jerk": {
+  "from": "ours",
+  "steps": [
+   "Stand with the bar on the front of the shoulders, hands a little wider than the shoulders, elbows slightly in front of the bar.",
+   "Bend the knees straight down, by about a tenth of your height. Trunk upright, heels down.",
+   "Drive up hard with the legs until the bar leaves the shoulders, chin out of the way.",
+   "Push yourself down under the bar: arms locked overhead, knees bent again. Both feet stay where they are.",
+   "Stand up with the bar over the middle of the feet. Let it back down to the shoulders with soft knees."
+  ]
  },
  "push-press": {
   "from": "open/barbell-push-press",
@@ -4290,6 +4422,15 @@
    "Let your heels extend beyond the edge and grip the handles to keep your hips against the seat.",
    "Push through the balls of your feet to press the platform forward into full ankle extension, squeezing your calves tightly.",
    "Control the platform slowly back until your heels move past neutral into a full calf stretch."
+  ]
+ },
+ "rowing-machine": {
+  "from": "ours",
+  "steps": [
+   "Feet in the straps. Slide forward until the shins are upright, arms long, upper body leaning forward from the hips. The heels may lift.",
+   "Push with the legs first. Arms stay long, the back keeps its angle.",
+   "When the legs are nearly straight, swing the upper body back a little past upright and pull the handle to just below the ribs.",
+   "Go back in the opposite order: arms long, lean forward from the hips, then bend the knees and slide forward. This takes about twice as long as the pull."
   ]
  },
  "russian-twist": {
@@ -5036,6 +5177,16 @@
    "Stop when the elbows reach shoulder height, then lower slowly."
   ]
  },
+ "snatch": {
+  "from": "ours",
+  "steps": [
+   "Stand with the bar over the middle of the feet. Take it so wide that it touches the crease of your hips when you stand. Shoulders a little in front of the bar, back flat.",
+   "Push the floor away and lift the bar close to the legs. The back keeps its angle and the arms stay long until the bar is past the knees.",
+   "With the bar at the hips, straighten hips, knees and ankles hard and shrug. Then pull the elbows high and out and drop under the bar.",
+   "Catch it on straight arms and sit straight down into a deep squat. Keep pushing up against the bar.",
+   "Stand up, hold the bar still overhead, then let it down to the hips and to the floor."
+  ]
+ },
  "snatch-grip-deadlift": {
   "from": "ours",
   "steps": [
@@ -5508,7 +5659,7 @@
  "wrist-roller": {
   "from": "ours",
   "steps": [
-   "Hold the roller in front of you, palms down, elbows slightly bent, the plate on the floor.",
+   "Hold the roller in front of you, palms down, arms almost straight, the plate on the floor.",
    "Turn the roller hand over hand so that the cord winds up.",
    "Go on until the plate is just below the roller.",
    "Unwind it the same way, slowly. The shoulders and elbows stay still."
@@ -5530,6 +5681,16 @@
    "Set the feet a little wider than the shoulders, brace and lift the chest.",
    "Sit down between the feet, heels on the floor, bar close to the body.",
    "Push through the whole foot and stand up without rounding the back."
+  ]
+ },
+ "zottman-curl": {
+  "from": "ours",
+  "steps": [
+   "Stand with a dumbbell in each hand, arms long, palms forward.",
+   "Curl both dumbbells to the shoulders, elbows at your sides.",
+   "At the top turn the forearms until the palms face down.",
+   "Lower slowly with the palms down. At the bottom turn them forward again.",
+   "Take less than for a normal curl: the way down is the hard part for the forearms."
   ]
  }
 }

@@ -49,6 +49,7 @@ export function frame(ex, k) {
   if (p.arms) x.arms = p.loose ? near(p.arms, p.loose) : v(p.arms);
   if (p.sway) x.sway = p.sway[k] / 100;
   if (p.up) x.lift = [v(p.up), p.on ? v(p.on) : 0];
+  if (p.rope) x.cycle = u - p.rope; // a skipping rope goes under the feet when they are highest
   if (p.toss) {
     const g = p.toss[k];
     if (g || p.spin?.[k]) x.toss = [g / 1e4, p.out ? p.out[k] / 1e4 : 0];

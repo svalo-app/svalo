@@ -607,7 +607,7 @@ function Sets({ l, i }: { l: Place; i: Item }) {
                 </span>
                 {s.done ? (
                   <>
-                    <small>{s.rir != null ? leftText(s.rir) : displayText(s)}</small>
+                    <small>{[s.rir != null && leftText(s.rir), displayText(s)].filter(Boolean).join(', ')}</small>
                     <i class="tick done">
                       <Icon name="check" />
                     </i>

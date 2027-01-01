@@ -405,6 +405,19 @@
     "even"
    ],
    "source": "own"
+  },
+  "clean": {
+   "seconds": [
+    1.5,
+    0.45,
+    1.4,
+    0.55
+   ],
+   "speed": [
+    "pull",
+    "lower"
+   ],
+   "source": "deadlift-curve for the speed, seconds own"
   }
  },
  "exercises": {
@@ -474,6 +487,12 @@
   "back-squat": {
    "kind": "squat"
   },
+  "band-chest-press": {
+   "kind": "press-up"
+  },
+  "band-curl": {
+   "kind": "curl"
+  },
   "band-external-rotation": {
    "kind": "raise"
   },
@@ -485,6 +504,9 @@
   },
   "band-hip-flexor-march": {
    "kind": "leg-machine"
+  },
+  "band-lateral-raise": {
+   "kind": "raise"
   },
   "band-leg-extension": {
    "kind": "leg-machine"
@@ -538,6 +560,21 @@
     1.2,
     0.3
    ]
+  },
+  "band-triceps-pushdown": {
+   "kind": "curl"
+  },
+  "bar-muscle-up": {
+   "kind": "pull-up",
+   "keyed": {
+    "marks": [
+     0.35,
+     2.45,
+     2.95,
+     5.85
+    ],
+    "bottom": 2.7
+   }
   },
   "barbell-bulgarian-split-squat": {
    "kind": "squat"
@@ -760,6 +797,18 @@
     0.2
    ]
   },
+  "burpee": {
+   "kind": "kick",
+   "keyed": {
+    "marks": [
+     0.2,
+     2.12,
+     2.2,
+     5.03
+    ],
+    "bottom": 2.16
+   }
+  },
   "butterfly-sit-up": {
    "kind": "trunk",
    "touch": true,
@@ -962,6 +1011,18 @@
   },
   "clamshell": {
    "kind": "leg-machine"
+  },
+  "clean": {
+   "kind": "clean",
+   "keyed": {
+    "marks": [
+     0.3,
+     1.72,
+     1.9,
+     5.4
+    ],
+    "bottom": 1.72
+   }
   },
   "concentration-curl": {
    "kind": "curl"
@@ -1186,6 +1247,9 @@
   "dumbbell-curtsy-lunge": {
    "kind": "lunge"
   },
+  "dumbbell-deadlift": {
+   "kind": "floor-pull"
+  },
   "dumbbell-decline-press": {
    "kind": "press-down"
   },
@@ -1322,6 +1386,18 @@
   },
   "dumbbell-skullcrusher": {
    "kind": "open"
+  },
+  "dumbbell-snatch": {
+   "kind": "clean",
+   "keyed": {
+    "marks": [
+     0.3,
+     1.6,
+     1.72,
+     5.34
+    ],
+    "bottom": 1.6
+   }
   },
   "dumbbell-squat": {
    "kind": "squat"
@@ -1561,6 +1637,18 @@
   "handstand-push-up": {
    "kind": "press-down"
   },
+  "hang-power-clean": {
+   "kind": "clean",
+   "keyed": {
+    "marks": [
+     0.3,
+     2.04,
+     2.2,
+     4.4
+    ],
+    "bottom": 2.04
+   }
+  },
   "hanging-knee-raise": {
    "kind": "trunk"
   },
@@ -1725,6 +1813,32 @@
     1,
     2,
     3
+   ]
+  },
+  "jump-rope": {
+   "kind": "jump",
+   "knots": 5,
+   "stages": [
+    {
+     "do": "land",
+     "seconds": 0.11,
+     "phase": 0
+    },
+    {
+     "do": "push",
+     "seconds": 0.135,
+     "phase": 1
+    },
+    {
+     "do": "air",
+     "height": 0.035,
+     "phase": 2
+    }
+   ],
+   "phases": [
+    0,
+    1,
+    2
    ]
   },
   "jumping-jack": {
@@ -2127,7 +2241,7 @@
      0.4,
      5.85,
      6.1,
-     8.45
+     7.95
     ],
     "bottom": 5.95
    }
@@ -2335,6 +2449,30 @@
     2
    ]
   },
+  "power-clean": {
+   "kind": "clean",
+   "keyed": {
+    "marks": [
+     0.3,
+     1.62,
+     1.78,
+     4.75
+    ],
+    "bottom": 1.62
+   }
+  },
+  "power-snatch": {
+   "kind": "clean",
+   "keyed": {
+    "marks": [
+     0.3,
+     1.58,
+     1.72,
+     5.28
+    ],
+    "bottom": 1.58
+   }
+  },
   "preacher-curl": {
    "kind": "curl"
   },
@@ -2375,6 +2513,18 @@
      7.9
     ],
     "bottom": 5.6
+   }
+  },
+  "push-jerk": {
+   "kind": "clean",
+   "keyed": {
+    "marks": [
+     0.3,
+     1.33,
+     1.48,
+     3.86
+    ],
+    "bottom": 1.33
    }
   },
   "push-press": {
@@ -2556,6 +2706,18 @@
   },
   "rotary-calf": {
    "kind": "calf"
+  },
+  "rowing-machine": {
+   "kind": "row",
+   "keyed": {
+    "marks": [
+     0,
+     0.91,
+     0.99,
+     2.5
+    ],
+    "bottom": 0.95
+   }
   },
   "russian-twist": {
    "kind": "sway-to-side"
@@ -2880,6 +3042,18 @@
   "smith-upright-row": {
    "kind": "row"
   },
+  "snatch": {
+   "kind": "clean",
+   "keyed": {
+    "marks": [
+     0.3,
+     1.8,
+     2,
+     6.03
+    ],
+    "bottom": 1.8
+   }
+  },
   "snatch-grip-deadlift": {
    "kind": "floor-pull"
   },
@@ -3162,6 +3336,18 @@
   },
   "zercher-squat": {
    "kind": "squat"
+  },
+  "zottman-curl": {
+   "kind": "curl",
+   "keyed": {
+    "marks": [
+     0.2,
+     1.35,
+     2.5,
+     4.1
+    ],
+    "bottom": 1.5
+   }
   }
  }
 }

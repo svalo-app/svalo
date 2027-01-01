@@ -97,10 +97,13 @@ const addTo = (all: Record<string, number>, more: Record<string, number>) => {
   return all;
 };
 export const totalOf = (work: Work[]) => work.reduce((a, w) => addTo(a, w.muscles), {} as Record<string, number>);
-const LAST = 'rotator_cuff';
-/** For sorting muscles by their sets, the most first. Of equals the rotator cuff stands last, or a list of the first few would name it after pull-ups in place of the biceps. */
-export const mostFirst = ([a, m]: [string, number], [b, n]: [string, number]) =>
-  Math.round((n - m) * 1000) || Number(a === LAST) - Number(b === LAST);
+/** For sorting muscles by their sets, the most first. Every helper counts half a set, so many are equal: then the one with the bigger share in the exercises stands first, the biceps before the rear shoulder after pull-ups. */
+export function mostFirst(work: Pick<Work, 'ex' | 'hard'>[]) {
+  const by: Record<string, number> = {};
+  for (const w of work) for (const [m, v] of Object.entries(exercise(w.ex).muscles)) by[m] = (by[m] ?? 0) + w.hard * v;
+  return ([a, m]: [string, number], [b, n]: [string, number]) =>
+    Math.round((n - m) * 1000) || Math.round(((by[b] ?? 0) - (by[a] ?? 0)) * 1000);
+}
 export const musclesOf = (items: Item[], best: Best, at: number, gym?: string, body?: number) =>
   totalOf(workOf(items, best, at, gym, body));
 function workOf(items: Item[], best: Best, at: number, gym?: string, body?: number): Work[] {

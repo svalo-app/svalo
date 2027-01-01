@@ -314,6 +314,12 @@ test('the table for a spreadsheet can be read back', () => {
   assert.equal(text.split('\r\n')[1], '2026-06-01 07:05:00,"Pull, ""hard""",55m,"Pull-up, wide grip",1,5,kg,6,,9,,');
   const skied = { ...w, items: [item('ski-erg', { ...done(0, 240), m: 1000, kcal: 62 })] };
   assert.match(L.table([skied]), /,Ski erg,1,0?,(kg)?,,240,,1000,62$/m);
+  const there = L.readCsv(
+    L.table([skied, { ...w, id: 'x', start: w.start + 9e7, items: [item('plank', { ...done(0, 60), m: 5 })] }]),
+  );
+  const [ski, plank] = load.plan(there, load.link(there), 'kg', 'hall', []).workouts;
+  assert.deepEqual([ski.items[0].sets[0].m, ski.items[0].sets[0].kcal], [1000, 62]);
+  assert.ok(!('m' in plank.items[0].sets[0]), 'a plank has no display');
   const o = L.readCsv(text);
   const [back] = load.plan(o, load.link(o), 'kg', 'hall', []).workouts;
   const bare = i => [i.ex, i.sets.map(({ kg, n, rir, drop }) => [kg, n, rir, drop])];

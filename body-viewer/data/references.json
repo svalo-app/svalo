@@ -308,7 +308,71 @@
   "sl-standing-glute-kickback-in-machine": ["StrengthLog, standing glute kickback in machine", "https://www.strengthlog.com/standing-glute-kickback-in-machine"],
   "cat-vertical-jump": ["Catalyst Athletics, vertical jump", "https://catalystathletics.com/exercise/554/Vertical-Jump"],
   "ace-31": ["ACE, wrist supination and pronation", "https://www.acefitness.org/resources/everyone/exercise-library/31/wrist-supination-and-pronation/"],
-  "fv-cable-calf": ["Fitness Volt, cable calf raise", "https://fitnessvolt.com/cable-standing-calf-raise-guide/"]
+  "fv-cable-calf": ["Fitness Volt, cable calf raise", "https://fitnessvolt.com/cable-standing-calf-raise-guide/"],
+  "fv-sidebend": ["Fitness Volt, cable side bend", "https://fitnessvolt.com/cable-side-bend/"],
+  "fv-yraise": ["Fitness Volt, cable Y raise", "https://fitnessvolt.com/cable-y-raise/"],
+  "cf-sdhp": ["CrossFit, sumo deadlift high pull", "https://crossfit.com/essentials/the-sumo-deadlift-high-pull"],
+  "sfs-pullover": ["SET FOR SET, cable pullovers", "https://www.setforset.com/blogs/news/cable-pullovers"],
+  "munson": ["Munson Healthcare, weight machine guide", "https://www.munsonhealthcare.org/media/file/MHF_Weight_Machine_Guide.pdf"],
+  "unc-knee": ["University of North Carolina, knee exercises", "https://dptcapstone.web.unc.edu/wp-content/uploads/sites/23235/2023/04/Knee-OA-Exercises.pdf"],
+  "fw-concentration": ["Fitwill, cable concentration curl", "https://fitwill.app/exercise/3042/cable-concentration-curl/"],
+  "fw-seated-twist": ["Fitwill, cable seated twist", "https://fitwill.app/exercise/2399/cable-seated-twist/"],
+  "fw-revrow": ["Fitwill, reverse-grip row", "https://fitwill.app/exercise/2327/dumbbell-reverse-grip-row/"],
+  "fw-inclinerow": ["Fitwill, barbell incline row", "https://fitwill.app/exercise/2503/barbell-incline-row/"],
+  "fw-bardip": ["Fitwill, dip on a straight bar", "https://fitwill.app/exercise/2462/chest-dip-on-straight-bar/"],
+  "fw-revplank": ["Fitwill, reverse plank with leg lift", "https://fitwill.app/exercise/3663/reverse-plank-with-leg-lift/"],
+  "fw-wheel": ["Fitwill, standing wheel rollout", "https://fitwill.app/exercise/4324/standing-wheel-rollout/"],
+  "fw-eztri": ["Fitwill, EZ bar triceps extension", "https://fitwill.app/exercise/0453/ez-barbell-seated-triceps-extension/"],
+  "fw-kneeltri": ["Fitwill, kneeling cable triceps extension", "https://fitwill.app/exercise/0176/cable-kneeling-triceps-extension/"],
+  "fw-extrot": ["Fitwill, external rotation at 90 degrees", "https://fitwill.app/exercise/9182/dumbbell-standing-shoulder-external-rotation-at-90/"],
+  "fw-hammer": ["Fitwill, seated hammer curl", "https://fitwill.app/exercise/1678/dumbbell-seated-hammer-curl/"],
+  "fw-bandleg": ["Fitwill, band leg extension", "https://fitwill.app/exercise/3519/band-seated-leg-extension/"],
+  "fw-smithsumo": ["Fitwill, Smith sumo squat", "https://fitwill.app/exercise/4005/smith-sumo-squat/"],
+  "fw-pullover": ["Fitwill, pullover machine", "https://fitwill.app/exercise/2285/lever-pullover-plate-loaded/"],
+  "fw-onerow": ["Fitwill, bent-over single-arm cable row", "https://fitwill.app/exercise/11269/cable-bent-over-single-arm-row-version-3/"],
+  "fw-sidelying": ["Fitwill, side-lying lateral raise", "https://fitwill.app/exercise/8531/dumbbell-side-lying-lateral-raise/"],
+  "fw-hangtwist": ["Fitwill, hanging leg raise with a twist", "https://fitwill.app/exercise/0476/hanging-straight-twisting-leg-hip-raise/"],
+  "aaos-hip": ["AAOS, hip conditioning program", "https://www.orthoinfo.org/globalassets/pdfs/hip-conditioning-program-2026.pdf"],
+  "nwhsu-row": ["Northwestern Health Sciences University, row", "https://www.nwhealth.edu/wp-content/uploads/2019/04/NWHSU-rehab-row.pdf"],
+  "umich-tke": ["Michigan Medicine, short-arc knee extension", "https://uofmhealth.org/health-library/acd9354"],
+  "fw-dipshrug": ["Fitwill, shrug on parallel bars", "https://fitwill.app/exercise/4176/shrug-(on-parallel-bars)"],
+  "topend-hang": ["Topend Sports, flexed-arm hang test", "https://www.topendsports.com/testing/tests/flexed-arm-hang.htm"],
+  "cat-wall-sit-march": ["Catalyst Athletics, wall sit march", "https://catalystathletics.com/exercise/750/Wall-Sit-March"],
+  "fb-landcatch": ["Fitbod, landmine press and catch", "https://fitbod.me/exercises/landmine-press-and-catch"],
+  "jf-stepcurl": ["Jefit, step-up with curl", "https://www.jefit.com/my-jefit/exercises/292/dumbbell-bicep-curl-step-up"],
+  "fw-hipflex": ["Fitwill, cable standing hip flexion", "https://fitwill.app/exercise/8191/cable-standing-hip-flexion/"],
+  "hk-pike": ["Human Kinetics, suspension pike", "https://us.humankinetics.com/blogs/excerpt/suspension-pike-exercise"],
+  "fv-inclinehip": ["Fitness Volt, incline leg and hip raise", "https://fitnessvolt.com/24555/incline-straight-leg-and-hip-raise"],
+  "tg-hold": ["Tom's Guide, farmer's hold", "https://www.tomsguide.com/news/i-just-tried-the-farmers-hold-every-day-for-a-week-heres-my-results"],
+  "coach-rotation": ["Coach, cable rotation", "https://www.coachweb.com/abs-exercises/9094/cable-rotation"],
+  "fw-ringface": ["Fitwill, suspension face pull", "https://fitwill.app/exercise/1113/suspension-face-pull/"],
+  "cat-power-clean": ["Catalyst Athletics, power clean", "https://catalystathletics.com/exercise/67/Power-Clean"],
+  "cat-clean": ["Catalyst Athletics, clean", "https://catalystathletics.com/exercise/59/Clean"],
+  "clean-pmc": ["Clean with 1.2 times body weight and more, 9 young elite lifters measured", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3990899"],
+  "sl-bar-muscle-up": ["StrengthLog, bar muscle-up", "https://www.strengthlog.com/bar-muscle-up"],
+  "row-pmc": ["Rowing machine at 18 to 30 strokes, 13 national-level rowers measured", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12289236"],
+  "c2-row": ["Concept2, rowing technique", "https://www.concept2.com/training/rowing-technique"],
+  "gn-weighted-decline": ["GymNation, weighted decline sit-up", "https://gymnation.com/exercise-library/weighted-decline-sit-up"],
+  "tf-hammer-wrist": ["training.fit, hammer grip wrist curls", "https://training.fit/?p=1961"],
+  "fb-row-squat": ["Fitbod, cable row with squat", "https://fitbod.me/exercises/cable-row-with-squat"],
+  "fw-rotary-calf": ["Fitwill, lever rotary calf", "https://fitwill.app/exercise/3105/lever-rotary-calf"],
+  "fv-seated-leg-raise": ["Fitness Volt, seated leg raises", "https://fitnessvolt.com/seated-leg-raises"],
+  "wtg-frog-crunch": ["Weight Training Guide, frog crunch", "https://weighttraining.guide/exercises/frog-crunch"],
+  "cat-power-snatch": ["Catalyst Athletics, power snatch", "https://catalystathletics.com/exercise/61/Power-Snatch"],
+  "cat-snatch": ["Catalyst Athletics, snatch", "https://catalystathletics.com/exercise/58/Snatch"],
+  "snatch-pmc": ["Snatch of 18 elite lifters measured", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3737845"],
+  "cat-push-jerk": ["Catalyst Athletics, push jerk", "https://catalystathletics.com/exercise/405/Push-Jerk"],
+  "nsca-push-jerk": ["NSCA, push jerk", "https://nsca.com/education/articles/kinetic-select/push-jerk"],
+  "cc-burpee": ["Cleveland Clinic, burpee", "https://health.clevelandclinic.org/how-to-do-burpee"],
+  "rb-burpee": ["Red Bull, how to do a burpee", "https://www.redbull.com/us-en/how-to-do-a-burpee-correct-form"],
+  "peloton-bands": ["Peloton, resistance band exercises", "https://www.onepeloton.com/en-GB/blog/resistance-band-exercises"],
+  "fv-band-pushdown": ["Fitness Volt, band pushdown", "https://fitnessvolt.com/band-pushdown/"],
+  "unl-bands": ["University of Nebraska-Lincoln, resistance band workout", "https://food.unl.edu/sites/unl.edu.ianr.extension.food/files/articles/documents/Workout%20Handouts-Resistance%20Band%20Workout-2026-%28digitally%20accessible%29.pdf"],
+  "sl-dumbbell-deadlift": ["StrengthLog, dumbbell deadlift", "https://www.strengthlog.com/dumbbell-deadlift"],
+  "sl-zottman-curl": ["StrengthLog, zottman curl", "https://www.strengthlog.com/zottman-curl"],
+  "nsca-db-snatch": ["NSCA, one-arm dumbbell snatch", "https://www.nsca.com/education/articles/kinetic-select/one-arm-dumbbell-snatch/"],
+  "garage-rope": ["Garage Gym Reviews, how to jump rope", "https://www.garagegymreviews.com/how-to-jump-rope"],
+  "hk-rope": ["Human Kinetics, basic jump rope techniques", "https://us.humankinetics.com/blogs/excerpt/improve-overall-conditioning-with-these-basic-jump-rope-techniques"]
  },
  "pages": {
   "45-side-bend": ["45-side-bend", "45° Side Bend"],
@@ -319,10 +383,13 @@
   "around-the-world": ["dumbbell-around-the-world", "Dumbbell Around the World"],
   "b-stance-hip-thrust": ["barbell-hip-thrust", "Barbell Hip Thrust"],
   "back-extension": ["back-extension", "Back Extension"],
+  "band-chest-press": ["band-seated-chest-press", "Band Seated Chest Press"],
+  "band-curl": ["band-alternating-curl", "Band Alternating Curl"],
   "band-external-rotation": ["band-external-rotation", "Band External Rotation"],
   "band-face-pull": ["band-face-pull", "Band Face Pull"],
   "band-glute-kickback": ["band-glute-kickback", "Band Glute Kickback"],
   "band-hip-flexor-march": ["band-hip-flexor-march", "Band Hip Flexor March"],
+  "band-lateral-raise": ["band-lateral-raise", "Band Lateral Raise"],
   "band-leg-extension": ["band-leg-extension", "Band Leg Extension"],
   "band-overhead-pallof-press": ["band-overhead-pallof-press", "Band Overhead Pallof Press"],
   "band-pull-apart": ["band-pull-apart", "Band Pull-Apart"],
@@ -332,6 +399,8 @@
   "band-seated-row": ["band-seated-row", "Band Seated Row"],
   "band-stiff-leg-deadlift": ["band-stiff-leg-deadlift", "Band Stiff-Leg Deadlift"],
   "band-terminal-knee-extension": ["band-terminal-knee-extension", "Band Terminal Knee Extension"],
+  "band-triceps-pushdown": ["band-triceps-pushdown", "Band Triceps Pushdown"],
+  "bar-muscle-up": ["muscle-up", "Muscle-Up"],
   "barbell-calf-raise": ["barbell-standing-calf-raise", "Barbell Standing Calf Raise"],
   "barbell-forward-lunge": ["barbell-forward-lunge", "Barbell Forward Lunge"],
   "barbell-front-raise": ["barbell-front-raise", "Barbell Front Raise"],
@@ -369,6 +438,7 @@
   "box-jump": ["box-jump", "Box Jump"],
   "box-squat": ["barbell-box-squat", "Barbell Box Squat"],
   "bradford-press": ["barbell-bradford-press", "Barbell Bradford Press"],
+  "burpee": ["burpee", "Burpee"],
   "butterfly-sit-up": ["butterfly-sit-up", "Butterfly Sit-Up"],
   "cable-bench-press": ["cable-bench-press", "Cable Bench Press"],
   "cable-calf-raise": ["cable-standing-calf-raise", "Cable Standing Calf Raise"],
@@ -408,6 +478,7 @@
   "cat-cow": ["cat-cow", "Cat-Cow"],
   "chest-supported-row": ["dumbbell-incline-row", "Dumbbell Incline Row"],
   "clamshell": ["clamshell", "Clamshell"],
+  "clean": ["barbell-clean", "Barbell Clean"],
   "concentration-curl": ["dumbbell-concentration-curl", "Dumbbell Concentration Curl"],
   "copenhagen-plank": ["copenhagen-plank", "Copenhagen Plank"],
   "cossack-squat": ["cossack-squat", "Cossack Squat"],
@@ -436,6 +507,7 @@
   "dumbbell-calf-raise": ["dumbbell-standing-calf-raise", "Dumbbell Standing Calf Raise"],
   "dumbbell-cossack-squat": ["dumbbell-cossack-squat", "Dumbbell Cossack Squat"],
   "dumbbell-curtsy-lunge": ["dumbbell-curtsy-lunge", "Dumbbell Curtsy Lunge"],
+  "dumbbell-deadlift": ["dumbbell-deadlift", "Dumbbell Deadlift"],
   "dumbbell-decline-press": ["dumbbell-decline-bench-press", "Dumbbell Decline Bench Press"],
   "dumbbell-deficit-push-up": ["dumbbell-deficit-push-up", "Dumbbell Deficit Push-Up"],
   "dumbbell-floor-fly": ["dumbbell-floor-fly", "Dumbbell Floor Fly"],
@@ -457,6 +529,7 @@
   "dumbbell-side-plank-rear-delt-fly": ["dumbbell-side-plank-rear-delt-fly", "Dumbbell Side Plank Rear Delt Fly"],
   "dumbbell-single-leg-hip-thrust": ["dumbbell-single-leg-hip-thrust", "Dumbbell Single-Leg Hip Thrust"],
   "dumbbell-skullcrusher": ["dumbbell-lying-triceps-extension", "Dumbbell Lying Triceps Extension"],
+  "dumbbell-snatch": ["dumbbell-single-arm-snatch", "Dumbbell Single-Arm Snatch"],
   "dumbbell-squat": ["dumbbell-squat", "Dumbbell Squat"],
   "dumbbell-squat-to-curl": ["dumbbell-squat-to-curl", "Dumbbell Squat to Curl"],
   "dumbbell-squeeze-press": ["dumbbell-close-grip-bench-press", "Dumbbell Close-Grip Bench Press"],
@@ -496,6 +569,7 @@
   "half-kneeling-cable-lift": ["cable-low-to-high-woodchop", "Cable Low-to-High Woodchop"],
   "half-kneeling-high-row": ["cable-kneeling-single-arm-high-row", "Cable Kneeling Single-Arm High Row"],
   "handstand-push-up": ["handstand-push-up", "Handstand Push-Up"],
+  "hang-power-clean": ["barbell-hang-power-clean", "Barbell Hang Power Clean"],
   "hanging-knee-raise": ["hanging-knee-raise", "Hanging Knee Raise"],
   "hanging-oblique-knee-raise": ["hanging-oblique-knee-raise", "Hanging Oblique Knee Raise"],
   "hanging-twisting-leg-raise": ["hanging-twisting-leg-raise", "Hanging Twisting Leg Raise"],
@@ -525,6 +599,7 @@
   "incline-y-raise": ["dumbbell-incline-y-raise", "Dumbbell Incline Y-Raise"],
   "jm-press": ["ez-bar-jm-press", "EZ Bar JM Press"],
   "jump-lunge": ["jumping-lunge", "Jumping Lunge"],
+  "jump-rope": ["jump-rope", "Jump Rope"],
   "jumping-jack": ["jumping-jack", "Jumping Jack"],
   "kettlebell-bottoms-up-press": ["kettlebell-bottoms-up-press", "Kettlebell Bottoms-Up Press"],
   "kettlebell-deadlift": ["kettlebell-deadlift", "Kettlebell Deadlift"],
@@ -615,11 +690,14 @@
   "plate-neck-extension": ["plate-neck-extension", "Plate Neck Extension"],
   "plate-pinch": ["plate-pinch", "Plate Pinch"],
   "plate-svend-press": ["plate-svend-press", "Plate Svend Press"],
+  "power-clean": ["barbell-power-clean", "Barbell Power Clean"],
+  "power-snatch": ["barbell-power-snatch", "Barbell Power Snatch"],
   "preacher-hammer-curl": ["dumbbell-hammer-preacher-curl", "Dumbbell Hammer Preacher Curl"],
   "prone-flutter-kick": ["prone-flutter-kick", "Prone Flutter Kick"],
   "prone-neck-extension": ["prone-neck-extension", "Prone Neck Extension"],
   "prone-y-raise": ["prone-y-raise", "Prone Y-Raise"],
   "pseudo-planche-push-up": ["pseudo-planche-push-up", "Pseudo Planche Push-Up"],
+  "push-jerk": ["barbell-push-jerk", "Barbell Push Jerk"],
   "push-press": ["barbell-push-press", "Barbell Push Press"],
   "push-up": ["push-up", "Push-Up"],
   "push-up-plus": ["push-up-plus", "Push-Up Plus"],
@@ -653,6 +731,7 @@
   "ring-support-hold": ["ring-support-hold", "Ring Support Hold"],
   "ring-triceps-extension": ["ring-triceps-extension", "Ring Triceps Extension"],
   "rotary-calf": ["machine-calf-press", "Machine Calf Press"],
+  "rowing-machine": ["rowing-machine", "Rowing Machine"],
   "russian-twist": ["russian-twist", "Russian Twist"],
   "scaption-raise": ["dumbbell-scaption-raise", "Dumbbell Scaption Raise"],
   "scapular-dip": ["scapular-dip", "Scapular Dip"],
@@ -716,6 +795,7 @@
   "smith-squat": ["smith-machine-squat", "Smith Machine Squat"],
   "smith-sumo-squat": ["smith-machine-sumo-squat", "Smith Machine Sumo Squat"],
   "smith-upright-row": ["smith-machine-upright-row", "Smith Machine Upright Row"],
+  "snatch": ["barbell-snatch", "Barbell Snatch"],
   "snatch-grip-deadlift": ["barbell-snatch-grip-deadlift", "Barbell Snatch-Grip Deadlift"],
   "spanish-squat": ["band-spanish-squat", "Band Spanish Squat"],
   "spider-curl": ["dumbbell-spider-curl", "Dumbbell Spider Curl"],
@@ -762,7 +842,8 @@
   "wrist-curl": ["dumbbell-wrist-curl", "Dumbbell Wrist Curl"],
   "wrist-roller": ["wrist-roller", "Wrist Roller"],
   "z-press": ["barbell-z-press", "Barbell Z Press"],
-  "zercher-squat": ["barbell-zercher-squat", "Barbell Zercher Squat"]
+  "zercher-squat": ["barbell-zercher-squat", "Barbell Zercher Squat"],
+  "zottman-curl": ["dumbbell-zottman-curl", "Dumbbell Zottman Curl"]
  },
  "exercises": {
   "45-side-bend": [
@@ -781,7 +862,8 @@
    { "measure": "elbow", "at": "always", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Straight arms" },
    { "measure": "hip", "at": "start", "min": 60, "max": 120, "basis": "wording", "source": "oed", "says": "Hinge at the hips to the wheel on the floor" },
    { "measure": "hip", "at": "end", "min": -5, "max": 12, "basis": "wording", "source": "oed", "says": "Trunk and legs in one line" },
-   { "measure": "lean", "at": "end", "min": 70, "max": 92, "basis": "wording", "source": "oed", "says": "Near a horizontal line" }
+   { "measure": "lean", "at": "end", "min": 70, "max": 92, "basis": "wording", "source": "oed", "says": "Near a horizontal line" },
+   { "measure": "elbow", "at": "always", "min": 0, "max": 12, "basis": "wording", "source": "fw-wheel", "says": "Wheel in front of the toes, arms nearly straight, roll out with the knees off the floor, stop before the back arches, hips up on the way back" }
   ],
   "alternating-superman": [
    { "measure": "spine", "at": "change", "min": 4, "max": 20, "basis": "wording", "source": "tes-superman", "says": "Raise one arm and the opposite leg several inches off the floor, then lower back to the start; the angle is our reading" },
@@ -825,6 +907,15 @@
    { "measure": "knee", "at": "end", "min": 85, "max": 95, "variant": "half", "basis": "measured", "source": "sbs-kubo", "says": "Half squat trained to 90°" },
    { "measure": "knee", "at": "end", "min": 105, "max": 140, "basis": "wording", "source": "sl-squat", "says": "At least parallel, about 120° of knee bend", "variant": "parallel" }
   ],
+  "band-chest-press": [
+   { "measure": "elbow", "at": "end", "min": 0, "max": 20, "basis": "wording", "source": "oed", "says": "Press straight forward until the arms are extended in front of the chest" },
+   { "measure": "elbow", "at": "start", "min": 75, "max": 125, "basis": "wording", "source": "oed", "says": "Ends gripped beside the chest" },
+   { "measure": "elbow", "at": "end", "min": 0, "max": 25, "basis": "wording", "source": "unl-bands", "says": "Band behind the back and under the arms, elbows up and out, press until nearly straight" }
+  ],
+  "band-curl": [
+   { "measure": "elbow", "at": "change", "min": 105, "max": 130, "basis": "wording", "source": "oed", "says": "Curl from long arms toward the shoulders, bending only at the elbow" },
+   { "measure": "upperArm", "at": "change", "min": 0, "max": 15, "basis": "wording", "source": "peloton-bands", "says": "Stand on the band, elbows fixed by the sides" }
+  ],
   "band-external-rotation": [
    { "measure": "elbow", "at": "always", "min": 80, "max": 100, "basis": "wording", "source": "oed", "says": "Elbow bent at 90 degrees" },
    { "measure": "armLift", "at": "always", "min": 0, "max": 25, "basis": "wording", "source": "oed", "says": "Elbow snug against the ribs" },
@@ -846,10 +937,16 @@
    { "measure": "knee", "at": "always", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "Standing leg straight" },
    { "measure": "ribs", "at": "always", "min": -6, "max": 10, "basis": "wording", "source": "gr-hipbands", "says": "Standing tall, band round the middle of the feet, lift one knee to hip height" }
   ],
+  "band-lateral-raise": [
+   { "measure": "armLift", "at": "end", "min": 75, "max": 95, "basis": "wording", "source": "oed", "says": "Raise the arms until they reach shoulder height" },
+   { "measure": "elbow", "at": "always", "min": 8, "max": 25, "basis": "wording", "source": "oed", "says": "A slight fixed bend in the elbows" },
+   { "measure": "armLift", "at": "end", "min": 75, "max": 100, "basis": "wording", "source": "fedb", "says": "Lift to the sides until slightly above parallel, arms with a slight bend" }
+  ],
   "band-leg-extension": [
    { "measure": "knee", "at": "start", "min": 75, "max": 105, "basis": "wording", "source": "oed", "says": "Foot beneath the knee" },
    { "measure": "knee", "at": "end", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Leg nearly straight" },
-   { "measure": "thigh", "at": "always", "min": 80, "max": 100, "basis": "wording", "source": "oed", "says": "Back of the thigh flat on the seat" }
+   { "measure": "thigh", "at": "always", "min": 80, "max": 100, "basis": "wording", "source": "oed", "says": "Back of the thigh flat on the seat" },
+   { "measure": "knee", "at": "end", "min": 0, "max": 15, "basis": "wording", "source": "fw-bandleg", "says": "Sitting tall, band round the ankle and fixed behind, from the bent knee until the leg is straight" }
   ],
   "band-overhead-pallof-press": [
    { "measure": "elbow", "at": "start", "min": 80, "max": 140, "basis": "wording", "source": "oed", "says": "Hands clasped at the breastbone" },
@@ -878,7 +975,8 @@
    { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "oed", "says": "Arms extended toward the anchor" },
    { "measure": "elbow", "at": "end", "min": 85, "max": 130, "basis": "wording", "source": "oed", "says": "Hands reach the lower ribs" },
    { "measure": "ribs", "at": "always", "min": -6, "max": 8, "basis": "wording", "source": "oed", "says": "Torso upright and still" },
-   { "measure": "knee", "at": "always", "min": 5, "max": 30, "basis": "wording", "source": "oed", "says": "Soft knees" }
+   { "measure": "knee", "at": "always", "min": 5, "max": 30, "basis": "wording", "source": "oed", "says": "Soft knees" },
+   { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "nwhsu-row", "says": "Standing, shoulder blades together first, then the elbow back to the side, slowly back to the long arm" }
   ],
   "band-seated-hip-abduction": [
    { "measure": "kneeGap", "at": "change", "min": 20, "max": 70, "basis": "wording", "source": "oed", "says": "Spread the knees as far as is comfortable; the distance is our reading" },
@@ -902,7 +1000,20 @@
   "band-terminal-knee-extension": [
    { "measure": "knee", "at": "start", "min": 15, "max": 50, "basis": "wording", "source": "oed", "says": "Knee slightly bent with the heel lifted" },
    { "measure": "knee", "at": "end", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "Straighten the knee fully" },
-   { "measure": "ribs", "at": "always", "min": -4, "max": 6, "basis": "wording", "source": "oed", "says": "Torso upright" }
+   { "measure": "ribs", "at": "always", "min": -4, "max": 6, "basis": "wording", "source": "oed", "says": "Torso upright" },
+   { "measure": "knee", "at": "end", "min": 0, "max": 10, "basis": "wording", "source": "umich-tke", "says": "Band at knee height behind the knee, knee somewhat bent, straighten the leg fully, hold about 6 seconds" }
+  ],
+  "band-triceps-pushdown": [
+   { "measure": "elbow", "at": "end", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "Arms lock straight beside the thighs" },
+   { "measure": "elbow", "at": "start", "min": 85, "max": 125, "basis": "wording", "source": "oed", "says": "Hands start at chest height" },
+   { "measure": "elbow", "at": "end", "min": 0, "max": 10, "basis": "wording", "source": "fv-band-pushdown", "says": "Lean slightly forward, extend the arms until they are completely straight" }
+  ],
+  "bar-muscle-up": [
+   { "measure": "gripWidth", "at": "always", "min": 0.9, "max": 1.4, "basis": "wording", "source": "oed", "says": "Hands about shoulder width apart, overhand" },
+   { "measure": "elbow", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Press until the arms are straight" },
+   { "measure": "elbow", "at": "start", "min": 0, "max": 15, "basis": "wording", "source": "sl-bar-muscle-up", "says": "Hang with straight arms" },
+   { "measure": "chinOverBar", "at": "end", "min": 45, "max": 80, "basis": "wording", "source": "sl-bar-muscle-up", "says": "Pressed up to locked elbows over the bar, the bar at the hips" },
+   { "measure": "ribs", "at": "most", "min": 25, "max": 55, "basis": "wording", "source": "sl-bar-muscle-up", "says": "Lean forward over the bar at the transition" }
   ],
   "barbell-bulgarian-split-squat": [
    { "measure": "shin", "at": "end", "min": 22, "max": 37, "basis": "measured", "source": "arakawa2025", "says": "29 ± 7°" },
@@ -936,7 +1047,8 @@
    { "measure": "elbow", "at": "start", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Straight arms" },
    { "measure": "elbow", "at": "end", "min": 75, "max": 125, "basis": "wording", "source": "oed", "says": "Bar up toward the underside of the bench" },
    { "measure": "gripWidth", "at": "always", "min": 1.1, "max": 2, "basis": "wording", "source": "oed", "says": "Wider than shoulders" },
-   { "measure": "lean", "at": "always", "min": 40, "max": 62, "basis": "wording", "source": "oed", "says": "Bench at about 30 to 45 degrees, chest down" }
+   { "measure": "lean", "at": "always", "min": 40, "max": 62, "basis": "wording", "source": "oed", "says": "Bench at about 30 to 45 degrees, chest down" },
+   { "measure": "lean", "at": "always", "min": 40, "max": 62, "basis": "wording", "source": "fw-inclinerow", "says": "Bench at 30 to 45 degrees, chest on it, hands shoulder-width, palms down, from long arms to the lower ribs" }
   ],
   "barbell-jefferson-curl": [
    { "measure": "knee", "at": "always", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "Knees straight" },
@@ -1024,7 +1136,8 @@
    { "measure": "elbow", "at": "start", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Arms long until the hips are straight" },
    { "measure": "knee", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Knees and hips fully extended" },
    { "measure": "gripWidth", "at": "always", "min": 0.4, "max": 1.1, "basis": "wording", "source": "oed", "says": "Narrow grip inside the knees" },
-   { "measure": "elbow", "at": "end", "min": 80, "max": 145, "basis": "wording", "source": "oed", "says": "Elbows high, bar towards the collarbone" }
+   { "measure": "elbow", "at": "end", "min": 80, "max": 145, "basis": "wording", "source": "oed", "says": "Elbows high, bar towards the collarbone" },
+   { "measure": "gripWidth", "at": "always", "min": 0.2, "max": 1.1, "basis": "wording", "source": "cf-sdhp", "says": "Stance wider than the shoulders, hands inside the knees, hips and legs fully stretched, bar at the chin, elbows high and outside" }
   ],
   "barbell-wrist-curl": [
    { "measure": "wrist", "at": "change", "min": 40, "max": 90, "basis": "wording", "source": "oed", "says": "Comfortable range; how far is our reading" },
@@ -1156,6 +1269,14 @@
    { "measure": "ribs", "at": "always", "min": -8, "max": 8, "basis": "wording", "source": "oed", "says": "Torso steady" },
    { "measure": "elbow", "at": "end", "min": 80, "max": 130, "basis": "wording", "source": "fedb", "says": "From the front of the shoulders over the head without locking the elbows, down behind the head to a right angle" }
   ],
+  "burpee": [
+   { "measure": "elbow", "at": "end", "min": 80, "max": 115, "basis": "wording", "source": "cc-burpee", "says": "Lower the body towards the floor as at the bottom of a push-up" },
+   { "measure": "line", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "cc-burpee", "says": "Straight line from shoulders to heels" },
+   { "measure": "jump", "at": "most", "min": 12, "max": 45, "basis": "wording", "source": "cc-burpee", "says": "Reach the arms up and jump explosively; the height is our choice" },
+   { "measure": "knee", "at": "most", "min": 110, "max": 150, "basis": "wording", "source": "rb-burpee", "says": "Squat down until the hands lie flat on the floor in front of the feet" },
+   { "measure": "handsUnderShoulders", "at": "end", "min": -14, "max": 14, "basis": "wording", "source": "rb-burpee", "says": "Shoulders over the wrists in the plank" },
+   { "measure": "knee", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "oed", "says": "Stand tall" }
+  ],
   "butterfly-sit-up": [
    { "measure": "knee", "at": "always", "min": 60, "max": 130, "basis": "wording", "source": "oed", "says": "Soles together, knees dropped open" },
    { "measure": "ribs", "at": "end", "min": 0, "max": 50, "basis": "wording", "source": "oed", "says": "Upright until the shoulders pass the hip crease" },
@@ -1182,7 +1303,8 @@
   "cable-concentration-curl": [
    { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "oed", "says": "Elbow nearly straight" },
    { "measure": "elbow", "at": "change", "min": 95, "max": 130, "basis": "wording", "source": "oed", "says": "Handle toward the shoulder" },
-   { "measure": "spine", "at": "change", "min": 0, "max": 1, "basis": "wording", "source": "oed", "says": "No leaning back to finish" }
+   { "measure": "spine", "at": "change", "min": 0, "max": 1, "basis": "wording", "source": "oed", "says": "No leaning back to finish" },
+   { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "fw-concentration", "says": "On a bench beside a low pulley, trunk forward, upper arm on the inner thigh of the same side, arm hanging, curl to the front of the shoulder" }
   ],
   "cable-cross-body-triceps-extension": [
    { "measure": "elbow", "at": "start", "min": 90, "max": 130, "basis": "wording", "source": "oed", "says": "Bent elbows, hands in front of the chest" },
@@ -1233,7 +1355,8 @@
   ],
   "cable-hip-flexion": [
    { "measure": "ribs", "at": "always", "min": -6, "max": 8, "basis": "wording", "source": "oed", "says": "Torso upright, no leaning back, as in the hip flexor march" },
-   { "measure": "knee", "at": "always", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "Standing leg straight" }
+   { "measure": "knee", "at": "always", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "Standing leg straight" },
+   { "measure": "ribs", "at": "always", "min": -6, "max": 8, "basis": "wording", "source": "fw-hipflex", "says": "Back to the low pulley, both hands on the frame, foot starts a little behind, thigh up to about hip height, trunk upright" }
   ],
   "cable-incline-bench-press": [
    { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "oed", "says": "Press until the arms straighten" },
@@ -1263,7 +1386,8 @@
    { "measure": "elbow", "at": "always", "min": 5, "max": 30, "basis": "wording", "source": "oed", "says": "Elbows softly bent" },
    { "measure": "elbow", "at": "change", "min": 0, "max": 8, "basis": "wording", "source": "oed", "says": "Keep the small bend" },
    { "measure": "upperArm", "at": "start", "min": 140, "max": 180, "basis": "wording", "source": "oed", "says": "Arms back overhead until the lats stretch" },
-   { "measure": "upperArm", "at": "end", "min": 75, "max": 110, "basis": "wording", "source": "oed", "says": "Arc above the chest" }
+   { "measure": "upperArm", "at": "end", "min": 75, "max": 110, "basis": "wording", "source": "oed", "says": "Arc above the chest" },
+   { "measure": "elbow", "at": "change", "min": 0, "max": 10, "basis": "wording", "source": "sfs-pullover", "says": "Upper back and head on the bench, pulley a little above the head, arms stay long, pull towards the thighs" }
   ],
   "cable-rear-delt-row": [
    { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "oed", "says": "Arms extended under tension" },
@@ -1295,7 +1419,8 @@
   ],
   "cable-seated-twist": [
    { "measure": "elbow", "at": "always", "min": 0, "max": 30, "basis": "wording", "source": "oed", "says": "Arms long in front of the breastbone" },
-   { "measure": "turn", "at": "change", "min": 50, "max": 90, "basis": "wording", "source": "oed", "says": "Turn the ribs away from the pulley; the angle is our reading" }
+   { "measure": "turn", "at": "change", "min": 50, "max": 90, "basis": "wording", "source": "oed", "says": "Turn the ribs away from the pulley; the angle is our reading" },
+   { "measure": "turn", "at": "change", "min": 50, "max": 90, "basis": "wording", "source": "fw-seated-twist", "says": "On a bench, back straight, pulley at shoulder height, both hands on the handle, turn from the shoulders, hips still" }
   ],
   "cable-shoulder-press": [
    { "measure": "elbow", "at": "end", "min": 0, "max": 16, "basis": "wording", "source": "oed", "says": "Arms fully extended" },
@@ -1309,7 +1434,8 @@
   ],
   "cable-side-bend": [
    { "measure": "side", "at": "change", "min": 15, "max": 45, "basis": "wording", "source": "oed", "says": "Bend towards the pulley; how far is our reading" },
-   { "measure": "ribs", "at": "always", "min": -4, "max": 4, "basis": "wording", "source": "oed", "says": "Sideways only" }
+   { "measure": "ribs", "at": "always", "min": -4, "max": 4, "basis": "wording", "source": "oed", "says": "Sideways only" },
+   { "measure": "side", "at": "change", "min": 15, "max": 55, "basis": "wording", "source": "fv-sidebend", "says": "Sideways to a low pulley, one handle, feet hip-width, bend away from the pulley, back until the side stretches a little" }
   ],
   "cable-skullcrusher": [
    { "measure": "elbow", "at": "start", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "Bar above the shoulders" },
@@ -1322,11 +1448,13 @@
    { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "oed", "says": "Arms extended forward" },
    { "measure": "knee", "at": "end", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Stand upright" },
    { "measure": "elbow", "at": "end", "min": 75, "max": 120, "basis": "wording", "source": "oed", "says": "Handle to the lower ribs" },
-   { "measure": "lean", "at": "end", "min": -4, "max": 8, "basis": "wording", "source": "oed", "says": "Torso upright, no leaning back" }
+   { "measure": "lean", "at": "end", "min": -4, "max": 8, "basis": "wording", "source": "oed", "says": "Torso upright, no leaning back" },
+   { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "fb-row-squat", "says": "Down into the squat with the arms going out to the pulley, up again, then the row" }
   ],
   "cable-torso-rotation": [
    { "measure": "elbow", "at": "always", "min": 0, "max": 30, "basis": "wording", "source": "oed", "says": "Arms straight" },
-   { "measure": "turn", "at": "change", "min": 50, "max": 95, "basis": "wording", "source": "oed", "says": "Turn the trunk away from the pulley; the angle is our reading" }
+   { "measure": "turn", "at": "change", "min": 50, "max": 95, "basis": "wording", "source": "oed", "says": "Turn the trunk away from the pulley; the angle is our reading" },
+   { "measure": "elbow", "at": "always", "min": 0, "max": 30, "basis": "wording", "source": "coach-rotation", "says": "Handle at chest height, side-on, feet wider than the shoulders, long arms across the body, weight moves to the far leg" }
   ],
   "cable-wrist-curl": [
    { "measure": "wrist", "at": "change", "min": 40, "max": 90, "basis": "wording", "source": "oed", "says": "Full wrist range; how far is our reading" },
@@ -1336,7 +1464,8 @@
    { "measure": "elbow", "at": "always", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Elbows straight" },
    { "measure": "armLift", "at": "start", "min": 5, "max": 40, "basis": "wording", "source": "oed", "says": "Hands in front of the thighs" },
    { "measure": "armLift", "at": "end", "min": 135, "max": 175, "basis": "wording", "source": "oed", "says": "Wide Y shape overhead" },
-   { "measure": "ribs", "at": "always", "min": -6, "max": 6, "basis": "wording", "source": "oed", "says": "Avoid leaning backward" }
+   { "measure": "ribs", "at": "always", "min": -6, "max": 6, "basis": "wording", "source": "oed", "says": "Avoid leaning backward" },
+   { "measure": "elbow", "at": "always", "min": 0, "max": 20, "basis": "wording", "source": "fv-yraise", "says": "Between low pulleys, handles in the opposite hands, cables crossed at the hips, elbows bent a little and still, up overhead into a Y" }
   ],
   "calf-raise": [
    { "measure": "heelUp", "at": "start", "min": -9, "max": -1, "basis": "wording", "source": "oed", "says": "Lower the heels below the step" },
@@ -1377,6 +1506,13 @@
   "clamshell": [
    { "measure": "side", "at": "always", "min": -1, "max": 1, "basis": "wording", "source": "oed", "says": "Pelvis still" },
    { "measure": "knee", "at": "always", "min": 70, "max": 125, "basis": "wording", "source": "ggr-glutes", "says": "On the side, hips stacked, knees bent, upper knee lifts" }
+  ],
+  "clean": [
+   { "measure": "knee", "at": "end", "min": 105, "max": 140, "basis": "wording", "source": "cat-clean", "says": "Caught low and straight on down into a full front squat" },
+   { "measure": "ribs", "at": "least", "min": -16, "max": 0, "basis": "measured", "source": "clean-pmc", "says": "Hip past straight at the end of the second pull, 199° ± 7: the trunk leans back a little" },
+   { "measure": "elbow", "at": "start", "min": 0, "max": 21, "basis": "wording", "source": "fedb", "says": "Arms straight, shoulders just in front of the bar" },
+   { "measure": "gripWidth", "at": "always", "min": 0.9, "max": 1.5, "basis": "wording", "source": "fedb", "says": "Grip just outside the legs" },
+   { "measure": "knee", "at": "least", "min": -2, "max": 10, "basis": "wording", "source": "oed", "says": "Drive out of the squat to stand tall" }
   ],
   "concentration-curl": [
    { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "oed", "says": "Lower it nearly straight" },
@@ -1570,6 +1706,11 @@
    { "measure": "ribs", "at": "always", "min": 0, "max": 24, "basis": "wording", "source": "oed", "says": "Trunk upright" },
    { "measure": "knee", "at": "end", "min": 70, "max": 110, "basis": "wording", "source": "yahoo-squats", "says": "Step one foot behind and across the other, squat on the front leg, stand up" }
   ],
+  "dumbbell-deadlift": [
+   { "measure": "knee", "at": "start", "min": 60, "max": 110, "basis": "wording", "source": "oed", "says": "Hinge the hips back and bend the knees to grip the dumbbells beside the ankles" },
+   { "measure": "spine", "at": "always", "min": -5, "max": 10, "basis": "wording", "source": "oed", "says": "Back neutral throughout" },
+   { "measure": "knee", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "sl-dumbbell-deadlift", "says": "Lower the dumbbells close to the floor by leaning forward and bending the knees, return to standing" }
+  ],
   "dumbbell-decline-press": [
    { "measure": "elbow", "at": "start", "min": 0, "max": 16, "basis": "wording", "source": "oed", "says": "Arms straight" },
    { "measure": "elbow", "at": "end", "min": 80, "max": 115, "basis": "wording", "source": "oed", "says": "Beside the chest" },
@@ -1699,6 +1840,12 @@
    { "measure": "upperArm", "at": "always", "min": 85, "max": 115, "basis": "wording", "source": "oed", "says": "Upper arms point at the ceiling" },
    { "measure": "elbow", "at": "start", "min": 0, "max": 12, "basis": "wording", "source": "byu-free", "says": "On the bench, arms straight up, palms face each other, lower to the temples with still upper arms" }
   ],
+  "dumbbell-snatch": [
+   { "measure": "knee", "at": "end", "min": 40, "max": 80, "basis": "wording", "source": "nsca-db-snatch", "says": "Rotate the arm under the dumbbell and flex the hips and knees to about a quarter squat" },
+   { "measure": "elbow", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "nsca-db-snatch", "says": "The elbow is fully extended when the dumbbell is at its highest" },
+   { "measure": "elbow", "at": "start", "min": 0, "max": 12, "basis": "wording", "source": "nsca-db-snatch", "says": "Hips lower than the shoulders, working elbow fully extended" },
+   { "measure": "elbow", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Catch it overhead with a straight elbow and softly bent knees" }
+  ],
   "dumbbell-squat": [
    { "measure": "knee", "at": "end", "min": 95, "max": 125, "basis": "wording", "source": "oed", "says": "As low as feet and back allow" },
    { "measure": "elbow", "at": "always", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Dumbbells hang at the sides" },
@@ -1721,7 +1868,8 @@
   "dumbbell-step-up-to-curl": [
    { "measure": "knee", "at": "start", "min": 75, "max": 110, "basis": "wording", "source": "oed", "says": "Working foot flat on the box" },
    { "measure": "knee", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Stand on the box" },
-   { "measure": "elbow", "at": "end", "min": 110, "max": 140, "basis": "wording", "source": "oed", "says": "Curl both dumbbells towards the shoulders" }
+   { "measure": "elbow", "at": "end", "min": 110, "max": 140, "basis": "wording", "source": "oed", "says": "Curl both dumbbells towards the shoulders" },
+   { "measure": "elbow", "at": "end", "min": 110, "max": 140, "basis": "wording", "source": "jf-stepcurl", "says": "Step up first, then curl at the top, back to the start, switch legs" }
   ],
   "dumbbell-stiff-leg-deadlift": [
    { "measure": "knee", "at": "change", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Knee angle does not change" },
@@ -1753,7 +1901,8 @@
    { "measure": "elbow", "at": "start", "min": 90, "max": 140, "basis": "wording", "source": "oed", "says": "Lower the bar behind the head" },
    { "measure": "elbow", "at": "end", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Extend the elbows, bar overhead" },
    { "measure": "upperArm", "at": "always", "min": 155, "max": 185, "basis": "wording", "source": "oed", "says": "Upper arms close to the ears, elbows up" },
-   { "measure": "upperArm", "at": "change", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "Upper arms remain steady" }
+   { "measure": "upperArm", "at": "change", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "Upper arms remain steady" },
+   { "measure": "elbow", "at": "start", "min": 90, "max": 140, "basis": "wording", "source": "fw-eztri", "says": "Bar overhead with long arms, elbows near the head, down behind the head until the forearms are level or a little lower, upper arms still" }
   ],
   "ez-bar-preacher-curl": [
    { "measure": "elbow", "at": "start", "min": 2, "max": 20, "basis": "wording", "source": "oed", "says": "Slight unlock at the bottom" },
@@ -1776,7 +1925,8 @@
   "farmers-hold": [
    { "measure": "elbow", "at": "always", "min": 0, "max": 8, "basis": "wording", "source": "oed", "says": "Dumbbells held calmly beside the thighs" },
    { "measure": "ribs", "at": "always", "min": -4, "max": 5, "basis": "wording", "source": "oed", "says": "Chest tall, no rounding forward" },
-   { "measure": "blade", "at": "always", "min": -4, "max": 1, "basis": "wording", "source": "oed", "says": "Shoulders down and level" }
+   { "measure": "blade", "at": "always", "min": -4, "max": 1, "basis": "wording", "source": "oed", "says": "Shoulders down and level" },
+   { "measure": "ribs", "at": "always", "min": -4, "max": 5, "basis": "wording", "source": "tg-hold", "says": "Feet hip-width, shoulders back and down, stand tall and hold the weights beside the body" }
   ],
   "feet-elevated-glute-bridge": [
    { "measure": "knee", "at": "start", "min": 75, "max": 120, "basis": "wording", "source": "oed", "says": "Heels on the bench, knees bent to about right angles" },
@@ -1790,7 +1940,8 @@
   ],
   "flexed-arm-hang": [
    { "measure": "chinOverBar", "at": "always", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Chin above the bar all the time" },
-   { "measure": "elbow", "at": "change", "min": 0, "max": 4, "basis": "wording", "source": "oed", "says": "A still hold" }
+   { "measure": "elbow", "at": "change", "min": 0, "max": 4, "basis": "wording", "source": "oed", "says": "A still hold" },
+   { "measure": "chinOverBar", "at": "always", "min": 0, "max": 12, "basis": "wording", "source": "topend-hang", "says": "Chin over the bar without touching it, chest close to the bar, legs hang straight" }
   ],
   "floor-back-extension": [
    { "measure": "thigh", "at": "always", "min": -95, "max": -85, "basis": "wording", "source": "oed", "says": "Legs straight, toes on the floor" },
@@ -1829,7 +1980,8 @@
   "frog-crunch": [
    { "measure": "lean", "at": "change", "min": 0, "max": 1, "basis": "wording", "source": "oed", "says": "Lower back settled toward the floor" },
    { "measure": "spine", "at": "end", "min": 25, "max": 50, "basis": "wording", "source": "oed", "says": "Head, shoulders and upper back off the floor; the angle is our reading" },
-   { "measure": "knee", "at": "always", "min": 60, "max": 130, "basis": "wording", "source": "oed", "says": "Soles together, knees open to the sides" }
+   { "measure": "knee", "at": "always", "min": 60, "max": 130, "basis": "wording", "source": "oed", "says": "Soles together, knees open to the sides" },
+   { "measure": "ribs", "at": "change", "min": 15, "max": 50, "basis": "wording", "source": "wtg-frog-crunch", "says": "Soles together, knees out to the sides, lower back stays down, only head and shoulders come up" }
   ],
   "frog-pump": [
    { "measure": "kneeGap", "at": "always", "min": 60, "max": 95, "basis": "wording", "source": "oed", "says": "Knees dropped open wide" },
@@ -1947,6 +2099,12 @@
    { "measure": "gripWidth", "at": "always", "min": 1.0, "max": 1.6, "basis": "wording", "source": "oed", "says": "Slightly wider than shoulder width" },
    { "measure": "elbow", "at": "start", "min": 0, "max": 15, "basis": "wording", "source": "sl-handstand-push-up", "says": "Hands shoulder-width apart, lower the head to the floor, extend the arms" }
   ],
+  "hang-power-clean": [
+   { "measure": "knee", "at": "end", "min": 45, "max": 95, "basis": "wording", "source": "oed", "says": "Drop quickly into a quarter squat, bar across the front of the shoulders" },
+   { "measure": "barDownShin", "at": "most", "min": -70, "max": -20, "basis": "wording", "source": "oed", "says": "Hinge with a slight knee bend until the bar sits above the knees" },
+   { "measure": "spine", "at": "always", "min": -5, "max": 10, "basis": "wording", "source": "fedb", "says": "Back straight and inclined slightly forward" },
+   { "measure": "gripWidth", "at": "always", "min": 0.9, "max": 1.5, "basis": "wording", "source": "fedb", "says": "Shoulder width, overhand grip" }
+  ],
   "hanging-knee-raise": [
    { "measure": "elbow", "at": "always", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Arms straight" },
    { "measure": "hip", "at": "end", "min": 95, "max": 140, "basis": "wording", "source": "oed", "says": "Knees up towards the chest" },
@@ -1969,7 +2127,8 @@
    { "measure": "elbow", "at": "always", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Straight arms" },
    { "measure": "knee", "at": "always", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Straight legs held together" },
    { "measure": "thigh", "at": "end", "min": 75, "max": 105, "basis": "wording", "source": "oed", "says": "Lift both straight legs" },
-   { "measure": "turn", "at": "change", "min": 15, "max": 40, "basis": "wording", "source": "oed", "says": "Rotate the hips, feet towards one side; the angle is our reading" }
+   { "measure": "turn", "at": "change", "min": 15, "max": 40, "basis": "wording", "source": "oed", "says": "Rotate the hips, feet towards one side; the angle is our reading" },
+   { "measure": "turn", "at": "change", "min": 15, "max": 40, "basis": "wording", "source": "fw-hangtwist", "says": "Legs together and up in front, the hips turn and carry the legs to the side" }
   ],
   "heel-touch": [
    { "measure": "side", "at": "change", "min": 15, "max": 35, "basis": "wording", "source": "oed", "says": "Bend sideways to reach towards the heel; the angle is our reading" },
@@ -2110,7 +2269,8 @@
    { "measure": "knee", "at": "always", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Straight legs" },
    { "measure": "lean", "at": "start", "min": -75, "max": -45, "basis": "wording", "source": "oed", "says": "Lie on an inclined bench, head at the high end" },
    { "measure": "spine", "at": "change", "min": 20, "max": 50, "basis": "wording", "source": "oed", "says": "Curl the pelvis off the bench" },
-   { "measure": "hip", "at": "end", "min": 80, "max": 140, "basis": "wording", "source": "oed", "says": "Legs raised towards the ceiling" }
+   { "measure": "hip", "at": "end", "min": 80, "max": 140, "basis": "wording", "source": "oed", "says": "Legs raised towards the ceiling" },
+   { "measure": "knee", "at": "always", "min": 0, "max": 15, "basis": "wording", "source": "fv-inclinehip", "says": "Head at the top, hands hold the bench, legs up to 90 degrees with a slight bend, then the hips leave the bench" }
   ],
   "incline-y-raise": [
    { "measure": "elbow", "at": "always", "min": 0, "max": 14, "basis": "wording", "source": "oed", "says": "Arms long" },
@@ -2140,6 +2300,11 @@
    { "measure": "ribs", "at": "always", "min": -2, "max": 20, "basis": "wording", "source": "oed", "says": "Torso upright" },
    { "measure": "jump", "at": "most", "min": 8, "max": 35, "basis": "wording", "source": "oed", "says": "Off the floor to change legs" },
    { "measure": "ribs", "at": "always", "min": -5, "max": 20, "basis": "wording", "source": "sl-jumping-lunges", "says": "Trunk upright, sink into the lunge with the back knee off the floor, jump, switch legs in the air, land softly" }
+  ],
+  "jump-rope": [
+   { "measure": "knee", "at": "always", "min": 3, "max": 35, "basis": "wording", "source": "oed", "says": "Landing softly with slightly bent knees" },
+   { "measure": "jump", "at": "most", "min": 2, "max": 9, "basis": "wording", "source": "garage-rope", "says": "No more than 1 to 2 inches off the ground; measured here at the ankle, so the stretch of the foot comes on top" },
+   { "measure": "knee", "at": "most", "min": 5, "max": 40, "basis": "wording", "source": "hk-rope", "says": "Upright posture, slightly bending the knees, one bounce per swing of the rope" }
   ],
   "jumping-jack": [
    { "measure": "armLift", "at": "most", "min": 130, "max": 175, "basis": "wording", "source": "oed", "says": "Arms overhead until the hands nearly touch" },
@@ -2246,7 +2411,8 @@
    { "measure": "elbow", "at": "start", "min": 90, "max": 135, "basis": "wording", "source": "oed", "says": "Rope behind the head" },
    { "measure": "elbow", "at": "end", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Extend the hands beyond the head" },
    { "measure": "ribs", "at": "always", "min": 15, "max": 40, "basis": "wording", "source": "oed", "says": "Hinge slightly forward" },
-   { "measure": "upperArm", "at": "change", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Upper arms beside the head" }
+   { "measure": "upperArm", "at": "change", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Upper arms beside the head" },
+   { "measure": "elbow", "at": "end", "min": 0, "max": 15, "basis": "wording", "source": "fw-kneeltri", "says": "Kneeling with the back to the machine, upper arms still by the head, hands from the ears to fully straight arms" }
   ],
   "kneeling-rear-delt-row": [
    { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "oed", "says": "Arms extended toward the pulley" },
@@ -2309,7 +2475,8 @@
   "landmine-throw": [
    { "measure": "elbow", "at": "start", "min": 105, "max": 150, "basis": "wording", "source": "oed", "says": "Bar held at the shoulder" },
    { "measure": "elbow", "at": "end", "min": 0, "max": 60, "basis": "wording", "source": "oed", "says": "Drive the bar up and forward; the turning point here is the moment the bar leaves the hand, the arm goes on to nearly straight" },
-   { "measure": "ribs", "at": "always", "min": -6, "max": 15, "basis": "wording", "source": "oed", "says": "Do not lean back as you press" }
+   { "measure": "ribs", "at": "always", "min": -6, "max": 15, "basis": "wording", "source": "oed", "says": "Do not lean back as you press" },
+   { "measure": "elbow", "at": "start", "min": 105, "max": 150, "basis": "wording", "source": "fb-landcatch", "says": "Standing: bar in one hand at the shoulder, drive it up so that it flies in an arc, slow it down at the shoulder; there the other hand catches it, in ours the same one" }
   ],
   "lat-pulldown": [
    { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "padovan2024", "says": "Elbows straight at the start", "variant": "wide" },
@@ -2473,7 +2640,8 @@
    { "measure": "upperArm", "at": "start", "min": 140, "max": 185, "basis": "wording", "source": "oed", "says": "Arms raised overhead" },
    { "measure": "upperArm", "at": "end", "min": 5, "max": 50, "basis": "wording", "source": "oed", "says": "Elbows down toward the hips" },
    { "measure": "elbow", "at": "change", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "The elbows drive the pads, their bend stays" },
-   { "measure": "ribs", "at": "change", "min": 0, "max": 2, "basis": "wording", "source": "oed", "says": "Back stays on the pad" }
+   { "measure": "ribs", "at": "change", "min": 0, "max": 2, "basis": "wording", "source": "oed", "says": "Back stays on the pad" },
+   { "measure": "upperArm", "at": "start", "min": 140, "max": 185, "basis": "wording", "source": "fw-pullover", "says": "Head and back on the pad, bent elbows on the pads, from overhead until the bar is near the waist" }
   ],
   "machine-row": [
    { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "oed", "says": "Arms extended straight in front" },
@@ -2488,7 +2656,8 @@
   "machine-torso-rotation": [
    { "measure": "turn", "at": "change", "min": 45, "max": 90, "basis": "wording", "source": "oed", "says": "Rotate the hips against a chest that stays, through a controlled arc; the angle is our reading" },
    { "measure": "spine", "at": "always", "min": -3, "max": 6, "basis": "wording", "source": "oed", "says": "Spine tall" },
-   { "measure": "elbow", "at": "change", "min": 0, "max": 8, "basis": "wording", "source": "oed", "says": "Hands only hold on, the turn comes from the waist" }
+   { "measure": "elbow", "at": "change", "min": 0, "max": 8, "basis": "wording", "source": "oed", "says": "Hands only hold on, the turn comes from the waist" },
+   { "measure": "turn", "at": "change", "min": 40, "max": 110, "basis": "wording", "source": "munson", "says": "Seated, chest at the pads, one half of the body still, turn from side to side as far as comfortable" }
   ],
   "machine-triceps-extension": [
    { "measure": "elbow", "at": "end", "min": 3, "max": 20, "basis": "wording", "source": "oed", "says": "Until the arms are nearly straight" },
@@ -2523,7 +2692,8 @@
   ],
   "neutral-wrist-curl": [
    { "measure": "elbow", "at": "change", "min": 0, "max": 14, "basis": "wording", "source": "oed", "says": "Forearms stay planted on the bench" },
-   { "measure": "elbow", "at": "always", "min": 40, "max": 120, "basis": "wording", "source": "oed", "says": "Forearms supported, hands beyond the edge" }
+   { "measure": "elbow", "at": "always", "min": 40, "max": 120, "basis": "wording", "source": "oed", "says": "Forearms supported, hands beyond the edge" },
+   { "measure": "elbow", "at": "change", "min": 0, "max": 14, "basis": "wording", "source": "tf-hammer-wrist", "says": "Forearms lie on the flat bench and do not move, palms face each other" }
   ],
   "nordic-curl": [
    { "measure": "hip", "at": "always", "min": 0, "max": 8, "basis": "wording", "source": "oed", "says": "Straight from knees to shoulders" },
@@ -2577,7 +2747,8 @@
    { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "oed", "says": "Until the arm extends" },
    { "measure": "elbow", "at": "end", "min": 75, "max": 125, "basis": "wording", "source": "oed", "says": "Handle beside the lower ribs" },
    { "measure": "ribs", "at": "always", "min": 38, "max": 70, "basis": "wording", "source": "oed", "says": "Hinge forward" },
-   { "measure": "ribs", "at": "change", "min": 0, "max": 2, "basis": "wording", "source": "oed", "says": "No jerking upward" }
+   { "measure": "ribs", "at": "change", "min": 0, "max": 2, "basis": "wording", "source": "oed", "says": "No jerking upward" },
+   { "measure": "ribs", "at": "always", "min": 38, "max": 70, "basis": "wording", "source": "fw-onerow", "says": "Low pulley, hinged forward with bent knees, from the long arm until the grip is at the lower ribs, elbow along the ribs" }
   ],
   "one-arm-overhead-extension": [
    { "measure": "elbow", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Extend the elbow overhead" },
@@ -2740,6 +2911,25 @@
    { "measure": "plantar", "at": "least", "min": -15, "max": 0, "basis": "wording", "source": "ucalgary-pops", "says": "Toes point forward and up, ankles are stiff" },
    { "measure": "jump", "at": "most", "min": 4, "max": 15, "basis": "wording", "source": "garage-pogo", "says": "Feet stay close to the ground; no height is given" }
   ],
+  "power-clean": [
+   { "measure": "knee", "at": "end", "min": 45, "max": 95, "basis": "wording", "source": "cat-power-clean", "says": "Received in a quarter to half squat, thighs above level" },
+   { "measure": "gripWidth", "at": "always", "min": 0.9, "max": 1.5, "basis": "wording", "source": "cat-power-clean", "says": "Hands half a fist to a fist outside the shoulders" },
+   { "measure": "barOverFoot", "at": "start", "min": -2, "max": 8, "basis": "wording", "source": "cat-power-clean", "says": "Bar over the balls to the middle of the feet" },
+   { "measure": "elbow", "at": "start", "min": 0, "max": 21, "basis": "wording", "source": "fedb", "says": "Elbows fully extended, bar about an inch in front of the shins" },
+   { "measure": "spine", "at": "always", "min": -5, "max": 10, "basis": "wording", "source": "fedb", "says": "Back flat or slightly arched, trunk keeps its angle off the floor" },
+   { "measure": "knee", "at": "least", "min": -2, "max": 10, "basis": "wording", "source": "oed", "says": "Stand fully tall to finish the clean" }
+  ],
+  "power-snatch": [
+   { "measure": "knee", "at": "start", "min": 85, "max": 125, "basis": "measured", "source": "snatch-pmc", "says": "71 ± 16° inside the knee at the start in men, 69 ± 8° in women: a bend of about 110°" },
+   { "measure": "gripWidth", "at": "always", "min": 1.8, "max": 2.9, "basis": "wording", "source": "cat-power-snatch", "says": "Hands so wide that the bar touches the crease of the hips when standing" },
+   { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "cat-power-snatch", "says": "Arms straight and relaxed at the start" },
+   { "measure": "barOverFoot", "at": "start", "min": -2, "max": 8, "basis": "wording", "source": "cat-power-snatch", "says": "Bar over the balls of the feet at the start" },
+   { "measure": "elbow", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Both arms locked straight overhead in the catch" },
+   { "measure": "barOverFoot", "at": "end", "min": -6, "max": 8, "basis": "wording", "source": "oed", "says": "Bar balanced over the middle of the foot" },
+   { "measure": "knee", "at": "least", "min": -2, "max": 10, "basis": "wording", "source": "oed", "says": "Stand tall to finish" },
+   { "measure": "spine", "at": "always", "min": -5, "max": 10, "basis": "wording", "source": "fedb", "says": "The back keeps its angle until the bar passes the knees" },
+   { "measure": "knee", "at": "end", "min": 45, "max": 95, "basis": "wording", "source": "cat-power-snatch", "says": "The squat is stopped hard with the legs, above parallel" }
+  ],
   "preacher-curl": [
    { "measure": "elbow", "at": "start", "min": 0, "max": 15, "basis": "measured", "source": "preacher-pmc", "says": "Elbow 0 to 135°, set by the study; ours stops short of forcing it straight" },
    { "measure": "elbow", "at": "end", "min": 115, "max": 137, "basis": "measured", "source": "preacher-pmc", "says": "Up to 135°" },
@@ -2783,6 +2973,14 @@
    { "measure": "elbow", "at": "end", "min": 0, "max": 10, "basis": "wording", "source": "neg-pullup", "says": "Lower until the arms are long", "variant": "negatives" },
    { "measure": "elbow", "at": "start", "min": 0, "max": 10, "basis": "wording", "source": "sl-pull-up", "says": "Hang with straight arms, palms away, grip slightly wider than the shoulders", "variant": "strict" },
    { "measure": "chinOverBar", "at": "end", "min": 0, "max": 40, "basis": "wording", "source": "sl-pull-up", "says": "Pull until the chin clears the bar", "variant": "strict" }
+  ],
+  "push-jerk": [
+   { "measure": "knee", "at": "always", "min": -2, "max": 75, "basis": "wording", "source": "cat-push-jerk", "says": "Dip of about 10% of the body height, caught in a partial squat" },
+   { "measure": "elbow", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "cat-push-jerk", "says": "Elbows punched into a locked position overhead" },
+   { "measure": "knee", "at": "end", "min": 25, "max": 75, "basis": "wording", "source": "nsca-push-jerk", "says": "Catch at about a quarter squat, trunk upright" },
+   { "measure": "barOverFoot", "at": "end", "min": -6, "max": 8, "basis": "wording", "source": "nsca-push-jerk", "says": "Balance over the middle of the foot" },
+   { "measure": "ribs", "at": "always", "min": -10, "max": 10, "basis": "wording", "source": "oed", "says": "Torso upright in the dip" },
+   { "measure": "gripWidth", "at": "always", "min": 1.2, "max": 1.8, "basis": "wording", "source": "nsca-push-jerk", "says": "Grip slightly wider than the shoulders" }
   ],
   "push-press": [
    { "measure": "knee", "at": "always", "min": 0, "max": 50, "basis": "wording", "source": "oed", "says": "Dip a few inches, then straight legs" },
@@ -2854,7 +3052,8 @@
    { "measure": "elbow", "at": "start", "min": 0, "max": 18, "basis": "wording", "source": "oed", "says": "Arms hang beneath the shoulders" },
    { "measure": "elbow", "at": "end", "min": 75, "max": 125, "basis": "wording", "source": "oed", "says": "Dumbbells beside the lower ribs" },
    { "measure": "ribs", "at": "always", "min": 45, "max": 80, "basis": "wording", "source": "oed", "says": "Hinge forward with a flat back" },
-   { "measure": "ribs", "at": "change", "min": 0, "max": 2, "basis": "wording", "source": "oed", "says": "Torso still" }
+   { "measure": "ribs", "at": "change", "min": 0, "max": 2, "basis": "wording", "source": "oed", "says": "Torso still" },
+   { "measure": "elbow", "at": "end", "min": 75, "max": 125, "basis": "wording", "source": "fw-revrow", "says": "Hinged well forward, palms to the front, weights under the shoulders, elbows to the hips, hands at the lower ribs" }
   ],
   "reverse-grip-pushdown": [
    { "measure": "elbow", "at": "end", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "Straighten the elbows" },
@@ -2889,7 +3088,8 @@
   "reverse-plank-with-leg-lift": [
    { "measure": "line", "at": "always", "min": 0, "max": 8, "basis": "wording", "source": "oed", "says": "Straight from shoulders to ankles" },
    { "measure": "elbow", "at": "always", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Arms long, hands behind the hips" },
-   { "measure": "knee", "at": "always", "min": -2, "max": 10, "basis": "wording", "source": "oed", "says": "Straight legs" }
+   { "measure": "knee", "at": "always", "min": -2, "max": 10, "basis": "wording", "source": "oed", "says": "Straight legs" },
+   { "measure": "elbow", "at": "always", "min": 0, "max": 15, "basis": "wording", "source": "fw-revplank", "says": "Hands behind, arms straight, chest, hips and thighs level, one long leg up, hips stay level" }
   ],
   "reverse-wrist-curl": [
    { "measure": "wrist", "at": "change", "min": 40, "max": 90, "basis": "wording", "source": "oed", "says": "Comfortable range; how far is our reading" },
@@ -2925,7 +3125,8 @@
    { "measure": "line", "at": "always", "min": 0, "max": 8, "basis": "wording", "source": "oed", "says": "Rigid from head to heels" },
    { "measure": "elbow", "at": "start", "min": 0, "max": 16, "basis": "wording", "source": "oed", "says": "Arms extended forward" },
    { "measure": "elbow", "at": "end", "min": 85, "max": 130, "basis": "wording", "source": "oed", "says": "Rings toward the forehead, elbows flared high" },
-   { "measure": "armLift", "at": "end", "min": 65, "max": 105, "basis": "wording", "source": "oed", "says": "Elbows high" }
+   { "measure": "armLift", "at": "end", "min": 65, "max": 105, "basis": "wording", "source": "oed", "says": "Elbows high" },
+   { "measure": "armLift", "at": "end", "min": 65, "max": 105, "basis": "wording", "source": "fw-ringface", "says": "Lean back with long arms, elbows out to the sides at shoulder height, forearms turn up, hands end beside the temples" }
   ],
   "ring-fallout": [
    { "measure": "elbow", "at": "always", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Arms locked straight" },
@@ -2951,7 +3152,8 @@
    { "measure": "knee", "at": "always", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Legs locked straight" },
    { "measure": "hip", "at": "start", "min": -8, "max": 12, "basis": "wording", "source": "oed", "says": "Flat plank" },
    { "measure": "hip", "at": "end", "min": 75, "max": 125, "basis": "wording", "source": "oed", "says": "Inverted V, hips straight up" },
-   { "measure": "handsUnderShoulders", "at": "always", "min": -12, "max": 12, "basis": "wording", "source": "oed", "says": "Hands directly beneath the shoulders" }
+   { "measure": "handsUnderShoulders", "at": "always", "min": -12, "max": 12, "basis": "wording", "source": "oed", "says": "Hands directly beneath the shoulders" },
+   { "measure": "knee", "at": "always", "min": 0, "max": 12, "basis": "wording", "source": "hk-pike", "says": "Push-up position with the feet in the straps, legs straight throughout, hips up, feet towards the hands" }
   ],
   "ring-pistol-squat": [
    { "measure": "knee", "at": "end", "min": 105, "max": 140, "basis": "wording", "source": "oed", "says": "Deep single-leg squat" },
@@ -3021,7 +3223,16 @@
   ],
   "rotary-calf": [
    { "measure": "knee", "at": "always", "min": 2, "max": 15, "basis": "wording", "source": "oed", "says": "Legs extended with soft knees" },
-   { "measure": "knee", "at": "change", "min": 0, "max": 1, "basis": "wording", "source": "oed", "says": "Only the ankles move" }
+   { "measure": "knee", "at": "change", "min": 0, "max": 1, "basis": "wording", "source": "oed", "says": "Only the ankles move" },
+   { "measure": "knee", "at": "always", "min": 0, "max": 18, "basis": "wording", "source": "fw-rotary-calf", "says": "Knees nearly straight with a slight softness, and still during the press" }
+  ],
+  "rowing-machine": [
+   { "measure": "knee", "at": "start", "min": 107, "max": 136, "basis": "measured", "source": "row-pmc", "says": "Knee angle 56 to 61° ± 12 at the catch, so 119 to 124° bent" },
+   { "measure": "knee", "at": "end", "min": 6, "max": 18, "basis": "measured", "source": "row-pmc", "says": "Knee angle 167 to 169° ± 5 at the finish" },
+   { "measure": "ribs", "at": "start", "min": 28, "max": 41, "basis": "measured", "source": "row-pmc", "says": "Trunk 33 to 36° ± 4 forward at the catch" },
+   { "measure": "shin", "at": "start", "min": -15, "max": 2, "basis": "wording", "source": "c2-row", "says": "Shins upright or nearly, never past upright" },
+   { "measure": "elbow", "at": "start", "min": 0, "max": 15, "basis": "wording", "source": "c2-row", "says": "Arms straight at the catch" },
+   { "measure": "ribs", "at": "end", "min": -35, "max": -10, "basis": "wording", "source": "c2-row", "says": "Upper body leans back slightly; the angle is our reading. In the measured rowers it was 44 to 49°" }
   ],
   "russian-twist": [
    { "measure": "turn", "at": "change", "min": 60, "max": 90, "basis": "wording", "source": "oed", "says": "Rotate the rib cage from side to side; the angle is our reading" },
@@ -3036,7 +3247,8 @@
   ],
   "scapular-dip": [
    { "measure": "elbow", "at": "always", "min": 0, "max": 8, "basis": "wording", "source": "oed", "says": "Elbows locked" },
-   { "measure": "blade", "at": "change", "min": 3, "max": 12, "basis": "wording", "source": "oed", "says": "Shoulders shrug up towards the ears; how far is our reading" }
+   { "measure": "blade", "at": "change", "min": 3, "max": 12, "basis": "wording", "source": "oed", "says": "Shoulders shrug up towards the ears; how far is our reading" },
+   { "measure": "elbow", "at": "always", "min": 0, "max": 8, "basis": "wording", "source": "fw-dipshrug", "says": "Straight arms on the bars, shoulders sink towards the ears, then press down through the hands" }
   ],
   "scapular-pull-up": [
    { "measure": "elbow", "at": "always", "min": 0, "max": 10, "basis": "wording", "source": "catalyst-scap", "says": "Arms relaxed and straight" },
@@ -3111,7 +3323,8 @@
   ],
   "seated-hammer-curl": [
    { "measure": "elbow", "at": "change", "min": 95, "max": 135, "basis": "wording", "source": "oed", "says": "Full range" },
-   { "measure": "upperArm", "at": "change", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Elbows stay at the sides" }
+   { "measure": "upperArm", "at": "change", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Elbows stay at the sides" },
+   { "measure": "elbow", "at": "start", "min": 0, "max": 15, "basis": "wording", "source": "fw-hammer", "says": "Sitting, palms facing each other, elbows near the ribs, curl towards the shoulders, down to straight arms" }
   ],
   "seated-knee-tuck": [
    { "measure": "knee", "at": "start", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "Straight legs" },
@@ -3133,7 +3346,8 @@
   "seated-leg-raise": [
    { "measure": "knee", "at": "always", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Both legs straight" },
    { "measure": "lean", "at": "always", "min": -35, "max": -10, "basis": "wording", "source": "oed", "says": "Lean back slightly, no swinging" },
-   { "measure": "thigh", "at": "change", "min": 40, "max": 70, "basis": "wording", "source": "oed", "says": "Heels just above the floor, then up in front of the trunk; the angle is our reading" }
+   { "measure": "thigh", "at": "change", "min": 40, "max": 70, "basis": "wording", "source": "oed", "says": "Heels just above the floor, then up in front of the trunk; the angle is our reading" },
+   { "measure": "ribs", "at": "start", "min": -55, "max": -28, "basis": "wording", "source": "fv-seated-leg-raise", "says": "Trunk leans back about 45°, hands hold the bench, legs off its end" }
   ],
   "seated-overhead-dumbbell-extension": [
    { "measure": "elbow", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Extend the elbow overhead" },
@@ -3168,12 +3382,14 @@
   ],
   "side-lying-hip-adduction": [
    { "measure": "knee", "at": "always", "min": 0, "max": 6, "basis": "wording", "source": "oed", "says": "Bottom leg completely straight" },
-   { "measure": "side", "at": "always", "min": -1, "max": 1, "basis": "wording", "source": "oed", "says": "Torso and hips stay stacked, no rocking" }
+   { "measure": "side", "at": "always", "min": -1, "max": 1, "basis": "wording", "source": "oed", "says": "Torso and hips stay stacked, no rocking" },
+   { "measure": "knee", "at": "always", "min": 0, "max": 6, "basis": "wording", "source": "aaos-hip", "says": "On the side, upper leg crossed over, lower leg straight, 15 to 20 cm off the floor, slowly down" }
   ],
   "side-lying-lateral-raise": [
    { "measure": "elbow", "at": "always", "min": 3, "max": 20, "basis": "wording", "source": "oed", "says": "Soft bend in the elbow" },
    { "measure": "armLift", "at": "start", "min": 0, "max": 25, "basis": "wording", "source": "oed", "says": "Dumbbell beside the thigh" },
-   { "measure": "armLift", "at": "end", "min": 70, "max": 95, "basis": "wording", "source": "oed", "says": "Pause near vertical" }
+   { "measure": "armLift", "at": "end", "min": 70, "max": 95, "basis": "wording", "source": "oed", "says": "Pause near vertical" },
+   { "measure": "armLift", "at": "end", "min": 70, "max": 95, "basis": "wording", "source": "fw-sidelying", "says": "Dumbbell starts beside the thigh, turn round just before the arm points straight up" }
   ],
   "side-lying-leg-raise": [
    { "measure": "side", "at": "always", "min": -1, "max": 1, "basis": "wording", "source": "oed", "says": "Trunk still" },
@@ -3266,7 +3482,8 @@
   "sit-to-stand": [
    { "measure": "knee", "at": "start", "min": 80, "max": 115, "basis": "wording", "source": "oed", "says": "Sit with the feet flat" },
    { "measure": "knee", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Stand tall" },
-   { "measure": "ribs", "at": "change", "min": 20, "max": 50, "basis": "wording", "source": "oed", "says": "Lean forward from the hips and come up again" }
+   { "measure": "ribs", "at": "change", "min": 20, "max": 50, "basis": "wording", "source": "oed", "says": "Lean forward from the hips and come up again" },
+   { "measure": "knee", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "unc-knee", "says": "On a chair, feet flat, arms crossed, stand up fully without the hands, sit back down" }
   ],
   "sit-up": [
    { "measure": "ribs", "at": "end", "min": -20, "max": 12, "basis": "wording", "source": "oed", "says": "Until you sit nearly upright over the hips" },
@@ -3402,7 +3619,8 @@
   ],
   "smith-sumo-squat": [
    { "measure": "knee", "at": "end", "min": 80, "max": 115, "basis": "wording", "source": "oed", "says": "Until the thighs are roughly parallel to the floor" },
-   { "measure": "ribs", "at": "always", "min": -2, "max": 26, "basis": "wording", "source": "oed", "says": "Torso tall" }
+   { "measure": "ribs", "at": "always", "min": -2, "max": 26, "basis": "wording", "source": "oed", "says": "Torso tall" },
+   { "measure": "knee", "at": "end", "min": 80, "max": 115, "basis": "wording", "source": "fw-smithsumo", "says": "Feet wider than the shoulders, toes out, bar on the upper back, down until the thighs are nearly level" }
   ],
   "smith-upright-row": [
    { "measure": "armLift", "at": "end", "min": 70, "max": 100, "basis": "wording", "source": "oed", "says": "Elbows reach roughly shoulder height" },
@@ -3410,6 +3628,17 @@
    { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "oed", "says": "Arms straight" },
    { "measure": "ribs", "at": "change", "min": 0, "max": 3, "basis": "wording", "source": "oed", "says": "No leaning back" },
    { "measure": "armLift", "at": "end", "min": 80, "max": 102, "basis": "wording", "source": "hk-upright", "says": "Elbows level with or slightly above the shoulders" }
+  ],
+  "snatch": [
+   { "measure": "knee", "at": "start", "min": 85, "max": 125, "basis": "measured", "source": "snatch-pmc", "says": "71 ± 16° inside the knee at the start in men, 69 ± 8° in women: a bend of about 110°" },
+   { "measure": "gripWidth", "at": "always", "min": 1.8, "max": 2.9, "basis": "wording", "source": "cat-snatch", "says": "Hands so wide that the bar touches the crease of the hips when standing" },
+   { "measure": "elbow", "at": "start", "min": 0, "max": 20, "basis": "wording", "source": "cat-snatch", "says": "Arms straight and relaxed at the start" },
+   { "measure": "barOverFoot", "at": "start", "min": -2, "max": 8, "basis": "wording", "source": "cat-snatch", "says": "Bar over the balls of the feet at the start" },
+   { "measure": "elbow", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Both arms locked straight overhead in the catch" },
+   { "measure": "barOverFoot", "at": "end", "min": -6, "max": 8, "basis": "wording", "source": "oed", "says": "Bar balanced over the middle of the foot" },
+   { "measure": "knee", "at": "least", "min": -2, "max": 10, "basis": "wording", "source": "oed", "says": "Stand tall to finish" },
+   { "measure": "spine", "at": "always", "min": -5, "max": 10, "basis": "wording", "source": "fedb", "says": "The back keeps its angle until the bar passes the knees" },
+   { "measure": "knee", "at": "end", "min": 100, "max": 135, "basis": "wording", "source": "oed", "says": "Pull under the bar into a full squat" }
   ],
   "snatch-grip-deadlift": [
    { "measure": "gripWidth", "at": "always", "min": 1.7, "max": 2.7, "basis": "wording", "source": "oed", "says": "Wide overhand grip" },
@@ -3467,7 +3696,8 @@
    { "measure": "elbow", "at": "always", "min": 80, "max": 100, "basis": "wording", "source": "oed", "says": "Elbows bent to right angles" },
    { "measure": "armLift", "at": "always", "min": 75, "max": 95, "basis": "wording", "source": "oed", "says": "Elbows at shoulder height" },
    { "measure": "forearmTilt", "at": "start", "min": 80, "max": 92, "basis": "wording", "source": "oed", "says": "Forearms facing forward, horizontal" },
-   { "measure": "forearmTilt", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Forearms vertical" }
+   { "measure": "forearmTilt", "at": "end", "min": 0, "max": 12, "basis": "wording", "source": "oed", "says": "Forearms vertical" },
+   { "measure": "elbow", "at": "always", "min": 80, "max": 100, "basis": "wording", "source": "fw-extrot", "says": "Upper arm out to the side at shoulder height, elbow at 90 degrees, forearm from pointing forward to upright" }
   ],
   "standing-hip-abduction": [
    { "measure": "side", "at": "always", "min": -1, "max": 1, "basis": "wording", "source": "oed", "says": "Torso does not lean" },
@@ -3508,7 +3738,8 @@
    { "measure": "elbow", "at": "start", "min": 0, "max": 10, "basis": "wording", "source": "oed", "says": "Straight-arm support" },
    { "measure": "elbow", "at": "end", "min": 80, "max": 125, "basis": "wording", "source": "oed", "says": "Until the upper arms are about parallel" },
    { "measure": "gripWidth", "at": "always", "min": 0.9, "max": 1.5, "basis": "wording", "source": "oed", "says": "Just outside shoulder width" },
-   { "measure": "ribs", "at": "end", "min": 15, "max": 55, "basis": "wording", "source": "oed", "says": "Chest leans forward over the bar" }
+   { "measure": "ribs", "at": "end", "min": 15, "max": 55, "basis": "wording", "source": "oed", "says": "Chest leans forward over the bar" },
+   { "measure": "ribs", "at": "end", "min": 15, "max": 55, "basis": "wording", "source": "fw-bardip", "says": "Hands just outside the hips, chest leans over the bar, elbows back, legs a little forward, down until the lower chest is near the bar" }
   ],
   "suitcase-deadlift": [
    { "measure": "side", "at": "always", "min": -2, "max": 2, "basis": "wording", "source": "oed", "says": "Shoulders and hips level, no lean to the side" },
@@ -3632,7 +3863,8 @@
   "wall-sit-march": [
    { "measure": "knee", "at": "always", "min": 70, "max": 100, "basis": "wording", "source": "oed", "says": "Thighs approach horizontal, knees above the ankles" },
    { "measure": "shin", "at": "always", "min": -8, "max": 8, "basis": "wording", "source": "oed", "says": "Knees above the ankles" },
-   { "measure": "ribs", "at": "always", "min": -2, "max": 2, "basis": "wording", "source": "oed", "says": "Lower back against the wall" }
+   { "measure": "ribs", "at": "always", "min": -2, "max": 2, "basis": "wording", "source": "oed", "says": "Lower back against the wall" },
+   { "measure": "knee", "at": "always", "min": 70, "max": 100, "basis": "wording", "source": "cat-wall-sit-march", "says": "Knees and hips at 90 degrees, back on the wall, lift one foot, the other leg keeps its place, then switch" }
   ],
   "wall-slide": [
    { "measure": "elbow", "at": "start", "min": 75, "max": 125, "basis": "wording", "source": "oed", "says": "Goalpost position" },
@@ -3649,7 +3881,8 @@
   "weighted-decline-sit-up": [
    { "measure": "lean", "at": "start", "min": -125, "max": -95, "basis": "wording", "source": "oed", "says": "Lie back on the declined bench" },
    { "measure": "spine", "at": "most", "min": 20, "max": 50, "basis": "wording", "source": "oed", "says": "Curl up" },
-   { "measure": "ribs", "at": "end", "min": -25, "max": 10, "basis": "wording", "source": "oed", "says": "Up until the trunk is upright" }
+   { "measure": "ribs", "at": "end", "min": -25, "max": 10, "basis": "wording", "source": "oed", "says": "Up until the trunk is upright" },
+   { "measure": "elbow", "at": "always", "min": 90, "max": 145, "basis": "wording", "source": "gn-weighted-decline", "says": "Plate, dumbbell or ball held against the chest" }
   ],
   "weighted-plank": [
    { "measure": "line", "at": "always", "min": 0, "max": 8, "basis": "wording", "source": "oed", "says": "Hips do not sag" },
@@ -3700,6 +3933,11 @@
    { "measure": "knee", "at": "end", "min": 95, "max": 125, "basis": "wording", "source": "oed", "says": "Lower between your feet, heels grounded" },
    { "measure": "ribs", "at": "always", "min": -6, "max": 32, "basis": "wording", "source": "oed", "says": "Upper back does not round, chest lifted" },
    { "measure": "knee", "at": "end", "min": 95, "max": 140, "basis": "wording", "source": "sl-zercher-squat", "says": "Bar in the crooks of the elbows, as deep as possible with a straight back" }
+  ],
+  "zottman-curl": [
+   { "measure": "elbow", "at": "most", "min": 105, "max": 130, "basis": "wording", "source": "oed", "says": "Curl toward the shoulders, then turn the palms down" },
+   { "measure": "upperArm", "at": "change", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Elbows tucked near the ribs" },
+   { "measure": "elbow", "at": "least", "min": 0, "max": 15, "basis": "wording", "source": "sl-zottman-curl", "says": "Palms up on the way up, turned down at the top, down again slowly with that grip" }
   ]
  }
 }

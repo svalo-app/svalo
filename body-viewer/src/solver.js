@@ -10,6 +10,7 @@ import {
   len,
   unit,
   clamp,
+  lerp,
   rad,
   deg,
   flat,
@@ -73,6 +74,21 @@ const around = (r, lean) => {
   const u = clamp(deg(lean) / TILT, -1, 1),
     A = row(STRAIGHT, r);
   return u >= 0 ? mix(A, row(SLANTED, r), u) : r > FISTFUL ? A : mix(A, BACKWARD, -u);
+};
+/* A gymnastic ring is no straight handle: at the edges of the fist it is 1 to 1.5 cm nearer to the strap. Where that is depends on how the strap runs along the forearm, -1: on past the hand (hanging, rowing), 1: back along the forearm (dips, push-ups).
+   Degrees to add to a fist round a straight bar, fitted finger by finger as above for a ring by the norm. Hanging, the little finger lies nearly straight over the rising side. */
+const ROUND_A_RING = [
+  [-0.95, { index: [10, -4, 11], middle: [6, 7, 5], ring: [-10, 4, -14], little: [-49, 3, -2] }],
+  [-0.65, { index: [11, -4, 11], middle: [6, 7, 5], ring: [-17, 2, -14], little: [-56, 29, 12] }],
+  [-0.48, { index: [3, 1, 3], middle: [4, 1, 17], ring: [-10, 4, 1], little: [-29, 32, 13] }],
+  [0.1, { index: [12, -6, 16], middle: [6, 6, 8], ring: [-1, 9, -19], little: [-10, 44, 16] }],
+  [0.57, { index: [6, -2, 12], middle: [5, 0, 14], ring: [17, 6, -7], little: [23, 38, 9] }],
+  [0.95, { index: [0, 0, 6], middle: [3, 0, 6], ring: [12, 5, 0], little: [16, 24, 6] }],
+];
+/** From the handle of a ring to its strap, square to the thumb. */
+export const strapOf = (ring, grip, thumb, s) => {
+  const up = add(unit(sub([ring.x ?? grip[0], (ring.y || 2.5) * s, (ring.z || 0) * s], grip)), [-(ring.out || 0), 0, 0]); // out: the forearm pushes the ring aside
+  return unit(sub(up, mul(thumb, dot(up, thumb))));
 };
 const LOOSE = {
   index: [4, 12, 6],
@@ -275,7 +291,7 @@ function swing(sk, joint, u0, v0, dir, bendDeg, towards) {
 }
 
 /** Everything about one frame: local rotations q[], root translation, key points and what the props need.
- *  x: what a moving body adds to the pose, see src/timing.js: { change: share of the other side's pose near a change of sides, still: that pose is the start, as the arm or leg that rests does not go along, arms: place on the path for the arms alone, lift: [y, z] feet off their place in metres, sway: degrees forward about the ankles, or about the hands when hanging, breath: 0 to 1, toss: [up, forward] how far a thrown weight is from the hands, metres, mirror: left and right change places } */
+ *  x: what a moving body adds to the pose, see src/timing.js: { change: share of the other side's pose near a change of sides, still: that pose is the start, as the arm or leg that rests does not go along, arms: place on the path for the arms alone, lift: [y, z] feet off their place in metres, sway: degrees forward about the ankles, or about the hands when hanging, breath: 0 to 1, toss: [up, forward] how far a thrown weight is from the hands, metres, mirror: left and right change places, cycle: turns of a skipping rope, 0 under the feet } */
 export function solve(sk, ex, t, x = {}) {
   const out = place(sk, ex, t, x);
   if (!x.change) return out;
@@ -301,6 +317,7 @@ function between(a, b, u) {
 }
 function place(sk, ex, t, x = {}) {
   const out = solveSides(sk, ex, t, x);
+  if (x.cycle != null) out.info.cycle = x.cycle;
   out.info.toss = x.toss && [x.toss[0] * sk.size, x.toss[1] * sk.size, x.spin || 0];
   const by = ex.roll && at(ex.roll, t),
     late = by?.yaw !== undefined,
@@ -476,8 +493,9 @@ function solveEven(sk, ex, t, given, x) {
     thumb0 = mul(sk.anchors.palm_r.along, -1),
     hand0 = sub(p('middle_01_r'), wrist0),
     palmed = sub(sk.palm, mul(unit(sk.anchors.palm_r.back), thick)),
-    palm0 = arms.fingers
-      ? add(palmed, mul(add(mul(unit(hand0), HOOK[0]), mul(unit(sk.anchors.palm_r.back), HOOK[1])), s))
+    hook = arms.fingers ? clamp(at(arms.hook ?? 1, ta), 0, 1) : 0, // 0: the fist holds the bar, 1: it lies on the shoulders and the fingers hook round it
+    palm0 = hook
+      ? add(palmed, mul(add(mul(unit(hand0), HOOK[0]), mul(unit(sk.anchors.palm_r.back), HOOK[1])), s * hook))
       : palmed;
   const A = at(arms, ta),
     pulley = ex.cable && mul(vec(ex.cable.pulley, t), s),
@@ -500,6 +518,7 @@ function solveEven(sk, ex, t, given, x) {
     const turnIn = v => (own ? qrot(trunk, v) : v),
       pole = turnIn(vec(A.elbow || { z: -1 }, ta));
     if (own && arms.thumb && typeof arms.thumb !== 'string') thumb = turnIn(thumb);
+    if (arms.rack && hook) for (const v of [pole, thumb]) lerp(v, qrot(trunk, v), hook).forEach((c, i) => (v[i] = c));
     const hold = arms.follow ? qpart(trunk, arms.follow) : Q0; // how much the open hands, and what lies in them, lean with the chest
     let Rh = arms.flat
         ? qmap(
@@ -527,6 +546,10 @@ function solveEven(sk, ex, t, given, x) {
             : arms.on === 'pelvis'
               ? add(pelvis, qrot(Rp, sub(bodyPoint(sk, vec(arms.grip, ta)), p('pelvis'))))
               : mul(vec(arms.grip, ta), s);
+        if (arms.rack) {
+          const c = onChest(bodyPoint(sk, vec(arms.rack, ta)));
+          grip = [c[0], ...lerp(grip, c, hook).slice(1)];
+        } // caught on the shoulders: from there on the bar goes with the chest
         if (arms.lift) grip[2] = arms.rail * s; // lift: the arms move the bar along the rails
         if (!Rh) Rh = qmap(hand0, thumb0, unit(sub(grip, S)), thumb);
         let W = sub(grip, qrot(Rh, palm0));
@@ -564,18 +587,27 @@ function solveEven(sk, ex, t, given, x) {
         if (typeof arms.thumb === 'string')
           thumb = unit(add(mul(thumb, i ? 1.5 : 0), mul(unit(sub(knot, grip)), arms.thumb === 'knot' ? 1 : -1)));
       } // 'knot': the fists hold the two ends of the rope the way it hangs, thumbs towards the knot; 'end': thumbs towards the loose ends
-      if (arms.fingers) {
+      const hooked = () =>
+        qmap(
+          qrot(qaxis(face, rad(clamp(A.slant ?? 0, -45, 45))), thumb0),
+          hand0,
+          thumb,
+          arms.rack ? qrot(trunk, unit(vec(arms.fingers, ta))) : turnIn(unit(vec(arms.fingers, ta))),
+        );
+      if (hook === 1) {
         // a hand bent far back under a bar on the shoulders: where it points is given, or arm and hand would each wait for the other
         lean = rad(clamp(A.slant ?? 0, -45, 45));
-        Rh = qmap(qrot(qaxis(face, lean), thumb0), hand0, thumb, turnIn(unit(vec(arms.fingers, ta))));
+        Rh = hooked();
       } else if (!arms.flat) {
         const fore = (lastFore = unit(
           add(unit(sub(out.W, out.mid)), typeof arms.thumb === 'string' && i ? mul(lastFore, 2) : [0, 0, 0]),
         )); /* a fist on a loose rope settles slowly, or it would swing between two places */
         let h = unit(flat(fore, thumb));
         h = qrot(qaxis(thumb, rad(A.wrist || 0)), h); // a handle lies slantwise in a fist; the hand may take it up to 22 degrees straighter or more slanted to spare the wrist
-        lean = clamp(angle(fore, thumb) - oblique, -rad(arms.slant ?? 22), rad(arms.slant ?? 22));
+        const most = rad(hook || arms.hook ? 22 : (arms.slant ?? 22));
+        lean = clamp(angle(fore, thumb) - oblique, -most, most);
         Rh = qmap(qrot(qaxis(face, lean), thumb0), hand0, thumb, h);
+        if (hook) Rh = qmul(Rh, qpart(qmul(qinv(Rh), hooked()), hook)); // on the way between fist and hook (clean)
       }
       // the shoulder blade follows a raised arm; the arm keeps its direction
       const local = qmul(qinv(trunk), out.upper),
@@ -608,7 +640,13 @@ function solveEven(sk, ex, t, given, x) {
     flatFoot = footR(toe);
   const sole = legs.ankle && add(mul(vec(legs.ankle, t), s), [0, up[0], up[1]]);
   let ankle = legs.ankle && add(sole, [0, sk.sole, 0]);
-  if (heel) ankle = add(ankle, sub(qrot(flatFoot, sk.toe), qrot(footR(toe, heel), sk.toe))); // heel up, turning about the ball of the foot
+  if (heel)
+    ankle = add(
+      ankle,
+      L.tilt
+        ? sub(qrot(footR(toe, L.tilt), sk.toe), qrot(footR(toe, heel + L.tilt), sk.toe))
+        : sub(qrot(flatFoot, sk.toe), qrot(footR(toe, heel), sk.toe)),
+    ); // heel up, turning about the ball of the foot
   if (legs.top) ankle = sub(sole, qrot(footR(toe, L.tilt), add(sk.toe, [0, 0.016 * s, 0]))); // the foot lies on the upper side of its toes: `ankle` is then the place under the toes, and the heel rises and sinks about it
   const legTo = (range, d) =>
     limb(sk, 'shin_r', sk.thigh, sk.shank, hipAt(), ankle, legs.knees ? vec(legs.knees, t) : outDir(L.kneesOut ?? d), range);
@@ -748,7 +786,8 @@ function solveEven(sk, ex, t, given, x) {
         height: [g[1] - 1.5 * s, g[1] - 0.54 * s],
         support: [0.09, 0.6].map(v => g[1] + v * s - onChest(p('upper_arm_r'))[1] + pelvis[1]),
         lean: [T.pitch - 15, T.pitch + 8],
-      }[arms.fit]; // hanging below the hands, held up by them, or leaning
+        reach: [pelvis[1], pelvis[1] + 0.12 * s * Math.sign(g[1] - onChest(p('upper_arm_r'))[1])],
+      }[arms.fit]; // hanging below the hands, held up by them, leaning, or only drawn to the hands where the arms are too short
     const miss = v => {
         move(v);
         placeLegs();
@@ -764,7 +803,7 @@ function solveEven(sk, ex, t, given, x) {
           break;
         }
       } // past the hands the arm gets longer again: both ends can miss to the same side
-    miss(root(miss, lo, end, 16));
+    miss(arms.fit === 'reach' && !up ? lo : root(miss, lo, end, 16));
   }
   if (arms.along) {
     // the bar slides along the front of the legs: find the arm angle that puts it there
@@ -802,7 +841,7 @@ function solveEven(sk, ex, t, given, x) {
     kr = qaxis(sk.j('shin_r').dof.rotation, rad(twist));
   set('shin_r', qmul(knee, kr));
   set('foot_r', qmul(qinv(kr), rest));
-  if (heel) set('toes_r', qpart(qmul(qinv(Rf), flatFoot), L.toesFlat ?? 1));
+  if (heel) set('toes_r', qpart(qmul(qinv(Rf), L.tilt ? footR(toe, L.tilt) : flatFoot), L.toesFlat ?? 1));
   else if (L.toes) set('toes_r', sk.local('toes_r', { extension: L.toes }));
   const Rs = qmul(Rc, arm.scap.whole);
   for (const [n, r] of Object.entries(arm.scap.set)) set(n + '_r', r);
@@ -816,11 +855,14 @@ function solveEven(sk, ex, t, given, x) {
   set('radius_r', pron);
   set('hand_r', qmul(qinv(pron), need));
   const loose = x.loosen || 0,
+    ring = ex.props?.find(p => p.kind === 'rings'),
     fist = mix(around(at(arms.round ?? FISTFUL, t) || FISTFUL, arm.lean), ENDWISE, at(arms.cupped ?? 0, t)),
     curl = arms.pinch
       ? PINCH
-      : arms.fingers
-        ? HOOKED
+      : hook
+        ? hook < 1
+          ? mix(fist, HOOKED, hook)
+          : HOOKED
         : arms.flat
           ? arms.curl
             ? { ...FLAT, ...CUPPED(arms.curl) }
@@ -830,6 +872,12 @@ function solveEven(sk, ex, t, given, x) {
             : loose
               ? mix(fist, { ...LOOSE, thumb: [...LOOSE.thumb, ...LOOSE.open] }, loose)
               : fist;
+  if (ring) {
+    const way = dot(strapOf(ring, arm.grip, unit(arm.thumb), s), unit(sub(arm.mid, arm.grip))),
+      more = row(ROUND_A_RING, way),
+      share = way < 0 ? 1 : 1 - clamp(way * 4, 0, 1) * (1 - clamp((deg(arm.lean) - 9) / (TILT - 9), 0, 1)); // pushing, a fist square to the ring fits as it is
+    for (const f in more) curl[f] = curl[f].map((a, i) => a + more[f][i] * share);
+  }
   for (const f of ['index', 'middle', 'ring', 'little'])
     curl[f].forEach((a, i) => {
       const n = `${f}_0${i + 1}_r`,

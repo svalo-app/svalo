@@ -15,7 +15,7 @@ const all = list(D).map(([id, v]) => ({ id, name: v ? `${id} ${v}` : id, ex: pic
   report = bad => assert.equal(bad.length, 0, '\n' + bad.join('\n'));
 const tempo = json('data/tempo.json'),
   G = 9.81,
-  FAST = ['jump', 'throw', 'kick'],
+  FAST = ['jump', 'throw', 'kick', 'clean'],
   kind = id => tempo.exercises[id].kind,
   male = bodies.find(b => b.name === 'male').sk;
 // The whole pose is kept only for jumps: all of them together are more than 2 GB, too much for a small machine.
@@ -151,7 +151,8 @@ test('who stands is in balance: the push of the floor stays under the feet', () 
     const p = plan(ex);
     if (kind(id) === 'jump' || p.mirror || !stands(ex, p)) continue;
     seen++;
-    const off = footing(ex, p, load(ex, kind(id))).map(q => q.off),
+    // while somebody drops under a flying bar the floor hardly pushes: then the place of the push says nothing, its moment does
+    const off = footing(ex, p, load(ex, kind(id))).map(q => (kind(id) === 'clean' ? q.off * q.push : q.off)),
       n = off.length,
       w = 4,
       calm = off.map((_, k) => {
@@ -165,6 +166,20 @@ test('who stands is in balance: the push of the floor stays under the feet', () 
     if (lo < back || hi > front) bad.push(`${name}: ${(100 * lo).toFixed(0)} to ${(100 * hi).toFixed(0)} cm`);
   }
   assert.ok(seen > 50);
+  report(bad);
+});
+test('a clean pushes as hard as people do, and nobody is pulled to the floor', () => {
+  // the floor pushes 0 to 3 times the weight of body and bar; a little under 0 is the rounding of three poses 1/30 s apart
+  const bad = [];
+  for (const { name, id, ex } of all) {
+    if (kind(id) !== 'clean') continue;
+    const push = footing(ex, plan(ex), load(ex, 'clean')).map(q => q.push),
+      lo = Math.min(...push),
+      hi = Math.max(...push);
+    // a dumbbell weighs a fifth of the barbell, so the push stays a little lower
+    if (lo < -0.2 || hi < (id === 'dumbbell-snatch' ? 1.45 : 1.6) || hi > 3)
+      bad.push(`${name}: ${lo.toFixed(2)} to ${hi.toFixed(2)}`);
+  }
   report(bad);
 });
 test('lifts are timed as measured: lowering takes longer than an easy lift, the hold is short', () => {

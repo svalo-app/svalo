@@ -110,6 +110,21 @@
    ]
   }
  },
+ "band-chest-press": {
+  "steps": [
+   "Dej si gumu kolem horní části zad, pod podpaží, v každé ruce jeden konec vedle hrudníku.",
+   "Stoj jednou nohou vpředu a druhou vzadu, trup pevný.",
+   "Tlač obě ruce dopředu, dokud nejsou paže natažené.",
+   "Pomalu se vrať, až jsou ruce zase vedle hrudníku."
+  ]
+ },
+ "band-curl": {
+  "steps": [
+   "Stoupni si oběma nohama na střed gumy, v každé ruce jeden konec, dlaně dopředu.",
+   "Lokty drž u těla. Zvedni obě ruce k ramenům a nezakláněj se.",
+   "Pomalu spouštěj, dokud nejsou paže natažené. Když guma dole povolí, chyť ji kratší."
+  ]
+ },
  "band-external-rotation": {
   "steps": [
    "Upevni odporovou gumu ve výšce lokte a stoupni si k ní bokem. Konec drž v ruce, která je od ukotvení dál.",
@@ -140,6 +155,13 @@
    "Stojnou nohou gumu pevně přišlápni.",
    "Zvedni druhé koleno, až je stehno zhruba vodorovně. Špičku přitáhni, aby guma nesklouzla.",
    "Pomalu chodidlo spusť. Po sérii vyměň nohu."
+  ]
+ },
+ "band-lateral-raise": {
+  "steps": [
+   "Stoupni si oběma nohama na střed gumy, v každé ruce jeden konec vedle stehen.",
+   "Lokty lehce pokrč a tak je nech. Zvedej obě paže do stran, lokty vedou.",
+   "Zastav ve výšce ramen a pomalu spouštěj proti tahu gumy. Nezakláněj se a nezvedej ramena k uším."
   ]
  },
  "band-leg-extension": {
@@ -222,12 +244,29 @@
    "Pomalu ho zase povol. Po sérii vyměň nohu."
   ]
  },
+ "band-triceps-pushdown": {
+  "steps": [
+   "Přehoď gumu přes vysokou hrazdu nebo úchyt ve dveřích. Stoj čelem k ní a do každé ruky vezmi jednu stranu gumy.",
+   "Lokty u těla, trup lehce předkloněný, předloktí nahoře.",
+   "Tlač dolů, dokud nejsou paže úplně natažené. Hýbou se jen předloktí.",
+   "Pomalu pusť předloktí zpátky do výšky hrudníku."
+  ]
+ },
  "bar-knee-raise": {
   "steps": [
    "Zavěs se na hrazdu nadhmatem na šířku ramen, nohy u sebe.",
    "Zpevni břicho a zvedni pokrčená kolena k hrudníku.",
    "Nahoře lehce podsaď pánev.",
    "Pomalu nohy spusť do visu, nehoupej se."
+  ]
+ },
+ "bar-muscle-up": {
+  "steps": [
+   "Vis na hrazdě, ruce asi na šířku ramen, paže natažené. Zpevni břicho i nohy.",
+   "Prudce se přitáhni a trochu se zakloň, aby hrazda šla ke spodku hrudníku nebo k břichu, ne k bradě.",
+   "Rychle nakloň hrudník nad hrazdu. Oba lokty jdou přes ni najednou.",
+   "Zatlač dolů, až jsou paže natažené a hrazda je u boků.",
+   "Vrať se stejnou cestou pomalu: dolů do dipu, kolem hrazdy a do visu."
   ]
  },
  "barbell-calf-raise": {
@@ -618,6 +657,15 @@
    "Hned ji vytlač zpět přes hlavu a spusť dopředu na ramena. To je jedno opakování."
   ]
  },
+ "burpee": {
+  "steps": [
+   "Stoj zhruba na šířku ramen. Jdi do dřepu a polož dlaně na zem před chodidla.",
+   "Skoč oběma nohama dozadu do vzporu, tělo v jedné přímce od hlavy po paty.",
+   "Udělej jeden klik. Lehčí je to bez něj, nebo když nohama místo skoku překročíš.",
+   "Skoč nohama zpátky k rukám.",
+   "Vyskoč rovně nahoru s rukama nad hlavou, měkce dopadni na pokrčená kolena a pokračuj."
+  ]
+ },
  "butterfly-sit-up": {
   "steps": [
    "Lehni si na záda, chodidla k sobě, kolena do stran, ruce natažené za hlavou.",
@@ -997,6 +1045,15 @@
    "Po sérii se otoč na druhý bok."
   ]
  },
+ "clean": {
+  "steps": [
+   "Stoj s osou nad středem chodidel, ruce těsně vedle nohou, ramena kousek před osou, záda rovná.",
+   "Odtlač se od podlahy a zvedej osu těsně podél nohou, paže natažené, dokud není nad koleny.",
+   "S osou u stehen prudce natáhni boky, kolena i kotníky a zvedni ramena k uším. Pak se stáhni dolů a přetoč lokty pod osu.",
+   "Chyť osu na přední straně ramen a pokračuj rovnou až do hlubokého předního dřepu, lokty vysoko.",
+   "Postav se, spusť osu ke stehnům a polož ji na podlahu."
+  ]
+ },
  "concentration-curl": {
   "steps": [
    "Sedni si na kraj lavice, nohy široko od sebe, jednoručku drž v jedné ruce podhmatem.",
@@ -1343,6 +1400,14 @@
    "Vytlač se přední nohou zpět do stoje a nohy střídej."
   ]
  },
+ "dumbbell-deadlift": {
+  "steps": [
+   "Stoj zhruba na šířku boků, vedle každého chodidla jedna jednoručka.",
+   "Zatlač boky dozadu, pokrč kolena a chyť jednoručky. Záda rovná, paže natažené.",
+   "Odtlač se od podlahy. Boky a ramena stoupají zároveň, jednoručky blízko u nohou.",
+   "Narovnej se a stejnou cestou zase dolů: nejdřív boky dozadu, pak kolena."
+  ]
+ },
  "dumbbell-decline-press": {
   "steps": [
    "Nastav lavici hlavou dolů, zapři nohy pod válce a lehni si s jednoručkami.",
@@ -1640,6 +1705,15 @@
     ]
    ]
   }
+ },
+ "dumbbell-snatch": {
+  "steps": [
+   "Stoj nad jednoručkou, chodidla o kousek šíř než boky. Jdi do podřepu a chyť ji jednou rukou, paže natažená, záda rovná.",
+   "Odtlač se od podlahy a prudce se narovnej. Jednoručka jde těsně podél těla.",
+   "Až bude celé tělo natažené, zvedni rameno, táhni loket vysoko a pak protoč paži pod jednoručku.",
+   "Chyť ji na nataženou paži s lehce pokrčenými koleny. Postav se.",
+   "Spusť ji na rameno a pak na podlahu mezi chodidla. Udělej všechna opakování a vyměň ruce."
+  ]
  },
  "dumbbell-squat": {
   "steps": [
@@ -2050,6 +2124,15 @@
    "Vytlač se do natažených rukou. Paty kloužou po zdi."
   ]
  },
+ "hang-power-clean": {
+  "steps": [
+   "Stoj vzpřímeně s osou u stehen, ruce těsně vedle nohou.",
+   "Posuň boky dozadu, až je osa těsně nad koleny, záda rovná, paže natažené.",
+   "Prudce natáhni boky, kolena i kotníky a zvedni ramena k uším. Pak táhni lokty nahoru a přetoč je pod osu.",
+   "Chyť osu na přední straně ramen s pokrčenými koleny a lokty vysoko. Postav se.",
+   "Spusť osu ke stehnům, kolena měkká, a začni znovu."
+  ]
+ },
  "hanging-knee-raise": {
   "steps": [
    "Opři předloktí o polštáře, chyť se madel a záda přitiskni k opěradlu.",
@@ -2386,6 +2469,14 @@
    "Odraz se oběma nohama a pomoz si rukama.",
    "Ve vzduchu nohy vyměň.",
    "Dopadni měkce rovnou do výpadu na druhou stranu a pokračuj."
+  ]
+ },
+ "jump-rope": {
+  "steps": [
+   "Drž rukojeti ve výšce boků, kousek před tělem, lokty blízko u žeber. Švihadlo visí za patami.",
+   "Otáčej švihadlo přes hlavu ze zápěstí. Paže se skoro nehýbou.",
+   "Skákej po špičkách a jen tak vysoko, aby švihadlo prošlo: 2 až 5 cm.",
+   "Dopadni měkce na lehce pokrčená kolena a hned skoč znovu."
   ]
  },
  "jumping-jack": {
@@ -3325,6 +3416,24 @@
    ]
   }
  },
+ "power-clean": {
+  "steps": [
+   "Stoj s osou nad středem chodidel, ruce těsně vedle nohou, ramena kousek před osou, záda rovná.",
+   "Odtlač se od podlahy a zvedej osu těsně podél nohou. Záda drží sklon a paže zůstávají natažené, dokud osa není nad koleny.",
+   "S osou u stehen prudce natáhni boky, kolena i kotníky a zvedni ramena k uším. Pak táhni lokty nahoru a přetoč je pod osu.",
+   "Chyť osu na přední straně ramen s lokty vysoko, stehna výš než vodorovně. Postav se.",
+   "Spusť osu ke stehnům, pak pokrč boky a kolena a polož ji na podlahu."
+  ]
+ },
+ "power-snatch": {
+  "steps": [
+   "Stoj s osou nad středem chodidel. Uchop ji tak široko, aby se ti ve stoji dotýkala ohybu kyčlí. Ramena kousek před osou, záda rovná.",
+   "Odtlač se od podlahy a zvedej osu těsně podél nohou. Záda drží sklon a paže zůstávají natažené, dokud osa není nad koleny.",
+   "S osou u kyčlí prudce natáhni boky, kolena i kotníky a zvedni ramena k uším. Pak táhni lokty vysoko do stran a podlez pod osu.",
+   "Chyť ji na natažených pažích nad středem chodidel, kolena napůl pokrčená, stehna výš než vodorovně. Postav se.",
+   "S povolenými koleny spusť osu ke kyčlím a pak ji polož na podlahu."
+  ]
+ },
  "preacher-curl": {
   "steps": [
    "Sedni si ke Scottově lavici, zadní strana paží leží na opěrce.",
@@ -3404,6 +3513,15 @@
     ]
    ]
   }
+ },
+ "push-jerk": {
+  "steps": [
+   "Stoj s osou na přední straně ramen, ruce o kousek šíř než ramena, lokty mírně před osou.",
+   "Pokrč kolena rovně dolů, asi o desetinu své výšky. Trup svisle, paty na zemi.",
+   "Prudce se odraz nohama, až osa odskočí od ramen. Bradu dej z cesty.",
+   "Zatlač se pod osu: paže nad hlavou natažené, kolena znovu pokrčená. Chodidla zůstávají na místě.",
+   "Postav se s osou nad středem chodidel. Na povolených kolenou ji spusť zpátky na ramena."
+  ]
  },
  "push-press": {
   "steps": [
@@ -3751,6 +3869,14 @@
    "Paty nech přes okraj a drž se madel, ať boky zůstanou na sedáku.",
    "Zatlač přední částí chodidel do plošiny, až jsou kotníky propnuté, a zatni lýtka.",
    "Pomalu se vrať, až jsou lýtka protažená."
+  ]
+ },
+ "rowing-machine": {
+  "steps": [
+   "Chodidla v popruzích. Dojeď dopředu, až jsou holeně svisle, paže natažené, trup nakloněný dopředu z boků. Paty se můžou zvednout.",
+   "Nejdřív tlač nohama. Paže zůstávají natažené, záda drží sklon.",
+   "Když jsou nohy skoro natažené, přejdi trupem kousek za svislou polohu a přitáhni madlo těsně pod žebra.",
+   "Zpátky v opačném pořadí: natáhni paže, nakloň se dopředu z boků, pak pokrč kolena a jeď dopředu. Trvá to asi dvakrát déle než záběr."
   ]
  },
  "russian-twist": {
@@ -4394,6 +4520,15 @@
    "Zastav, když jsou lokty ve výšce ramen, a pomalu osu spusť."
   ]
  },
+ "snatch": {
+  "steps": [
+   "Stoj s osou nad středem chodidel. Uchop ji tak široko, aby se ti ve stoji dotýkala ohybu kyčlí. Ramena kousek před osou, záda rovná.",
+   "Odtlač se od podlahy a zvedej osu těsně podél nohou. Záda drží sklon a paže zůstávají natažené, dokud osa není nad koleny.",
+   "S osou u kyčlí prudce natáhni boky, kolena i kotníky a zvedni ramena k uším. Pak táhni lokty vysoko do stran a podlez pod osu.",
+   "Chyť ji na natažených pažích a rovnou si sedni do hlubokého dřepu. Celou dobu do osy tlač nahoru.",
+   "Postav se, osu nad hlavou zastav a pak ji spusť ke kyčlím a na podlahu."
+  ]
+ },
  "snatch-grip-deadlift": {
   "steps": [
    "Postav se tak, aby osa byla nad středem chodidel, a uchop ji nadhmatem velmi široko.",
@@ -4813,7 +4948,7 @@
  },
  "wrist-roller": {
   "steps": [
-   "Tyčku drž před sebou, dlaně dolů, lokty mírně pokrčené, kotouč leží na zemi.",
+   "Tyčku drž před sebou, dlaně dolů, paže téměř natažené, kotouč leží na zemi.",
    "Otáčej tyčkou střídavě pravou a levou rukou, šňůra se namotává.",
    "Pokračuj, až je kotouč těsně pod tyčkou.",
    "Stejně pomalu ho odmotej. Ramena a lokty se nehýbou."
@@ -4833,6 +4968,15 @@
    "Chodidla dej trochu šíř než ramena, zpevni se a zvedni hrudník.",
    "Klesni mezi nohy, paty zůstávají na zemi a osa blízko těla.",
    "Zatlač do celých chodidel a postav se, záda zůstávají rovná."
+  ]
+ },
+ "zottman-curl": {
+  "steps": [
+   "Stoj s jednoručkou v každé ruce, paže natažené, dlaně dopředu.",
+   "Zvedni obě jednoručky k ramenům, lokty drž u těla.",
+   "Nahoře otoč předloktí tak, aby dlaně směřovaly dolů.",
+   "Pomalu spouštěj s dlaněmi dolů. Dole je zase otoč dopředu.",
+   "Vezmi si míň než na běžný bicepsový zdvih: pro předloktí je nejtěžší cesta dolů."
   ]
  }
 }

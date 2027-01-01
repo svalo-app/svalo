@@ -21,7 +21,6 @@ import { useActive } from '../shared/nav-context';
 import { focusNow, S, styleNow } from '../shared/store';
 import { Icon } from '../shared/ui';
 import { P } from '../workout/effort.js';
-import { mostFirst } from '../workout/score';
 import { APART, type Camera, centerOf } from './camera';
 import {
   heatNow,
@@ -702,6 +701,7 @@ export function Bars({
   limit,
   least,
   mark,
+  order = (a, b) => b[1] - a[1],
 }: {
   sets: Record<string, number>;
   colours: Record<string, number>;
@@ -710,6 +710,8 @@ export function Bars({
   limit?: number;
   /** The least trained first, the ones without any work included. */
   least?: boolean;
+  /** Which of two muscles with their sets stands first, the one with more unless said otherwise. */
+  order?: ((a: [string, number], b: [string, number]) => number) | undefined;
   /** The sets a muscle is compared with, 0 for none, and where a number of sets is on the bar, 0..1. */
   mark?: { of: (muscle: string) => number; at: (sets: number) => number } | undefined;
 }) {
@@ -717,7 +719,7 @@ export function Bars({
   const rows = (
       least
         ? leastFirst(sets, focusNow(), Object.keys(MUSCLES.groups)).map(g => [g, sets[g] ?? 0] as [string, number])
-        : every.filter(([, v]) => v >= 0.05).sort(mostFirst)
+        : every.filter(([, v]) => v >= 0.05).sort(order)
     ).slice(0, limit),
     box = useRef<HTMLDivElement>(null);
   if (selected && !rows.some(([g]) => g === selected)) rows.push([selected, sets[selected] ?? 0]);

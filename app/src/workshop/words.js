@@ -110,6 +110,11 @@ export const GEAR_NAME = {
   toeslide: 'slider under the toes',
   footstraps: 'straps for the feet',
   footrings: 'rings for the feet',
+  rower: 'rowing machine',
+  skierg: 'ski erg',
+  skiprope: 'skipping rope',
+  backband: 'band round the back',
+  station: 'machine frame',
 };
 export const PACE_NAME = {
   squat: 'Squat',
@@ -139,6 +144,9 @@ export const PACE_NAME = {
   hold: 'Hold',
   drive: 'Push press',
   swing: 'Kettlebell swing',
+  clean: 'Clean',
+  jump: 'Jump',
+  throw: 'Throw',
 };
 const cap = s => s[0].toLocaleUpperCase() + s.slice(1);
 const part = s => {

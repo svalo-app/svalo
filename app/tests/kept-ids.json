@@ -34,6 +34,12 @@
    "depth: full | parallel | half | quarter",
    "rep:  | pause | hold still | slow lowering | explosive | small pulses | push against something fixed"
   ],
+  "band-chest-press": [
+   "band"
+  ],
+  "band-curl": [
+   "band"
+  ],
   "band-external-rotation": [
    "band sides"
   ],
@@ -45,6 +51,9 @@
   ],
   "band-hip-flexor-march": [
    "band sides"
+  ],
+  "band-lateral-raise": [
+   "band"
   ],
   "band-leg-extension": [
    "band sides"
@@ -76,8 +85,14 @@
   "band-terminal-knee-extension": [
    "band sides"
   ],
+  "band-triceps-pushdown": [
+   "band"
+  ],
   "bar-knee-raise": [
    "body"
+  ],
+  "bar-muscle-up": [
+   "body lifts"
   ],
   "barbell-calf-raise": [
    "barbell"
@@ -220,6 +235,9 @@
   "bradford-press": [
    "barbell"
   ],
+  "burpee": [
+   "body"
+  ],
   "butterfly-sit-up": [
    "body"
   ],
@@ -355,6 +373,9 @@
   "clamshell": [
    "body sides"
   ],
+  "clean": [
+   "barbell"
+  ],
   "concentration-curl": [
    "single sides",
    "grip: underhand | neutral",
@@ -472,6 +493,9 @@
   "dumbbell-curtsy-lunge": [
    "pair sides"
   ],
+  "dumbbell-deadlift": [
+   "pair"
+  ],
   "dumbbell-decline-press": [
    "pair"
   ],
@@ -557,6 +581,9 @@
   "dumbbell-skullcrusher": [
    "pair",
    "load: one in each hand | one dumbbell in both hands"
+  ],
+  "dumbbell-snatch": [
+   "single sides"
   ],
   "dumbbell-squat": [
    "pair"
@@ -701,6 +728,9 @@
   "handstand-push-up": [
    "body lifts"
   ],
+  "hang-power-clean": [
+   "barbell"
+  ],
   "hanging-knee-raise": [
    "body"
   ],
@@ -808,6 +838,9 @@
   ],
   "jump-lunge": [
    "body sides"
+  ],
+  "jump-rope": [
+   "body timed"
   ],
   "jumping-jack": [
    "body"
@@ -1131,6 +1164,12 @@
    "sides: both sides | one side | alternating",
    "help:  | band"
   ],
+  "power-clean": [
+   "barbell"
+  ],
+  "power-snatch": [
+   "barbell"
+  ],
   "preacher-curl": [
    "barbell"
   ],
@@ -1155,6 +1194,9 @@
    "grip: shoulder width | wide | close",
    "help:  | band | feet on a box | machine",
    "rep:  | pause | hold still | slow lowering | explosive"
+  ],
+  "push-jerk": [
+   "barbell"
   ],
   "push-press": [
    "barbell"
@@ -1275,6 +1317,9 @@
   ],
   "rotary-calf": [
    "stack"
+  ],
+  "rowing-machine": [
+   "body timed"
   ],
   "russian-twist": [
    "single"
@@ -1494,6 +1539,9 @@
   "smith-upright-row": [
    "plates"
   ],
+  "snatch": [
+   "barbell"
+  ],
   "snatch-grip-deadlift": [
    "barbell"
   ],
@@ -1652,6 +1700,9 @@
   ],
   "zercher-squat": [
    "barbell"
+  ],
+  "zottman-curl": [
+   "pair"
   ]
  },
  "parts": [
@@ -1720,7 +1771,9 @@
   "assist-machine",
   "ab-wheel",
   "dip-belt",
-  "ski-erg"
+  "ski-erg",
+  "rower",
+  "jump-rope"
  ],
  "muscles": [
   "chest",
@@ -2210,6 +2263,16 @@
   "prop gobletside.bar",
   "body.arms.fingers.x",
   "body.arms.fingers.y",
-  "body.arms.fingers.z"
+  "body.arms.fingers.z",
+  "body.arms.hook",
+  "body.arms.rack.x",
+  "body.arms.rack.y",
+  "body.arms.rack.z",
+  "prop skiprope",
+  "prop skiprope.r",
+  "prop backband",
+  "prop rower",
+  "prop rower.seat",
+  "prop rower.tail"
  ]
 }

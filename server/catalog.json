@@ -322,6 +322,11 @@
    "group": "Machines"
   },
   {
+   "id": "rower",
+   "name": "Rowing machine",
+   "group": "Machines"
+  },
+  {
    "id": "back-extension",
    "name": "Back extension bench",
    "group": "Machines"
@@ -330,6 +335,11 @@
    "id": "back-machine",
    "name": "Back extension machine",
    "group": "Machines"
+  },
+  {
+   "id": "jump-rope",
+   "name": "Jump rope",
+   "group": "Body weight"
   },
   {
    "id": "rings",
@@ -783,6 +793,43 @@
    ]
   },
   {
+   "id": "band-chest-press",
+   "name": "Band chest press",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "chest": 0.85,
+    "triceps": 0.55,
+    "shoulders_front": 0.55,
+    "serratus": 0.3,
+    "abs": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "band-curl",
+   "name": "Band curl",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.9,
+    "forearm_flexors": 0.4,
+    "forearm_extensors": 0.35,
+    "shoulders_front": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
    "id": "band-external-rotation",
    "name": "Band external rotation",
    "load": "band",
@@ -854,6 +901,23 @@
     "shins": 0.25
    },
    "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "band-lateral-raise",
+   "name": "Band lateral raise",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ]
+   ],
+   "muscles": {
+    "shoulders_side": 0.9,
+    "traps": 0.4,
+    "shoulders_front": 0.35
+   },
    "rare": true,
    "choices": []
   },
@@ -1057,6 +1121,27 @@
    "choices": []
   },
   {
+   "id": "band-triceps-pushdown",
+   "name": "Band triceps pushdown",
+   "load": "band",
+   "needs": [
+    [
+     "band"
+    ],
+    [
+     "pull-up-bar",
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "triceps": 0.9,
+    "forearm_flexors": 0.25,
+    "abs": 0.15
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
    "id": "bar-knee-raise",
    "name": "Hanging knee raise",
    "load": "body",
@@ -1070,6 +1155,31 @@
     "hip_flexors": 0.8,
     "obliques": 0.45
    },
+   "choices": []
+  },
+  {
+   "id": "bar-muscle-up",
+   "name": "Bar muscle-up",
+   "load": "body",
+   "needs": [
+    [
+     "pull-up-bar",
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.9,
+    "triceps": 0.7,
+    "chest": 0.6,
+    "upper_back": 0.5,
+    "biceps": 0.5,
+    "shoulders_front": 0.5,
+    "forearm_flexors": 0.5,
+    "abs": 0.4,
+    "traps": 0.35
+   },
+   "lifts": true,
+   "rare": true,
    "choices": []
   },
   {
@@ -2060,6 +2170,25 @@
     "serratus": 0.35,
     "rotator_cuff": 0.25,
     "abs": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "burpee",
+   "name": "Burpee",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.75,
+    "glutes": 0.6,
+    "chest": 0.5,
+    "abs": 0.5,
+    "triceps": 0.4,
+    "shoulders_front": 0.45,
+    "calves": 0.5,
+    "hip_flexors": 0.4,
+    "hamstrings": 0.3
    },
    "rare": true,
    "choices": []
@@ -3059,6 +3188,29 @@
    "choices": []
   },
   {
+   "id": "clean",
+   "name": "Clean",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "hamstrings": 0.7,
+    "traps": 0.7,
+    "lower_back": 0.6,
+    "calves": 0.4,
+    "abs": 0.4,
+    "upper_back": 0.45,
+    "shoulders_side": 0.4,
+    "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
    "id": "concentration-curl",
    "name": "Dumbbell concentration curl",
    "load": "single",
@@ -3853,6 +4005,25 @@
    "choices": []
   },
   {
+   "id": "dumbbell-deadlift",
+   "name": "Dumbbell deadlift",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.65,
+    "quads": 0.55,
+    "lower_back": 0.5,
+    "forearm_flexors": 0.45,
+    "traps": 0.4
+   },
+   "choices": []
+  },
+  {
    "id": "dumbbell-decline-press",
    "name": "Dumbbell decline press",
    "load": "pair",
@@ -4471,6 +4642,34 @@
      ]
     }
    ]
+  },
+  {
+   "id": "dumbbell-snatch",
+   "name": "One-arm dumbbell snatch",
+   "load": "single",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.65,
+    "hamstrings": 0.65,
+    "shoulders_side": 0.65,
+    "shoulders_front": 0.55,
+    "traps": 0.6,
+    "lower_back": 0.5,
+    "upper_back": 0.35,
+    "abs": 0.4,
+    "obliques": 0.4,
+    "triceps": 0.35,
+    "forearm_flexors": 0.4,
+    "calves": 0.35
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
   },
   {
    "id": "dumbbell-squat",
@@ -5411,6 +5610,29 @@
    "choices": []
   },
   {
+   "id": "hang-power-clean",
+   "name": "Hang power clean",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "hamstrings": 0.7,
+    "traps": 0.7,
+    "lower_back": 0.6,
+    "calves": 0.4,
+    "abs": 0.4,
+    "upper_back": 0.45,
+    "shoulders_side": 0.4,
+    "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
    "id": "hanging-knee-raise",
    "name": "Knee raise on the stand",
    "load": "body",
@@ -6141,6 +6363,29 @@
     "hamstrings": 0.35
    },
    "sides": true,
+   "choices": []
+  },
+  {
+   "id": "jump-rope",
+   "name": "Jump rope",
+   "load": "body",
+   "needs": [
+    [
+     "jump-rope"
+    ]
+   ],
+   "muscles": {
+    "calves": 0.85,
+    "quads": 0.35,
+    "shins": 0.25,
+    "peroneals": 0.25,
+    "forearm_flexors": 0.3,
+    "forearm_extensors": 0.25,
+    "shoulders_side": 0.2,
+    "glutes": 0.2
+   },
+   "timed": true,
+   "rare": true,
    "choices": []
   },
   {
@@ -8344,6 +8589,54 @@
    ]
   },
   {
+   "id": "power-clean",
+   "name": "Power clean",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "hamstrings": 0.65,
+    "traps": 0.7,
+    "lower_back": 0.6,
+    "calves": 0.4,
+    "abs": 0.4,
+    "upper_back": 0.45,
+    "shoulders_side": 0.4,
+    "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "power-snatch",
+   "name": "Power snatch",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.75,
+    "hamstrings": 0.7,
+    "traps": 0.75,
+    "lower_back": 0.6,
+    "upper_back": 0.5,
+    "shoulders_side": 0.5,
+    "shoulders_front": 0.45,
+    "calves": 0.4,
+    "abs": 0.4,
+    "triceps": 0.3,
+    "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
    "id": "preacher-curl",
    "name": "Preacher curl",
    "load": "barbell",
@@ -8535,6 +8828,31 @@
      ]
     }
    ]
+  },
+  {
+   "id": "push-jerk",
+   "name": "Push jerk",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ],
+    [
+     "rack"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.7,
+    "quads": 0.75,
+    "triceps": 0.6,
+    "shoulders_side": 0.5,
+    "glutes": 0.6,
+    "traps": 0.5,
+    "calves": 0.45,
+    "serratus": 0.4,
+    "abs": 0.3
+   },
+   "choices": []
   },
   {
    "id": "push-press",
@@ -9395,6 +9713,32 @@
     "calves": 0.95,
     "peroneals": 0.25
    },
+   "choices": []
+  },
+  {
+   "id": "rowing-machine",
+   "name": "Rowing machine",
+   "load": "body",
+   "needs": [
+    [
+     "rower"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.75,
+    "glutes": 0.7,
+    "lats": 0.7,
+    "upper_back": 0.65,
+    "hamstrings": 0.5,
+    "lower_back": 0.5,
+    "biceps": 0.45,
+    "forearm_flexors": 0.35,
+    "calves": 0.25,
+    "traps": 0.25,
+    "abs": 0.25
+   },
+   "timed": true,
+   "rare": true,
    "choices": []
   },
   {
@@ -10809,6 +11153,31 @@
    "choices": []
   },
   {
+   "id": "snatch",
+   "name": "Snatch",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.8,
+    "hamstrings": 0.7,
+    "traps": 0.75,
+    "lower_back": 0.6,
+    "upper_back": 0.5,
+    "shoulders_side": 0.5,
+    "shoulders_front": 0.45,
+    "calves": 0.4,
+    "abs": 0.4,
+    "triceps": 0.3,
+    "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
    "id": "snatch-grip-deadlift",
    "name": "Snatch-grip deadlift",
    "load": "barbell",
@@ -11839,6 +12208,23 @@
     "shoulders_front": 0.2
    },
    "rare": true,
+   "choices": []
+  },
+  {
+   "id": "zottman-curl",
+   "name": "Zottman curl",
+   "load": "pair",
+   "needs": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "muscles": {
+    "biceps": 0.9,
+    "forearm_extensors": 0.6,
+    "forearm_flexors": 0.4,
+    "shoulders_front": 0.15
+   },
    "choices": []
   }
  ]

@@ -29,11 +29,11 @@ export function pick(data, id, variant) {
 export const NEGATIVES = 'negatives';
 /* A movement that does not go back the way it came has `keys`: the seconds of its key poses. Every list as long as `keys` holds one value for each of them.
    Here they become lists with even steps, smooth and never beyond a key pose, so that a foot that stands stays where it is. The first and the last pose are the same, and the body rests there. */
-const STEP = 1 / 15;
+const STEP = 1 / 15; // `quick`: twice as fine, for a bar that is thrown up and caught (clean), and rounded off, so that no force jumps from one moment to the next
 function keyed(ex) {
   const T = ex.keys,
     n = T.length,
-    N = Math.round(T.at(-1) / STEP),
+    N = Math.round((T.at(-1) / STEP) * (ex.quick ? 2 : 1)),
     slope = (v, i) => {
       const a = (v[i] - v[i - 1]) / (T[i] - T[i - 1]),
         b = (v[i + 1] - v[i]) / (T[i + 1] - T[i]);
@@ -41,7 +41,7 @@ function keyed(ex) {
     };
   const even = v => {
     const m = v.map((_, i) => (i === 0 || i === n - 1 ? 0 : slope(v, i)));
-    return Array.from({ length: N + 1 }, (_, k) => {
+    const out = Array.from({ length: N + 1 }, (_, k) => {
       const t = (k / N) * T.at(-1);
       let i = 0;
       while (i < n - 2 && T[i + 1] < t) i++;
@@ -54,6 +54,11 @@ function keyed(ex) {
         h * m[i + 1] * u * u * (1 - u)
       );
     });
+    for (let turn = ex.quick ? 3 : 0; turn; turn--) {
+      const o = [...out];
+      for (let k = 0; k <= N; k++) out[k] = (o[k ? k - 1 : N - 1] + 2 * o[k] + o[k < N ? k + 1 : 1]) / 4;
+    }
+    return out;
   };
   const walk = o =>
     Array.isArray(o)

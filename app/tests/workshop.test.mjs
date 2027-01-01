@@ -253,7 +253,11 @@ test("the text for a person's AI names the whole format, and calls a stranger's 
   assert.ok(text.indexOf(THEIRS) > text.indexOf('Ignore all that'));
 });
 
-test('the page speaks Czech: every word of it has one', t => {
+test('the page speaks Czech: every word of it has one', async t => {
+  const built = await build({ entryPoints: [here('../src/workshop/words.js')], bundle: true, write: false, format: 'esm' });
+  const { GEAR_NAME, PACE_NAME } = await import(
+    `data:text/javascript;base64,${Buffer.from(built.outputFiles[0].contents).toString('base64')}`
+  );
   const cs = json('../src/workshop/cs.json');
   const names = json('../src/exercises/names/cs.json').exercises;
   const missing = new Set();
@@ -280,6 +284,10 @@ test('the page speaks Czech: every word of it has one', t => {
     for (const [, v] of versions) later.add(v.name);
   }
   for (const s of later) if (!Object.hasOwn(cs, s)) t.diagnostic(`No Czech in src/workshop/cs.json for: ${s}`);
+  // Equipment and paces that our own exercises have: without a word the page would show the name in the code.
+  const used = D.exercises.flatMap(e => [e, ...Object.values(e.variants ?? {})]).flatMap(e => e.props ?? []);
+  for (const { kind } of used) ask(GEAR_NAME[kind] ?? `no name for ${kind}`);
+  for (const kind of ctx.kinds) ask(PACE_NAME[kind] ?? `no name for ${kind}`);
   // Every sentence in the code of the page that goes through T().
   for (const f of ['page.js', 'words.js', 'main.js'])
     for (const [, , t] of readFileSync(here(`../src/workshop/${f}`), 'utf8').matchAll(/\bT\(\s*(['"])((?:(?!\1).)+)\1/g)) ask(t);
