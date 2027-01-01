@@ -256,12 +256,12 @@ test('the calf raise names the single-leg one as the better way, and it stands a
   assert.ok(L.ladder(best.ex).easier.some(r => r.ex === 'calf-raise'));
   assert.equal(L.advised(best.ex), undefined);
 });
-test('36 exercises take practice, their versions too, but not with help', () => {
+test('44 exercises take practice, their versions too, but not with help', () => {
   const marked = L.EXERCISES.filter(e => e.practice);
   const meant = 'if you meant to mark one more or one less, change this number too';
-  assert.equal(marked.length, 36, meant);
-  for (const why of ['fast', 'balance', 'bar'])
-    assert.equal(marked.filter(e => e.practice === why).length, 12, `${why}: ${meant}`);
+  assert.equal(marked.length, 44, meant);
+  for (const [why, n] of Object.entries({ fast: 20, balance: 12, bar: 12 }))
+    assert.equal(marked.filter(e => e.practice === why).length, n, `${why}: ${meant}`);
   for (const ex of ['bench-press', 'pull-up', 'leg-press', 'plank']) assert.equal(L.exercise(ex).practice, undefined, ex);
   for (const e of marked)
     for (const g of L.choices(e))

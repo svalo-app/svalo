@@ -5,6 +5,9 @@ export interface OtherSet {
   reps: number | null;
   seconds: number | null;
   rir?: number;
+  /** What the display of a machine said, only in our own table. */
+  m?: number;
+  kcal?: number;
   drop?: true;
 }
 export interface OtherItem {

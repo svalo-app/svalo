@@ -2,6 +2,13 @@
 
 Everything that changed in Svalo since 0.3.0, the first public version, the newest one first. The short list with pictures is in the app, under You, What is new.
 
+## 0.3.2-1 - 2027-01-01
+
+- 17 new exercises: snatch, power snatch, clean, power clean, hang power clean, push jerk, one-arm dumbbell snatch, bar muscle-up, burpee, jump rope, rowing machine, dumbbell deadlift, Zottman curl, and curl, lateral raise, chest press and triceps pushdown with a band.
+- The rowing machine takes metres and calories after a set, as the ski erg does. They also show beside your answer about effort, and come back from your own table.
+- Better movements: machine high row and dip, seated cable row, exercises on rings, Russian twist, neutral wrist curl, Nordic curl, landmine press and others.
+- Muscles named after a workout: of those with equal sets the one that worked harder comes first. A pull-up day says "Lats, Upper back, Biceps", before it said "Lats, Rear delts, Traps".
+
 ## 0.3.2 - 2027-01-01
 
 - After a move from your own server to my.svalo.app, the copy left behind can be locked, so that your other devices don't go on writing there. They say where you went, and any of them opens the copy again. Needs server 0.3.5 on the server you leave.

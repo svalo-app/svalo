@@ -5,7 +5,7 @@ import type { Plan } from '../workout/actions';
 import { setsOf } from '../workout/begin';
 import { PLENTY } from '../workout/defaults';
 import { role } from '../workout/effort.js';
-import { judge } from '../workout/score';
+import { judge, type Work } from '../workout/score';
 import type { Template, Workout } from '../workout/types';
 import { type Focus, leastFirst, markFor } from './focus';
 
@@ -47,14 +47,20 @@ export function added(...all: Sets[]): Sets {
 /** Hard sets per muscle if a plan is done as it stands, with as much left in reserve as is assumed where nobody rated. */
 export function planned(d: Plan): Sets {
   const out: Sets = {};
+  for (const w of plannedWork(d))
+    for (const [m, v] of Object.entries(exercise(w.ex).muscles)) if (role(v)) out[m] = (out[m] ?? 0) + w.hard * role(v);
+  return out;
+}
+/** The same, exercise by exercise. */
+export function plannedWork(d: Plan): Pick<Work, 'ex' | 'hard'>[] {
+  const out: Pick<Work, 'ex' | 'hard'>[] = [];
   for (const p of d.items) {
     const sets = setsOf(d, p);
     // An easier version for the last sets is judged by itself, as in a workout.
     for (const ex of new Set(sets.map(s => s.ex))) {
       if (exercise(ex).light) continue;
       const own = sets.filter(s => s.ex === ex).map(({ rir: _, ex: __, ...s }) => s);
-      const hard = judge(ex, own, null).reduce((a, s) => a + s.score, 0);
-      for (const [m, v] of Object.entries(exercise(ex).muscles)) if (role(v)) out[m] = (out[m] ?? 0) + hard * role(v);
+      out.push({ ex, hard: judge(ex, own, null).reduce((a, s) => a + s.score, 0) });
     }
   }
   return out;

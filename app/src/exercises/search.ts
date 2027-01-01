@@ -21,9 +21,9 @@ const KNOWN = `bench-press back-squat deadlift pull-up push-up overhead-press la
   incline-dumbbell-press incline-bench-press leg-press romanian-deadlift dumbbell-curl barbell-curl lateral-raise
   seated-cable-row triceps-pushdown rope-pushdown leg-extension lying-leg-curl seated-leg-curl barbell-hip-thrust hip-thrust dip chin-up
   split-squat calf-raise seated-calf-raise plank crunch hanging-leg-raise hammer-curl cable-fly machine-chest-press pec-deck
-  seated-dumbbell-press one-arm-dumbbell-row dumbbell-row dumbbell-fly skullcrusher overhead-rope-extension goblet-squat forward-lunge
+  seated-dumbbell-press one-arm-dumbbell-row dumbbell-row rowing-machine dumbbell-fly skullcrusher overhead-rope-extension goblet-squat forward-lunge
   reverse-lunge hack-squat rope-face-pull t-bar-row shrug dumbbell-shrug front-raise arnold-press preacher-curl
-  concentration-curl incline-curl cable-curl ez-bar-curl sumo-deadlift trap-bar-deadlift good-morning kettlebell-swing
+  concentration-curl incline-curl cable-curl ez-bar-curl sumo-deadlift trap-bar-deadlift good-morning kettlebell-swing burpee jump-rope
   glute-bridge step-up hip-abduction hip-adduction back-extension russian-twist ab-wheel side-plank bicycle-crunch sit-up
   machine-shoulder-press reverse-fly cable-lateral-raise dumbbell-romanian-deadlift smith-squat smith-bench-press
   bodyweight-squat box-squat upright-row single-leg-calf-raise bench-dip decline-bench-press neutral-grip-pull-up
@@ -256,12 +256,11 @@ export function find(typed: string, ids: string[]): Map<string, number> {
 }
 /** What people look for that Svalo has no exercise for, by how it begins, and words that only stand beside it. */
 const CARDIO =
-  /^(treadmill|run(s|ning)?$|jog|bike|biking|cycl(e|ing)$|bicycle$|spinning|elliptical|stairmaster|stair|cardio|skipping|swim|beh(a.*)?$|bezeck|bezky$|rotoped|bicykl|bicykel|kol[aoe]$|kardio|orbitre|eliptic|svihadl|schody$|plavan|plavec)/;
-const BESIDE = /^(exercise|stationary|machine|trainer|climber|walking|indoor|rope|pas|trenazer|stacionarn[iy]|na)$/;
-/** Somebody looks for running, a bike or a rope to jump: Svalo says where runs go instead of finding nothing. */
+  /^(treadmill|run(s|ning)?$|jog|bike|biking|cycl(e|ing)$|bicycle$|spinning|elliptical|stairmaster|stair|cardio|swim|beh(a.*)?$|bezeck|bezky$|rotoped|bicykl|bicykel|kol[aoe]$|kardio|orbitre|eliptic|schody$|plavan|plavec)/;
+const BESIDE = /^(exercise|stationary|machine|trainer|climber|walking|indoor|pas|trenazer|stacionarn[iy]|na)$/;
+/** Somebody looks for running or a bike: Svalo says where runs go instead of finding nothing. */
 export function cardio(typed: string): boolean {
   const all = split(typed);
-  if (all.join(' ') === 'jump rope') return true;
   return all.some(w => CARDIO.test(w)) && all.every(w => CARDIO.test(w) || BESIDE.test(w));
 }
 /** Where one that fits stands in the list: the best known count for more, so that "cable biceps curl" begins with the plain one. */

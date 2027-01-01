@@ -3,12 +3,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readModel, skin } from '../src/model.js';
-import { Skeleton, solve } from '../src/solver.js';
+import { Skeleton, solve, strapOf } from '../src/solver.js';
 import { pick, all } from '../src/exercises.js';
-import { props } from '../src/props.js';
+import { props, RING } from '../src/props.js';
 import { edge } from '../tools/seam.mjs';
 import { ribs, through } from '../tools/tuck.mjs';
-import { dot, len, mul, sub, unit } from '../src/math.js';
+import { add, cross, dot, len, mul, sub, unit } from '../src/math.js';
 const root = new URL('../', import.meta.url),
   D = JSON.parse(readFileSync(new URL('data/exercises.json', root), 'utf8')),
   load = n => {
@@ -18,7 +18,7 @@ const root = new URL('../', import.meta.url),
   };
 const DEEP = 8.5, // fingers are soft, millimetres
   MORE = { 'landmine-rotation': 14, 'smith-front-squat': 11.5 }, // the thumbs lie on top of the bar while it hangs beside the hip; the bar rests on the fingertips
-  ROUND = /^ring-/, // a ring is bent, its short pieces are not what the finger lies on
+  ROUND = /^ring-/, // a ring is bent: it has its own test
   FINGER = /^(index|middle|ring|little|thumb)_0\d_([rl])$/;
 /** The deepest that a finger goes into the handle in its fist, millimetres. */
 function deepest(m, sk, ex) {
@@ -70,6 +70,38 @@ test('no finger goes through the handle it holds', () => {
     if (mm > (MORE[id] || DEEP)) bad.push(`${id} ${v || ''}: ${mm.toFixed(1)} mm (${at})`);
   }
   assert.ok(seen > 250, `only ${seen} movements with a handle`);
+  assert.equal(bad.length, 0, '\n' + bad.join('\n'));
+});
+test('no finger goes through a ring', () => {
+  // On the ring row the little finger was 13 mm in it. A ring rises at both edges of the fist.
+  const bad = [];
+  for (const name of ['male', 'female']) {
+    const [m, sk] = load(name);
+    for (const [id, v] of all(D)) {
+      const ex = pick(D, id, v),
+        ring = ex.props?.find(p => p.kind === 'rings');
+      if (!ring) continue;
+      let most = 0,
+        at = '';
+      for (const t of [0, 0.5, 1]) {
+        const q = solve(sk, ex, t),
+          W = sk.world(q.q, q.root),
+          thumb = unit(q.info.thumb),
+          u = strapOf(ring, q.info.grip, thumb, sk.size),
+          across = cross(u, thumb),
+          middle = add(q.info.grip, mul(u, RING));
+        for (const part of m.parts.filter(p => p.lod !== 'lite'))
+          for (const x of skin(m, part, q, W, 2)) {
+            if (x.joint.match(FINGER)?.[2] !== 'r') continue;
+            const d = sub(x.p, middle),
+              h = dot(d, across),
+              into = (0.014 - Math.hypot(len(sub(d, mul(across, h))) - RING, h)) * 1000;
+            if (into > most) [most, at] = [into, `${x.joint} at ${t}`];
+          }
+      }
+      if (most > DEEP) bad.push(`${name} ${id} ${v || ''}: ${most.toFixed(1)} mm (${at})`);
+    }
+  }
   assert.equal(bad.length, 0, '\n' + bad.join('\n'));
 });
 test('what lies under the lower strip of the broad back muscle stays under it, also in a deep bend', () => {

@@ -148,7 +148,7 @@ export const setReps = (i: Item, k: number, n: number) =>
     },
   );
 /** Machines that say how far it went and what it took. */
-export const hasDisplay = (ex: string) => exercise(ex).needs.some(g => g.includes('ski-erg'));
+export const hasDisplay = (ex: string) => exercise(ex).needs.some(g => g.includes('ski-erg') || g.includes('rower'));
 /** The highest numbers that can be meant: a day of skiing. */
 export const FURTHEST = { m: 200_000, kcal: 20_000 };
 export function setDisplay(s: WorkSet, seen: Pick<WorkSet, 'm' | 'kcal'>) {

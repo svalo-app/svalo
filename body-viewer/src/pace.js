@@ -21,6 +21,7 @@ export function pacer(sk, tempo, say = () => {}) {
       squat: 80,
       hinge: 80,
       'floor-pull': 100,
+      clean: 60,
       'press-down': 60,
       'press-up': 40,
       curl: 30,
@@ -320,7 +321,11 @@ export function pacer(sk, tempo, say = () => {}) {
       } /* a cable pulls the body towards its pulley: the body has to lean away */
       const heel = clamp(i.heelUp / 0.04, 0, 1),
         ball = i.ankle[2] + qrot(i.foot, sk.toe)[2];
-      return { off: up / all - (i.ankle[2] + 0.052 * s) * (1 - heel) - (ball - 0.005) * heel, high: c[1] - i.ankle[1] };
+      return {
+        off: up / all - (i.ankle[2] + 0.052 * s) * (1 - heel) - (ball - 0.005) * heel,
+        high: c[1] - i.ankle[1],
+        push: all / G,
+      };
     });
   }
   const stands = (ex, p) => {
@@ -653,6 +658,7 @@ export function pacer(sk, tempo, say = () => {}) {
       .flatMap((l, k) => (l.air && !line[(k + M - 1) % M].air ? [[k, line.slice(k).findIndex(q => !q.air)]] : []))
       .map(([k, d]) => [k, d < 0 ? M : k + d]);
     p.up = r4(up);
+    if (ex.props.some(q => q.kind === 'skiprope')) p.rope = +(p.up.indexOf(Math.max(...p.up)) / M).toFixed(4);
     p.on = r4(on);
     if (!p.on.some(v => v)) delete p.on;
     const total = plan.alternate ? M / 2 : M;

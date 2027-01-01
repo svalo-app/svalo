@@ -29,7 +29,7 @@
     "scapular-high": { "ex": "scapular-pull-up", "t": 1 },
     "pull-up-hang": { "ex": "pull-up", "t": 0 },
     "pull-up-top": { "ex": "pull-up", "t": 1 },
-    "band-chin": { "ex": "chin-up", "variant": "band", "t": 0.6, "yaw": 50 }, "band-dip": { "ex": "dip", "variant": "band", "t": 1, "yaw": 40 }, "band-push": { "ex": "push-up", "variant": "band", "t": 0, "yaw": 50 }, "band-scap": { "ex": "scapular-pull-up", "variant": "band", "t": 1, "yaw": 60 }, "neg-box": { "ex": "pull-up", "variant": "negatives", "t": 0.82 }, "neg-knees": { "ex": "push-up", "variant": "negatives", "t": 0.86 }, "neg-bench": { "ex": "pistol-squat", "variant": "negatives", "t": 0.57 }, "neg-catch": { "ex": "nordic-curl", "variant": "negatives", "t": 0.69 }, "neg-feet": { "ex": "ring-row", "variant": "negatives", "t": 0.66 }, "neg-hop": { "ex": "dip", "variant": "negatives", "t": 0.81 },
+    "band-chin": { "ex": "chin-up", "variant": "band", "t": 0.6, "yaw": 50 }, "band-dip": { "ex": "dip", "variant": "band", "t": 1, "yaw": 40 }, "band-push": { "ex": "push-up", "variant": "band", "t": 0, "yaw": 50 }, "band-scap": { "ex": "scapular-pull-up", "variant": "band", "t": 1, "yaw": 60 }, "neg-box": { "ex": "pull-up", "variant": "negatives", "t": 0.82 }, "neg-knees": { "ex": "push-up", "variant": "negatives", "t": 0.86 }, "neg-bench": { "ex": "pistol-squat", "variant": "negatives", "t": 0.57 }, "neg-catch": { "ex": "nordic-curl", "variant": "negatives", "t": 0.649 }, "neg-feet": { "ex": "ring-row", "variant": "negatives", "t": 0.66 }, "neg-hop": { "ex": "dip", "variant": "negatives", "t": 0.81 },
     "chin-up-top": { "ex": "chin-up", "t": 1 },
     "leg-raise-top": { "ex": "hanging-leg-raise", "t": 1 },
     "push-up-top": { "ex": "push-up", "t": 0 },

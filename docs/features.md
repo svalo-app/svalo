@@ -24,7 +24,7 @@ Everything here is in the app now. A star (*) means that it works in our tests, 
 - Any band: thin, medium or thick, or your own ones by name
 - Too easy or too hard today? "Variant" shows harder and easier ways, grip and tempo with their movement
 - Which plates go on each side
-- The ski erg takes metres and calories from its display too
+- The ski erg and the rowing machine take metres and calories from their display too
 - A rest timer, also on a locked Android phone*, and logging from the lock screen*
 - Taking Turns: two to four people on one phone, or a phone each*
 - Everything works without a connection

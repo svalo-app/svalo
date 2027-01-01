@@ -2,7 +2,8 @@
 // Returns [{ kind: 'tube', a, b, r } | { kind: 'box', c, s, q }] with a material name `m`. No drawing here.
 import { add, sub, mul, dot, lerp, unit, cross, len, qaxis, qrot, qmul, rad, Q0 } from './math.js';
 import { OUTLINE } from './outline.js';
-import { solve } from './solver.js';
+import { solve, strapOf } from './solver.js';
+export const RING = 0.104; // the middle line of a gymnastic ring, metres: 18 cm inside and 2.8 cm thick (FIG norm)
 const side0 = v => [0, v[1], v[2]],
   flipX = v => [-v[0], v[1], v[2]],
   vecS = o => [o.x || 0, o.y || 0, o.z || 0];
@@ -667,6 +668,34 @@ export function props(sk, ex, pose) {
       tube([0, 0.62 * s, z - 0.02], [0, 0.62 * s, z - 0.12], 0.25, 'plate');
       tube([0, 0.62 * s, z - 0.02], [0, 0.62 * s, z - 0.13], 0.05);
       box([0, 1.5 * s, z - 0.02], [0.2, 0.15, 0.03], 'frame');
+    } else if (p.kind === 'rower') {
+      // rowing machine: a seat on rollers that goes along one rail, two slanted foot boards, the fan in its round cage with the chain coming out at the front, the display on an arm
+      const set = (v, usual) => (typeof v === 'number' ? v : usual), // somebody's own exercise may leave them out
+        board = ex.legs.ankle ?? {},
+        y = set(p.seat, 0.364) * s,
+        [, h, z] = i.pulley ?? [0, 0.6 * s, 1.3 * s],
+        fan = z + 0.3 * s,
+        tail = set(p.tail, -0.42) * s,
+        low = y - 0.13,
+        at = i.pelvis[2] + 0.01,
+        turn = qaxis([1, 0, 0], rad(set(ex.legs.tilt, -45))),
+        foot = add(add(S([0, set(board.y, 0.2), set(board.z, 0.9)]), [0, sk.sole, 0]), qrot(turn, S([0, -0.084, 0.05]))),
+        end = foot[2] - 0.13 * s;
+      box([0, y - 0.022, at], [0.3, 0.044, 0.25], 'pad');
+      box([0, y - 0.066, at], [0.13, 0.04, 0.2], 'frame');
+      of = 'rower';
+      box([0, low, (tail + end) / 2], [0.055, 0.085, end - tail], 'frame');
+      tube([0, low, tail + 0.12], [0, 0.03, tail + 0.05], 0.022, 'frame');
+      box([0, 0.02, tail + 0.05], [0.44, 0.04, 0.06], 'frame');
+      both(f => box(f([-0.11 * s, foot[1], foot[2]]), [0.13, 0.02, 0.34], 'frame', turn));
+      tube([0, low - 0.02, end - 0.02], [0, 0.1, fan], 0.026, 'frame');
+      box([0, 0.02, fan + 0.1 * s], [0.6, 0.04, 0.07], 'frame');
+      tube([0, 0.1, fan], [0, 0.04, fan + 0.1 * s], 0.026, 'frame');
+      tube([-0.09, h - 0.03, fan], [0.09, h - 0.03, fan], 0.27, 'plate');
+      tube([-0.1, h - 0.03, fan], [0.1, h - 0.03, fan], 0.05);
+      box([0, h, z + 0.06], [0.05, 0.05, 0.08], 'frame');
+      tube([0, h + 0.2, fan - 0.04], [0, 1.1 * s, z + 0.1 * s], 0.016, 'frame');
+      box([0, 1.14 * s, z + 0.08 * s], [0.2, 0.16, 0.03], 'frame');
     } else if (p.kind === 'backtower') {
       const z = p.z * s,
         y = i.pulley[1],
@@ -818,7 +847,7 @@ export function props(sk, ex, pose) {
           ? { grip: flipX(i.other.grip), thumb: flipX(i.other.thumb) }
           : { grip: flipX(i.grip), thumb: flipX(i.thumb) },
         g = mul(add(i.grip, o.grip), 0.5),
-        r = p.r || 0.115,
+        r = (p.r || 0.115) * s, // a smaller body holds a smaller ball
         [y, z, turn] = i.toss || [0, 0, 0], // turn: how far it has spun in the air, radians
         c = add(g, [0, y, z]),
         across = unit(sub(o.grip, i.grip)),
@@ -849,15 +878,10 @@ export function props(sk, ex, pose) {
       both(f => {
         const g = i.grip,
           t = unit(i.thumb),
-          up = add(unit(sub([p.x ?? g[0], (p.y || 2.5) * s, (p.z || 0) * s], g)), [
-            -(p.out || 0),
-            0,
-            0,
-          ]) /* out: the forearm pushes the ring aside */,
-          u = unit(sub(up, mul(t, dot(up, t)))),
-          c = add(g, mul(u, 0.095)),
-          pt = k => add(c, add(mul(u, Math.cos(k) * 0.095), mul(t, Math.sin(k) * 0.095)));
-        for (let k = 0; k < 10; k++) tube(f(pt((k * Math.PI) / 5)), f(pt(((k + 1) * Math.PI) / 5)), 0.014, 'frame');
+          u = strapOf(p, g, t, s),
+          c = add(g, mul(u, RING)),
+          pt = k => add(c, add(mul(u, Math.cos(k) * RING), mul(t, Math.sin(k) * RING)));
+        for (let k = 0; k < 16; k++) tube(f(pt((k * Math.PI) / 8)), f(pt(((k + 1) * Math.PI) / 8)), 0.014, 'frame');
         tube(f(pt(0)), f([p.x ?? g[0], (p.y || 2.5) * s, (p.z || 0) * s]), 0.006, 'band');
       });
     } else if (p.kind === 'box') {
@@ -1372,7 +1396,10 @@ export function props(sk, ex, pose) {
         const g = (d > 0 && i.other) || i,
           h = g.grip,
           t = g.thumb,
-          foot = (x, y) => add(g.ankle, qrot(g.foot, S([x, y, 0.045]))),
+          foot = (x, y) => {
+            const q = add(g.ankle, qrot(g.foot, S([x, y, 0.045])));
+            return [q[0], Math.max(q[1], 0.006), q[2]]; // flat on the floor when somebody stands on it
+          },
           e = p.to === 'feet' ? foot(-0.086, -0.012) : add(o, [p.one ? 0 : -0.012, 0, 0]),
           u = unit(sub(e, h)),
           a = add(h, mul(t, -0.05)),
@@ -1383,10 +1410,11 @@ export function props(sk, ex, pose) {
         line(f(b), f(c));
         line(f(c), f(e));
         if (p.to === 'feet') {
-          const way = [e, foot(-0.084, -0.052), foot(-0.074, -0.067), foot(-0.055, -0.071), foot(-0.01, -0.071)];
-          way.slice(1).forEach((q, k) => line(f(way[k]), f(q)));
+          const flat = g.ankle[1] < 0.12 * s ? 0.003 : r, // pressed flat under a standing foot
+            way = [e, foot(-0.084, -0.052), foot(-0.074, -0.067), foot(-0.055, -0.071), foot(-0.01, -0.071)];
+          way.slice(1).forEach((q, k) => line(f(way[k]), f(q), flat));
           const m = way.at(-1);
-          line(f(m), [0, m[1], m[2]]);
+          line(f(m), [0, m[1], m[2]], flat);
         } // round the outer edge of the foot, under both arches
       });
       if (p.to === 'post') {
@@ -1405,6 +1433,45 @@ export function props(sk, ex, pose) {
           box(f([-h, 0.02, o[2]]), [0.08, 0.04, 0.6], 'frame');
         });
       }
+    } else if (p.kind === 'backband') {
+      // a band held in both fists that runs under the armpits and round the upper back
+      of = 'cables';
+      const line = (a, b, q = 0.007) => tube(a, b, q, 'band'),
+        at = (x, y, z) => add([0, i.socket[1], i.socket[2]], qrot(i.chest, S([x, y, z]))),
+        ring = [
+          at(-0.183, -0.15, 0.05),
+          at(-0.18, -0.15, -0.03),
+          at(-0.145, -0.15, -0.1),
+          at(-0.07, -0.15, -0.122),
+          at(0, -0.15, -0.115),
+        ];
+      both(f => {
+        const h = i.grip,
+          u = unit(sub(ring[0], h)),
+          [a, b, c] = [add(h, mul(i.thumb, -0.05)), add(h, mul(i.thumb, 0.05)), add(h, mul(u, 0.13))];
+        line(f(a), f(b), 0.012);
+        for (const q of [a, b]) line(f(q), f(c));
+        [c, ...ring].slice(1).forEach((q, k) => line(f(k ? ring[k - 1] : c), f(q), 0.009));
+      });
+    } else if (p.kind === 'skiprope') {
+      // skipping rope: turns evenly from behind over the head, under the feet when they are highest
+      of = 'cables';
+      const h = i.grip,
+        t = i.thumb,
+        end = add(h, mul(t, 0.1 * s)),
+        R = (p.r || 1.08) * s,
+        w = 2 * Math.PI * (i.cycle ?? 0.5) + Math.asin((end[2] - i.ankle[2] - 0.05 * s) / R), // under the middle of the foot, though the hands are in front of it
+        n = 14,
+        at = k => {
+          const a = (Math.PI / 2) * (k / n),
+            q = R * Math.sin(a) ** 0.72,
+            x = end[0] * Math.cos(a) ** 0.72 * (1 + 0.25 * Math.sin(2 * a)); // bulges a little beside the hands
+          return [x, Math.max(0.006, end[1] - q * Math.cos(w)), end[2] - q * Math.sin(w)];
+        };
+      both(f => {
+        tube(f(add(h, mul(t, -0.05 * s))), f(end), 0.013, 'plate');
+        for (let k = 0; k < n; k++) tube(f(at(k)), f(at(k + 1)), 0.004, 'rope');
+      });
     } else if (p.kind === 'smithside') {
       of = 'smith';
       const [x, y, z0] = i.grip,

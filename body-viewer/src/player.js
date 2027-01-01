@@ -8,7 +8,7 @@ import { clamp, add, mul, sub, len } from './math.js';
 import { skin } from './model.js';
 import { wholeMuscle } from './select.js';
 const STEPS = 60,
-  stepsOf = ex => (ex.keys ? 5 : 1) * STEPS; // a rep is worked out at this many points, once each, and played by going smoothly from one to the next
+  stepsOf = ex => (ex.quick ? 8 : ex.keys ? 5 : 1) * STEPS; // a rep is worked out at this many points, once each, and played by going smoothly from one to the next
 export class Player {
   constructor(renderer, model, muscles) {
     this.r = renderer;

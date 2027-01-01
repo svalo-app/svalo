@@ -208,11 +208,11 @@ const missing = async x => {
   const field = () => top.getByRole('searchbox');
   await tab('library');
   await press('exercises');
-  await field().fill('power clean');
+  await field().fill('atlas stone');
   await saw('list.none_own');
   await look('none');
   await press('own.add');
-  assert.equal(await top.locator('input[type=text]').first().inputValue(), 'power clean', 'the name goes along');
+  assert.equal(await top.locator('input[type=text]').first().inputValue(), 'atlas stone', 'the name goes along');
   await back();
   await field().fill('treadmill');
   await saw('list.cardio');

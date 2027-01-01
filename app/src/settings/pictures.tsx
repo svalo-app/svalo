@@ -55,6 +55,19 @@ const PICTURES: Record<string, () => ComponentChildren> = {
       </text>
     </>
   ),
+  lifts: () => (
+    <>
+      <rect class="ink" x="6" y="47" width="148" height="6" rx="3" />
+      {[
+        [30, 60, 'gold'],
+        [18, 40, 'shape'],
+      ].map(([x, high, of]) =>
+        [Number(x), 148 - Number(x)].map(at => (
+          <rect key={at} class={of as string} x={at} y={50 - Number(high) / 2} width="12" height={high} rx="4" />
+        )),
+      )}
+    </>
+  ),
   shares: () => (
     <>
       <FlatBody side="back" x={80} y={-14} size={2.1} worked={{ lats: 0.9, traps: 0.5 }} />

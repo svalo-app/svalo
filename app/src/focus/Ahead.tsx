@@ -14,7 +14,21 @@ import { mostFirst } from '../workout/score';
 import type { Template } from '../workout/types';
 import { isSet } from './focus';
 import { GoalBars, Plenty } from './GoalBars';
-import { added, inWords, MOST_TIMES, missing, ofMark, parts, planned, plenty, reached, type Sets, times, timesOf } from './week';
+import {
+  added,
+  inWords,
+  MOST_TIMES,
+  missing,
+  ofMark,
+  parts,
+  planned,
+  plannedWork,
+  plenty,
+  reached,
+  type Sets,
+  times,
+  timesOf,
+} from './week';
 
 const ALL = Object.keys(MUSCLES.groups);
 /** Muscles named on the card in a plan. */
@@ -62,7 +76,9 @@ export function AheadCard({ desk }: { desk: Desk }) {
   const f = focusNow();
   const { from, plus } = isSet(f) ? ahead(desk, begins(desk)) : { from: {}, plus: work };
   const left = parts(added(from, plus), f, ALL).filter(p => !reached(p));
-  const most = Object.entries(work).sort(mostFirst).slice(0, NAMED);
+  const most = Object.entries(work)
+    .sort(mostFirst(plannedWork(d)))
+    .slice(0, NAMED);
   return (
     <button type="button" class="card-row ahead" onClick={() => go({ at: 'ahead', desk })}>
       <Flat colours={workoutColours(work)} how="planned" />
@@ -158,7 +174,7 @@ export function AheadScreen({ desk }: { desk: Desk }) {
             <ul class="card from">
               {Object.entries(total)
                 .filter(([, v]) => v >= 0.05)
-                .sort(mostFirst)
+                .sort(mostFirst(plannedWork(d)))
                 .map(([m, v]) => (
                   <li key={m}>
                     <span>{muscleName(m)}</span>

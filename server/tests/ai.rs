@@ -1028,7 +1028,7 @@ async fn hints_belong_to_real_kinds() {
     let s = server();
     let l = s.tool(&s.person("Eva").key(false).await, "list_machines", json!({ "gym": "hall" })).await.unwrap();
     let all = l["machines"].as_array().unwrap();
-    assert_eq!(all.iter().filter(|m| m.get("looks_like").is_some()).count(), 48);
+    assert_eq!(all.iter().filter(|m| m.get("looks_like").is_some()).count(), 49);
     for m in all.iter().filter(|m| m["group"] == "Machines") {
         assert!(m.get("looks_like").is_some(), "{m}");
         assert!(!m["exercises"].as_array().unwrap().is_empty(), "{m}");

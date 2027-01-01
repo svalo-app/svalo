@@ -142,7 +142,7 @@ test('playing in time shows the frames of the plan, in order', () => {
   }
 });
 const JUMPS = Object.entries(json('data/tempo.json').exercises)
-  .filter(([, p]) => p.kind === 'jump')
+  .filter(([id, p]) => p.kind === 'jump' || id === 'burpee')
   .map(([id]) => id);
 // 6 mm: an arm that leaves its full stretch bends fastest there (cable rear delt row 5.3 on rig 1.2.0)
 test('still pictures between saved steps stay true to the solver', () => {

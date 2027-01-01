@@ -2,6 +2,7 @@
 import { exercise } from '../exercises/exercises';
 import { baseId, withMachine } from '../exercises/versions';
 import { S, type State, update } from '../shared/store';
+import { hasDisplay, setDisplay } from '../workout/plan';
 import type { Item, Workout, WorkSet } from '../workout/types';
 import { readCsv } from './csv';
 import { isFit, readFit } from './fit';
@@ -102,7 +103,7 @@ function setOf(ex: string, s: OtherSet, unit: Unit, down = false): WorkSet | nul
   const less = (read ?? 0) < 0;
   const body = e.helped ? Math.abs(read ?? 0) : e.aided || less ? 0 : (read ?? 0);
   const kg = e.load === 'body' ? body : e.load === 'band' || less ? null : read;
-  return {
+  const out: WorkSet = {
     kg,
     n,
     done: 1,
@@ -110,6 +111,8 @@ function setOf(ex: string, s: OtherSet, unit: Unit, down = false): WorkSet | nul
     ...(s.drop ? { drop: true } : {}),
     ...(down ? { down: true } : {}),
   };
+  if (hasDisplay(ex)) setDisplay(out, s);
+  return out;
 }
 /** Where sets with a minus go: the version with help from a machine. null: there is none, and they are loaded without a weight. */
 export const helpOf = (ex: string) => (exercise(ex).load === 'body' ? withMachine(exercise(baseId(ex)), ex) : null);

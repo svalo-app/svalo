@@ -49,6 +49,7 @@ const LOOKS: &[(&str, &str)] = &[
     ("hip-thrust", "A belt or pad across the hips, the back against a pad, the hips push up"),
     ("ghd", "Round thigh pad and foot rollers, the body hangs out in front"),
     ("ski-erg", "Tall narrow post with a fan in a round housing, two handles on cords from the top, pulled down standing"),
+    ("rower", "Low rail with a sliding seat, foot plates and one handle on a chain or cord from a fan, a water tank or a magnet"),
     (
         "back-machine",
         "Sitting, a pad behind the upper back, the back pushes it backwards against a stack. A bench where the body hangs is back-extension or ghd",
@@ -84,7 +85,7 @@ const UNKNOWN: &[&str] = &[
     "shrug machine",
     "upright row machine",
     "jammer or viking press",
-    "all cardio machines",
+    "cardio machines other than ski-erg and rower",
 ];
 const MOST: usize = 20;
 

@@ -299,10 +299,33 @@ test('the search finds an exercise by other names, plurals, joined words and wit
 });
 test('a search for running or a bike is known as such, an exercise with such a word in its name is not', () => {
   const yes =
-    'treadmill,Running,run,bike,exercise bike,cycling,stair climber,jump rope,cardio,běhání,běžecký pás,rotoped,beh,stacionárny bicykel,švihadlo';
+    'treadmill,Running,run,bike,exercise bike,cycling,stair climber,cardio,běhání,běžecký pás,rotoped,beh,stacionárny bicykel';
   for (const w of yes.split(',')) assert.ok(L.cardio(w), w);
-  for (const w of 'bicycle crunch,row,walking lunge,rope,behind the neck press,clean,ski erg,on,'.split(','))
+  for (const w of 'bicycle crunch,row,walking lunge,rope,behind the neck press,clean,ski erg,on,jump rope,skipping,švihadlo,rowing machine,'.split(
+    ',',
+  ))
     assert.ok(!L.cardio(w), w);
+});
+test('the new exercises are found by what they are usually called', () => {
+  const all = L.EXERCISES.map(e => e.id);
+  const first = w => [...L.find(w, all)].sort((a, b) => L.listed(...b) - L.listed(...a))[0]?.[0];
+  for (const [typed, ex] of Object.entries({
+    clean: 'clean',
+    snatch: 'snatch',
+    'muscle up': 'bar-muscle-up',
+    jerk: 'push-jerk',
+    skipping: 'jump-rope',
+    švihadlo: 'jump-rope',
+    rower: 'rowing-machine',
+    'veslařský trenažér': 'rowing-machine',
+    burpees: 'burpee',
+  }))
+    assert.equal(first(typed), ex, typed);
+  const rows = [...L.find('rowing', all)].sort((a, b) => L.listed(...b) - L.listed(...a)).slice(0, 8);
+  assert.ok(
+    rows.some(([ex]) => ex === 'rowing-machine'),
+    'among the first eight',
+  );
 });
 test('the search knows what stands on machines, equipment, grips and the words of other languages', () => {
   const ids = [...L.OFFERED.map(e => e.id), ...L.KNOWN_VERSIONS];

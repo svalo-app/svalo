@@ -359,17 +359,18 @@ test('a muscle hardly touched is not named as trained, and helpers are', () => {
   for (const m of Object.keys(all)) assert.equal(periods.sources(list, m).length, all[m] >= 0.05 ? 1 : 0, m);
   assert.deepEqual(periods.sources(list, 'nothing of the kind'), []);
 });
-test('of muscles with equal sets the rotator cuff is named last, so pull-ups still name the biceps', () => {
-  const { muscles } = L.scoreHistory([workout('p', 1e12, item('pull-up', done(0, 8, 0), done(0, 7, 1)))]);
-  const all = Object.entries(muscles.get('p')).sort(L.mostFirst);
-  const at = m => all.findIndex(([id]) => id === m);
-  assert.equal(all[at('biceps')][1], all[at('rotator_cuff')][1]);
-  assert.ok(at('biceps') < at('rotator_cuff') && at('biceps') < 6, JSON.stringify(all));
+test('of muscles with equal sets the one the exercises work harder is named first, so pull-ups name the biceps', () => {
+  const { muscles, work } = L.scoreHistory([workout('p', 1e12, item('pull-up', done(0, 8, 0), done(0, 7, 1)))]);
+  const order = L.mostFirst(work.get('p'));
+  const all = Object.entries(muscles.get('p')).sort(order);
   assert.deepEqual(
-    [
-      ['rotator_cuff', 2],
-      ['lats', 1],
-    ].sort(L.mostFirst)[0],
-    ['rotator_cuff', 2],
+    all.slice(0, 3).map(([m]) => m),
+    ['lats', 'upper_back', 'biceps'],
   );
+  assert.equal(all[2][1], Object.fromEntries(all).rotator_cuff, 'equal by their sets');
+  const more = [
+    ['biceps', 1],
+    ['rotator_cuff', 2],
+  ];
+  assert.equal(more.sort(order)[0][0], 'rotator_cuff', 'more sets come first whatever the share');
 });

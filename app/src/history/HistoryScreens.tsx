@@ -15,7 +15,7 @@ import { change, date, day, facts, locale, num, t, upper } from '../i18n/i18n';
 import { gymName, muscleName, nameOf } from '../i18n/names';
 import { go, tab } from '../shared/nav';
 import { useOpened } from '../shared/nav-context';
-import { best, history, musclesIn, S, samples, update } from '../shared/store';
+import { best, history, musclesIn, S, samples, update, workIn } from '../shared/store';
 import { Bar, IconButton, TellButton } from '../shared/ui';
 import { leftLong, minutes, setsText } from '../shared/words';
 import { TrainedAlong } from '../together/BuddiesScreen';
@@ -154,7 +154,7 @@ function Did({ w }: { w: Workout }) {
   const most = Object.keys(MUSCLES.groups)
     .map((m): [string, number] => [m, sets[m] ?? 0])
     .filter(([, n]) => n >= 0.5)
-    .sort(mostFirst)
+    .sort(mostFirst(workIn(w)))
     .slice(0, 3)
     .map(([m]) => m);
   const { up, of } = better(w);
@@ -264,7 +264,7 @@ function MuscleMap({ w }: { w: Workout }) {
       </div>
       <div class="pad">
         <MuscleUse of={sel} />
-        <Bars sets={sets} colours={c} limit={6} selected={sel} onPick={toggle} />
+        <Bars sets={sets} colours={c} limit={6} order={mostFirst(workIn(w))} selected={sel} onPick={toggle} />
       </div>
     </>
   );

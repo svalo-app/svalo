@@ -743,7 +743,7 @@ test('metres and calories of a machine with a display stay with their set, and n
   update(() => L.setDisplay(a, { m: 1000.4, kcal: 62 }));
   assert.deepEqual([a.m, a.kcal], [1000, 62]);
   assert.equal(L.words.setsText(items()[0]), '240 s (1000 m, 62 kcal)');
-  assert.ok(L.hasDisplay('ski-erg') && !L.hasDisplay('plank'));
+  assert.ok(L.hasDisplay('ski-erg') && L.hasDisplay('rowing-machine') && !L.hasDisplay('plank'));
   // Not a number, less than nothing, or further than anybody skis: nothing is kept.
   update(() => L.setDisplay(a, { m: Number.NaN, kcal: -1 }));
   assert.ok(!('m' in a) && !('kcal' in a));
