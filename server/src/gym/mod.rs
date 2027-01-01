@@ -354,7 +354,7 @@ fn same(a: &Value, b: &Value) -> bool {
 }
 
 pub fn seq(t: &Transaction) -> Result<i64, Fail> {
-    Ok(t.query_row("SELECT coalesce(max(rev), 0) FROM gyms", [], |r| r.get(0))?)
+    Ok(t.prepare_cached("SELECT coalesce(max(rev), 0) FROM gyms")?.query_row([], |r| r.get(0))?)
 }
 fn find(t: &Transaction, id: &str) -> Result<Option<(Gym, i64)>, Fail> {
     let found: Option<(String, i64)> =
@@ -376,7 +376,7 @@ pub fn shared(t: &Transaction) -> Result<Vec<Gym>, Fail> {
 /// What changed after `rev`, how far that reaches, and whether there is more. `only`: the gyms this phone wants.
 /// The others count as passed, so that it can ask for one of them by itself.
 pub fn since(t: &Transaction, user: &str, rev: i64, only: Option<&[String]>) -> Result<(Vec<Value>, i64, bool), Fail> {
-    let mut q = t.prepare("SELECT body, rev FROM gyms WHERE rev > ?1 ORDER BY rev")?;
+    let mut q = t.prepare_cached("SELECT body, rev FROM gyms WHERE rev > ?1 ORDER BY rev")?;
     let mut rows = q.query([rev])?;
     let (mut out, mut size, mut reached) = (vec![], 0, rev);
     while let Some(row) = rows.next()? {

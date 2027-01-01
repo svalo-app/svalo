@@ -1,6 +1,6 @@
 // Who trains along: people from last time or a new name, before the start or in the middle. The same list says who has left.
 import { useState } from 'preact/hooks';
-import { t } from '../i18n/i18n';
+import { lower, t } from '../i18n/i18n';
 import { back, close, go, replace } from '../shared/nav';
 import { S, update } from '../shared/store';
 import { IconButton, More, Sheet, Sortable, Switch } from '../shared/ui';
@@ -15,7 +15,7 @@ import { leave, MOST, OWNER, personOf, placeOf, present } from './turns';
 function NewName({ add, taken }: { add: (name: string) => void; taken: string[] }) {
   const [name, set] = useState('');
   const clean = name.replace(/\s+/g, ' ').trim();
-  const twice = taken.some(o => o.toLocaleLowerCase() === clean.toLocaleLowerCase());
+  const twice = taken.some(o => lower(o) === lower(clean));
   return (
     <form
       class="new-name"

@@ -42,6 +42,24 @@ const storage = Object.fromEntries([
   unsent('gym', 'garage', garage),
   unsent('template', 'u', { id: 'u', name: 'Upper', made: Date.now() - DAY, times: 3, items: [{ ex: 'bench-press', sets: 3 }] }),
 ]);
+const skied = Date.now() - 2 * DAY;
+storage[rec('workout', 's', {})[0]] = unsent('workout', 's', {
+  id: 's',
+  name: 'Skiing',
+  start: skied,
+  end: skied + 18e5,
+  gym: 'garage',
+  items: [
+    {
+      id: 'i',
+      ex: 'ski-erg',
+      sets: [
+        { kg: 0, n: 240, done: skied, m: 1000, kcal: 62 },
+        { kg: 0, n: 200, done: skied },
+      ],
+    },
+  ],
+})[1];
 const TYPES = {
   '.html': 'text/html',
   '.js': 'text/javascript',
@@ -76,6 +94,12 @@ const sync = async x => {
 const settle = async x => {
   await wait(3600); // the app sends 3 s after a change
   await x.page.waitForLoadState('networkidle');
+};
+/** Says that a gym has this. From 0.3.1-2 on a gym that is not all known asks with two buttons in place of a switch. */
+const has = async (x, part) => {
+  const asked = x.top.locator('fieldset.here', { hasText: part }).first();
+  if (await asked.count()) await asked.getByRole('button', { name: x.words('gym.here'), exact: true }).click();
+  else await x.stands(part);
 };
 const ok = what => console.log(`ok  ${what}`);
 const phones = [];
@@ -138,10 +162,19 @@ try {
   await old.press('settings.ask_never');
   await old.tab('gym');
   await old.unfold();
-  await old.stands('Cable');
+  await has(old, 'Cable');
   await old.look('gym-in-the-older-app');
+  await old.tab('history');
+  await old.top.getByText('Skiing', { exact: true }).first().click();
+  await old.press('edit');
+  await old.top.locator('.set-row').last().click();
+  await old.top.getByRole('button', { name: old.words('editor.more_seconds') }).click();
+  await old.press('save');
+  await old.tab('home');
   await settle(old);
   await sync(now);
+  const [far, near] = (await body(now, 'workout', 's')).items[0].sets;
+  assert.deepEqual([far.m, far.kcal, near.n], [1000, 62, 205], 'metres and calories live through a change in the older app');
   await all(now, 3, true, 'back at the newer app');
   const more = await body(now, 'template', 'u');
   assert.equal(more.items[0].sets.length ?? more.items[0].sets, 4, 'the change of the older app came');
@@ -209,7 +242,7 @@ try {
   await settle(old);
   await old.tab('gym');
   await old.unfold();
-  await old.stands('Hack squat');
+  await has(old, 'Hack squat');
   await old.look('new-gym-in-the-older-app');
   await settle(old);
   await sync(now);

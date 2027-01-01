@@ -1128,9 +1128,24 @@ export const WANTED = {
       await said(/half a metre from the machine/);
       await look('its-page');
       await page.goBack();
+      // The display of the machine is read off after the set, when the next one is on already.
+      await look('read-off');
+      await top.getByRole('button', { name: /Metres and calories/ }).click();
+      await sheet.getByLabel('Metres').fill('1 0a00');
+      await sheet.getByLabel('Calories').fill('62');
+      await look('display');
+      await page.keyboard.press('Enter');
+      await said(/1000 m, 62 kcal/);
+      assert.equal(await top.getByRole('button', { name: /Metres and calories/ }).count(), 0, 'nothing left to read off');
+      await top.locator('.set-row', { hasText: '1000 m' }).click();
+      await top.getByRole('button', { name: /Metres and calories/ }).click();
+      assert.equal(await sheet.getByLabel('Metres').inputValue(), '1000');
+      await sheet.getByLabel('Metres').fill('1040');
+      await sheet.locator('.btn.main').click();
+      await look('display-changed');
       await top.getByRole('button', { name: words('finish.short') }).click();
       await sheet.locator('.btn.main').click();
-      await said(/\b[23] s/);
+      await said(/\b[23] s \(1040 m, 62 kcal\)/);
       await look('finished');
     },
   ],

@@ -2207,6 +2207,9 @@
   "body.arms.follow",
   "prop goblet.over",
   "prop gobletside.over",
-  "prop gobletside.bar"
+  "prop gobletside.bar",
+  "body.arms.fingers.x",
+  "body.arms.fingers.y",
+  "body.arms.fingers.z"
  ]
 }

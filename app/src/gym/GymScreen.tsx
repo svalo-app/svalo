@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { OFFERED } from '../exercises/exercises';
 import { otherIn, setOther } from '../exercises/made';
 import { Kettlebell } from '../face/Kettlebell';
@@ -478,8 +478,11 @@ export function GymNameSheet({ id, place }: { id?: string | undefined; place?: P
   const [from, setFrom] = useState<(typeof STARTS)[number][0]>('open');
   const [busy, run] = useBusy();
   const [made, setMade] = useState<{ g: Gym; like: Like[] } | null>(null);
+  const field = useRef<HTMLInputElement>(null);
   const save = () => {
     const name = text.trim();
+    // Whoever only picked what is there sees what is still missing.
+    if (!name) return field.current?.focus();
     if (old) {
       edit(old.id, 'name', '', name);
       return back();
@@ -527,6 +530,7 @@ export function GymNameSheet({ id, place }: { id?: string | undefined; place?: P
     <Sheet title={t(old ? 'gym.rename' : 'gym.new')}>
       {place && <p data-own>{addressLine(place.address)}</p>}
       <input
+        ref={field}
         type="text"
         value={text}
         aria-label={t('name')}
@@ -554,7 +558,7 @@ export function GymNameSheet({ id, place }: { id?: string | undefined; place?: P
           <WhoSees />
         </>
       )}
-      <button type="button" class="btn main" disabled={busy || !text.trim()} onClick={save}>
+      <button type="button" class="btn main" disabled={busy} onClick={save}>
         {t(old ? 'save' : 'gym.add')}
       </button>
     </Sheet>

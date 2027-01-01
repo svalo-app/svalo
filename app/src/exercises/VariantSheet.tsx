@@ -5,7 +5,7 @@ import { Figure } from '../body/Figure';
 import { motionOf, negativesOf } from '../body/motion';
 import { inside, missing } from '../gym/gym';
 import { lacking, Take } from '../gym/Take';
-import { facts, list, num, t } from '../i18n/i18n';
+import { facts, list, lower, num, t } from '../i18n/i18n';
 import { choiceName, groupName, muscleName, nameOf, partName, plainName, versionName } from '../i18n/names';
 import { back, close, go, replace } from '../shared/nav';
 import { gymNow, lastTimes, logged, redraw, S, update } from '../shared/store';
@@ -85,7 +85,7 @@ function about(r: Rung, usual: string): string {
   const best = advised(usual);
   if (best?.ex === r.ex) return t(best.why);
   const { more, less } = changes(usual, r.ex);
-  const names = (all: string[]) => list(all.map(m => muscleName(m).toLocaleLowerCase()));
+  const names = (all: string[]) => list(all.map(m => lower(muscleName(m))));
   return (
     facts(
       more.length > 0 && t('variant.more', { what: names(more) }),
@@ -121,7 +121,7 @@ function bandNow(l: Place | undefined): HowSet['band'] {
   if (known) return onSet(known);
   const name = picked.typed?.trim() || (picked.band === ANY ? '' : t(`variant.band_${picked.band as 'thin'}`));
   if (!name) return undefined;
-  const same = own().find(b => b.name.toLocaleLowerCase() === name.toLocaleLowerCase());
+  const same = own().find(b => lower(b.name) === lower(name));
   if (same) return onSet(same);
   const fresh: OwnBand = { id: newId(), name };
   if (!l || !personOf(l))

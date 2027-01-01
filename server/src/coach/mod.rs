@@ -114,6 +114,7 @@ async fn accept(State(app): S, p: Person, Body(b): Body<Accept>) -> Answer {
             if person == p.id {
                 return Err(Fail::invalid("You cannot be your own coach"));
             }
+            crate::plan::still_here(t, &person)?;
             begin(t, &person, (&p.id, &p.name), share)?;
             clients(t, &p.id, Some(&person))?.pop().ok_or_else(Fail::not_found)
         })
@@ -242,6 +243,7 @@ async fn save(State(app): S, p: Person, At((id, template)): At<(String, String)>
         .run(move |t| {
             let a = access(t, &p, &id)?;
             account::moved::still_here(t, &a.person)?;
+            crate::plan::still_here(t, &a.person)?;
             let now = store::get(t, &a.person, Kind::Template, &template)?;
             let items = plan::check(&Known::of(&state.catalog, t, &a.person)?, &Held::by(now.as_ref()), &b.body.items)?;
             let rev = now.as_ref().map_or(Ok(0), |r| number(t, &a.person, r))?;

@@ -32,6 +32,7 @@ The agreement between the app and the server. If something here does not fit the
 | `not_yet` | 403 | A link to get back in that starts later. `starts`, inside `error`: when. Show "This link works from ...", and nothing about whose it is |
 | `paused` | 403 | Whoever runs the server has paused this account. Nothing is deleted. Keep working offline, keep what is not sent yet, say so once, and try again at the next start, not in a loop. Never sign out because of it |
 | `moved` | 403 | From 0.3.2: `{ to, until: ms \| null }` with it. The person moved to another server. Everything that would change something here. Every request of an AI gets it too, without `to` and `until`. Keep what is not sent yet, say so once, offer "Stop, stay here" (see Moving to another server), try again at the next start and not in a loop. Never sign out because of it |
+| `ended` | 403 | From 0.3.6, only on a server with more on top, never on this one: the time of an account is over. Handle it like `moved`: keep what is not sent, say it once, never sign out, never delete anything on the phone |
 | `not_found` | 404 | Does not exist, or is not yours. The two are not told apart |
 | `conflict` | 409 | Someone changed it meanwhile |
 | `invalid` | 422 | The content is wrong. `message` says what. Do not send it again unchanged |
@@ -164,7 +165,7 @@ Each is off until whoever runs the server sets it up. Ask first: `GET /api/ways`
 
 | Request | Body | Answer |
 |---|---|---|
-| `POST /api/join/mail` | `{ invite, address }` | `Asked`. Sends a code there. Not with a `recover` link (`invalid`): that takes a passkey or a spare key |
+| `POST /api/join/mail` | `{ invite, address }` | `Asked`. Sends a code there. Not with a `recover` link (`invalid`): that takes a passkey or a spare key. From 0.3.6 without `invite`: `conflict` (409), before it was `invalid` (422) |
 | `POST /api/join/mail/finish` | `{ flow, code, name, password?, device, token? }` | `Session`. `password` can be left out where `mail` is true: a code by mail then opens the account each time |
 | `POST /api/signin/mail` | `{ address, known? }` | `Asked`, the same whether somebody has this address or not. A code to sign in, or to confirm where the person is signed in. Say "If this address belongs to an account, a code is on its way". `expires` is ten minutes away |
 | `POST /api/signin/mail/finish` | `{ flow, code, device, known?, token? }` | `Session`, like `signin/finish`: on a device of the same person it confirms, without a new `token`. `forbidden`: wrong, used, or too late, never which |
@@ -306,10 +307,12 @@ The copy that stays here is locked, and deleted after 30 days if the person conf
 - **What still works while moved:** every `GET` of a signed-in person, `POST /api/sync` with empty `changes`, every `DELETE` (take back what one shared, delete the account at once with a passkey), signing in and out, passkeys, spare key, export, `/api/later/{id}/stop`. With `changes` in it the whole sync request is refused, so nothing gets lost halfway.
 - **Asked again:** the 30 days don't start anew. Another `to` replaces the address. A later `delete: true` on a lock without an end starts 30 days from then. `delete` can't be taken away alone: stop, and ask again without it.
 - **Order in the app:** first everything is on the new server and compared (`records/count`, ids), then this request, last.
-- New kind of notice `moved`, on every device; `who` is the address. **The address may be a trap:** whoever holds an unlocked phone can write any address there, also a copy of our sign-in page. So "Stop, stay here" comes first, the address is shown in full as text with "Only if you did this yourself", and opening it is never a plain button on another device (security, 30 December). Without a confirmed deletion the notice comes back every 30 days.
+- New kind of notice `moved`, on every device; `who` is the address. **The address may be a trap:** whoever holds an unlocked phone can write any address there, also a copy of our sign-in page. So "Stop, stay here" comes first, the address is shown in full as text with "Only if you did this yourself", and opening it is never a plain button on another device. Without a confirmed deletion the notice comes back every 30 days.
 - Mails: one about the lock, and one after 30 days if the copy is still there because nobody confirmed. Neither names the address.
 - `DELETE /api/devices/{id}`: the last other device stays (`confirm` with `with: 'own'`) while a deletion waits, also this one. A lock without an end doesn't count.
 - Coaches keep reading. Saving a workout for somebody who moved is `forbidden`, without saying where they went.
+- From 0.3.6, stopping a move also takes its `moved` notices off the list, on every device. Offer the lock only from this version on.
+- From 0.3.6, after whoever runs the server ended all sign-ins (`signout`), the copy stays locked and `me.moved.due` is null: the deletion needs a new yes.
 
 ## Sync
 
@@ -516,7 +519,7 @@ interface ListedGym { id: string; rev: number; name: string; address: Address | 
   home?: true }
 ```
 
-A person's own waiting word about a part already counts for their coach and AI, as on their phone. Neither gets a gym's place, address or position.
+A person's own waiting word about a part already counts for their coach and AI, as on their phone. Neither gets a gym's place, address or position with it. The id of a shared gym is in there though, and with that every account can open the shared gym and read its address. Only the address of a private gym stays hidden from a coach.
 
 A new server starts without any gym, and in every gym a part that nobody answered is not there. Workouts that name no gym count as `other`.
 

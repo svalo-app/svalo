@@ -24,6 +24,7 @@ import { changed } from '../workout/busy-week';
 import { P } from '../workout/effort.js';
 import { doneSets, planOf } from '../workout/plan';
 import { WorkoutName } from '../workout/Rename';
+import { mostFirst } from '../workout/score';
 import type { Workout } from '../workout/types';
 import { WeighLine } from '../workout/WeighLine';
 import { type Against, against, better, moved } from './against';
@@ -33,11 +34,16 @@ import { MadeUpNote } from './MadeUpScreen';
 const weekdays = () =>
   Array.from({ length: 7 }, (_, k) => new Date(2024, 0, 1 + k).toLocaleDateString(locale(), { weekday: 'short' }));
 
+const HOUR = 36e5;
 let opens = 0;
+/** Months from this one to the one of a moment, 0 or less. */
+const monthsTo = (at: number) => {
+  const [d, now] = [new Date(at), new Date()];
+  return Math.min(0, (d.getFullYear() - now.getFullYear()) * 12 + d.getMonth() - now.getMonth());
+};
 /** The history opens once with the month of this moment. */
 export function openAt(at: number) {
-  const [d, now] = [new Date(at), new Date()];
-  opens = Math.min(0, (d.getFullYear() - now.getFullYear()) * 12 + d.getMonth() - now.getMonth());
+  opens = monthsTo(at);
 }
 export function HistoryScreen() {
   const [m, set] = useState(() => opens);
@@ -48,11 +54,13 @@ export function HistoryScreen() {
   const first = new Date(now.getFullYear(), now.getMonth() + m, 1);
   const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
   const lead = (first.getDay() + 6) % 7;
-  const at = (n: number) => new Date(first.getFullYear(), first.getMonth(), n, 18).getTime();
+  const at = (n: number, hour = 18) => new Date(first.getFullYear(), first.getMonth(), n, hour).getTime();
   const all = history().filter(w => {
     const d = new Date(w.start);
     return d.getFullYear() === first.getFullYear() && d.getMonth() === first.getMonth();
   });
+  // On the first days of a month everything done before would look lost.
+  const before = all.length ? undefined : history().find(w => w.start < first.getTime());
   const name = (n: number) => date(at(n), { day: 'numeric', month: 'long' });
   const cell = (n: number) => {
     const w = all.filter(o => new Date(o.start).getDate() === n);
@@ -83,7 +91,8 @@ export function HistoryScreen() {
         key={n}
         class={today ? 'today' : ''}
         aria-label={t('history.fill_in', { day: name(n) })}
-        onClick={() => plan({ on: Math.min(at(n), Date.now() - 36e5) })}
+        // Shortly after midnight an hour ago was the day before.
+        onClick={() => plan({ on: Math.max(at(n, 0), Math.min(at(n), Date.now() - HOUR)) })}
       >
         {n}
       </button>
@@ -120,6 +129,11 @@ export function HistoryScreen() {
           <>
             <Kettlebell place="empty" />
             <p class="empty">{t('history.empty')}</p>
+            {before && (
+              <button type="button" class="btn" onClick={() => set(monthsTo(before.start))}>
+                {upper(date(before.start, { month: 'long', year: 'numeric' }))}
+              </button>
+            )}
           </>
         )}
         {S.trash.length > 0 && (
@@ -138,9 +152,11 @@ function Did({ w }: { w: Workout }) {
   best(); // keeps the scores of the muscles up to date
   const sets = musclesIn(w);
   const most = Object.keys(MUSCLES.groups)
-    .filter(m => (sets[m] ?? 0) >= 0.5)
-    .sort((a, b) => sets[b]! - sets[a]!)
-    .slice(0, 3);
+    .map((m): [string, number] => [m, sets[m] ?? 0])
+    .filter(([, n]) => n >= 0.5)
+    .sort(mostFirst)
+    .slice(0, 3)
+    .map(([m]) => m);
   const { up, of } = better(w);
   return (
     <button type="button" class="row-main did" aria-current={opened('past', w.id)} onClick={() => go({ at: 'past', id: w.id })}>
@@ -259,7 +275,9 @@ export function PastScreen({ id }: { id: string }) {
     return (
       <div class="screen">
         <Bar title={t('plan.unnamed')} />
-        <p class="empty">{t('history.gone')}</p>
+        <main class="scroll pad">
+          <p class="empty">{t('history.gone')}</p>
+        </main>
       </div>
     );
   const at = w.gym ?? NO_GYM.id;

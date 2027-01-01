@@ -12,7 +12,7 @@ import { missing, possibleCount } from '../gym/gym';
 import { GymNewsLine } from '../gym/SharedGym';
 import { MadeUpCard, MadeUpNote, SampleButton } from '../history/MadeUpScreen';
 import { period, week } from '../history/periods';
-import { date, day, num, t } from '../i18n/i18n';
+import { date, day, facts, num, t } from '../i18n/i18n';
 import { gymName, plainName, regionName } from '../i18n/names';
 import { RaceCard, RunningRow } from '../running/RunningScreen';
 import { NewsCard } from '../settings/ChangesScreen';
@@ -23,10 +23,12 @@ import { back, go, tab } from '../shared/nav';
 import { room } from '../shared/panes';
 import { type Draft, focusNow, gymNow, here, logged, S, say } from '../shared/store';
 import { NotSaved } from '../shared/Trouble';
-import { Bar, Icon, IconButton, Sheet, TellButton } from '../shared/ui';
+import { Bar, Icon, IconButton, Sheet, TellButton, useNow } from '../shared/ui';
+import { sinceText } from '../shared/words';
 import { Asides } from '../sync/AsideSheet';
 import { me, news } from '../sync/account';
 import { FriendsLine } from '../sync/friends';
+import { Away } from '../sync/MoveScreen';
 import { CameIn, OpenKey } from '../sync/SpareKey';
 import { WayBackCard } from '../sync/WayBack';
 import {
@@ -34,6 +36,7 @@ import {
   autoName,
   beginFor,
   dropDraft,
+  forgotten,
   fromTemplate,
   fromWorkout,
   plan,
@@ -47,6 +50,7 @@ import { periodColour } from './effort.js';
 import type { Easier as Way } from './light';
 import { inTurn } from './next-template';
 import { myPath, PathRow } from './PathScreen';
+import { doneSets } from './plan';
 import { TryCard } from './TryScreen';
 import type { Planned, Template } from './types';
 import { WeighCard } from './WeighLine';
@@ -90,6 +94,8 @@ export function HomeScreen() {
       <main class="scroll pad home">
         <Group name="tells">
           <NotSaved />
+          <Away />
+          <Forgotten />
           <CameIn />
           <OpenKey />
           <UpdateCard />
@@ -102,7 +108,7 @@ export function HomeScreen() {
           <TryCard />
           <WeighCard />
           <WayBackCard />
-          <CloudCard />
+          {logged().length > 0 && <CloudCard />}
           <Easier />
           <RaceCard />
           {!busy && draft?.on != null && (
@@ -127,6 +133,21 @@ export function HomeScreen() {
       </main>
       {!busy && <Dock now={now} />}
     </div>
+  );
+}
+/** A workout from before that was never finished. Without a word, the next one would be added to it. */
+function Forgotten() {
+  const now = useNow(6e4);
+  const l = forgotten(now);
+  if (!l) return null;
+  return (
+    <section class="question">
+      <h2>{t('finish.title')}</h2>
+      <p>{facts(l.workout.name, sinceText(l.workout.start, now, true), t('count.sets', { n: doneSets(l.workout) }))}</p>
+      <button type="button" class="btn main" onClick={() => go({ at: 'finish' })}>
+        {t('finish')}
+      </button>
+    </section>
   );
 }
 /** Every part of the body with the sets of its most trained muscle. */
@@ -165,8 +186,10 @@ function GymCard() {
     <div class="gym-line">
       <button type="button" class="row-main" onClick={() => (gym.name ? go({ at: 'gym' }) : change())}>
         <Icon name="gym" />
-        <b>{gymName(gym) || t('gyms.title')}</b>
-        <small>{gym.name ? t('gym.possible', { n: possibleCount(here()) }) : t('gym.none')}</small>
+        <span class="beside">
+          <b>{gymName(gym) || t('gyms.title')}</b>
+          <small>{gym.name ? t('gym.possible', { n: possibleCount(here()) }) : t('gym.none')}</small>
+        </span>
       </button>
       <button type="button" class="link" onClick={change}>
         {t(gym.name ? 'change' : 'choose')}

@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
-import { marginsFor } from './gaps.mjs';
+import { buttonsFor, marginsFor } from './gaps.mjs';
 import { licences } from './licences.mjs';
 import { packed } from './packed.mjs';
 import { stampOf } from './stamp.mjs';
@@ -88,7 +88,7 @@ const css = await build({
   write: false,
   target: ['chrome80', 'safari16.4'],
 });
-const gaps = put('gaps', 'css', marginsFor(css.outputFiles[0].text));
+const gaps = put('gaps', 'css', `${marginsFor(css.outputFiles[0].text)}\n${buttonsFor(css.outputFiles[0].text)}`);
 
 /** The page where people make a movement: a page of its own, so that nobody else loads any of it. */
 async function makeWorkshop() {
@@ -237,7 +237,6 @@ if (!shell)
       start_url: '.',
       scope: '.',
       display: 'standalone',
-      orientation: 'portrait',
       background_color: '#101216',
       theme_color: '#101216',
       icons: [

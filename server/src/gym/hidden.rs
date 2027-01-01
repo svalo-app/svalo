@@ -4,7 +4,7 @@ use super::{Gym, S, edits, find};
 use crate::{
     At, Body, done,
     shared::{
-        auth::Person,
+        auth::{EvenEnded, Person},
         fail::{Answer, Fail},
         secret,
         time::now,
@@ -23,7 +23,7 @@ pub struct Whom {
     gym: String,
     edit: Option<String>,
 }
-pub async fn hide(State(app): S, p: Person, Body(b): Body<Whom>) -> Answer {
+pub async fn hide(State(app): S, EvenEnded(p): EvenEnded, Body(b): Body<Whom>) -> Answer {
     app.limits.count(format!("hide {}", p.id), 30)?;
     app.db
         .run(move |t| {

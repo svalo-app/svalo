@@ -4,7 +4,7 @@ import { loadBackup, saveBackup } from '../data/backup';
 import { TRASH_DAYS } from '../data/state';
 import { ChangesGlasses } from '../face/Kettlebell';
 import { MadeUpCard, MadeUpNote, SampleButton } from '../history/MadeUpScreen';
-import { date, day, t } from '../i18n/i18n';
+import { day, t } from '../i18n/i18n';
 import { APP_LANGUAGES, EXERCISE_LANGUAGES, type ExerciseLanguageId, type Language } from '../i18n/languages';
 import { go } from '../shared/nav';
 import { gymNow, S, type Settings, say, update } from '../shared/store';
@@ -267,7 +267,7 @@ export function TrashScreen() {
               <li key={o.workout.id}>
                 <div class="row-main">
                   <b>{o.workout.name}</b>
-                  <small>{`${date(o.workout.start, { day: 'numeric', month: 'long' })}, ${t('count.sets', { n: doneSets(o.workout) })}`}</small>
+                  <small>{`${day(o.workout.start)}, ${t('count.sets', { n: doneSets(o.workout) })}`}</small>
                   <small>{t('data.deleted_on', { day: day(o.at) })}</small>
                 </div>
                 <button type="button" class="btn small" onClick={() => bringBack(o.workout.id)}>

@@ -128,7 +128,7 @@ test('the phone rings, and says that the rest is over', async () => {
   assert.equal(phone.ringPhone(), true);
   await soon();
   assert.deepEqual(calls.at(-1).slice(0, 2), ['RestAlarm', 'ring']);
-  assert.deepEqual(await phone.phoneSystem(), { version: '27.1', store: true });
+  assert.deepEqual(await phone.phoneSystem(), { version: '27.1', store: true, words: true });
 });
 
 test('an older window that closes late does not end the newer sign-in', async () => {

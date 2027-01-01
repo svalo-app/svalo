@@ -26,6 +26,17 @@ export interface Me {
   password?: { created: number; before?: Omit<Later, 'what' | 'arg'> | null } | null;
   /** Steps that wait for seven days, because nothing better than a mailbox confirmed them. */
   later?: Later[];
+  /** From server 0.3.2: the person went to another server, and this one only lets them read. Missing: it does not know moving. */
+  moved?: Moved | null;
+}
+export interface Moved {
+  id: string;
+  /** Where to. Whoever held an unlocked phone may have written it, so it is only ever shown as text. */
+  to: string;
+  device: string;
+  at: number;
+  /** When the copy here is deleted. null: nobody confirmed that, so it only stays locked. */
+  due: number | null;
 }
 export interface Later {
   id: string;

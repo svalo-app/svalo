@@ -33,6 +33,10 @@ const add = async x => {
   const { page, top, sheet, look, press, tab, saw } = x;
   await tab('gym');
   await press('gyms.add');
+  // Without a name the button leads to the name.
+  await sheet.getByRole('textbox').blur();
+  await sheet.locator('.btn.main').click();
+  assert.equal(await sheet.getByRole('textbox').evaluate(e => e === document.activeElement), true);
   await sheet.getByRole('textbox').fill('Fitness MadeUp');
   await saw('gym.start_open_what');
   await look('new');

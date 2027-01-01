@@ -44,7 +44,7 @@ import org.robolectric.shadows.ShadowSystemClock;
 /** The notification itself, with real Android code of an old, a middle and the newest version. PICTURES=folder saves what it looks like. */
 @RunWith(RobolectricTestRunner.class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = { 26, 33, 37 }, application = Application.class, shadows = TimerTest.Alarms.class, qualifiers = "w384dp-h780dp-xhdpi")
+@Config(sdk = { 26, 30, 33, 37 }, application = Application.class, shadows = TimerTest.Alarms.class, qualifiers = "w384dp-h780dp-xhdpi")
 public class WorkoutNotificationTest {
 
     private Application app;
@@ -284,14 +284,22 @@ public class WorkoutNotificationTest {
         assertTrue(WorkoutService.round(app).visible());
     }
 
-    /** 48 dp is the least a finger needs; the closed one may be 48 dp high and the open one 252 dp. */
+    /** What a closed notification has for us, see values/lock.xml: more than that is cut off, on the locked screen of Android 8 the lower part of Done. */
+    private static float row() {
+        int level = android.os.Build.VERSION.SDK_INT;
+        return level < 28 ? 38.5f : level < 31 ? 40 : 48;
+    }
+
+    /** 48 dp is what a finger needs, and closed as much of it as Android leaves. The open one may be 252 dp high. */
     @Test
     public void everyButtonIsBigEnoughAndEverythingFits() throws Exception {
+        assertFalse("cut before the first set", cut(R.id.title) || cut(R.id.line));
         press(draw(shown().contentView).findViewById(R.id.done));
-        measure(draw(shown().contentView), 48, "closed");
+        assertFalse("cut during the rest", cut(R.id.rest));
+        measure(draw(shown().contentView), row(), "closed");
         measure(draw(shown().bigContentView), 252, "open");
         for (int k = 0; k < 2; k++) press(draw(shown().contentView).findViewById(R.id.done));
-        measure(draw(shown().contentView), 48, "question");
+        measure(draw(shown().contentView), row(), "question");
         measure(draw(shown().bigContentView), 252, "question-open");
     }
 
@@ -331,7 +339,7 @@ public class WorkoutNotificationTest {
         View v = draw(shown().contentView);
         float dp = app.getResources().getDisplayMetrics().density;
         // What Android 17 leaves of the narrow case, beside its icon and its arrow.
-        v.measure(View.MeasureSpec.makeMeasureSpec(Math.round(204 * dp), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(Math.round(48 * dp), View.MeasureSpec.EXACTLY));
+        v.measure(View.MeasureSpec.makeMeasureSpec(Math.round(204 * dp), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec((int) (row() * dp), View.MeasureSpec.EXACTLY));
         v.layout(0, 0, v.getMeasuredWidth(), v.getMeasuredHeight());
         android.text.Layout text = ((TextView) v.findViewById(id)).getLayout();
         return text.getEllipsisCount(0) > 0 || text.getHeight() > v.findViewById(id).getHeight();
@@ -362,7 +370,7 @@ public class WorkoutNotificationTest {
         measure(draw(b.createBigContentView()), 256, "framed-open" + name);
     }
 
-    private void measure(View v, int most, String name) throws Exception {
+    private void measure(View v, float most, String name) throws Exception {
         float dp = app.getResources().getDisplayMetrics().density;
         // The narrow case: 360 dp of screen, less the margins Android puts around the shade.
         int width = Math.round(328 * dp);
@@ -370,7 +378,7 @@ public class WorkoutNotificationTest {
         v.layout(0, 0, width, v.getMeasuredHeight());
         System.out.println(name + ", Android " + android.os.Build.VERSION.SDK_INT + ": " + v.getMeasuredHeight() / dp + " dp high");
         assertTrue(name + " is " + v.getMeasuredHeight() / dp + " dp high", v.getMeasuredHeight() <= most * dp);
-        if (!name.startsWith("framed")) buttons(v, dp);
+        if (!name.startsWith("framed")) buttons(v, dp, most < 48 ? 38 : 48);
         String to = System.getenv("PICTURES");
         if (to == null) return;
         Bitmap picture = Bitmap.createBitmap(width, v.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
@@ -382,14 +390,14 @@ public class WorkoutNotificationTest {
         }
     }
 
-    private static void buttons(View v, float dp) {
+    private static void buttons(View v, float dp, int least) {
         if (v.getVisibility() != View.VISIBLE) return;
         if (v.hasOnClickListeners()) {
             String name = v.getId() == View.NO_ID ? "?" : v.getResources().getResourceEntryName(v.getId());
-            assertTrue(name + " is only " + v.getHeight() / dp + " dp high", v.getHeight() >= 48 * dp);
+            assertTrue(name + " is only " + v.getHeight() / dp + " dp high", v.getHeight() >= least * dp);
             assertTrue(name + " is only " + v.getWidth() / dp + " dp wide", v.getWidth() >= 40 * dp);
             assertTrue(name + " has no words", v instanceof TextView t ? t.length() > 0 : v.getContentDescription() != null);
         }
-        if (v instanceof ViewGroup g) for (int k = 0; k < g.getChildCount(); k++) buttons(g.getChildAt(k), dp);
+        if (v instanceof ViewGroup g) for (int k = 0; k < g.getChildCount(); k++) buttons(g.getChildAt(k), dp, least);
     }
 }

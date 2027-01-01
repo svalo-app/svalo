@@ -132,6 +132,8 @@ const changed = async x => {
   );
   await press('gym.closed_for_good');
   await saw('gym.said_closed');
+  // One person's word is not "confirmed today".
+  await top.locator('.question', { hasText: words('gym.waits') }).waitFor();
   await press('undo');
   await press('gym.address_map', {}, false);
   await look('where');

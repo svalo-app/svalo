@@ -2,7 +2,7 @@
 import { motionOf } from '../body/motion';
 import { type Exercise, offered } from '../exercises/exercises';
 import { type Answers, missing, nearness } from '../gym/gym';
-import { list, t } from '../i18n/i18n';
+import { list, lower, t } from '../i18n/i18n';
 import { muscleName } from '../i18n/names';
 import JOINTS_OF from './joints.json';
 
@@ -21,8 +21,7 @@ export const JOINT_IDS = Object.keys(JOINTS) as Joint[];
 export const isJoint = (p: string): p is Joint => Object.hasOwn(JOINTS, p);
 export const partLabel = (p: string) => (isJoint(p) ? t(`joint.${p}`) : muscleName(p));
 /** "Knee, lower back" */
-export const partNames = (parts: readonly string[]) =>
-  parts.map((p, k) => (k ? partLabel(p).toLocaleLowerCase() : partLabel(p))).join(', ');
+export const partNames = (parts: readonly string[]) => parts.map((p, k) => (k ? lower(partLabel(p)) : partLabel(p))).join(', ');
 
 /** How a movement uses a joint. Counted from the animations, held weight calculated. */
 interface Use {

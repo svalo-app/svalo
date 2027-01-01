@@ -18,7 +18,7 @@ import { KINDS, type Kind, toolOf } from './kinds';
 import { arrived } from './made';
 import { Picture, usePictures } from './Picture';
 import { PracticeToo } from './Practice';
-import { fame, find, listed } from './search';
+import { cardio, fame, find, listed } from './search';
 import { baseId, KNOWN_VERSIONS } from './versions';
 
 /** Versions with a row of their own are not offered or ticked in the row of the plain exercise. */
@@ -273,6 +273,8 @@ export function ExerciseList({
       </ul>
     </section>
   );
+  /** Unless somebody made it their own exercise. */
+  const runs = !made.length && cardio(words);
   return (
     <div class="finder">
       <label class="search">
@@ -313,6 +315,14 @@ export function ExerciseList({
         </div>
       )}
       {!regions.length && tipped}
+      {runs && (
+        <>
+          <p class="note">{t('list.cardio')}</p>
+          <button type="button" class="btn" onClick={() => go({ at: 'running' })}>
+            {t('running')}
+          </button>
+        </>
+      )}
       {made.length > 0 && (
         <section class="area">
           <h3>{t(kit ? 'own.theirs' : 'own.yours')}</h3>
@@ -337,9 +347,13 @@ export function ExerciseList({
         </>
       )}
       {regions.length > 0 && tipped}
-      {!fits.length && !not.length && !outside.length && words && <Follower field={field} text={q} />}
-      {!fits.length && !outside.length && (
-        <p class="empty">{t(not.length ? 'list.none_here' : fav && !words ? 'list.no_favourites' : 'list.none')}</p>
+      {!fits.length && !not.length && !outside.length && words && !runs && <Follower field={field} text={q} />}
+      {!fits.length && !outside.length && !runs && (
+        <p class="empty">
+          {t(
+            not.length ? 'list.none_here' : fav && !words ? 'list.no_favourites' : !kit && !among ? 'list.none_own' : 'list.none',
+          )}
+        </p>
       )}
       {outside.length > 0 && (
         <section class="area">

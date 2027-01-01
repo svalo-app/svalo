@@ -94,7 +94,103 @@ const steps =
     await top.locator('.plain .blocks').first().scrollIntoViewIfNeeded();
     await look('exercise');
   };
+const NEW_YEAR = new Date(2027, 0, 1, 0, 20);
+/** Twenty minutes into a new month: nothing is lost, and a training written down for today stays on today. */
+const newMonth = async ({ page, top, look, press, tab, reload }) => {
+  await page.clock.install({ time: NEW_YEAR });
+  await reload();
+  await tab('history');
+  assert.equal(await top.locator('.did').count(), 0);
+  await look('nothing-yet');
+  await top.getByRole('button', { name: 'December 2026', exact: true }).click();
+  assert.equal(await top.locator('.did').count(), 1);
+  await look('month-before');
+  await press('history.later');
+  await top.locator('.cal .today').click();
+  await press('plan.add');
+  await top.locator('.rows .pick').first().click();
+  await top.locator('.dock .btn.main').click();
+  await top.locator('.dock .btn.main').click();
+  // An hour ago was the year before, and it can't end later than now.
+  await top.locator('header', { hasText: '1 Jan 0:00, 20 min' }).waitFor();
+};
+/** Two days after a workout that nobody finished: Home asks, and it is saved with its own day and length. */
+const forgotten = async ({ page, top, sheet, look, press, saw, begin, next, tab }) => {
+  await begin(1);
+  await next();
+  await page.keyboard.type('60');
+  await sheet.locator('.btn.main').click();
+  await next();
+  await tab('home');
+  assert.equal(await top.locator('.question', { hasText: 'Finish the workout?' }).count(), 0);
+  await page.evaluate(() => {
+    const { now } = Date;
+    Object.defineProperty(Date, 'now', { value: () => now() + 2 * 864e5, configurable: true });
+  });
+  await tab('history');
+  await tab('home');
+  await saw('finish.title');
+  await look('asked');
+  await top.locator('.question').getByRole('button').click();
+  await look('sheet');
+  await sheet.locator('.btn.main').click();
+  assert.match(await top.locator('.did-facts').innerText(), /^1\s+minute/);
+  await press('close');
+  assert.equal(await top.locator('.question', { hasText: 'Finish the workout?' }).count(), 0);
+};
+/** The phone kept the app open over night: what it called today is yesterday now. */
+const nextDay = async ({ page, top }) => {
+  const last = top.locator('.home small', { hasText: /^Last / }).first();
+  const before = await last.innerText();
+  await page.evaluate(() => {
+    const Now = Date;
+    const later = () => Now.now() + 864e5;
+    globalThis.Date = class extends Now {
+      constructor(...a) {
+        super(...(a.length ? a : [later()]));
+      }
+      static now = later;
+    };
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await top
+    .locator('.home small', { hasText: /^Last / })
+    .filter({ hasNotText: before })
+    .waitFor();
+};
 export const FINISHED = {
+  'the day after, when the phone kept the app open': [
+    {
+      init,
+      storage: {
+        ...storage(false),
+        ...Object.fromEntries([rec('template', 't', { id: 't', name: 'Pull', made: 1, items: [{ ex: 'pull-up', sets: 3 }] })]),
+      },
+    },
+    nextDay,
+  ],
+  'a workout that somebody forgot to finish': [
+    { init, storage: Object.fromEntries([rec('settings', 'me', { gymId: 'hall', bodyKg: 80 }), rec('gym', 'hall', hall())]) },
+    forgotten,
+  ],
+  'the first night of a month': [
+    {
+      init,
+      storage: Object.fromEntries([
+        rec('settings', 'me', { gymId: 'hall' }),
+        rec('gym', 'hall', hall()),
+        rec('workout', 'w1', {
+          id: 'w1',
+          name: 'Push',
+          start: +NEW_YEAR - 3 * DAY,
+          end: +NEW_YEAR - 3 * DAY + 36e5,
+          gym: 'hall',
+          items: [{ id: 'i1', ex: 'bench-press', sets: sets(70, 8, 8, 7) }],
+        }),
+      ]),
+    },
+    newMonth,
+  ],
   'a finished workout: muscles in the history, the time before, kilograms and Share': [
     { init, height: 869, width: 400, storage: storage(false), dark: true },
     steps(false),

@@ -55,6 +55,13 @@ struct Outer {
     gyms: Option<Vec<String>>,
 }
 
+/// A change without a body deletes.
+#[derive(Deserialize)]
+struct Takes {
+    #[serde(default)]
+    body: Option<serde::de::IgnoredAny>,
+}
+
 /// Where a phone stands: the database's timeline, its place in the person's records, and in the shared gyms.
 struct Cursor {
     rev: i64,
@@ -89,7 +96,9 @@ async fn sync(State(app): S, EvenMoved(p): EvenMoved, Body(b): Body<Box<RawValue
     if b.gyms.as_ref().is_some_and(|g| g.len() > 100) {
         return Err(Fail::invalid("At most 100 gyms at once"));
     }
-    if !b.changes.is_empty() {
+    let only_throws_away =
+        || p.may_throw_away() && b.changes.iter().all(|c| serde_json::from_str::<Takes>(c.get()).is_ok_and(|c| c.body.is_none()));
+    if !b.changes.is_empty() && !only_throws_away() {
         p.still_here()?;
     }
     let (p, b) = (Arc::new(p), Arc::new(b));

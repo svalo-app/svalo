@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="48dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="@dimen/lock_row">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/lock_row" android:orientation="horizontal">
         <TextView android:id="@+id/left0" style="@style/LockAnswerSmall" android:text="0" />
         <TextView android:id="@+id/left1" style="@style/LockAnswerSmall" android:text="1" />
         <TextView android:id="@+id/left2" style="@style/LockAnswerSmall" android:text="2" />
         <TextView android:id="@+id/left3" style="@style/LockAnswerSmall" android:text="3" />
         <TextView android:id="@+id/left4" style="@style/LockAnswerSmall" android:text="4+" />
-        <ImageView android:id="@+id/skip" style="@style/LockButton" android:layout_width="40dp" android:background="@null" android:scaleType="center" android:paddingTop="18dp" android:src="@drawable/lock_close" />
+        <ImageView android:id="@+id/skip" style="@style/LockButton" android:layout_width="40dp" android:layout_height="@dimen/lock_row" android:background="@null" android:scaleType="center" android:paddingTop="@dimen/lock_question" android:src="@drawable/lock_close" />
     </LinearLayout>
-    <TextView android:id="@+id/question" style="@style/LockText" android:textColor="@color/lock_ink" android:textSize="12dp" />
+    <TextView android:id="@+id/question" style="@style/LockQuestion" />
 </FrameLayout>

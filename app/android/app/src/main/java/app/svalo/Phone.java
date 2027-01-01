@@ -5,6 +5,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.Debug;
 import android.os.PersistableBundle;
 import com.getcapacitor.JSObject;
@@ -22,7 +23,9 @@ public class Phone extends Plugin {
         JSObject answer = new JSObject();
         answer.put("version", Build.VERSION.RELEASE);
         answer.put("level", Build.VERSION.SDK_INT);
-        answer.put("store", fromStore());
+        boolean play = forPlay(getContext());
+        answer.put("store", play || fromStore());
+        answer.put("play", play);
         call.resolve(answer);
     }
 
@@ -53,6 +56,17 @@ public class Phone extends Plugin {
         marks.putBoolean(SENSITIVE, true);
         clip.getDescription().setExtras(marks);
         return clip;
+    }
+
+    /** This is the build for Google Play, whose rules allow no way to paying elsewhere. When in doubt it is. */
+    static boolean forPlay(Context app) {
+        try {
+            PackageManager all = app.getPackageManager();
+            Bundle more = all.getApplicationInfo(app.getPackageName(), PackageManager.GET_META_DATA).metaData;
+            return more == null || more.getBoolean("app.svalo.play", true);
+        } catch (Exception e) {
+            return true;
+        }
     }
 
     /** Google Play updates what it has installed. An app from a file has to look for newer ones by itself. */

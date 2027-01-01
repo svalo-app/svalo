@@ -19,6 +19,7 @@ import {
   amount,
   bandName,
   clock,
+  displayText,
   effortColour,
   howText,
   LEFT,
@@ -37,6 +38,7 @@ import { Lanes, Ways } from '../together/Lanes';
 import { PlatesHint } from '../together/Plates';
 import { justChanged, status } from '../together/room';
 import {
+  asksHere,
   everybody,
   giveTurn,
   itemAt,
@@ -86,7 +88,7 @@ import { nextEasier, READY } from './easier';
 import { proposed } from './first-weight';
 import { lessAt } from './light';
 import { myPath, NotToday, pathTip } from './PathScreen';
-import { doneSets, group, openSets, pending, plannedKg, setReps, setWeight } from './plan';
+import { doneSets, group, hasDisplay, openSets, pending, plannedKg, setReps, setWeight } from './plan';
 import { platesFor } from './plates';
 import { WorkoutName } from './Rename';
 import { ready } from './sound';
@@ -461,6 +463,14 @@ const WhichBand = ({ s }: { s: WorkSet }) => (
     <Icon name="next" />
   </button>
 );
+/** The way to the numbers on the display of the machine, for a set that is done. */
+const DisplayLine = ({ s, k }: { s: WorkSet; k: number }) => (
+  <button type="button" class="line which-band" onClick={() => go({ at: 'display', set: k })}>
+    <span>{t('display.title')}</span>
+    <b>{displayText(s)}</b>
+    <Icon name="next" />
+  </button>
+);
 /** Whose idea the weight is. A target of one exact weight may well be the coach's, so there it only says that it is not last time's. */
 function OnlyRecommended({ i, s }: { i: Item; s: WorkSet }) {
   const exact = i.target!.kg!.every(kg => kg === s.kg);
@@ -517,6 +527,10 @@ function Sets({ l, i }: { l: Place; i: Item }) {
   const all = ways.flatMap(o => o.sets.map((s, k) => ({ o, s, k })));
   /** Each set says how it is done, once they are not all the same. */
   const ideas = ways.flatMap(o => proposed(l, o));
+  /** Whoever has a phone of their own types it in there: from here it would not reach them. */
+  const reads = !S.live || asksHere(S.live, l);
+  const last = reads && hasDisplay(i.ex) ? i.sets.findLastIndex(q => q.done) : -1;
+  const unread = last >= 0 && !displayText(i.sets[last]!) ? last : -1;
   const mixed = all.some(q => !sameHow(howOf(q.o, q.s), howOf(all[0]!.o, all[0]!.s)));
   return (
     <ol class="sets">
@@ -544,6 +558,7 @@ function Sets({ l, i }: { l: Place; i: Item }) {
                 {e.banded && calm && <WhichBand s={s} />}
                 {ideas.includes(s) && !l.hold && <OnlyRecommended i={i} s={s} />}
                 <Editor l={l} i={i} idea={ideas.includes(s)} />
+                {s.done && calm && reads && hasDisplay(o.ex) && <DisplayLine s={s} k={k} />}
                 {s.done && !l.ask && !e.timed && (
                   <div class="left">
                     <span>{t('ask.short')}</span>
@@ -592,7 +607,7 @@ function Sets({ l, i }: { l: Place; i: Item }) {
                 </span>
                 {s.done ? (
                   <>
-                    <small>{s.rir != null ? leftText(s.rir) : ''}</small>
+                    <small>{s.rir != null ? leftText(s.rir) : displayText(s)}</small>
                     <i class="tick done">
                       <Icon name="check" />
                     </i>
@@ -602,6 +617,8 @@ function Sets({ l, i }: { l: Place; i: Item }) {
                 )}
               </button>
             )}
+            {/* Read off right after the set, when the next one is on already. */}
+            {!on && calm && o === i && k === unread && <DisplayLine s={s} k={k} />}
           </li>
         );
       })}

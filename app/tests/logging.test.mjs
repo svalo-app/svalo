@@ -734,3 +734,55 @@ test('on the way to a first pull-up, one without help and without a last time is
     });
   }
 });
+test('metres and calories of a machine with a display stay with their set, and nothing else is judged by them', () => {
+  begin('ski-erg');
+  const [a, b] = items()[0].sets;
+  Object.assign(a, { kg: 0, n: 240 });
+  actions.focus(id('ski-erg'), 0);
+  actions.tick();
+  update(() => L.setDisplay(a, { m: 1000.4, kcal: 62 }));
+  assert.deepEqual([a.m, a.kcal], [1000, 62]);
+  assert.equal(L.words.setsText(items()[0]), '240 s (1000 m, 62 kcal)');
+  assert.ok(L.hasDisplay('ski-erg') && !L.hasDisplay('plank'));
+  // Not a number, less than nothing, or further than anybody skis: nothing is kept.
+  update(() => L.setDisplay(a, { m: Number.NaN, kcal: -1 }));
+  assert.ok(!('m' in a) && !('kcal' in a));
+  update(() => L.setDisplay(a, { m: 9e9 }));
+  assert.ok(!('m' in a));
+  // Taken back with the tick, and never carried into the next set or the next time.
+  update(() => L.setDisplay(a, { m: 900, kcal: 55 }));
+  assert.ok(!('m' in b));
+  const next = L.makeItem('ski-erg', items()[0]);
+  assert.ok(next.sets.every(s => s.n && !('m' in s) && !('kcal' in s)));
+  actions.focus(id('ski-erg'), 0);
+  actions.untick();
+  assert.deepEqual(
+    Object.keys(a).filter(k => ['done', 'rir', 'm', 'kcal'].includes(k)),
+    [],
+  );
+});
+test('a workout nobody finished is asked about after hours without a set, never one that is filled in', () => {
+  begin(SQUAT);
+  const { workout } = S.live;
+  const HOUR = 36e5;
+  assert.equal(actions.forgotten(workout.start + 3 * HOUR), null, 'a long break is none');
+  assert.equal(actions.forgotten(workout.start + 5 * HOUR), S.live);
+  update(() => {
+    items()[0].sets[0].done = workout.start + 2 * HOUR;
+  });
+  assert.equal(actions.forgotten(workout.start + 5 * HOUR), null, 'the last set counts');
+  assert.equal(actions.forgotten(workout.start + 7 * HOUR), S.live);
+  update(s => {
+    s.live.later = { minutes: 60 };
+  });
+  assert.equal(actions.forgotten(workout.start + 90 * HOUR), null);
+  const since = hours => L.words.sinceText(workout.start, workout.start + hours * HOUR, true);
+  assert.match(since(1), /60 min$/);
+  assert.doesNotMatch(since(40), /min/);
+  assert.notEqual(since(40).length, since(1).split('\u00a0')[0].length, 'with its day');
+});
+
+test('a clock that ran for hours counts them', () => {
+  const { clock } = L.words;
+  assert.deepEqual([0, 61e3, 3599e3, 36e5, 40 * 36e5 + 2e3].map(clock), ['0:00', '1:01', '59:59', '1:00:00', '40:00:02']);
+});

@@ -236,7 +236,8 @@ export function Sheet({
   }, [at]);
   useEffect(() => {
     const old = document.activeElement as HTMLElement | null;
-    box.current?.focus({ preventScroll: true });
+    // Somebody quick is in a field already, and what they type next must not go nowhere.
+    if (!box.current?.contains(old)) box.current?.focus({ preventScroll: true });
     const key = (e: KeyboardEvent) => {
       // Of two sheets on each other only the upper one closes.
       if (e.key === 'Escape' && [...document.querySelectorAll('[role=dialog]')].at(-1) === box.current) back();

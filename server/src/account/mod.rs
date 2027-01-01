@@ -173,9 +173,8 @@ pub fn tidy(t: &Transaction, app: &App) -> Result<(), Fail> {
     operator::tidy(t)
 }
 
-/// Only for tests.
-#[doc(hidden)]
-pub use me::delete as erase;
+/// For a plan: deletes the account with everything in it, and what the app shows about it.
+pub use me::{about_session as about, delete as erase};
 /// Only for tests: a person without a passkey.
 #[doc(hidden)]
 pub fn plain_person(db: &Db, name: &str) -> Result<(String, String), Fail> {

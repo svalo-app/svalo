@@ -92,6 +92,7 @@ declare module '*/body-viewer/src/player.js' {
     world: { P: number[][] };
     map: {
       groupOf(cell: number): string | null;
+      helper(cell: number): { id: string; name: string; of: string; line: string; share: number } | null;
       cells(load: Record<string, number>, side?: string, other?: Record<string, number>): Map<number, number>;
     };
     paint(

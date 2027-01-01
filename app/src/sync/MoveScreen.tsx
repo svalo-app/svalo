@@ -6,10 +6,11 @@ import { t } from '../i18n/i18n';
 import { back, go } from '../shared/nav';
 import { book, hush, S, say } from '../shared/store';
 import { Bar } from '../shared/ui';
-import { arrivingAs, canMove, endMove, move, movedFrom, moveOn, signedIn, stayHere, unheardAt } from './account';
+import { arrivingAs, attempt, canMove, endMove, moment, move, movedFrom, moveOn, signedIn, stayHere, unheardAt } from './account';
 import { serverNow } from './address';
 import { sync } from './engine';
 import { codeAddress } from './links';
+import { away, comeBack, deleteLater, lockOld, type OldPlace, oldPlace } from './moved';
 import { useBusy } from './waits';
 
 /** On the Account screen: the way to move, or what is still to be said about the old server. */
@@ -119,6 +120,10 @@ function After() {
   const { waiting, refused } = book.left;
   const there = !!a?.synced && !waiting;
   const [busy, run] = useBusy();
+  const [old, setOld] = useState<OldPlace>();
+  useEffect(() => {
+    if (there) void attempt(async () => setOld(await oldPlace()));
+  }, [there]);
   if (!there)
     return (
       <section>
@@ -149,6 +154,25 @@ function After() {
       </section>
       <section>
         <h2 data-own>{t('move.old', { from: said(from) })}</h2>
+        {!refused && old?.can && (
+          <>
+            <p data-own>{t('move.lock_what', { from: said(from), account: t('account') })}</p>
+            {old.since && (
+              <p class="warn" data-own>
+                {t('move.since', { from: said(from), to })}
+              </p>
+            )}
+            <button
+              type="button"
+              class="btn main"
+              disabled={busy}
+              onClick={() => run(lockOld, () => end(() => say(t('move.locked', { from: said(from) }))))}
+            >
+              {t('move.lock')}
+            </button>
+          </>
+        )}
+        {old?.locked && <p data-own>{t('move.locked', { from: said(from) })}</p>}
         <p data-own>{t('move.leave_what', { from: said(from) })}</p>
         <button type="button" class="btn wide" onClick={() => end(() => say(t('move.left', { from: said(from) })))}>
           {t('move.leave')}
@@ -163,6 +187,28 @@ function After() {
         )}
       </section>
     </>
+  );
+}
+/** On every device that is still signed in at the server somebody left. The address is text, never a way to go there: whoever held an unlocked phone may have written it. */
+export function Away({ whole }: { whole?: boolean }) {
+  const m = signedIn()?.out ? null : away();
+  const [busy, run] = useBusy();
+  if (!m) return null;
+  return (
+    <section class="question">
+      <h2>{t('away')}</h2>
+      <p data-own>{t('away.to', { to: m.to, device: m.device, when: moment(m.at) })}</p>
+      <p>{m.due ? t('away.due', { when: moment(m.due) }) : t('away.locked')}</p>
+      <p>{t('away.here')}</p>
+      <button type="button" class="btn main" disabled={busy} onClick={() => run(comeBack, () => say(t('away.back')))}>
+        {t('away.stop')}
+      </button>
+      {whole && !m.due && (
+        <button type="button" class="btn" disabled={busy} onClick={() => run(deleteLater)}>
+          {t('away.delete')}
+        </button>
+      )}
+    </section>
   );
 }
 /** An address as people say it. What is not encrypted, for tests, stays whole. */

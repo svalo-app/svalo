@@ -2,6 +2,36 @@
 
 Everything that changed in Svalo since 0.3.0, the first public version, the newest one first. The short list with pictures is in the app, under You, What is new.
 
+## 0.3.2 - 2027-01-01
+
+- After a move from your own server to my.svalo.app, the copy left behind can be locked, so that your other devices don't go on writing there. They say where you went, and any of them opens the copy again. Needs server 0.3.5 on the server you leave.
+- The ski erg takes metres and calories from the machine's display after a set.
+- 163 movements corrected against more sources. Feet in the air point forward, the front squat holds the bar on the shoulders with high elbows, upright rows keep the bar close, and arms no longer float over the floor when you lie on your side.
+- Muscles checked against 36 more studies. Rows and pull-ups now also count for the rotator cuff, exercises on one leg for the side of the hip, and turning machines no longer for the abs. The body may look a little different for old workouts too.
+- The 3D body: no more holes in deep bends, twists and with raised arms, and a clean line down the spine. The small muscle behind the elbow has its own name. It also draws a little faster.
+- Android 8 to 11: the closed notification shows the whole "Done" button on the locked screen.
+- Phones with an old web view: rows, tabs and bars stand where they should.
+- What a coach sees of a gym is said exactly: its name and equipment, and the address only if the gym is shared.
+- The app stays open on the phone for days: what Home called today was still called today the next morning. It is looked at again whenever the app comes back.
+- History on the first days of a month: a button leads to the last month with workouts. A workout filled in shortly after midnight stays on the day you picked.
+- A workout nobody finished: after 4 hours without a set Home asks whether to finish it, and shows the day it began.
+- Ready-made templates: a tap on the words adds one like the plus does, and opens it once it is added.
+- Adding a gym without a name: the button leads to the name instead of staying grey.
+- "It has closed" about a gym says that it waits for a second person, before it said "Confirmed today" at once.
+- A workout in words: `3 x AMRAP`, `3 sets, 8 reps`, numbers in front and tables from a spreadsheet are read. Lines that look like sets but can't be read, and headings such as "Day 2 - Pull", are named instead of left out silently.
+- Without a connection the body says so, and comes by itself once there is one. Before it said that the browser cannot draw it.
+- Body, Month: with large letters on a small phone Share is no longer cut off beside a long month name.
+- Account: "What is an account for?" also says how to get one.
+- A rest that ran for hours counts them, and a phone set to Turkish gets the right small letters.
+- Deleted workouts, and workouts from Hevy or intervals.icu, show the year when they are old.
+- "Let Google back up your training?" is asked after the first workout, not before it.
+- A name typed at once into an opening sheet keeps its first letters. Two quick fingers on the bodies open them once. On an iPad the share sheet takes a file. The web app on an Android tablet turns.
+- Czech and Slovak texts read as a whole and corrected.
+- Searching for a treadmill, a bike or running says that runs go under Running. An exercise Svalo doesn't have can be added as your own, and the search says so.
+- A sign-in code by mail also works on a phone whose clock runs ahead.
+- On a computer, digits typed right after opening the weight all count.
+- Built with Gradle 9.9.4 and glob 15.0.20.
+
 ## 0.3.1-3 - 2026-12-31
 
 - 29 movements corrected, among them the landmine exercises, now with both hands clasped round the bar, the waiter curl, the kettlebell hip flexion and the rope crunch. Fingers no longer go through a bar.

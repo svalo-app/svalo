@@ -28,10 +28,11 @@ import { SHIFT, shift } from './moved-day.mjs';
 import { OWN } from './own.mjs';
 import { PLANTED } from './planted.mjs';
 import { PLANTED_GYM } from './planted-gym.mjs';
+import { QUICK } from './quick.mjs';
 import { REPORTS } from './reports.mjs';
 import { RUNNING } from './running.mjs';
 import { SETTINGS } from './settings.mjs';
-import { SHARE } from './share.mjs';
+import { rec, SHARE } from './share.mjs';
 import { SPARE } from './spare.mjs';
 import { START } from './start.mjs';
 import { STAYS } from './stays.mjs';
@@ -95,9 +96,14 @@ const everyScreen = o => async x => {
   await press('ready');
   await look('ready-made');
   await top.locator('.rows .pick').nth(0).click();
-  await top.locator('.rows .pick').nth(3).click();
+  // A tap on the words does the same as the plus, and opens what was added.
+  await top.locator('.rows .row-main').nth(3).click();
   await look('ready-made-added');
   await press('undo');
+  await top.locator('.rows .row-main').nth(0).click();
+  await top.locator('.rows .pick').nth(0).waitFor({ state: 'detached' });
+  await look('ready-made-opened');
+  await back();
   assert.equal(await top.locator('.rows .pick[aria-pressed=true]').count(), 1);
   await back();
   assert.equal(await top.locator('.home .rows li').count(), 1);
@@ -266,6 +272,7 @@ const SCENARIOS = {
   ...HURTS,
   ...FOCUS,
   ...BANDS,
+  ...QUICK,
   ...EDITING,
   ...START,
   ...FINISHED,
@@ -1128,6 +1135,13 @@ const SCENARIOS = {
       await page.waitForTimeout(400);
       assert.equal(await page.getByText(words('cloud.ask')).count(), 0, 'not offered on Android 8');
       await page.evaluate(() => sessionStorage.setItem('android', '14'));
+      await reload();
+      await page.waitForTimeout(400);
+      assert.equal(await page.getByText(words('cloud.ask')).count(), 0, 'nothing to back up yet');
+      const now = Date.now();
+      const sets = [{ kg: 60, n: 8, done: now - 36e5 }];
+      const first = { id: 'w', name: 'First', start: now - 72e5, end: now - 36e5, items: [{ id: 'i', ex: 'back-squat', sets }] };
+      await page.evaluate(([k, v]) => localStorage.setItem(k, v), rec('workout', 'w', first));
       await reload();
       await saw('cloud.ask');
       await look('asked');

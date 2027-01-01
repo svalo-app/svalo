@@ -2,7 +2,7 @@
 
 import { useState } from 'preact/hooks';
 import { InEnglish } from '../exercises/InEnglish';
-import { date, facts, t } from '../i18n/i18n';
+import { day, facts, t } from '../i18n/i18n';
 import { nameOf } from '../i18n/names';
 import { go } from '../shared/nav';
 import { S, say, update } from '../shared/store';
@@ -143,7 +143,7 @@ function Connected({ done }: { done: () => void }) {
   );
 }
 const names = (l: { title: string; start: number }[]) =>
-  facts(...l.slice(0, 8).map(w => `${w.title}, ${date(w.start, { day: 'numeric', month: 'short' })}`), l.length > 8 && '…');
+  facts(...l.slice(0, 8).map(w => `${w.title}, ${day(w.start)}`), l.length > 8 && '…');
 
 function Result({ found, again }: { found: Found; again: () => void }) {
   const { fresh, changed, both, pairs, gone } = found;
@@ -239,7 +239,7 @@ function Send({ exercises }: { exercises: HevyExercise[] }) {
             <li key={w.id}>
               <div class="row-main">
                 <b>{w.name}</b>
-                <small>{date(w.start, { day: 'numeric', month: 'long' })}</small>
+                <small>{day(w.start)}</small>
                 {out > 0 && <small class="warn-text">{t('hevy.without', { n: out })}</small>}
               </div>
               <button

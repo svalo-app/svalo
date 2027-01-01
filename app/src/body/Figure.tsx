@@ -14,13 +14,14 @@ import { HALVES, isHalf } from '../exercises/halves';
 import { readyMove } from '../exercises/moves';
 import { leastFirst } from '../focus/focus';
 import { num, t } from '../i18n/i18n';
-import { englishMuscle, muscleName, muscleUse } from '../i18n/names';
+import { englishMuscle, helperLine, muscleName, muscleUse } from '../i18n/names';
 import { countFigure } from '../shared/frames';
 import { go } from '../shared/nav';
 import { useActive } from '../shared/nav-context';
 import { focusNow, S, styleNow } from '../shared/store';
 import { Icon } from '../shared/ui';
 import { P } from '../workout/effort.js';
+import { mostFirst } from '../workout/score';
 import { APART, type Camera, centerOf } from './camera';
 import {
   heatNow,
@@ -33,7 +34,7 @@ import {
   strongerScale,
   verdictShade,
 } from './colours';
-import { body, type Engine, forget, type Hit, letGo, STAGE } from './engine';
+import { body, type Engine, forget, type Hit, letGo, NoConnection, STAGE } from './engine';
 import { PAD } from './framing';
 import type { Motion } from './motion';
 
@@ -118,6 +119,7 @@ const SEEN = 0.35;
 const WORDS = 76;
 /** How much closer than the whole body two fingers begin. */
 const NEARER = 1.5;
+const NOTES = { wait: 'body.loading', failed: 'body.failed', offline: 'error.offline' } as const;
 /** Negatives take long to watch, so they start faster, and the picture says so. */
 const usualPace = (m: Motion | undefined) => (m?.[1] === 'negatives' ? FAST : 0);
 /** The speed picked for a movement stays until the app is closed. */
@@ -161,7 +163,9 @@ export function Figure({
   /** The muscle the camera was sent to, and how far from its middle it looks. */
   const focus = useRef<{ hit: Hit; off: number[] } | null>(null);
   const live = useRef<Engine | null>(null);
-  const [state, set] = useState<'wait' | 'ready' | 'failed'>('wait');
+  const [state, set] = useState<'wait' | 'ready' | 'failed' | 'offline'>('wait');
+  /** Goes up when there is a connection again after the body could not be fetched. */
+  const [tries, setTries] = useState(0);
   const [play, setPlay] = useState(!calm() && !!motion);
   const two = !!open || !!spots;
   const dots = useRef<HTMLDivElement>(null);
@@ -348,7 +352,13 @@ export function Figure({
       .catch(err => {
         console.error(err);
         forget();
-        if (!gone) set('failed');
+        if (gone) return;
+        const offline = err instanceof NoConnection;
+        set(offline ? 'offline' : 'failed');
+        if (!offline) return;
+        const retry = () => setTries(n => n + 1);
+        addEventListener('online', retry);
+        stop = () => removeEventListener('online', retry);
       });
     return () => {
       gone = true;
@@ -357,7 +367,7 @@ export function Figure({
       live.current = null;
       set('wait');
     };
-  }, [key, back, two, active, S.settings.figure]);
+  }, [key, back, two, active, S.settings.figure, tries]);
 
   const say = (id: string) => (typeof caption === 'function' ? caption(id) : (caption ?? ''));
   const halves = Object.fromEntries(Object.entries(effort).filter(([id]) => isHalf(id)));
@@ -406,7 +416,8 @@ export function Figure({
     clear?.setAttribute('aria-label', t('body.clear'));
     clear?.removeAttribute('title');
     shown.turned();
-    if (selected) shown.set(muscleName(hit?.half ?? selected), say(hit?.half ?? selected));
+    const part = hit?.helper ?? hit?.half ?? selected;
+    if (part) shown.set(muscleName(part), helperLine(part) || say(part));
     e.on.drawn = () => {
       for (const dot of dots.current?.querySelectorAll<HTMLElement>('button') ?? []) {
         const at = e.p.world.P[e.p.sk.index.get(dot.dataset.bone!)!]!;
@@ -504,7 +515,7 @@ export function Figure({
 
   return (
     <div class="figure" ref={box}>
-      {state !== 'ready' && <p class="figure-note">{t(state === 'wait' ? 'body.loading' : 'body.failed')}</p>}
+      {state !== 'ready' && <p class="figure-note">{t(NOTES[state])}</p>}
       <div class="tags" ref={tags} role="status" />
       {spots && (
         <div
@@ -706,7 +717,7 @@ export function Bars({
   const rows = (
       least
         ? leastFirst(sets, focusNow(), Object.keys(MUSCLES.groups)).map(g => [g, sets[g] ?? 0] as [string, number])
-        : every.filter(([, v]) => v >= 0.05).sort((a, b) => b[1] - a[1])
+        : every.filter(([, v]) => v >= 0.05).sort(mostFirst)
     ).slice(0, limit),
     box = useRef<HTMLDivElement>(null);
   if (selected && !rows.some(([g]) => g === selected)) rows.push([selected, sets[selected] ?? 0]);

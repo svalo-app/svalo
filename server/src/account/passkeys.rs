@@ -9,6 +9,7 @@ use crate::{
     App, At, Body, coach,
     config::Config,
     done,
+    plan::{Invited, add, is_over, plan},
     shared::{
         auth::{self, EvenPaused, Visitor},
         db,
@@ -18,7 +19,7 @@ use crate::{
         secret,
         share::Share,
         text,
-        time::now,
+        time::{MINUTE, now},
     },
 };
 use axum::{
@@ -89,6 +90,13 @@ fn known(t: &Transaction, user: &str) -> Result<Vec<CredentialID>, Fail> {
         .map(|data| Ok(serde_json::from_str::<Passkey>(&data?)?.cred_id().clone()))
         .collect()
 }
+/// Where a plan lets people join without one: an invite for `enter` in the same step, that nobody else ever sees. No maker and no
+/// number, so it is in no list, counts for nobody, and tells the owner nothing.
+pub fn own_invite(t: &Transaction) -> Result<String, Fail> {
+    let code = secret::token("")?;
+    t.execute("INSERT INTO invites (hash, kind, owner, expires) VALUES (?1, 'join', 0, ?2)", params![secret::hash(&code), now() + MINUTE])?;
+    Ok(code)
+}
 /// Somebody came with an invite that opens nothing.
 pub fn wrong_invite(app: &App) -> impl Fn(&Fail) {
     |e| {
@@ -122,6 +130,8 @@ fn find_invite(t: &Transaction, code: &str) -> Result<Opens, Fail> {
     }
     match (kind.as_str(), user) {
         ("join", None) => Ok(Opens::New { owner, plans_for: None }),
+        // A link of somebody whose time is over changes nothing of theirs
+        ("coach", Some(client)) if is_over(t, &client)? => Err(gone()),
         ("coach", Some(client)) => Ok(Opens::New { owner: false, plans_for: Some((client, share)) }),
         ("recover", Some(user)) => Ok(Opens::Back { user }),
         _ => Err(gone()),
@@ -174,7 +184,8 @@ pub fn enter(
         Opens::Back { user } => (Some(user), false, None),
         Opens::New { owner, plans_for } => (None, owner, plans_for),
     };
-    let maker: Option<String> = t.query_row("DELETE FROM invites WHERE hash = ?1 RETURNING maker", [secret::hash(code)], |r| r.get(0))?;
+    let (maker, expires): (Option<String>, i64) =
+        t.query_row("DELETE FROM invites WHERE hash = ?1 RETURNING maker, expires", [secret::hash(code)], |r| Ok((r.get(0)?, r.get(1)?)))?;
     let at = now();
     let (user, back) = if let Some(invited) = &invited {
         if meant.is_some_and(|m| m != invited) {
@@ -188,6 +199,7 @@ pub fn enter(
         if let Some((client, share)) = &plans_for {
             coach::begin(t, client, (user, &name), *share)?;
         }
+        plan().invited(t, &Invited { user, owner, by_coach: plans_for.is_some(), made: expires - super::INVITE_LIFE })?;
         (user, None)
     };
     if invited.is_some() {
@@ -305,10 +317,21 @@ pub struct Look {
 }
 pub async fn look(State(app): S, visitor: Visitor, Body(b): Body<Look>) -> Result<Json<Value>, Fail> {
     visitor.door(&app, Kind::Join, 20)?;
-    app.db.run(move |t| t.query_row("SELECT i.kind, i.history, i.weight, i.expires, u.name, coalesce(i.starts, 0), i.n IS NOT NULL FROM invites i LEFT JOIN users u ON u.id = i.maker WHERE i.hash = ?1 AND i.expires > ?2 AND i.stopped = 0", params![secret::hash(&b.code), now()],
-        |r| Ok((r.get::<_, i64>(5)?, json!({ "kind": r.get::<_, String>(0)?, "history": r.get::<_, bool>(1)?, "weight": r.get::<_, bool>(2)?, "expires": r.get::<_, i64>(3)?, "from": r.get::<_, Option<String>>(4)?, "joins": r.get::<_, bool>(6)? })))).optional()?
-        .ok_or_else(|| Fail::forbidden("This invite was used already or has expired"))
-        .and_then(|(starts, about)| if starts > now() { Err(Fail::not_yet(starts)) } else { Ok(about) })).await.inspect_err(wrong_invite(&app)).map(Json)
+    app.db.run(move |t| {
+        let (starts, owner, mut about) = t.query_row("SELECT i.kind, i.history, i.weight, i.expires, u.name, coalesce(i.starts, 0), i.n IS NOT NULL, i.owner FROM invites i LEFT JOIN users u ON u.id = i.maker WHERE i.hash = ?1 AND i.expires > ?2 AND i.stopped = 0", params![secret::hash(&b.code), now()],
+            |r| Ok((r.get::<_, i64>(5)?, r.get::<_, bool>(7)?, json!({ "kind": r.get::<_, String>(0)?, "history": r.get::<_, bool>(1)?, "weight": r.get::<_, bool>(2)?, "expires": r.get::<_, i64>(3)?, "from": r.get::<_, Option<String>>(4)?, "joins": r.get::<_, bool>(6)? })))).optional()?
+            .ok_or_else(|| Fail::forbidden("This invite was used already or has expired"))?;
+        if starts > now() {
+            return Err(Fail::not_yet(starts));
+        }
+        let kind = about.get("kind").and_then(Value::as_str).unwrap_or_default();
+        if kind != "recover" {
+            let made = about.get("expires").and_then(Value::as_i64).unwrap_or_default() - super::INVITE_LIFE;
+            let more = plan().about_invite(t, &Invited { user: "", owner, by_coach: kind == "coach", made })?;
+            add(&mut about, more);
+        }
+        Ok(about)
+    }).await.inspect_err(wrong_invite(&app)).map(Json)
 }
 
 pub async fn signin_start(State(app): S, visitor: Visitor) -> Result<Json<Value>, Fail> {

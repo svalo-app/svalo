@@ -147,6 +147,24 @@ export const setReps = (i: Item, k: number, n: number) =>
       s.n = n;
     },
   );
+/** Machines that say how far it went and what it took. */
+export const hasDisplay = (ex: string) => exercise(ex).needs.some(g => g.includes('ski-erg'));
+/** The highest numbers that can be meant: a day of skiing. */
+export const FURTHEST = { m: 200_000, kcal: 20_000 };
+export function setDisplay(s: WorkSet, seen: Pick<WorkSet, 'm' | 'kcal'>) {
+  for (const k of ['m', 'kcal'] as const) {
+    const n = Math.round(seen[k] ?? 0);
+    if (n > 0 && n <= FURTHEST[k]) s[k] = n;
+    else delete s[k];
+  }
+}
+/** Not done after all: what was said about it goes with it. */
+export function notDone(s: WorkSet) {
+  delete s.done;
+  delete s.rir;
+  delete s.m;
+  delete s.kcal;
+}
 export const setBand = (i: Item, k: number, band: WorkSet['band']) =>
   onward(
     i,

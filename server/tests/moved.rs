@@ -71,6 +71,8 @@ async fn any_device_takes_it_back_without_a_confirmation() {
     s.person("Petr").post(&format!("/api/later/{id}/stop"), json!({})).await.fails("not_found");
     let me = s.send(&other, "POST", &format!("/api/later/{id}/stop"), json!({})).await.ok();
     assert_eq!(me["moved"], Value::Null);
+    // Somebody else may have typed that address
+    assert!(kinds(&eva).await.iter().all(|k| k.0 != "moved"));
     eva.save("note", "dip", 0, json!({ "text": "still here" })).await;
     days(&s, 40).await;
     eva.get("/api/me").await.ok();
@@ -172,6 +174,22 @@ async fn an_older_copy_of_the_database_deletes_nothing_by_itself() {
     days(&s, 40).await;
     assert_eq!(s.count("SELECT count(*) FROM users"), 1);
     assert_eq!(s.count("SELECT count(*) FROM later WHERE what = 'locked'"), 1);
+}
+/// Whoever runs the server ends all sign-ins of a stolen phone. The copy must neither open again nor be deleted while nobody can stop it.
+#[tokio::test]
+async fn signed_out_by_the_operator_it_stays_locked_and_is_not_deleted() {
+    let s = server();
+    let eva = s.person("Eva");
+    eva.post("/api/me/moved", json!({ "to": NEW, "delete": true })).await.ok();
+    s.sql(&format!(
+        "INSERT INTO later (id, user, what, arg, device, at, due) VALUES ('l', '{}', 'leave', '', 'x', 1, 9000000000000)",
+        eva.id
+    ));
+    s.app.db.now(|t| svalo_server::account::operator::sign_out(t, &eva.id, false)).unwrap();
+    let left = "SELECT count(*) FROM later WHERE what = 'locked'";
+    assert_eq!((s.count("SELECT count(*) FROM later"), s.count(left)), (1, 1), "every other step is forgotten");
+    days(&s, 40).await;
+    assert_eq!((s.count("SELECT count(*) FROM users"), s.count(left)), (1, 1));
 }
 #[tokio::test]
 async fn a_room_ends_within_a_minute() {

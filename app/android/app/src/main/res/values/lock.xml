@@ -25,10 +25,14 @@
         <item name="android:layout_weight">1</item>
         <item name="android:layout_marginEnd">4dp</item>
     </style>
-    <!-- 48 dp for the finger, of which the question takes the upper part. -->
+    <!-- What a closed notification has for us. Android 8: 92 - 37.5 above - 16 below = 38.5 dp, Android 9 to 11: 106 - 46 - 20 = 40 (AOSP, dimens.xml of SystemUI and of core). From Android 12 on 48, in values-v31. -->
+    <dimen name="lock_row">38dp</dimen>
+    <!-- The upper part of that, for the question. Up to Android 11 it stands in the line above, also when closed. -->
+    <dimen name="lock_question">0dp</dimen>
     <style name="LockAnswerSmall" parent="LockAnswer">
+        <item name="android:layout_height">@dimen/lock_row</item>
         <item name="android:background">@drawable/lock_answer</item>
-        <item name="android:paddingTop">18dp</item>
+        <item name="android:paddingTop">@dimen/lock_question</item>
     </style>
     <style name="LockNumber">
         <item name="android:layout_width">wrap_content</item>
@@ -46,5 +50,10 @@
         <item name="android:textSize">14dp</item>
         <item name="android:maxLines">1</item>
         <item name="android:ellipsize">end</item>
+    </style>
+    <style name="LockQuestion" parent="LockText">
+        <item name="android:textColor">@color/lock_ink</item>
+        <item name="android:textSize">12dp</item>
+        <item name="android:visibility">gone</item>
     </style>
 </resources>

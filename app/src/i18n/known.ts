@@ -13,6 +13,8 @@ import {
   englishPart,
   groupName,
   HALF,
+  HELPERS,
+  helperLine,
   muscleName,
   muscleUse,
   partName,
@@ -83,10 +85,11 @@ function build(): Index {
     add(plainName(e.id), `exercise:${e.id}`);
     add(englishName(e.id), `exercise:${e.id}`);
   }
-  for (const id of [...Object.keys(MUSCLES.groups), ...Object.keys(HALF)]) {
+  for (const id of [...Object.keys(MUSCLES.groups), ...Object.keys(HALF), ...Object.keys(HELPERS)]) {
     add(muscleName(id), `muscle:${id}`);
     add(englishMuscle(id), `muscle:${id}`);
   }
+  for (const id of Object.keys(HELPERS)) add(helperLine(id), 'muscle.use');
   for (const id of Object.keys(USES.groups)) add(muscleUse(id), 'muscle.use');
   for (const r of REGIONS) add(regionName(r.id), `region:${r.id}`);
   for (const p of PARTS) {

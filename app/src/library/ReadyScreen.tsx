@@ -7,7 +7,7 @@ import { fitsHere, OnlyHere } from '../plans/OnlyHere';
 import { go } from '../shared/nav';
 import { here, S, say, update } from '../shared/store';
 import { Bar, Icon } from '../shared/ui';
-import { deleteTemplate } from '../workout/actions';
+import { deleteTemplate, editTemplate } from '../workout/actions';
 import { lacking } from '../workout/HomeScreen';
 import type { Planned } from '../workout/types';
 import { GROUPS, idOf, READY, readyName, templateOf } from './ready';
@@ -45,24 +45,36 @@ export function ReadyScreen() {
                 const on = !!mine;
                 const { items, swapped } = mine ? { items: mine.items, swapped: 0 } : forHere(r);
                 const no = lacking({ items });
+                const what = (
+                  <>
+                    <b>{readyName(r)}</b>
+                    {r.times && <small>{t('ready.times', { n: r.times })}</small>}
+                    <small data-own={on || undefined}>{items.map(i => `${plainName(i.ex)} ${i.sets}×`).join(', ')}</small>
+                    {swapped > 0 && <small>{t('ready.swapped', { n: swapped })}</small>}
+                    {no > 0 && (
+                      <small class="warn-text">
+                        {fitsHere() && !mine
+                          ? t('plans.none_close', { what: list(lacks(items)) })
+                          : t('home.not_here', { n: no })}
+                      </small>
+                    )}
+                  </>
+                );
                 return (
                   <li key={r.id}>
-                    <div class="row-main">
-                      <b>{readyName(r)}</b>
-                      {r.times && <small>{t('ready.times', { n: r.times })}</small>}
-                      <small data-own={on || undefined}>{items.map(i => `${plainName(i.ex)} ${i.sets}×`).join(', ')}</small>
-                      {swapped > 0 && <small>{t('ready.swapped', { n: swapped })}</small>}
-                      {no > 0 && (
-                        <small class="warn-text">
-                          {fitsHere() && !mine
-                            ? t('plans.none_close', { what: list(lacks(items)) })
-                            : t('home.not_here', { n: no })}
-                        </small>
-                      )}
-                    </div>
+                    {mine ? (
+                      <button type="button" class="row-main" onClick={() => editTemplate(mine)}>
+                        {what}
+                      </button>
+                    ) : (
+                      <label class="row-main" for={`ready-${r.id}`}>
+                        {what}
+                      </label>
+                    )}
                     <button
                       type="button"
                       class="pick"
+                      id={`ready-${r.id}`}
                       aria-pressed={on}
                       aria-label={t('ready.add', { name: readyName(r) })}
                       onClick={() => (on ? deleteTemplate(idOf(r)) : add(r))}

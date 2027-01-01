@@ -166,6 +166,17 @@ async function pretend(x) {
 }
 
 const phones = [];
+/** Workouts in History since December 2026, which holds the made-up one below. History shows one month at a time. */
+async function logged(x) {
+  const now = new Date();
+  let n = 0;
+  await x.tab('history');
+  for (let k = (now.getFullYear() - 2026) * 12 + now.getMonth() - 11; k >= 0; k--) {
+    n += await x.top.locator('.rows .row-main').count();
+    if (k) await x.press('history.earlier');
+  }
+  return n;
+}
 try {
   // Done with the made-up weights that an earlier build filled in. It looks like any other workout.
   const set = (kg, n) => ({ kg, n, done: 1 });
@@ -197,8 +208,7 @@ try {
   await setting(eva, 'account');
   await eva.look('account');
   await home(eva);
-  await eva.tab('history');
-  assert.equal(await eva.top.locator('.rows .row-main').count(), 2);
+  assert.equal(await logged(eva), 2);
   await setting(eva, 'account');
   console.log('ok  joined with an invite link and a passkey');
 
@@ -242,8 +252,7 @@ try {
   await home(eva);
   await eva.tab('home');
   assert.equal(await card(eva).count(), 0, 'gone on the other device too');
-  await eva.tab('history');
-  assert.equal(await eva.top.locator('.rows .row-main').count(), 1);
+  assert.equal(await logged(eva), 1);
   // Shown made-up workouts stay on the device: a new one would have none of them.
   console.log('ok  a made-up workout on the server is found, removed everywhere, and nothing else is touched');
   await home(eva);
@@ -253,8 +262,7 @@ try {
   await tablet.press('account.sync');
   await wait(500);
   await home(tablet);
-  await tablet.tab('history');
-  await tablet.page.locator('.rows .row-main').nth(1).waitFor();
+  assert.equal(await logged(tablet), 2);
   await tablet.tab('library');
   await tablet.page.getByText('Our plan').waitFor();
   console.log('ok  a second device with a code has the workout and the template');
@@ -286,8 +294,7 @@ try {
     assert.deepEqual(names.map(n => n.trim()).sort(), ['Green one', 'Red one']);
     await home(who);
   }
-  await eva.tab('history');
-  assert.equal(await eva.top.locator('.rows .row-main').count(), 2, 'the workouts are untouched');
+  assert.equal(await logged(eva), 2, 'the workouts are untouched');
   console.log('ok  bands added on two devices without a connection are on both');
 
   // ---- a second person, and a shared gym

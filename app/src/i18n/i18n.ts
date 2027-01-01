@@ -85,6 +85,8 @@ export const byName = (a: string, b: string) =>
   kept('names', {}, l => new Intl.Collator(l), exerciseLanguage(exercises).locale).compare(a, b);
 /** Short facts in one line. They are no sentences, so no full stops; the space before the dot keeps it off the start of a line. */
 export const facts = (...all: (string | false | null | undefined)[]) => all.filter(Boolean).join('\u00a0· ');
+/** In the language of the app: a phone set to Turkish would make another letter of a capital I. */
+export const lower = (s: string) => s.toLocaleLowerCase(locale());
 export const upper = (s: string) => s && s[0]!.toLocaleUpperCase(locale()) + s.slice(1);
 
 const own = (of: Record<string, string> | undefined, id: string) => (of && Object.hasOwn(of, id) ? of[id] : undefined);

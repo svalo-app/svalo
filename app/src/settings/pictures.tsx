@@ -55,6 +55,30 @@ const PICTURES: Record<string, () => ComponentChildren> = {
       </text>
     </>
   ),
+  shares: () => (
+    <>
+      <FlatBody side="back" x={80} y={-14} size={2.1} worked={{ lats: 0.9, traps: 0.5 }} />
+      {[1, -1].map(half => (
+        <path
+          key={half}
+          class="gold"
+          d="M9 37C13 31 21 28 28 28C30 35 21 45 13 48C11 45 9 41 9 37Z"
+          transform={`translate(80 0) scale(${half} 1)`}
+        />
+      ))}
+    </>
+  ),
+  display: () => (
+    <>
+      <rect class="shape" x="14" y="10" width="132" height="80" rx="10" />
+      <text class="ink" x="80" y="42" font-size="26" text-anchor="middle">
+        250 m
+      </text>
+      <text class="gold" x="80" y="76" font-size="26" text-anchor="middle">
+        18 kcal
+      </text>
+    </>
+  ),
 };
 export const DRAWN = Object.keys(PICTURES);
 

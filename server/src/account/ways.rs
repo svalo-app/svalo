@@ -1,6 +1,7 @@
 //! What all ways to sign in share: letting a device in, confirming on one that is in already, what counts as new, and that
 //! nobody removes their last way.
 use super::{back, later, me, passkeys};
+use crate::plan::{add, plan};
 use crate::{
     App,
     shared::{
@@ -23,7 +24,10 @@ const KNOWN: i64 = 180 * DAY;
 
 /// Which ways this server offers beside passkeys and spare keys.
 pub async fn show(State(app): S) -> Json<Value> {
-    Json(json!({ "mail": app.post.on(), "password": app.post.on(), "google": app.google.on(), "app": app.config.app_link.is_some() }))
+    let mut ways =
+        json!({ "mail": app.post.on(), "password": app.post.on(), "google": app.google.on(), "app": app.config.app_link.is_some() });
+    add(&mut ways, plan().ways(&app));
+    Json(ways)
 }
 
 /// Somebody has just shown that they are `user`.

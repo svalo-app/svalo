@@ -264,7 +264,7 @@ function retry() {
   if (failed < 5) later = setTimeout(() => void sync(), 5000 * 2 ** failed++);
 }
 export const syncing = () => running !== null;
-/** When a paused account was last tried. It is asked at a start, after a tap, and once an hour, not after every change. */
+/** When a paused account, or one that moved away, was last tried. It is asked at a start, after a tap, and once an hour, not after every change. */
 let rested = 0;
 /** This device counted as new at the last try. The server takes only so much from a new one and refuses the rest until then. */
 let wasNew = false;
@@ -277,7 +277,7 @@ const HOUR = 36e5;
 export function sync(tapped = false): Promise<void> {
   void finishSignOut();
   if (!signedIn() || signedIn()!.out) return Promise.resolve();
-  if (!tapped && signedIn()!.paused && Math.abs(Date.now() - rested) < HOUR) return Promise.resolve();
+  if (!tapped && (signedIn()!.paused || me()?.moved) && Math.abs(Date.now() - rested) < HOUR) return Promise.resolve();
   if (running) {
     again = true;
     return running;
@@ -285,7 +285,7 @@ export function sync(tapped = false): Promise<void> {
   const isNew = newUntil() > 0;
   if (wasNew && !isNew) book.retry();
   wasNew = isNew;
-  running = rounds()
+  running = (me()?.moved ? stillAway().then(rounds) : rounds())
     .then(() => {
       failed = 0;
       serverRefuses(false);
@@ -300,6 +300,10 @@ export function sync(tapped = false): Promise<void> {
         rested = Date.now();
         if (!signedIn()?.paused && !S.live) say(t('error.paused'));
         note({ paused: true });
+      } else if (e.code === 'moved') {
+        // Hearing where to is part of refreshMe. From then on this device only reads there.
+        if (!S.live) say(t('error.moved'));
+        return refreshMe().catch(() => {});
       } else if (e.code === 'invalid') {
         if (!signedIn()?.stuck) say(t('account.stuck'));
         note({ stuck: true }); // tried again every few minutes and after every change
@@ -325,9 +329,17 @@ async function leaveDeleted(mine: number) {
   }
   settled();
 }
+/** Somebody who went to another server may have come back, on any of their devices. */
+async function stillAway() {
+  rested = Date.now();
+  await refreshMe();
+}
+const NOTHING = { changes: [], sent: [] };
 async function rounds() {
   again = false;
   const mine = turn();
+  /** Locked, because the person went to another server: it still tells, but takes nothing. What is new here waits. */
+  const locked = !!me()?.moved;
   let cursor = signedIn()?.cursor ?? null;
   let whole = !cursor;
   if (whole && book.anyCopied()) {
@@ -340,7 +352,7 @@ async function rounds() {
   /** While the server is getting back what it lost: the records it still had. */
   let had: Set<string> | null = null;
   for (let k = 0; k < MOST_ROUNDS; k++) {
-    const { changes, sent } = batch(book.unsent());
+    const { changes, sent } = locked ? NOTHING : batch(book.unsent());
     for (const r of sent) if (r.body && twoSided(r.kind)) went.set(keyOf(r), (went.get(keyOf(r)) ?? new Set()).add(text(r.body)));
     const a = await call<SyncAnswer>('POST', '/sync', { v: 1, cursor, changes, gyms: followed().slice(0, MOST_FOLLOWED) });
     if (turn() !== mine) return; // signed out meanwhile, or somebody else is here now
@@ -356,7 +368,7 @@ async function rounds() {
     if (turn() !== mine) return;
     if (a.notices !== signedIn()?.notices) asked = 0; // perhaps somebody came into the account
     note({ cursor, notices: a.notices, proposals: a.proposals, synced: Date.now() });
-    if (a.more || open || book.unsent(1).changes.length) continue;
+    if (a.more || open || (!locked && book.unsent(1).changes.length)) continue;
     if (!whole && signedIn()?.kinds !== KINDS) {
       // Only now that the deletions are in: an answer from the start leaves them out.
       whole = true;
@@ -366,10 +378,10 @@ async function rounds() {
     if (signedIn()?.kinds !== KINDS) note({ kinds: KINDS });
     break;
   }
-  await sendGyms();
+  if (!locked) await sendGyms();
   await missingGyms();
   await sortNews();
-  if (Date.now() - asked < OFTEN) return;
+  if (locked || Date.now() - asked < OFTEN) return;
   await after();
   asked = Date.now();
 }

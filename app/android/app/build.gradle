@@ -20,7 +20,8 @@ android {
         // The link brings a sign-in back from the browser. Without one the server's own host stands there: Android 11 and older verify all hosts together.
         def host = new URI(rootProject.file('../android-host.txt').text.trim()).host
         def link = rootProject.file('../android-link.txt').text.trim()
-        manifestPlaceholders = [svaloHost: host, linkHost: link ? new URI(link).host : host]
+        // -Pplay: the bundle for Google Play. The only difference is one line of the manifest, see "Google Play" in README.md.
+        manifestPlaceholders = [svaloHost: host, linkHost: link ? new URI(link).host : host, forPlay: project.hasProperty('play') ? 'true' : 'false']
         // The web part that updates itself: whose server, for which version, and the public key of whoever may sign one. An empty key switches it off.
         def version = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json')).version
         buildConfigField 'String', 'HOME', '"' + rootProject.file('../android-host.txt').text.trim() + '"'
@@ -60,6 +61,15 @@ dependencies {
     testImplementation "org.robolectric:robolectric:$robolectricVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+// A file for Google Play may not lead to paying elsewhere, the one from the website may. So neither can take the other's place by mistake.
+gradle.taskGraph.whenReady { graph ->
+    def play = project.hasProperty('play')
+    def makes = { name -> graph.allTasks.any { it.project == project && it.name == name } }
+    if (android.defaultConfig.applicationId == 'app.svalo' && (makes('bundleRelease') && !play || makes('assembleRelease') && play)) {
+        throw new GradleException('The file for Google Play is made with "gradlew :app:bundleRelease -Pplay", the one for the website with "gradlew assembleRelease" without -Pplay.')
+    }
 }
 
 // 1.2.18-2 is a web part for the installed 1.2.18, never a file of its own: phones would not know which one is newer.

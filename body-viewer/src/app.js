@@ -226,8 +226,13 @@ async function start() {
           : 'not trained here',
       cap = t => t[0].toUpperCase() + t.slice(1),
       use = uses.groups[S.sel]?.en || '';
+    const small = S.cell == null ? null : p.map.helper(S.cell);
     if (S.sel)
-      tag.set(S.tapped || NAME(S.sel), S.tapped && S.tapped !== NAME(S.sel) ? `${NAME(S.sel)}, ${said}` : cap(said), use);
+      tag.set(
+        S.tapped || NAME(S.sel),
+        small ? small.line : S.tapped && S.tapped !== NAME(S.sel) ? `${NAME(S.sel)}, ${said}` : cap(said),
+        small ? '' : use,
+      );
     $('tapName').textContent = S.sel && O.four ? S.tapped || NAME(S.sel) : '';
     $('tapText').textContent = S.sel
       ? O.four || innerWidth <= 600

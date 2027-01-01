@@ -46,6 +46,7 @@ const OPEN = new Set<Route['at']>([
   'styleHere',
   'bands',
   'bandPick',
+  'display',
   'band',
   'bandTest',
   'changes',

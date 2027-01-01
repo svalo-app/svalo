@@ -24,6 +24,7 @@ Everything here is in the app now. A star (*) means that it works in our tests, 
 - Any band: thin, medium or thick, or your own ones by name
 - Too easy or too hard today? "Variant" shows harder and easier ways, grip and tempo with their movement
 - Which plates go on each side
+- The ski erg takes metres and calories from its display too
 - A rest timer, also on a locked Android phone*, and logging from the lock screen*
 - Taking Turns: two to four people on one phone, or a phone each*
 - Everything works without a connection
@@ -60,6 +61,7 @@ Everything here is in the app now. A star (*) means that it works in our tests, 
 - Finished sets into your watch's activity at intervals.icu*, in our Android app with an account on the official server
 - A finished workout as text and picture for Strava
 - Your own server: one program, one database file
+- From your own server to the official one, in our Android app. The copy left behind can be locked*
 
 ## Languages
 - The app in English, Czech and Slovak

@@ -18,6 +18,12 @@ export function muscleMap(model, data) {
     ];
     cellsOf[g].forEach(c => groupOf.set(c, g));
   }
+  const helpers = new Map(
+    model.structures.flatMap(s => {
+      const h = data.helpers?.[base(s.id)];
+      return h ? [[s.cell, { id: base(s.id), ...h }]] : [];
+    }),
+  );
   const kind = new Map(model.structures.map(s => [s.cell, s.layer]));
   model.patches.forEach(p => kind.set(p.cell, 'muscles'));
   return {
@@ -25,6 +31,13 @@ export function muscleMap(model, data) {
     groupOf(cell) {
       const p = model.patches.find(p => p.cell === cell);
       return groupOf.get(cell) || (p && groupOf.get(byId.get(p.covering).cell)) || null;
+    },
+    /** A small muscle that only helps the group it counts with, { id, name, of, line, share }, or null. */
+    helper: cell => helpers.get(cell) ?? null,
+    /** Colours that mean work are weaker on the helpers. Changes and returns cells. */
+    soften(cells) {
+      for (const [c, h] of helpers) if (cells.has(c)) cells.set(c, cells.get(c) * h.share);
+      return cells;
     },
     /** A tapped cell and everything drawn with it: the muscle, its tendon sheet and the spots where it covers another muscle. */
     together(cell) {

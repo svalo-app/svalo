@@ -25,7 +25,7 @@ pub fn config() -> Config {
     Config {
         origin: ORIGIN.parse().unwrap(),
         above: None,
-        database: "unused".into(),
+        database: ":memory:".into(),
         listen: String::new(),
         catalog: None,
         web: None,
@@ -53,7 +53,9 @@ pub fn server() -> Server {
     server_with(config(), Db::in_memory().unwrap())
 }
 pub fn server_with(config: Config, db: Db) -> Server {
-    let app = App::new(config, db).unwrap();
+    server_of(App::new(config, db).unwrap())
+}
+pub fn server_of(app: Arc<App>) -> Server {
     let gym = json!({ "id": "hall", "name": "Iron Hall", "removed": false, "answers": HAS.split(' ').map(|p| (p, "here")).collect::<BTreeMap<_, _>>(), "bars": [
         { "id": "barbell", "part": "barbell", "kg": 20 }, { "id": "ez-bar", "part": "ez-bar", "kg": 10 }, { "id": "trap-bar", "part": "trap-bar", "kg": 25 }
     ] });

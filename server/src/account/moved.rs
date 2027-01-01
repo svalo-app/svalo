@@ -24,7 +24,7 @@ const KEPT: i64 = 30 * DAY;
 /// In `later`: `due` is when the copy is deleted.
 pub const LEAVES: &str = "moved";
 /// In `later`: nobody confirmed that it may be deleted. `due` is when the person is reminded again.
-const LOCKED: &str = "locked";
+pub const LOCKED: &str = "locked";
 const LONGEST: usize = 200;
 
 /// Another server, as it is shown to the person: `https://` and a host, nothing else.
@@ -151,6 +151,18 @@ pub fn still_here(t: &Transaction, user: &str) -> Result<(), Fail> {
         })?;
     // Not where to: that is only for the person
     if gone { Err(Fail::forbidden("This person moved to another server")) } else { Ok(()) }
+}
+/// The step `what` was stopped. Then the address goes from their list too: somebody else may have typed it on an unlocked phone.
+pub fn taken_back(t: &Transaction, user: &str, what: &str) -> Result<(), Fail> {
+    if what == LEAVES || what == LOCKED {
+        t.execute("DELETE FROM notices WHERE user = ?1 AND kind = 'moved'", [user])?;
+    }
+    Ok(())
+}
+/// All sign-ins ended, so nobody is left who could stop the deletion. It needs a new yes, but the copy stays locked.
+pub fn without_an_end(t: &Transaction, user: &str) -> Result<(), Fail> {
+    t.execute("UPDATE later SET what = ?2 WHERE user = ?1 AND what = ?3", [user, LOCKED, LEAVES])?;
+    Ok(())
 }
 /// After an older copy took the place of the database. A stop that came later is not in it, so nothing is deleted without a new yes.
 pub const PUT_BACK: &str = "UPDATE later SET what = 'locked' WHERE what = 'moved'; DELETE FROM later WHERE what <> 'locked';";

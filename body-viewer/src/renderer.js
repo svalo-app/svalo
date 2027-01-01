@@ -2,7 +2,7 @@
 // A frame draws only the triangles that can ever show (tools/surface.mjs) and works the overhead shadow out again only when the pose changes.
 import { add, sub, mul, cross, dot, len, unit, rad, qrot } from './math.js';
 import { REST, hex } from './colors.js';
-import { KIND, joints, slopes } from './model.js';
+import { KIND, BONE, joints, slopes } from './model.js';
 import * as G from './shaders.js';
 import { finer, between } from './finer.js';
 import { HIDDEN, Hidden } from './hidden.js';
@@ -460,7 +460,7 @@ export class Renderer {
             ? 8
             : /^(latissimus|teres_major)/.test(s.id)
               ? 11
-              : KIND[s.id] || (s.layer === 'connective' ? 7 : 0),
+              : KIND[s.id] || (s.layer === 'connective' ? 7 : s.layer === 'bones' ? BONE : 0),
       ]),
     );
     for (const q of model.patches) kind.set(q.cell, KIND[q.covering] || 0);
@@ -1041,6 +1041,7 @@ export class Renderer {
     gl.uniform1f(u.scale, this.model.scale);
     gl.uniform1f(u.push, push);
     gl.uniform1f(u.back, back);
+    gl.uniform1f(u.deep, this.look === 'muscle' ? 1 : 0); // `sunk` in model.js
     if (u.place || u.waist || u.way) this.hidden.tell(u, box);
     if (u.ratio) gl.uniform1f(u.ratio, this.ratioNow);
     gl.uniform3fv(u.eye, this.cam.eye);

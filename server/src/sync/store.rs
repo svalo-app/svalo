@@ -107,12 +107,9 @@ impl Record {
 const COLUMNS: &str = "kind, id, rev, body, by, at, base, session";
 
 pub fn get(t: &Transaction, user: &str, kind: Kind, id: &str) -> Result<Option<Record>, Fail> {
-    Ok(t.query_row(
-        &format!("SELECT {COLUMNS} FROM records WHERE user = ?1 AND kind = ?2 AND id = ?3"),
-        params![user, kind.name(), id],
-        Record::read,
-    )
-    .optional()?)
+    Ok(t.prepare_cached(&format!("SELECT {COLUMNS} FROM records WHERE user = ?1 AND kind = ?2 AND id = ?3"))?
+        .query_row(params![user, kind.name(), id], Record::read)
+        .optional()?)
 }
 /// All that exist now, the latest change first.
 pub fn all(t: &Transaction, user: &str, kind: Kind) -> Result<Vec<Record>, Fail> {
@@ -172,7 +169,7 @@ pub fn count(t: &Transaction, user: &str) -> Result<Value, Fail> {
     Ok(Value::Object(found))
 }
 pub fn seq(t: &Transaction, user: &str) -> Result<i64, Fail> {
-    Ok(t.query_row("SELECT seq FROM users WHERE id = ?1", [user], |r| r.get(0))?)
+    Ok(t.prepare_cached("SELECT seq FROM users WHERE id = ?1")?.query_row([user], |r| r.get(0))?)
 }
 
 /// Versions that an open notice offers to go back to. They stay until the person has decided or their time is over.
@@ -191,10 +188,12 @@ pub struct Budget {
     coach: Option<i64>,
     /// The new sign-in that writes, if it is one.
     back: Option<String>,
+    /// How many records there are, once somebody had to know. Counted anew for each of thousands, a large import takes minutes.
+    records: Option<i64>,
 }
 impl Budget {
     pub fn own(t: &Transaction, user: &str, back: Option<&str>) -> Result<Self, Fail> {
-        Ok(Budget { left: ROOM - used(t, user)?, coach: None, back: back.map(str::to_owned) })
+        Ok(Budget { left: ROOM - used(t, user)?, coach: None, back: back.map(str::to_owned), records: None })
     }
     /// Old versions that this may not push out.
     fn stays(&self) -> String {
@@ -229,8 +228,8 @@ impl Budget {
 }
 /// How much of their storage a person uses.
 pub fn used(t: &Transaction, user: &str) -> Result<i64, Fail> {
-    Ok(t.query_row("SELECT (SELECT coalesce(sum(coalesce(octet_length(body), 0) + ?2), 0) FROM records WHERE user = ?1) + (SELECT coalesce(sum(coalesce(octet_length(body), 0) + ?2), 0) FROM versions WHERE user = ?1)
-         + (SELECT coalesce(sum(octet_length(items) + octet_length(reason) + coalesce(octet_length(detail), 0) + ?2), 0) FROM proposals WHERE user = ?1)", params![user, ROW], |r| r.get(0))?)
+    Ok(t.prepare_cached("SELECT (SELECT coalesce(sum(coalesce(octet_length(body), 0) + ?2), 0) FROM records WHERE user = ?1) + (SELECT coalesce(sum(coalesce(octet_length(body), 0) + ?2), 0) FROM versions WHERE user = ?1)
+         + (SELECT coalesce(sum(octet_length(items) + octet_length(reason) + coalesce(octet_length(detail), 0) + ?2), 0) FROM proposals WHERE user = ?1)")?.query_row(params![user, ROW], |r| r.get(0))?)
 }
 fn used_by_coaches(t: &Transaction, user: &str) -> Result<i64, Fail> {
     Ok(t.query_row("SELECT (SELECT coalesce(sum(coalesce(octet_length(body), 0) + ?2), 0) FROM records WHERE user = ?1 AND by = 'coach') + (SELECT coalesce(sum(coalesce(octet_length(body), 0) + ?2), 0) FROM versions WHERE user = ?1 AND by = 'coach')", params![user, ROW], |r| r.get(0))?)
@@ -277,13 +276,21 @@ pub fn write(
             params![back, kind.name(), id, user],
         )?;
     }
-    let rev: i64 = t.query_row("UPDATE users SET seq = seq + 1 WHERE id = ?1 RETURNING seq", [user], |r| r.get(0))?;
-    let kept = t.execute(
-        "INSERT INTO versions SELECT user, kind, id, rev, body, by, at, ?4 FROM records WHERE user = ?1 AND kind = ?2 AND id = ?3",
-        params![user, kind.name(), id, at],
-    )?;
-    if kept == 0 && t.query_row("SELECT count(*) FROM records WHERE user = ?1", [user], |r| r.get::<_, i64>(0))? >= MOST_RECORDS {
-        return Err(Fail::invalid("There are too many records"));
+    let rev: i64 = t.prepare_cached("UPDATE users SET seq = seq + 1 WHERE id = ?1 RETURNING seq")?.query_row([user], |r| r.get(0))?;
+    let kept = t
+        .prepare_cached(
+            "INSERT INTO versions SELECT user, kind, id, rev, body, by, at, ?4 FROM records WHERE user = ?1 AND kind = ?2 AND id = ?3",
+        )?
+        .execute(params![user, kind.name(), id, at])?;
+    if kept == 0 {
+        let there = match budget.records {
+            Some(n) => n,
+            None => t.prepare_cached("SELECT count(*) FROM records WHERE user = ?1")?.query_row([user], |r| r.get(0))?,
+        };
+        if there >= MOST_RECORDS {
+            return Err(Fail::invalid("There are too many records"));
+        }
+        budget.records = Some(there + 1);
     }
     if kept == 0 && budget.back.is_some() {
         let added: i64 = t.query_row(
@@ -296,29 +303,32 @@ pub fn write(
         }
     }
     let (session, base) = from.map_or((None, 0), |(s, b)| (Some(s), b));
-    t.execute(
+    t.prepare_cached(
         "INSERT INTO records (user, kind, id, rev, base, body, by, session, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
         ON CONFLICT DO UPDATE SET rev = ?4, base = ?5, body = ?6, by = ?7, session = ?8, at = ?9",
-        params![user, kind.name(), id, rev, base, body, by, session, at],
-    )?;
+    )?
+    .execute(params![user, kind.name(), id, rev, base, body, by, session, at])?;
     if let (Kind::Workout, Some(body)) = (kind, body) {
         // After a new sign-in had its hands on it, erasing waits until nobody can object any more
-        let waits = t.execute(
-            "UPDATE return_records SET hurt = 1 WHERE kind = 'workout' AND id = ?2 AND back IN (SELECT id FROM returns WHERE user = ?1 AND state = 'new')",
-            [user, id],
-        )?;
+        let waits = t
+            .prepare_cached("UPDATE return_records SET hurt = 1 WHERE kind = 'workout' AND id = ?2 AND back IN (SELECT id FROM returns WHERE user = ?1 AND state = 'new')")?
+            .execute([user, id])?;
         if waits == 0 {
             forget_hurt(t, user, id, body)?;
         }
     }
+    // A record that is new here has no old versions
+    if kept == 0 {
+        return Ok(rev);
+    }
     // Counted apart, so that a coach who saves often cannot push out what the person wrote
     let stays = budget.stays();
     for (coach, most) in [(true, MOST_COACH_VERSIONS), (false, MOST_VERSIONS)] {
-        t.execute(
+        t.prepare_cached(
             &format!("DELETE FROM versions WHERE user = ?1 AND kind = ?2 AND id = ?3 AND (by = 'coach') = ?4 AND NOT {WANTED} AND NOT {stays}
                 AND rev <= (SELECT rev FROM versions WHERE user = ?1 AND kind = ?2 AND id = ?3 AND (by = 'coach') = ?4 ORDER BY rev DESC LIMIT 1 OFFSET ?5)"),
-            params![user, kind.name(), id, coach, most],
-        )?;
+        )?
+        .execute(params![user, kind.name(), id, coach, most])?;
     }
     Ok(rev)
 }
@@ -348,7 +358,7 @@ pub fn put_back(t: &Transaction, user: &str, back: &str) -> Result<(), Fail> {
         })
         .collect::<Result<_, Fail>>()?;
     // It all fitted before. What the stranger wrote is pushed out by the next change, if there is too much now
-    let mut budget = Budget { left: i64::MAX, coach: None, back: None };
+    let mut budget = Budget { left: i64::MAX, coach: None, back: None, records: None };
     for (kind, id, rev) in changed {
         let before: Option<String> = t
             .query_row(
@@ -372,7 +382,7 @@ pub fn put_back(t: &Transaction, user: &str, back: &str) -> Result<(), Fail> {
 /// What a person takes out of "what hurt" goes out of the workout's old versions too, not only out of sight.
 fn forget_hurt(t: &Transaction, user: &str, id: &str, body: &str) -> Result<(), Fail> {
     let old: Vec<(i64, String)> = t
-        .prepare("SELECT rev, json_extract(body, '$.hurt') FROM versions WHERE user = ?1 AND kind = 'workout' AND id = ?2 AND json_type(body, '$.hurt') = 'array'")?
+        .prepare_cached("SELECT rev, json_extract(body, '$.hurt') FROM versions WHERE user = ?1 AND kind = 'workout' AND id = ?2 AND json_type(body, '$.hurt') = 'array'")?
         .query_map([user, id], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<Result<_, _>>()?;
     if old.is_empty() {
@@ -445,8 +455,9 @@ pub fn push(t: &Transaction, user: &str, session: &str, budget: &mut Budget, c: 
 
 /// What changed after `from`, without the changes this request brought itself, and how far that reaches.
 pub fn since(t: &Transaction, user: &str, from: i64, end: i64, own: &HashSet<i64>) -> Result<(Vec<Value>, i64), Fail> {
-    let mut q =
-        t.prepare(&format!("SELECT {COLUMNS} FROM records WHERE user = ?1 AND rev > ?2 AND (?2 > 0 OR body IS NOT NULL) ORDER BY rev"))?;
+    let mut q = t.prepare_cached(&format!(
+        "SELECT {COLUMNS} FROM records WHERE user = ?1 AND rev > ?2 AND (?2 > 0 OR body IS NOT NULL) ORDER BY rev"
+    ))?;
     let mut rows = q.query(params![user, from])?;
     let (mut out, mut size) = (vec![], 0);
     let mut reached = from;

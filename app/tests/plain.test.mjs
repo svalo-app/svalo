@@ -91,6 +91,35 @@ test('a time by the clock is read, and a distance is said to be not read, never 
   assert.deepEqual(n('Dip_3x8_medium_pace'), [8, 8]);
   assert.deepEqual(readPlain('Dip 3x8 @ 10 kg, rest 1:30').said, { dip: 'rest 1:30' });
 });
+test('sets with an open end, the numbers first, sets and reps apart, and a list from a spreadsheet', () => {
+  const r = readPlain('Push\nBench press 3x8 60 kg\nPull-up 3 x AMRAP, slow\n- Dip: 2 sets to failure');
+  assert.deepEqual(
+    r.items.map(i => [i.ex, i.sets, i.target]),
+    [
+      ['bench-press', 3, { kg: [60, 60], n: [8, 8] }],
+      ['pull-up', 3, undefined],
+      ['dip', 2, undefined],
+    ],
+  );
+  assert.deepEqual(r.said, { 'pull-up': 'AMRAP, slow', dip: 'failure' });
+  for (const text of [
+    '3x8-10 bench press 60 kg, slow',
+    'Bench press 3 sets, 8-10 reps, 60 kg, slow',
+    'Exercise\tSets\tReps\tWeight\tNote\nBench press\t3\t8-10\t60 kg\tslow',
+  ]) {
+    const { items, said, lost } = readPlain(text);
+    assert.deepEqual([items[0].ex, items[0].sets, items[0].target], ['bench-press', 3, { kg: [60, 60], n: [8, 10] }], text);
+    assert.deepEqual([said, lost], [{ 'bench-press': 'slow' }, []], text);
+  }
+});
+test('a line that looks like sets and cannot be read is said to be left out, with a bullet or without', () => {
+  for (const line of ['Squat 100x5x5', 'Plank 3x99:59', 'Bench press 60kg x 8 x 3', 'Dumbbell press 3x10 2x20kg', 'Dip 8/8/6']) {
+    assert.deepEqual(readPlain(`Push\nDip 3x8\n${line}`).lost, [line]);
+    const first = readPlain(`${line}\nDip 3x8`);
+    assert.deepEqual([first.name, first.lost], ['', [line]]);
+  }
+  assert.deepEqual(readPlain('Push\nDip 3x8\nHave fun, see you on Monday').lost, []);
+});
 test('an exercise that stands twice keeps both hints, once each', () => {
   const r = readPlain('Bench press 1x5 100 kg, heavy\nBench press 3x8 80 kg, slow\nBench press 1x12 60 kg, slow');
   assert.deepEqual(r.said, { 'bench-press': 'heavy; slow' });
@@ -214,4 +243,26 @@ test('the file for AIs says the same as the app', async () => {
     L.checker.checked(text).lines.join('\n'),
   );
   assert.throws(() => execFileSync(process.execPath, [file, 'hello'], { stdio: 'pipe' }));
+});
+
+test('an exercise that cannot be read is named wherever it stands, and a title stays one', () => {
+  for (const bad of ['Plank 3x99:59', 'Bench press 3x8 60000 kg', 'Dip 0x8', 'Bench press 25x5']) {
+    const first = readPlain(`${bad}\nBack squat 3x5`);
+    assert.deepEqual([first.name, first.lost, first.items.length], ['', [bad], 1]);
+    const later = readPlain(`Legs\nBack squat 3x5\n${bad}\nDip 3x8`);
+    assert.deepEqual([later.name, later.lost, later.items.length], ['Legs', [bad], 2]);
+  }
+  for (const title of ['5x5', '5X5', 'Push day', 'Week 3 of 12', 'Legs, 31.12.'])
+    assert.deepEqual([readPlain(`${title}\nBack squat 3x5`).name, readPlain(`${title}\nBack squat 3x5`).lost], [title, []]);
+});
+test('the headings of a plan for a week are not left out without a word', () => {
+  const r = readPlain(
+    'Day 1 - Push\nBench press 3x8\nTake it easy today.\nDips 3x10\n\nDay 2 - Pull\nPull ups 3x8\nSee you on Friday',
+  );
+  assert.equal(r.name, 'Day 1 - Push');
+  assert.deepEqual(
+    short(r).map(i => i[0]),
+    ['bench-press', 'dip', 'pull-up'],
+  );
+  assert.deepEqual(r.lost, ['Day 2 - Pull']);
 });

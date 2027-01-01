@@ -166,6 +166,65 @@ test('a paused account: said once, asked rarely, still signed in, and everything
   assert.equal(a.account.signedIn().paused, false, 'a tap asks at once');
   assert.ok(good.records.has('workout/w'));
 });
+test('a device at a server that somebody left: it reads on, keeps what is new, and all of it goes once they stay', async t => {
+  const a = await phone();
+  const good = server();
+  let moved = { id: 'm1', to: 'https://new.example', device: 'Android', at: 1, due: null };
+  const asked = [];
+  const ok = o => ({ ok: true, status: 200, json: async () => o });
+  globalThis.fetch = async (url, o) => {
+    const body = o.body ? JSON.parse(o.body) : null;
+    asked.push(url);
+    if (url === '/api/me') return ok({ id: 'me', name: 'M', passkeys: [], moved });
+    if (url === '/api/later/m1/stop') {
+      moved = null;
+      return ok({});
+    }
+    if (moved && url === '/api/sync' && body.changes.length)
+      return {
+        ok: false,
+        status: 403,
+        json: async () => ({ error: { code: 'moved', message: 'no', to: moved.to, until: null } }),
+      };
+    return good(url, o);
+  };
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: 1e12 });
+  const logs = (id, start) =>
+    put(a, s => {
+      s.mine = [...s.mine, workout(id, start)];
+    });
+  logs('w', 1e12);
+  await a.engine.sync();
+  assert.deepEqual([a.moved.away()?.to, a.store.toast.text], ['https://new.example', a.i18n.t('error.moved')], 'said once');
+  assert.ok(a.account.signedIn() && !a.account.signedIn().out, 'never signed out because of it');
+  a.store.hush();
+  // From then on it asks for news without sending anything.
+  good.put('workout', 'other', workout('other', 2e12));
+  await a.engine.sync();
+  assert.deepEqual(a.store.S.mine.map(w => w.id).sort(), ['other', 'w']);
+  assert.ok(!good.records.has('workout/w'));
+  assert.ok(a.store.book.left.waiting > 0);
+  const n = asked.length;
+  logs('w2', 3e12);
+  await a.engine.sync();
+  assert.deepEqual([asked.length, a.store.toast], [n, null], 'not after every change, and without a word');
+  t.mock.timers.tick(60 * 6e4);
+  await a.engine.sync();
+  assert.ok(asked.length > n, 'once an hour');
+  // "Stop, stay here" on this device.
+  await a.moved.comeBack();
+  await a.engine.sync(true);
+  assert.equal(a.moved.away(), null);
+  assert.ok(good.records.has('workout/w') && good.records.has('workout/w2'));
+  // Taken back on another device: this one hears of it by itself.
+  moved = { id: 'm1', to: 'https://new.example', device: 'Android', at: 1, due: 5 };
+  logs('w3', 4e12);
+  await a.engine.sync(true);
+  assert.equal(a.moved.away().due, 5);
+  moved = null;
+  await a.engine.sync(true);
+  assert.ok(good.records.has('workout/w3'));
+});
 test('somebody signs out while an answer is under way: nothing of it is taken in', async () => {
   const a = await phone();
   const s = server();

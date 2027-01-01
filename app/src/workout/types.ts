@@ -26,6 +26,9 @@ export interface WorkSet {
   /** Reps in reserve, 5 = 4 or more. */
   rir?: number;
   done?: number;
+  /** Metres and calories, read off the display of a machine that has one. Kept and shown, never part of a score. */
+  m?: number;
+  kcal?: number;
   drop?: boolean;
   /** A negative: only the way down, with the whole body weight. n are lowerings, rir the lowerings left. Counts on the body map, never for strength. */
   down?: true;

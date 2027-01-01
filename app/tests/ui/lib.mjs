@@ -102,6 +102,8 @@ export async function phone({
   motion = false,
   width = 384,
   height = 780,
+  /** Dots of the screen to a CSS pixel. */
+  dots = 1.5,
   letters = 1,
   storage = {},
   locale = 'en-GB',
@@ -125,7 +127,7 @@ export async function phone({
   );
   const context = await browser.newContext({
     viewport: { width, height },
-    deviceScaleFactor: 1.5,
+    deviceScaleFactor: dots,
     isMobile: !mouse,
     hasTouch: !mouse,
     colorScheme: dark ? 'dark' : 'light',

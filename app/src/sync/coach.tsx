@@ -2,7 +2,7 @@
 import { useState } from 'preact/hooks';
 import { partNames } from '../hurts/parts';
 import { hurtIn, takeAllOut } from '../hurts/told';
-import { date, day, facts, num, t, time } from '../i18n/i18n';
+import { date, day, facts, lower, num, t, time } from '../i18n/i18n';
 import { plainName } from '../i18n/names';
 import { Give } from '../library/ShareSheets';
 import { go, type Route, replace } from '../shared/nav';
@@ -29,6 +29,7 @@ import {
 } from './coaching';
 import { sync, takeIn } from './engine';
 import { coachLink, codeIn, sent, used } from './links';
+import { away } from './moved';
 import { type Seen, Sees, SeesNew } from './Sees';
 import type { Client, Notice, ServerRec } from './types';
 import { useBusy, useFresh } from './waits';
@@ -269,7 +270,7 @@ export function ClientScreen({ id }: { id: string }) {
                   {facts(
                     day(w.start),
                     w.bodyKg ? t('coach.weighed', { kg: num(w.bodyKg) }) : '',
-                    hurtIn(w).length ? t('coach.hurt', { parts: partNames(hurtIn(w)).toLocaleLowerCase() }) : '',
+                    hurtIn(w).length ? t('coach.hurt', { parts: lower(partNames(hurtIn(w))) }) : '',
                   )}
                 </small>
               </summary>
@@ -324,6 +325,7 @@ const KINDS = [
   'email_set',
   'email_removed',
   'later',
+  'moved',
   'new_server',
   'new_server_repair',
 ] as const;
@@ -338,6 +340,7 @@ const LEADS: Partial<Record<string, Route>> = {
   email_set: { at: 'account' },
   email_removed: { at: 'account' },
   later: { at: 'account' },
+  moved: { at: 'account' },
   new_server: { at: 'account' },
   new_server_repair: { at: 'account' },
 };
@@ -356,7 +359,8 @@ async function refreshNotices() {
   ]);
   redraw();
   const newest = Math.max(0, ...notices.filter(n => !n.read).map(n => n.id));
-  if (newest) await call('POST', '/notices/read', { upTo: newest });
+  // A server that somebody left takes nothing any more, not even this.
+  if (newest && !away()) await call('POST', '/notices/read', { upTo: newest });
   note({ notices: 0 });
 }
 export function NoticesScreen() {

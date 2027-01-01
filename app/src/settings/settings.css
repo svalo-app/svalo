@@ -224,13 +224,8 @@
 }
 .news-card .row-main {
   grid-template-columns: 80px minmax(0, 1fr);
+  align-items: center;
   column-gap: 14px;
-}
-.news-card .shot {
-  grid-row: span 2;
-}
-.news-card b {
-  align-self: end;
 }
 .update .icon-btn {
   margin: -10px -12px -10px 0;

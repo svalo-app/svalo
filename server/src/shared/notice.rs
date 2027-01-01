@@ -87,5 +87,5 @@ pub fn template_saved(t: &Transaction, user: &str, who: &str, s: &Saved) -> Resu
     Ok(())
 }
 pub fn unread(t: &Transaction, user: &str) -> Result<i64, Fail> {
-    Ok(t.query_row("SELECT count(*) FROM notices WHERE user = ?1 AND read = 0", [user], |r| r.get(0))?)
+    Ok(t.prepare_cached("SELECT count(*) FROM notices WHERE user = ?1 AND read = 0")?.query_row([user], |r| r.get(0))?)
 }

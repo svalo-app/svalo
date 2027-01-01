@@ -541,8 +541,14 @@ export async function finishSignOut() {
   }
 }
 /** The sign-in at the server somebody moved away from. It is kept until everything has arrived and they said what becomes of the copy there. */
-const moved = () => book.get('account', 'moved') as Owed | null;
+const moved = () => book.get('account', 'moved') as (Owed & { cursor?: string }) | null;
 export const movedFrom = () => (SHELL ? hostOf(moved()?.at) : null);
+/** Who speaks to that server, and up to where this phone had heard it. */
+export const oldSignIn = () => {
+  const at = movedFrom();
+  const { token, cursor } = moved() ?? {};
+  return at && token ? { as: { at, token }, cursor } : null;
+};
 /** From one's own server to the official one. The website belongs to one address and can't. */
 export const canMove = () => OFFICIAL && SHELL && !!HOME && !!account && !account.out && !movedFrom() && serverNow() !== HOME;
 /** What only this phone has for the server of now, and what would be lost by leaving it. */
@@ -565,7 +571,8 @@ export function moveOn() {
   if (!s) return;
   if (!canMove()) return void stayHere();
   arriving = null;
-  const old: Owed = { at: serverNow(), ...(account!.token ? { token: account!.token } : {}) };
+  const { token, cursor } = account!;
+  const old = { at: serverNow(), ...(token ? { token } : {}), ...(cursor ? { cursor } : {}) };
   gone();
   book.forgetServer(); // the new server has none of it
   account = null;
@@ -586,7 +593,7 @@ export async function stayHere() {
 export function endMove() {
   const old = moved();
   book.put('account', 'moved', null);
-  if (old) keepOwed([...owes(), old]);
+  if (old) owe(old.token, old.at);
   redraw();
   return finishSignOut();
 }

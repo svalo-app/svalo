@@ -34,7 +34,7 @@ import { sync } from './engine';
 import { Already, CoachAsks, Inviting, Join } from './Invite';
 import { LetIn } from './LetIn';
 import { codeAddress, codeShown, sent, wantsCode } from './links';
-import { Lost, MoveLine, said } from './MoveScreen';
+import { Away, Lost, MoveLine, said } from './MoveScreen';
 import { openCode } from './mail';
 import { insideApp, passkeys } from './passkey';
 import { BySpareKey, CameIn, NewHere, SpareKeySection } from './SpareKey';
@@ -299,6 +299,7 @@ function SignIn({ next, onJoin }: { next?: Next | undefined; onJoin?: (() => voi
               <CloudCard />
               <More label={t('account.why')}>
                 <p>{t('account.optional')}</p>
+                <p>{t('account.new')}</p>
               </More>
             </>
           )}
@@ -493,6 +494,7 @@ function Mine() {
   return (
     <>
       <Already />
+      <Away whole />
       <CameIn />
       <NewHere />
       <section>

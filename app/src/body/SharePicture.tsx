@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { sendPicture, storePicture } from '../data/phone';
 import { REGIONS } from '../exercises/exercises';
-import { date, facts, t } from '../i18n/i18n';
+import { date, facts, lower, t } from '../i18n/i18n';
 import { regionName } from '../i18n/names';
 import { best, history, musclesIn, S, update } from '../shared/store';
 import { Bar, Seg } from '../shared/ui';
@@ -20,7 +20,7 @@ const W = 1080;
 const HIGH = 1106;
 /** So many parts of the body are named, those that did most. */
 const NAMED = 3;
-const inside = (name: string) => name[0]!.toLocaleLowerCase() + name.slice(1);
+const inside = (name: string) => lower(name[0]!) + name.slice(1);
 function wordsFor(w: Workout, sets: Record<string, number>): Words {
   const hard = REGIONS.map(r => [regionName(r.id), Math.max(...r.muscles.map(m => sets[m] ?? 0))] as const)
     .filter(([, n]) => n > 0)

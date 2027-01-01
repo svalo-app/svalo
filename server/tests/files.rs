@@ -318,3 +318,18 @@ fn an_older_copy_does_not_bring_deleted_accounts_back() {
     let (good, said) = run(&live, &["restored"]);
     assert!(!good && said.contains("may be back"), "{said}");
 }
+/// See src/plan.rs: a program that has tables of its own in there leaves a mark.
+#[test]
+fn a_database_of_a_program_with_more_in_it_stays_shut() {
+    let f = folder("whose");
+    let file = f.join("svalo.db");
+    let db = Db::open(&file).unwrap();
+    db.now(|t| {
+        assert_eq!(meta(t, "plan")?, None);
+        Ok(svalo_server::shared::db::set_meta(t, "plan", "another")?)
+    })
+    .unwrap();
+    drop(db);
+    assert!(Db::open(&file).err().unwrap().contains("another program: another"));
+    fs::remove_dir_all(&f).unwrap();
+}

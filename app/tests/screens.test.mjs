@@ -101,7 +101,7 @@ test('targets, short weights and reps left', () => {
   assert.equal(words.weightShort('pull-up', 5), '5');
   assert.deepEqual([3, 5, 9].map(words.leftText), ['3 left', '4+ left', '4+ left']);
   assert.equal(words.leftLong(5), '4 or more reps left');
-  assert.deepEqual([0, 59_999, 61_000, 3_600_000, -5].map(words.clock), ['0:00', '0:59', '1:01', '60:00', '0:00']);
+  assert.deepEqual([0, 59_999, 61_000, 3_600_000, -5].map(words.clock), ['0:00', '0:59', '1:01', '1:00:00', '0:00']);
   assert.deepEqual([words.bandName(-1), words.bandName(99)], [words.bandName(0), words.bandName(L.BANDS.length - 1)]);
   const colours = [0, 1, 2, 3, 4].map(words.effortColour);
   assert.equal(new Set(colours).size, 5);

@@ -20,6 +20,8 @@ use std::{
 };
 use tokio::{runtime::Handle, sync::Semaphore};
 
+/// What to do once a mail went out.
+pub type Went = Box<dyn FnOnce() + Send>;
 /// Then it is tried again, twice. A restart in between loses the mail; the person can ask again.
 const AGAIN: [Duration; 2] = [Duration::from_secs(20), Duration::from_secs(300)];
 const AT_ONCE: usize = 4;
@@ -48,6 +50,10 @@ impl Post {
     }
     /// Hands it over and returns at once. Without a running server (a command) it waits for `send_waiting`.
     pub fn send(&self, letter: Letter) {
+        self.send_then(letter, None);
+    }
+    /// `went`: once the mail service has taken it. Never called by a command.
+    fn send_then(&self, letter: Letter, went: Option<Went>) {
         let Some(settings) = self.settings.clone() else { return };
         let (gate, locked) = (self.gate.clone(), self.locked.clone());
         let Ok(runtime) = Handle::try_current() else {
@@ -63,7 +69,13 @@ impl Post {
                     return;
                 }
                 let (settings, letter) = (settings.clone(), letter.clone());
-                let Ok(Err(refused)) = tokio::task::spawn_blocking(move || smtp::send(&settings, &letter)).await else { return };
+                let Ok(said) = tokio::task::spawn_blocking(move || smtp::send(&settings, &letter)).await else { return };
+                let Err(refused) = said else {
+                    if let Some(went) = went {
+                        went();
+                    }
+                    return;
+                };
                 // Neither the address nor the service's words go into the log
                 eprintln!("error: the mail service did not take a mail: {}", refused.at);
                 match refused.kind {
@@ -85,13 +97,21 @@ impl Post {
     }
     /// Tells the person at their address, if there is one. As the last step of a change: what is not saved must not be told.
     pub fn warn(&self, t: &Transaction, user: &str, warning: &Warning) -> Result<(), Fail> {
+        self.write(t, user, |to| warning.letter(to))
+    }
+    /// The same for a letter that is not about a way in.
+    pub fn write(&self, t: &Transaction, user: &str, letter: impl FnOnce(String) -> Letter) -> Result<(), Fail> {
+        self.write_then(t, user, letter, None)
+    }
+    /// The same where something may only happen if the letter went out: `went` is called once the mail service has taken it.
+    pub fn write_then(&self, t: &Transaction, user: &str, letter: impl FnOnce(String) -> Letter, went: Option<Went>) -> Result<(), Fail> {
         if self.on()
             && let Some(to) = t.query_row("SELECT address FROM emails WHERE user = ?1", [user], |r| r.get(0)).optional()?
         {
             if self.warned.add(user.to_owned()) > WARNINGS {
                 eprintln!("error: too many warnings to one person today");
             } else {
-                self.send(warning.letter(to));
+                self.send_then(letter(to), went);
             }
         }
         Ok(())

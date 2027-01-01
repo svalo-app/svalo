@@ -64,7 +64,7 @@ const FINE = new Set([
     'elevation',
     'protraction',
   ]),
-  DEEP = new Set(['knees', 'elbow', 'fold', 'thumb', 'flat', 'palm', 'bar', 'along', 'kneel', 'hips', 'back']);
+  DEEP = new Set(['knees', 'elbow', 'fold', 'thumb', 'flat', 'palm', 'fingers', 'bar', 'along', 'kneel', 'hips', 'back']);
 // Directions are picked by name; the numbers behind them stay in the file. x is minus for outwards.
 const WAYS = [
     ['Out to the side', -1, 0, 0],
@@ -86,6 +86,7 @@ const WAYS = [
     thumb: 'Thumb side points',
     flat: 'Fingers point',
     palm: 'Back of the hand points',
+    fingers: 'Bar hangs in bent fingers, hand points',
     knees: 'Knees point',
   };
 const PIECES = {
