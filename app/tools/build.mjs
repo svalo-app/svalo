@@ -208,6 +208,7 @@ const js = await build({
     __PICTURES__: JSON.stringify(pictures),
     __GAPS__: JSON.stringify(gaps),
     __WORKSHOP__: String(workshop),
+    __PAYING__: String(!shell),
     __WORKSHOP_FILES__: JSON.stringify(workshopFiles),
     __FILES__: JSON.stringify(shell ? made : []),
   },

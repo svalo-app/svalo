@@ -14,7 +14,7 @@ await store.open();
 
 const DAY = 864e5;
 // The same people every time
-let seed = 20261226;
+let seed = 20261228;
 const dice = () => {
   seed = (seed + 0x6d2b79f5) | 0;
   let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);

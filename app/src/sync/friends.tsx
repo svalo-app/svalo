@@ -24,7 +24,7 @@ export async function refreshFriends() {
     note({ friends: f.available === false ? undefined : f });
     if (f.sharing && signedIn()?.offset !== offset()) await tell({});
   } catch (e) {
-    if (!(e instanceof ApiError) || !['not_found', 'invalid'].includes(e.code)) throw e;
+    if (!(e instanceof ApiError) || !['not_found', 'invalid', 'ended'].includes(e.code)) throw e;
     // Some servers refuse a new offset by itself. Saying "on" with it could undo a "no" from another device.
     if (e.code === 'not_found') note({ friends: undefined });
   }

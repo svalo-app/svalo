@@ -426,7 +426,50 @@ export function pacer(sk, tempo, say = () => {}) {
         marks: w.marks.map(m => +(m / T).toFixed(4)),
       };
     if (w.air) thrown(ex, p, w.air);
+    if (w.ball) ballFlies(ex, p, w.ball);
     return p;
+  }
+  /** A ball that the two hands let go at `from` and hold again at `to` (seconds). `wall`: how far away a wall stands that sends it back; without one it is thrown to the floor and stays there, after a small hop. Gravity does the rest; kept as the distance from the hands. */
+  function ballFlies(ex, p, { from, to, wall }) {
+    const mid = t => solve(sk, ex, (t * p.hz) / p.t.length).info.grip,
+      q = ex.props.find(e => e.kind === 'ball'),
+      r = q.r * s,
+      a = mid(from),
+      b = mid(to),
+      c = mid(from - 0.02),
+      T = to - from,
+      own = [1, 2].map(i => (a[i] - c[i]) / 0.02), // how fast the hands go when it leaves them
+      over = (q.over || 0) * s;
+    let y, z, text;
+    if (wall !== undefined) {
+      const up = (b[1] - a[1]) / T + (G * T) / 2,
+        far = wall * s - 0.015 - r,
+        there = far - a[2],
+        back = far - b[2],
+        t1 = T * (there / (there + back * 1.35)); // a soft ball comes off the wall with about three quarters of its speed
+      y = u => a[1] + up * u - (G / 2) * u * u;
+      z = u => (u < t1 ? a[2] + (there * u) / t1 : far - (back * (u - t1)) / (T - t1));
+      text = `leaves at ${Math.hypot(up, there / t1).toFixed(2)} m/s, meets the wall after ${t1.toFixed(2)} s at ${(y(t1) + over).toFixed(2)} m, top ${(a[1] + over + up ** 2 / 2 / G).toFixed(2)} m, comes back at ${(up - G * T).toFixed(2)}`;
+    } else {
+      const v = own[0],
+        h = a[1] + over - r,
+        t1 = (v + Math.sqrt(v * v + 2 * G * h)) / G,
+        hop = 0.12 * (G * t1 - v),
+        t2 = (2 * hop) / G;
+      y = u =>
+        u < t1 ? a[1] + v * u - (G / 2) * u * u : r - over + (u - t1 < t2 ? hop * (u - t1) - (G / 2) * (u - t1) ** 2 : 0);
+      z = u => a[2] + (b[2] - a[2]) * Math.min(1, u / t1);
+      text = `leaves at ${v.toFixed(2)} m/s, hits the floor after ${t1.toFixed(2)} s at ${(v - G * t1).toFixed(2)}, hops ${((100 * hop ** 2) / 2 / G).toFixed(1)} cm`;
+    }
+    p.toss = p.t.map(() => 0);
+    p.out = p.t.map(() => 0);
+    for (let k = Math.ceil(from * p.hz + 1e-6); k < to * p.hz - 1e-6; k++) {
+      const u = k / p.hz - from,
+        h = mid(k / p.hz);
+      p.toss[k] = Math.round((1e4 * (y(u) - h[1])) / s);
+      p.out[k] = Math.round((1e4 * (z(u) - h[2])) / s);
+    }
+    say(`${ex.id}: ${text}; the hands go at ${own.map(v => v.toFixed(2)).join(' up, ')} forward`);
   }
   /** The free flight of the end of a bar that turns about a swivel: from the hand at `from` to the hand at `to` (seconds) it follows gravity, wherever the hand is meanwhile. Kept as the distance from the hand, up and forward. */
   function thrown(ex, p, [from, to]) {

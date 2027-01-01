@@ -29,6 +29,7 @@ import { Asides } from '../sync/AsideSheet';
 import { me, news } from '../sync/account';
 import { FriendsLine } from '../sync/friends';
 import { Away } from '../sync/MoveScreen';
+import { AgreeLine } from '../sync/Plan';
 import { CameIn, OpenKey } from '../sync/SpareKey';
 import { WayBackCard } from '../sync/WayBack';
 import {
@@ -108,6 +109,7 @@ export function HomeScreen() {
           <TryCard />
           <WeighCard />
           <WayBackCard />
+          <AgreeLine />
           {logged().length > 0 && <CloudCard />}
           <Easier />
           <RaceCard />

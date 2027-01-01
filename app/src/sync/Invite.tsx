@@ -13,6 +13,7 @@ import { CodeByMail, useWays } from './ByMail';
 import { clients, refreshCoach } from './coaching';
 import { giftLink, isGift, openedLink, sent, used } from './links';
 import { openCode } from './mail';
+import { whole } from './Paying';
 import { insideApp, passkeys, usualBrowser } from './passkey';
 import { useDomain } from './SpareKey';
 import { askWayBack, OrKey } from './WayBack';
@@ -98,7 +99,11 @@ export function Inviting() {
 }
 
 /** later: a link back into an account that does not work yet. */
-type Found = { kind: Invited; from: string | null; history: boolean; weight?: boolean } | { later: number } | 'gone' | 'failed';
+type Found =
+  | { kind: Invited; from: string | null; history: boolean; weight?: boolean; free?: number | null }
+  | { later: number }
+  | 'gone'
+  | 'failed';
 /** What a coach will see beside the templates. */
 const sees = (o: { history: boolean; weight?: boolean }) =>
   o.history && <p>{t(o.weight ? 'coach.offer_weight' : 'coach.offer_history')}</p>;
@@ -210,6 +215,7 @@ export function Join({ onOther }: { onOther: () => void }) {
         {title && <h2 data-own={plans}>{title}</h2>}
         {!back && <p>{t('invite.what', { app: APP_NAME })}</p>}
         {plans && sees(what)}
+        {!back && !!what.free && <p>{t('plan.invited', { day: whole(Date.now() + what.free * 864e5), app: APP_NAME })}</p>}
         {here || byKey || (byMail && !back) ? (
           <>
             {!back && (

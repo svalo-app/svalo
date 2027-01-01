@@ -15,7 +15,14 @@ const DRAWN = 336;
 /** So much is cut off on each side: the room around the body, which a small picture has no use for. */
 const MARGIN = 0.11;
 /** Seen from another side than in the app, where a wall would stand in front of the body. */
-const TURNED = { 'handstand-push-up': { yaw: -120 } };
+const TURNED = {
+  'handstand-push-up': { yaw: -120 },
+  // half way these look like another exercise
+  'kettlebell-clean': { t: 0 },
+  'kettlebell-snatch': { t: 0 },
+  'medicine-ball-slam': { t: 0.28 },
+  'turkish-get-up': { t: 0.24 },
+};
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? 'playwright');
 
 const only = process.argv.slice(2);

@@ -805,7 +805,7 @@
     "chest": 0.85,
     "triceps": 0.55,
     "shoulders_front": 0.55,
-    "serratus": 0.3,
+    "serratus": 0.25,
     "abs": 0.2
    },
    "rare": true,
@@ -1727,8 +1727,8 @@
    "load": "body",
    "needs": [],
    "muscles": {
-    "abs": 0.75,
     "deep_core": 0.6,
+    "abs": 0.5,
     "shoulders_front": 0.5,
     "quads": 0.45,
     "serratus": 0.4,
@@ -2184,9 +2184,9 @@
     "glutes": 0.6,
     "chest": 0.5,
     "abs": 0.5,
-    "triceps": 0.4,
-    "shoulders_front": 0.45,
     "calves": 0.5,
+    "shoulders_front": 0.45,
+    "triceps": 0.4,
     "hip_flexors": 0.4,
     "hamstrings": 0.3
    },
@@ -3202,11 +3202,38 @@
     "hamstrings": 0.7,
     "traps": 0.7,
     "lower_back": 0.6,
+    "upper_back": 0.45,
     "calves": 0.4,
     "abs": 0.4,
-    "upper_back": 0.45,
     "shoulders_side": 0.4,
     "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "clean-and-jerk",
+   "name": "Clean and jerk",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "quads": 0.85,
+    "shoulders_front": 0.7,
+    "hamstrings": 0.65,
+    "traps": 0.65,
+    "lower_back": 0.6,
+    "triceps": 0.55,
+    "adductors": 0.5,
+    "shoulders_side": 0.5,
+    "calves": 0.45,
+    "upper_back": 0.45,
+    "abs": 0.4,
+    "forearm_flexors": 0.4,
+    "serratus": 0.25
    },
    "choices": []
   },
@@ -3420,8 +3447,8 @@
    "load": "body",
    "needs": [],
    "muscles": {
-    "abs": 0.75,
     "deep_core": 0.65,
+    "abs": 0.5,
     "obliques": 0.5,
     "hip_flexors": 0.4
    },
@@ -3538,7 +3565,7 @@
     "triceps": 0.65,
     "shoulders_front": 0.65,
     "serratus": 0.45,
-    "abs": 0.35
+    "abs": 0.25
    },
    "choices": []
   },
@@ -4657,14 +4684,14 @@
     "quads": 0.65,
     "hamstrings": 0.65,
     "shoulders_side": 0.65,
-    "shoulders_front": 0.55,
     "traps": 0.6,
+    "shoulders_front": 0.55,
     "lower_back": 0.5,
-    "upper_back": 0.35,
     "abs": 0.4,
     "obliques": 0.4,
-    "triceps": 0.35,
     "forearm_flexors": 0.4,
+    "upper_back": 0.35,
+    "triceps": 0.35,
     "calves": 0.35
    },
    "sides": true,
@@ -5624,11 +5651,36 @@
     "hamstrings": 0.7,
     "traps": 0.7,
     "lower_back": 0.6,
+    "upper_back": 0.45,
     "calves": 0.4,
     "abs": 0.4,
-    "upper_back": 0.45,
     "shoulders_side": 0.4,
     "forearm_flexors": 0.4
+   },
+   "choices": []
+  },
+  {
+   "id": "hang-power-snatch",
+   "name": "Hang power snatch",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.8,
+    "quads": 0.75,
+    "hamstrings": 0.7,
+    "traps": 0.65,
+    "lower_back": 0.6,
+    "upper_back": 0.5,
+    "shoulders_side": 0.5,
+    "shoulders_front": 0.45,
+    "calves": 0.4,
+    "abs": 0.4,
+    "forearm_flexors": 0.4,
+    "triceps": 0.25
    },
    "choices": []
   },
@@ -5763,8 +5815,8 @@
    "load": "body",
    "needs": [],
    "muscles": {
-    "abs": 0.7,
     "deep_core": 0.6,
+    "abs": 0.5,
     "serratus": 0.45,
     "obliques": 0.4,
     "shoulders_front": 0.35,
@@ -5862,6 +5914,28 @@
     "obliques": 0.4,
     "quads": 0.3,
     "deep_core": 0.25
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "inchworm",
+   "name": "Inchworm",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "abs": 0.6,
+    "hamstrings": 0.6,
+    "shoulders_front": 0.6,
+    "deep_core": 0.5,
+    "serratus": 0.45,
+    "obliques": 0.4,
+    "triceps": 0.4,
+    "chest": 0.35,
+    "calves": 0.35,
+    "hip_flexors": 0.35,
+    "lower_back": 0.25,
+    "glutes": 0.25
    },
    "rare": true,
    "choices": []
@@ -6377,14 +6451,31 @@
    "muscles": {
     "calves": 0.85,
     "quads": 0.35,
+    "forearm_flexors": 0.3,
     "shins": 0.25,
     "peroneals": 0.25,
-    "forearm_flexors": 0.3,
     "forearm_extensors": 0.25,
     "shoulders_side": 0.2,
     "glutes": 0.2
    },
    "timed": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "jump-squat",
+   "name": "Jump squat",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.9,
+    "glutes": 0.8,
+    "calves": 0.6,
+    "adductors": 0.5,
+    "hamstrings": 0.35,
+    "abs": 0.25,
+    "lower_back": 0.25
+   },
    "rare": true,
    "choices": []
   },
@@ -6424,6 +6515,34 @@
     "traps": 0.35,
     "serratus": 0.35,
     "obliques": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-clean",
+   "name": "Kettlebell clean",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.75,
+    "lower_back": 0.6,
+    "forearm_flexors": 0.5,
+    "traps": 0.4,
+    "obliques": 0.4,
+    "hip_abductors": 0.4,
+    "adductors": 0.35,
+    "biceps": 0.35,
+    "quads": 0.3,
+    "abs": 0.25,
+    "upper_back": 0.25,
+    "shoulders_front": 0.2
    },
    "sides": true,
    "rare": true,
@@ -6487,6 +6606,32 @@
     "biceps": 0.2,
     "calves": 0.2,
     "hamstrings": 0.2
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-halo",
+   "name": "Kettlebell halo",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.65,
+    "rotator_cuff": 0.5,
+    "shoulders_side": 0.45,
+    "shoulders_rear": 0.45,
+    "traps": 0.45,
+    "triceps": 0.45,
+    "abs": 0.4,
+    "obliques": 0.4,
+    "forearm_flexors": 0.4,
+    "serratus": 0.35,
+    "upper_back": 0.3,
+    "biceps": 0.25
    },
    "rare": true,
    "choices": []
@@ -6595,6 +6740,36 @@
     "forearm_flexors": 0.25,
     "hamstrings": 0.25
    },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "kettlebell-snatch",
+   "name": "Kettlebell snatch",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "glutes": 0.85,
+    "hamstrings": 0.75,
+    "lower_back": 0.6,
+    "traps": 0.55,
+    "forearm_flexors": 0.5,
+    "shoulders_side": 0.45,
+    "shoulders_front": 0.45,
+    "hip_abductors": 0.4,
+    "obliques": 0.4,
+    "adductors": 0.35,
+    "quads": 0.35,
+    "upper_back": 0.35,
+    "abs": 0.25,
+    "triceps": 0.25,
+    "rotator_cuff": 0.25
+   },
+   "sides": true,
    "rare": true,
    "choices": []
   },
@@ -7771,6 +7946,30 @@
    "choices": []
   },
   {
+   "id": "medicine-ball-slam",
+   "name": "Medicine ball slam",
+   "load": "single",
+   "needs": [
+    [
+     "med-ball"
+    ]
+   ],
+   "muscles": {
+    "lats": 0.75,
+    "abs": 0.75,
+    "glutes": 0.6,
+    "obliques": 0.55,
+    "quads": 0.5,
+    "shoulders_front": 0.5,
+    "hamstrings": 0.45,
+    "triceps": 0.4,
+    "lower_back": 0.4,
+    "hip_flexors": 0.35,
+    "calves": 0.25
+   },
+   "choices": []
+  },
+  {
    "id": "mountain-climber",
    "name": "Mountain climber",
    "load": "body",
@@ -8400,8 +8599,8 @@
    "load": "body",
    "needs": [],
    "muscles": {
-    "abs": 0.8,
     "deep_core": 0.65,
+    "abs": 0.5,
     "obliques": 0.5,
     "shoulders_front": 0.35,
     "glutes": 0.25,
@@ -8416,8 +8615,8 @@
    "load": "body",
    "needs": [],
    "muscles": {
-    "abs": 0.75,
     "hip_abductors": 0.7,
+    "abs": 0.5,
     "obliques": 0.4,
     "serratus": 0.4,
     "calves": 0.4,
@@ -8434,8 +8633,8 @@
    "load": "body",
    "needs": [],
    "muscles": {
-    "abs": 0.8,
     "obliques": 0.7,
+    "abs": 0.5,
     "glutes": 0.45,
     "shoulders_front": 0.35,
     "deep_core": 0.25,
@@ -8451,9 +8650,9 @@
    "load": "body",
    "needs": [],
    "muscles": {
-    "abs": 0.75,
     "triceps": 0.7,
     "deep_core": 0.65,
+    "abs": 0.5,
     "obliques": 0.5,
     "shoulders_front": 0.5,
     "chest": 0.4,
@@ -8600,12 +8799,12 @@
    "muscles": {
     "glutes": 0.8,
     "quads": 0.8,
-    "hamstrings": 0.65,
     "traps": 0.7,
+    "hamstrings": 0.65,
     "lower_back": 0.6,
+    "upper_back": 0.45,
     "calves": 0.4,
     "abs": 0.4,
-    "upper_back": 0.45,
     "shoulders_side": 0.4,
     "forearm_flexors": 0.4
    },
@@ -8623,16 +8822,16 @@
    "muscles": {
     "glutes": 0.8,
     "quads": 0.75,
-    "hamstrings": 0.7,
     "traps": 0.75,
+    "hamstrings": 0.7,
     "lower_back": 0.6,
     "upper_back": 0.5,
     "shoulders_side": 0.5,
     "shoulders_front": 0.45,
     "calves": 0.4,
     "abs": 0.4,
-    "triceps": 0.3,
-    "forearm_flexors": 0.4
+    "forearm_flexors": 0.4,
+    "triceps": 0.25
    },
    "choices": []
   },
@@ -8842,15 +9041,15 @@
     ]
    ],
    "muscles": {
-    "shoulders_front": 0.7,
     "quads": 0.75,
+    "shoulders_front": 0.7,
     "triceps": 0.6,
-    "shoulders_side": 0.5,
     "glutes": 0.6,
+    "shoulders_side": 0.5,
     "traps": 0.5,
     "calves": 0.45,
     "serratus": 0.4,
-    "abs": 0.3
+    "abs": 0.25
    },
    "choices": []
   },
@@ -8924,7 +9123,7 @@
      "triceps": 0.8,
      "shoulders_front": 0.55,
      "serratus": 0.4,
-     "abs": 0.35
+     "abs": 0.25
     },
     "help:band": {
      "chest": 0.7,
@@ -10705,10 +10904,10 @@
     "triceps": 0.55,
     "shoulders_rear": 0.25,
     "glutes": 0.25,
-    "hamstrings": 0.2,
     "lower_back": 0.25,
-    "quads": 0.2,
-    "forearm_flexors": 0.25
+    "forearm_flexors": 0.25,
+    "hamstrings": 0.2,
+    "quads": 0.2
    },
    "timed": true,
    "rare": true,
@@ -11164,16 +11363,16 @@
    "muscles": {
     "glutes": 0.8,
     "quads": 0.8,
-    "hamstrings": 0.7,
     "traps": 0.75,
+    "hamstrings": 0.7,
     "lower_back": 0.6,
     "upper_back": 0.5,
     "shoulders_side": 0.5,
     "shoulders_front": 0.45,
     "calves": 0.4,
     "abs": 0.4,
-    "triceps": 0.3,
-    "forearm_flexors": 0.4
+    "forearm_flexors": 0.4,
+    "triceps": 0.25
    },
    "choices": []
   },
@@ -11274,6 +11473,30 @@
    },
    "sides": true,
    "rare": true,
+   "choices": []
+  },
+  {
+   "id": "split-jerk",
+   "name": "Split jerk",
+   "load": "barbell",
+   "needs": [
+    [
+     "barbell"
+    ]
+   ],
+   "muscles": {
+    "shoulders_front": 0.75,
+    "quads": 0.75,
+    "glutes": 0.65,
+    "triceps": 0.6,
+    "shoulders_side": 0.5,
+    "traps": 0.5,
+    "adductors": 0.45,
+    "calves": 0.45,
+    "serratus": 0.4,
+    "abs": 0.35,
+    "lower_back": 0.25
+   },
    "choices": []
   },
   {
@@ -11850,6 +12073,51 @@
    "choices": []
   },
   {
+   "id": "tuck-jump",
+   "name": "Tuck jump",
+   "load": "body",
+   "needs": [],
+   "muscles": {
+    "quads": 0.8,
+    "glutes": 0.65,
+    "calves": 0.65,
+    "hip_flexors": 0.65,
+    "abs": 0.5,
+    "hamstrings": 0.35
+   },
+   "rare": true,
+   "choices": []
+  },
+  {
+   "id": "turkish-get-up",
+   "name": "Turkish get-up",
+   "load": "single",
+   "needs": [
+    [
+     "kettlebells"
+    ]
+   ],
+   "muscles": {
+    "abs": 0.7,
+    "obliques": 0.65,
+    "shoulders_front": 0.65,
+    "shoulders_side": 0.65,
+    "glutes": 0.65,
+    "quads": 0.55,
+    "deep_core": 0.5,
+    "rotator_cuff": 0.45,
+    "traps": 0.45,
+    "triceps": 0.45,
+    "serratus": 0.4,
+    "hamstrings": 0.35,
+    "hip_flexors": 0.35,
+    "lats": 0.25
+   },
+   "sides": true,
+   "rare": true,
+   "choices": []
+  },
+  {
    "id": "upright-row",
    "name": "Upright row",
    "load": "barbell",
@@ -11928,6 +12196,31 @@
     "shoulders_front": 0.15
    },
    "rare": true,
+   "choices": []
+  },
+  {
+   "id": "wall-ball",
+   "name": "Wall ball",
+   "load": "single",
+   "needs": [
+    [
+     "med-ball"
+    ]
+   ],
+   "muscles": {
+    "quads": 0.85,
+    "glutes": 0.75,
+    "shoulders_front": 0.6,
+    "triceps": 0.5,
+    "adductors": 0.45,
+    "calves": 0.4,
+    "abs": 0.35,
+    "shoulders_side": 0.35,
+    "lower_back": 0.35,
+    "hamstrings": 0.25,
+    "upper_back": 0.25,
+    "chest": 0.25
+   },
    "choices": []
   },
   {

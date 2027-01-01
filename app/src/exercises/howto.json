@@ -1235,6 +1235,16 @@
    "Stand up, let the bar down to the thighs and put it on the floor."
   ]
  },
+ "clean-and-jerk": {
+  "from": "ours",
+  "steps": [
+   "Stand with the bar over the middle of the feet, hands just outside the legs, shoulders a little in front of the bar, back flat.",
+   "Push the floor away and keep the bar close. With it at the thighs, straighten hips, knees and ankles hard and shrug.",
+   "Turn the elbows round under the bar, catch it on the front of the shoulders and stand up. Take a breath.",
+   "Bend the knees straight down, then drive up hard. Throw one foot forward and the other back and lock the arms overhead.",
+   "Front foot back first, then the back foot in. Lower the bar to the shoulders, the thighs and the floor."
+  ]
+ },
  "concentration-curl": {
   "from": "open/dumbbell-concentration-curl",
   "steps": [
@@ -2443,6 +2453,16 @@
    "Let the bar down to the thighs with soft knees and begin again."
   ]
  },
+ "hang-power-snatch": {
+  "from": "ours",
+  "steps": [
+   "Stand tall with the bar at the crease of your hips, hands so wide that it rests there with long arms.",
+   "Push the hips back until the bar is just above the knees, back flat, bar close to the legs.",
+   "Straighten hips, knees and ankles hard and shrug. Then pull the elbows high and out and drop under the bar.",
+   "Catch it on straight arms over the middle of the feet, knees half bent. Stand up.",
+   "Let the bar down to the hips with soft knees and begin again."
+  ]
+ },
  "hanging-knee-raise": {
   "from": "open/captains-chair-knee-raise",
   "steps": [
@@ -2570,6 +2590,15 @@
    "Lift the shoulder blades a little, so the body is one shallow curve.",
    "Rock back towards the shoulder blades and forward towards the glutes.",
    "Keep the shape. No kicking with the legs, no swinging with the arms."
+  ]
+ },
+ "inchworm": {
+  "from": "ours",
+  "steps": [
+   "Stand with your feet hip width apart. Bend forward and put the hands on the floor in front of the feet. Bend the knees as much as you need for that.",
+   "Walk the hands forward in small steps, legs nearly straight, until you are in a high plank.",
+   "Hold the plank for a moment, abs tight, hips not sagging.",
+   "Walk the feet in small steps up to the hands. Stand up and begin again."
   ]
  },
  "incline-bench-press": {
@@ -2841,6 +2870,15 @@
    "Land softly with slightly bent knees and go straight into the next hop."
   ]
  },
+ "jump-squat": {
+  "from": "ours",
+  "steps": [
+   "Stand with your feet shoulder width apart, toes slightly out.",
+   "Squat down until the thighs are about level, chest up, arms ready in front.",
+   "Push off hard through the whole foot and swing the arms down and back as you leave the floor.",
+   "Land softly, first on the balls of the feet, then on the heels, and sink straight into the next squat. Knees stay over the toes."
+  ]
+ },
  "jumping-jack": {
   "from": "open/jumping-jack",
   "steps": [
@@ -2857,6 +2895,16 @@
    "Belly and glutes tight, elbow right under the wrist.",
    "Squeeze the handle hard and press slowly overhead. The forearm stays upright.",
    "Lower slowly to the shoulder. Then change arms."
+  ]
+ },
+ "kettlebell-clean": {
+  "from": "ours",
+  "steps": [
+   "Stand with your feet a little wider than the hips, the bell in one hand.",
+   "Hinge at the hips and let the bell swing back between the legs, back flat, arm long.",
+   "Snap the hips forward. Keep the elbow close to the ribs, so that the bell rises near the body.",
+   "Slide the hand round the handle and catch the bell softly between forearm and upper arm, fist under the chin.",
+   "Let it fall forward and down into the next swing. Change arms after the set."
   ]
  },
  "kettlebell-deadlift": {
@@ -2884,6 +2932,15 @@
    "Stand shoulder-width apart, toes slightly out, and brace.",
    "Sit down between the feet, heels down, trunk tall.",
    "Push through the middle of the foot and stand up."
+  ]
+ },
+ "kettlebell-halo": {
+  "from": "ours",
+  "steps": [
+   "Stand tall and hold the bell upside down by the sides of the handle, in front of the chest. Tighten abs and glutes.",
+   "Lead the bell past one ear, round behind the head and past the other ear back to the chest.",
+   "Keep it close to the head. The head and the lower back stay still, only the arms move.",
+   "Go slowly, and as many times in the other direction."
   ]
  },
  "kettlebell-hip-flexion": {
@@ -2929,6 +2986,16 @@
    "Soften the knees and lean forward from the hips with a flat back.",
    "Pull both elbows back close to the ribs, the kettlebells go towards the hips.",
    "Squeeze the shoulder blades, then lower to long arms without standing up."
+  ]
+ },
+ "kettlebell-snatch": {
+  "from": "ours",
+  "steps": [
+   "Stand with your feet a little wider than the hips, the bell in one hand. Hinge and let it swing back between the legs.",
+   "Snap the hips forward and let the bell fly up close to the body, elbow slightly bent.",
+   "When it is at head height, slide the hand through the handle and punch up. The bell rolls onto the back of the forearm, it does not slap it.",
+   "Lock the arm overhead and stand still for a moment.",
+   "Turn the hand, let the bell fall close to the body and hinge into the next swing. Change arms after the set."
   ]
  },
  "kettlebell-sumo-high-pull": {
@@ -3491,6 +3558,15 @@
    "Hinge forward with a flat back and rest the free hand on the front thigh.",
    "Grip the end of the bar overhand and pull the elbow back towards the hip.",
    "Lower until the arm is straight. Change sides after the set."
+  ]
+ },
+ "medicine-ball-slam": {
+  "from": "ours",
+  "steps": [
+   "Take a ball that does not bounce much. Stand with your feet shoulder width apart, ball in both hands at the waist.",
+   "Swing it high over the head, arms long, up on your toes.",
+   "Tighten the abs, drop the hips back and throw the ball straight down as hard as you can, just in front of your feet.",
+   "Let it settle, squat down with a flat back, pick it up and go straight on."
   ]
  },
  "mountain-climber": {
@@ -5223,6 +5299,16 @@
    "Press up and put the foot back. Then the other side."
   ]
  },
+ "split-jerk": {
+  "from": "ours",
+  "steps": [
+   "Stand with the bar on the front of the shoulders, hands a little wider than the shoulders, feet under the hips.",
+   "Bend the knees straight down, by about a tenth of your height. Trunk upright, heels down.",
+   "Drive up hard with the legs until the bar leaves the shoulders, chin out of the way.",
+   "Throw one foot forward and the other back and push yourself under the bar. Arms locked, front shin upright, back knee slightly bent.",
+   "Step back with the front foot first, then bring the back foot in. Stand still, then let the bar down to the shoulders."
+  ]
+ },
  "split-squat": {
   "from": "ours",
   "steps": [
@@ -5503,6 +5589,25 @@
    "Keep breathing. End the hold when the hips drop or the elbows bend."
   ]
  },
+ "tuck-jump": {
+  "from": "ours",
+  "steps": [
+   "Stand with your feet hip to shoulder width apart, knees soft.",
+   "Dip quickly into a shallow squat and swing the arms back.",
+   "Jump straight up, swing the arms forward and pull both knees up to the chest. Bring the knees to the chest, not the chest to the knees.",
+   "Stretch the legs down again and land softly on bent knees. Pause when the landing gets loud."
+  ]
+ },
+ "turkish-get-up": {
+  "from": "ours",
+  "steps": [
+   "Lie on your back with the bell over one shoulder, arm straight. The foot on that side stands on the floor, the other leg and arm lie out to the side.",
+   "Eyes on the bell. Push through the standing foot and roll up onto the free elbow, then onto the hand.",
+   "Lift the hips and bring the straight leg back under the body until its knee is under the hip.",
+   "Take the hand off the floor and kneel upright. Then stand up, the bell over the shoulder all the time.",
+   "Go back down the same way, step by step. Then change sides. Learn it without weight first."
+  ]
+ },
  "upright-row": {
   "from": "open/barbell-upright-row",
   "steps": [
@@ -5546,6 +5651,15 @@
    "Keep the elbows close to the sides.",
    "Curl it to chest height, the plate stays level like a tray.",
    "Lower slowly until the hands are at belly height. The elbows stay bent and the palms flat under the plate."
+  ]
+ },
+ "wall-ball": {
+  "from": "ours",
+  "steps": [
+   "Stand about 1 metre from a wall that can take it, feet shoulder width apart. Hold the ball in front of the chest, hands on its sides and slightly under it.",
+   "Squat until the hips are lower than the knees, heels down, chest up.",
+   "Stand up hard and let the arms finish the throw, up to a target at about 2.7 to 3 metres.",
+   "Catch the ball with long arms in front of the face, bring it to the chest and sink straight into the next squat."
   ]
  },
  "wall-push-up": {

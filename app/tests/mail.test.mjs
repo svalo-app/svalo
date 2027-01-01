@@ -113,6 +113,8 @@ test('a wrong code, a wrong password and too many tries each have their own word
   await a.mail.askCode('signin', '', 'm@example.com');
   await assert.rejects(a.mail.typeCode(a.mail.openCode(), '00000000'), { code: 'mail_code' });
   await assert.rejects(a.mail.byPassword('', 'm@example.com', 'green kettle walks home'), { code: 'password' });
+  globalThis.location.hash = '#join=INVITE';
+  a.links.readLink();
   await assert.rejects(a.mail.askCode('join', '', 'm@example.com', 'Eva'), { code: 'link' });
   log.table['POST /signin/mail'] = { code: 'too_many', status: 429 };
   await assert.rejects(a.mail.askCode('signin', '', 'm@example.com'), { code: 'too_many_mail' });

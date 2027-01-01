@@ -52,6 +52,9 @@ const CODE = '#code';
 export const codeAddress = (at: string) => `${at}/${CODE}`;
 /** Until the code is on the screen, because signing in may come first. */
 let codeWanted = false;
+/** The Android app opened this page. Google Play counts it as a link to paying if one can pay on it, so here it is said in words only, as in the app. */
+let byApp = false;
+export const openedByApp = () => byApp || link?.kind === 'app';
 export const wantsCode = () => codeWanted;
 export const codeShown = () => {
   codeWanted = false;
@@ -59,6 +62,22 @@ export const codeShown = () => {
 export function askedForCode(): boolean {
   if (SHELL || location.hash !== CODE) return false;
   codeWanted = true;
+  byApp = true;
+  clean();
+  return true;
+}
+/** Back from the page where one pays. It proves nothing: the server says what is paid. */
+let paying: 'done' | 'wait' | 'back' | null = null;
+/** Once. */
+export const backFromPaying = () => {
+  const was = paying;
+  paying = null;
+  return was;
+};
+export function readPaying(): boolean {
+  const m = SHELL ? null : /^#plan=(done|wait|back)$/.exec(location.hash);
+  if (!m) return false;
+  paying = m[1] as 'done' | 'wait' | 'back';
   clean();
   return true;
 }

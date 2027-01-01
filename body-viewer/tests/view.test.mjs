@@ -30,6 +30,7 @@ const muscles = json('data/muscles.json'),
     );
 // as much or more of the working muscles shows from the other side: counted on pictures of both sides, 30 December 2026
 const FAR = [
+  'turkish-get-up', // from the arm that holds the body up: it and the leg that sweeps back are the hard part
   'dumbbell-romanian-deadlift:staggered',
   'patrick-step-up:dumbbells',
   'patrick-step-up:flat',

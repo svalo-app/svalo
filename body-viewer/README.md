@@ -181,6 +181,11 @@ A number that changes during the rep is a list: `[a, b]` runs from the start to 
 | `props` `levers` | `via` `none`: the arm runs from the end of the handle straight to its pivot. Use it wherever the machine is built so; `out` needs a bracket beside the fist. The path of the hand has to be a circle round the pivot |
 | `props` `ball` | The ball lies between both palms, so the hands stand exactly opposite each other; `r` is for the taller body and shrinks with the smaller one. Hands: `flat`, `palm`, `curl` and `follow` 1 (russian twist) |
 | `props` `skiprope`, `backband` | A rope that swings round the body once a jump (`r`: how far it hangs below the hands) and a band round the back to both hands |
+| `arms.tip`, `props` `kettlebell` `more` | How far a kettlebell has turned about its handle, degrees: 0 hangs under the fist, about 120 lies on the back of the forearm (clean, snatch, get-up). A list turns it on the way. `more` moves the bell that much further from the fist |
+| `props` `kettlebell` `horns` | `true`: held upside down between two fists by the sides of the handle (halo) |
+| `props` `ball` `over`, `wall` `top` | The ball lies that much above the line between the hands, for palms at its sides and under it (wall ball). `top` is the height of the wall, 2.2 m if missing |
+| `keyed` `ball` in `data/tempo.json` | A ball that leaves the hands in an exercise with `keys`: `from` and `to` are the seconds of release and catch. With `wall` (its `z`) it flies to the wall and back as gravity wants, without it is slammed on the floor and hops a little |
+| `roll` with `keys` | Lists in `roll` are smoothed like all the others (get-up: the hips turn while kneeling) |
 | `legs.footTurn` | Foot of a free leg turned against the shin, degrees, plus is toes out. −18 if missing (the body file's foot points 28° out of the line of the thigh, in adults it is about 10°), 0 on the knees. `toeOut` does nothing on a free leg |
 | `arms.curl`, `arms.follow` | Open hands hollowed round something big (degrees), and how much they and the dumbbell lean with the chest (0 to 1): the goblet grip. `over` of the dumbbell: how high its upper plate lies above the palms |
 | `arms.along` | The bar slides along the front of the legs, this far from the hip, knee and ankle joints |

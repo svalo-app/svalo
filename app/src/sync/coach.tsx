@@ -328,6 +328,13 @@ const KINDS = [
   'moved',
   'new_server',
   'new_server_repair',
+  'plan_ends',
+  'plan_ended',
+  'plan_delete',
+  'plan_late',
+  'plan_withdrawn',
+  'plan_refund',
+  'plan_unclear',
 ] as const;
 /** Where a notice leads when it is not about a template. */
 const LEADS: Partial<Record<string, Route>> = {
@@ -343,11 +350,17 @@ const LEADS: Partial<Record<string, Route>> = {
   moved: { at: 'account' },
   new_server: { at: 'account' },
   new_server_repair: { at: 'account' },
+  plan_ends: { at: 'account' },
+  plan_ended: { at: 'account' },
+  plan_delete: { at: 'account' },
+  plan_late: { at: 'account' },
+  plan_withdrawn: { at: 'account' },
 };
 /** A newer server may send kinds this app does not know. */
 const title = (n: Notice) =>
   t(n.kind === 'feedback' && !n.who ? 'notice.feedback_nameless' : `notice.${KINDS.find(k => k === n.kind) ?? 'other'}`, {
-    who: n.who,
+    // The day it ends, as the server writes it.
+    who: ['plan_ends', 'plan_delete', 'plan_late'].includes(n.kind) ? day(Date.parse(`${n.who}T12:00:00`)) : n.who,
     what: n.template?.name ?? '',
   });
 async function refreshNotices() {

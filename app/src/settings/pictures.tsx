@@ -55,6 +55,31 @@ const PICTURES: Record<string, () => ComponentChildren> = {
       </text>
     </>
   ),
+  week: () => (
+    <>
+      <rect class="shape" x="8" y="10" width="52" height="80" rx="6" />
+      {[20, 29, 45, 54, 70, 79].map((y, k) => (
+        <rect
+          class="ink"
+          key={y}
+          x="16"
+          y={y}
+          width={k % 2 ? 28 : 36}
+          height="3"
+          rx="1.5"
+          style={{ opacity: k % 2 ? 0.45 : 1 }}
+        />
+      ))}
+      <path class="ink line" d="M66 50H80M75 44L81 50L75 56" style={{ strokeWidth: 3 }} />
+      {[10, 38, 66].map(y => (
+        <g key={y}>
+          <rect class="shape" x="88" y={y} width="64" height="24" rx="5" />
+          <rect class="gold" x="94" y={y + 6} width="12" height="12" rx="3" />
+          <rect class="ink" x="112" y={y + 10} width="32" height="4" rx="2" />
+        </g>
+      ))}
+    </>
+  ),
   lifts: () => (
     <>
       <rect class="ink" x="6" y="47" width="148" height="6" rx="3" />
@@ -68,6 +93,7 @@ const PICTURES: Record<string, () => ComponentChildren> = {
       )}
     </>
   ),
+  abs: () => <FlatBody side="front" x={80} y={-28} size={1.6} worked={{ abs: 0.5 }} />,
   shares: () => (
     <>
       <FlatBody side="back" x={80} y={-14} size={2.1} worked={{ lats: 0.9, traps: 0.5 }} />

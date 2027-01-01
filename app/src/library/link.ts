@@ -17,7 +17,19 @@ export const LONGEST = 2000;
 /** A QR code with more is hard to scan from a phone: 85 squares a side. */
 export const QR_LONGEST = 640;
 export const READ = 8000;
-export const MOST = { exercises: 30, sets: 20, name: 80, words: 500, reps: 3600, kg: 1000, text: READ } as const;
+/** days, all: workouts in one link or text, and their exercises together. near: so many unclear names get suggestions, since looking for them takes time. */
+export const MOST = {
+  exercises: 30,
+  sets: 20,
+  name: 80,
+  words: 500,
+  reps: 3600,
+  kg: 1000,
+  text: READ,
+  days: 14,
+  all: 120,
+  near: 30,
+} as const;
 /** An exercise that got another id keeps its old one here, old: new. */
 const RENAMED: Record<string, string> = {};
 

@@ -103,6 +103,7 @@ export function CodeByMail({
   at,
   label,
   name,
+  terms,
   start = '',
   fresh,
   then,
@@ -113,6 +114,8 @@ export function CodeByMail({
   label: string;
   /** Of somebody who joins. '' = not typed yet. */
   name?: string;
+  /** What they agreed to, see askCode. */
+  terms?: string;
   start?: string;
   fresh?: boolean;
   then: () => void;
@@ -125,7 +128,7 @@ export function CodeByMail({
   const open = openCode(why, at);
   const ask = (to: string) =>
     run(
-      () => askCode(why, at, to, name ?? open?.name),
+      () => askCode(why, at, to, name ?? open?.name, terms),
       () => setCode(''),
     );
   if (!open)

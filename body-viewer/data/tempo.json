@@ -1024,6 +1024,18 @@
     "bottom": 1.72
    }
   },
+  "clean-and-jerk": {
+   "kind": "clean",
+   "keyed": {
+    "marks": [
+     0.3,
+     4.72,
+     5.05,
+     10.41
+    ],
+    "bottom": 4.72
+   }
+  },
   "concentration-curl": {
    "kind": "curl"
   },
@@ -1649,6 +1661,18 @@
     "bottom": 2.04
    }
   },
+  "hang-power-snatch": {
+   "kind": "clean",
+   "keyed": {
+    "marks": [
+     0.3,
+     1.98,
+     2.12,
+     4.8
+    ],
+    "bottom": 1.98
+   }
+  },
   "hanging-knee-raise": {
    "kind": "trunk"
   },
@@ -1711,6 +1735,18 @@
     0.75,
     0.05
    ]
+  },
+  "inchworm": {
+   "kind": "kick",
+   "keyed": {
+    "marks": [
+     0.3,
+     4.19,
+     4.59,
+     8.34
+    ],
+    "bottom": 4.39
+   }
   },
   "incline-cable-curl": {
    "kind": "curl"
@@ -1841,6 +1877,30 @@
     2
    ]
   },
+  "jump-squat": {
+   "kind": "jump",
+   "knots": 5,
+   "stages": [
+    {
+     "do": "land",
+     "phase": 0
+    },
+    {
+     "do": "push",
+     "phase": 1
+    },
+    {
+     "do": "air",
+     "height": 0.22,
+     "phase": 2
+    }
+   ],
+   "phases": [
+    0,
+    1,
+    2
+   ]
+  },
   "jumping-jack": {
    "kind": "jump",
    "knots": 9,
@@ -1885,6 +1945,18 @@
     0.4
    ]
   },
+  "kettlebell-clean": {
+   "kind": "clean",
+   "keyed": {
+    "marks": [
+     0.4,
+     1.32,
+     1.42,
+     2.6
+    ],
+    "bottom": 1.32
+   }
+  },
   "kettlebell-deadlift": {
    "kind": "floor-pull"
   },
@@ -1901,6 +1973,18 @@
   "kettlebell-front-squat": {
    "kind": "squat"
   },
+  "kettlebell-halo": {
+   "kind": "slow-down",
+   "keyed": {
+    "marks": [
+     0.35,
+     1.95,
+     2.05,
+     7.09
+    ],
+    "bottom": 1.95
+   }
+  },
   "kettlebell-hip-flexion": {
    "kind": "leg-machine"
   },
@@ -1915,6 +1999,18 @@
   },
   "kettlebell-row": {
    "kind": "row"
+  },
+  "kettlebell-snatch": {
+   "kind": "clean",
+   "keyed": {
+    "marks": [
+     0.35,
+     1.32,
+     1.42,
+     2.7
+    ],
+    "bottom": 1.32
+   }
   },
   "kettlebell-sumo-high-pull": {
    "kind": "floor-pull",
@@ -2217,6 +2313,22 @@
   },
   "meadows-row": {
    "kind": "row"
+  },
+  "medicine-ball-slam": {
+   "kind": "throw",
+   "keyed": {
+    "marks": [
+     0.25,
+     0.87,
+     1.22,
+     3.1
+    ],
+    "bottom": 0.87,
+    "ball": {
+     "from": 1.22,
+     "to": 2
+    }
+   }
   },
   "mountain-climber": {
    "kind": "kick",
@@ -3067,6 +3179,18 @@
    "kind": "press-down",
    "alternate": true
   },
+  "split-jerk": {
+   "kind": "clean",
+   "keyed": {
+    "marks": [
+     0.3,
+     1.32,
+     1.65,
+     4.65
+    ],
+    "bottom": 1.32
+   }
+  },
   "split-squat": {
    "kind": "squat"
   },
@@ -3202,6 +3326,42 @@
   "tuck-front-lever": {
    "kind": "hold"
   },
+  "tuck-jump": {
+   "kind": "jump",
+   "knots": 5,
+   "stages": [
+    {
+     "do": "land",
+     "phase": 0
+    },
+    {
+     "do": "push",
+     "phase": 1
+    },
+    {
+     "do": "air",
+     "height": 0.36,
+     "phase": 2
+    }
+   ],
+   "phases": [
+    0,
+    1,
+    2
+   ]
+  },
+  "turkish-get-up": {
+   "kind": "slow-down",
+   "keyed": {
+    "marks": [
+     0.4,
+     7.95,
+     8.45,
+     16.23
+    ],
+    "bottom": 8.4
+   }
+  },
   "upright-row": {
    "kind": "row"
   },
@@ -3260,6 +3420,23 @@
   },
   "waiter-curl": {
    "kind": "curl"
+  },
+  "wall-ball": {
+   "kind": "throw",
+   "keyed": {
+    "marks": [
+     0.05,
+     0.65,
+     1.29,
+     2.1
+    ],
+    "bottom": 0.65,
+    "ball": {
+     "from": 1.29,
+     "to": 2.1,
+     "wall": 1
+    }
+   }
   },
   "wall-push-up": {
    "kind": "press-down",

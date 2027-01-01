@@ -837,6 +837,27 @@ export function props(sk, ex, pose) {
     } // short straight bar on one cable
     else if (p.kind === 'kettlebell')
       (p.two ? both : f => f(v => v, -1))(f => {
+        if (i.tip !== undefined) {
+          // a bell that turns over in a loose fist: from hanging beyond the fingers to lying on the back of the forearm
+          const t = unit(i.thumb),
+            across = v => unit(sub(v, mul(t, dot(v, t)))),
+            far = across(sub(i.wrist, i.elbow)),
+            c = cross(t, far),
+            back = dot(c, qrot(i.handR, sk.anchors.palm_r.back)) < 0 ? mul(c, -1) : c,
+            d = add(mul(far, Math.cos(rad(i.tip))), mul(back, Math.sin(rad(i.tip))));
+          return kettle((x, k) => f(add(add(i.grip, mul(t, x)), mul(d, k))), p.more);
+        }
+        if (p.horns) {
+          // upside down between two fists, each round one side of the handle, the bell where the thumbs point
+          const o = i.other
+              ? { grip: flipX(i.other.grip), thumb: flipX(i.other.thumb) }
+              : { grip: flipX(i.grip), thumb: flipX(i.thumb) },
+            m = mul(add(i.grip, o.grip), 0.5),
+            across = unit(sub(o.grip, i.grip)),
+            u = add(i.thumb, o.thumb),
+            up = unit(sub(u, mul(across, dot(u, across))));
+          return kettle((x, k) => add(add(m, mul(across, x)), mul(up, k - 0.047)), 0.035);
+        }
         const g = p.mid ? [0, i.grip[1], i.grip[2]] : i.grip,
           d = p.swing ? unit(sub(i.wrist, i.elbow)) : [0, -1, 0],
           at = (x, k) => f(add(add(g, [x, 0, 0]), mul(d, k)));
@@ -849,7 +870,7 @@ export function props(sk, ex, pose) {
         g = mul(add(i.grip, o.grip), 0.5),
         r = (p.r || 0.115) * s, // a smaller body holds a smaller ball
         [y, z, turn] = i.toss || [0, 0, 0], // turn: how far it has spun in the air, radians
-        c = add(g, [0, y, z]),
+        c = add(g, [0, y + (p.over || 0) * s, z]), // over: a big ball that lies in the hands from below
         across = unit(sub(o.grip, i.grip)),
         up = add(i.thumb, o.thumb),
         pole = qrot(qaxis([1, 0, 0], turn), unit(sub(up, mul(across, dot(up, across))))), // the wire lines meet where the thumbs point, so both palms lie on the side
@@ -888,7 +909,7 @@ export function props(sk, ex, pose) {
       box([(p.x || 0) * s, (p.y * s) / 2, p.z * s], [p.width || 0.5, p.y * s, p.depth || 0.5], 'frame');
       box([(p.x || 0) * s, p.y * s - 0.01, p.z * s], [p.width || 0.5, 0.02, p.depth || 0.5], 'mat');
     } // jump box
-    else if (p.kind === 'wall') box([0, 1.1, (p.z || 0) * s], [1.4, 2.2, 0.03], 'mat');
+    else if (p.kind === 'wall') box([0, (p.top || 2.2) / 2, (p.z || 0) * s], [1.4, p.top || 2.2, 0.03], 'mat');
     else if (p.kind === 'trapbar') {
       const [x, yh, z] = i.grip,
         h = 0.3,
@@ -1460,7 +1481,7 @@ export function props(sk, ex, pose) {
         t = i.thumb,
         end = add(h, mul(t, 0.1 * s)),
         R = (p.r || 1.08) * s,
-        w = 2 * Math.PI * (i.cycle ?? 0.5) + Math.asin((end[2] - i.ankle[2] - 0.05 * s) / R), // under the middle of the foot, though the hands are in front of it
+        w = 2 * Math.PI * (i.cycle ?? 0.5) + Math.asin(Math.max(-1, Math.min(1, (end[2] - i.ankle[2] - 0.05 * s) / R))), // under the middle of the foot, though the hands are in front of it
         n = 14,
         at = k => {
           const a = (Math.PI / 2) * (k / n),

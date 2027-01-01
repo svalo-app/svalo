@@ -1054,6 +1054,15 @@
    "Postav se, spusť osu ke stehnům a polož ji na podlahu."
   ]
  },
+ "clean-and-jerk": {
+  "steps": [
+   "Stoj s osou nad středem chodidel, ruce těsně vedle nohou, ramena kousek před osou, záda rovná.",
+   "Odtlač se od podlahy a drž osu u těla. Když je u stehen, prudce natáhni boky, kolena i kotníky a zvedni ramena k uším.",
+   "Přetoč lokty pod osu, chyť ji na přední straně ramen a postav se. Nadechni se.",
+   "Pokrč kolena rovně dolů a prudce se odraz. Jednu nohu vyhoď dopředu, druhou dozadu a propni paže nad hlavou.",
+   "Nejdřív přitáhni přední nohu, pak přisuň zadní. Osu spusť na ramena, ke stehnům a na podlahu."
+  ]
+ },
  "concentration-curl": {
   "steps": [
    "Sedni si na kraj lavice, nohy široko od sebe, jednoručku drž v jedné ruce podhmatem.",
@@ -2133,6 +2142,15 @@
    "Spusť osu ke stehnům, kolena měkká, a začni znovu."
   ]
  },
+ "hang-power-snatch": {
+  "steps": [
+   "Stoj vzpřímeně s osou v ohybu kyčlí, ruce tak široko, aby tam ležela na natažených pažích.",
+   "Posuň boky dozadu, až je osa těsně nad koleny, záda rovná, osa těsně u nohou.",
+   "Prudce natáhni boky, kolena i kotníky a zvedni ramena k uším. Pak táhni lokty vysoko do stran a podlez pod osu.",
+   "Chyť ji na natažených pažích nad středem chodidel, kolena napůl pokrčená. Postav se.",
+   "S povolenými koleny spusť osu ke kyčlím a začni znovu."
+  ]
+ },
  "hanging-knee-raise": {
   "steps": [
    "Opři předloktí o polštáře, chyť se madel a záda přitiskni k opěradlu.",
@@ -2237,6 +2255,14 @@
    "Lehce zvedni lopatky, tělo tvoří mělký oblouk.",
    "Houpej se dozadu k lopatkám a dopředu k hýždím.",
    "Tvar těla drž, nohama nekopej a rukama nemávej."
+  ]
+ },
+ "inchworm": {
+  "steps": [
+   "Stoj na šířku boků. Předkloň se a polož ruce na zem před chodidla. Kolena pokrč, jak potřebuješ.",
+   "Malými kroky jdi rukama dopředu, nohy skoro natažené, až do vzporu.",
+   "Ve vzporu chvíli vydrž, břicho pevné, boky se nepropadají.",
+   "Malými kroky dojdi nohama k rukám. Postav se a začni znovu."
   ]
  },
  "incline-bench-press": {
@@ -2479,6 +2505,14 @@
    "Dopadni měkce na lehce pokrčená kolena a hned skoč znovu."
   ]
  },
+ "jump-squat": {
+  "steps": [
+   "Stoj na šířku ramen, špičky mírně ven.",
+   "Jdi do dřepu, až jsou stehna zhruba vodorovně, hrudník nahoře, ruce připravené před tělem.",
+   "Odraz se celým chodidlem a při odrazu švihni rukama dolů a dozadu.",
+   "Dopadni měkce, nejdřív na přední část chodidel, pak na paty, a plynule jdi do dalšího dřepu. Kolena drž nad špičkami."
+  ]
+ },
  "jumping-jack": {
   "steps": [
    "Postav se, nohy u sebe, ruce podél těla.",
@@ -2493,6 +2527,15 @@
    "Zpevni břicho a hýždě, loket drž přímo pod zápěstím.",
    "Pevně svírej madlo a pomalu tlač nad hlavu. Předloktí zůstává svisle.",
    "Pomalu spusť k rameni. Potom vyměň ruce."
+  ]
+ },
+ "kettlebell-clean": {
+  "steps": [
+   "Postav se o kousek šíř než boky, kettlebell v jedné ruce.",
+   "Předkloň se v kyčlích a nech ho zhoupnout dozadu mezi nohy, záda rovná, paže natažená.",
+   "Prudce protlač boky dopředu. Loket drž u žeber, ať kettlebell stoupá blízko těla.",
+   "Protoč ruku kolem držadla a měkce ho chyť mezi předloktí a paži, pěst pod bradou.",
+   "Nech ho spadnout dopředu a dolů do dalšího zhoupnutí. Po sérii vyměň ruku."
   ]
  },
  "kettlebell-deadlift": {
@@ -2517,6 +2560,14 @@
    "Postav se na šířku ramen, špičky mírně ven, a zpevni se.",
    "Klesni mezi nohy, paty zůstávají na zemi a trup vzpřímený.",
    "Zatlač do středu chodidel a postav se."
+  ]
+ },
+ "kettlebell-halo": {
+  "steps": [
+   "Postav se rovně a drž kettlebell dnem vzhůru za boky držadla před hrudníkem. Zpevni břicho a hýždě.",
+   "Veď ho kolem jednoho ucha, za hlavou a kolem druhého ucha zpátky k hrudníku.",
+   "Drž ho blízko hlavy. Hlava a bedra se nehýbou, pohybují se jen paže.",
+   "Kruž pomalu a stejně často i na druhou stranu."
   ]
  },
  "kettlebell-hip-flexion": {
@@ -2557,6 +2608,15 @@
    "Povol kolena a předkloň se v kyčlích s rovnými zády.",
    "Táhni lokty dozadu těsně u žeber, kettlebelly míří k bokům.",
    "Stáhni lopatky a pomalu natáhni paže, trup se nezvedá."
+  ]
+ },
+ "kettlebell-snatch": {
+  "steps": [
+   "Postav se o kousek šíř než boky, kettlebell v jedné ruce. Předkloň se v kyčlích a nech ho zhoupnout dozadu mezi nohy.",
+   "Prudce protlač boky dopředu a nech kettlebell vyletět těsně podél těla, loket mírně pokrčený.",
+   "Když je ve výšce hlavy, protoč ruku držadlem a vyraz pěstí nahoru. Kettlebell se na předloktí převalí, nepraští do něj.",
+   "Propni paži nad hlavou a chvíli stůj v klidu.",
+   "Otoč ruku, nech kettlebell padat blízko těla a předkloň se do dalšího zhoupnutí. Po sérii vyměň ruku."
   ]
  },
  "kettlebell-sumo-high-pull": {
@@ -3046,6 +3106,14 @@
    "S rovnými zády se předkloň a volnou rukou se opři o přední stehno.",
    "Uchop konec osy nadhmatem a táhni loket dozadu k boku.",
    "Spusť osu, až je paže natažená. Trup nevytáčej a po sérii vyměň stranu."
+  ]
+ },
+ "medicine-ball-slam": {
+  "steps": [
+   "Vezmi míč, který moc neskáče. Stoj na šířku ramen, míč v obou rukách u pasu.",
+   "Zvedni ho vysoko nad hlavu, paže natažené, postav se na špičky.",
+   "Zpevni břicho, posuň boky dozadu a hoď míč co nejsilněji rovně dolů, těsně před chodidla.",
+   "Nech ho uklidnit, s rovnými zády jdi do dřepu, zvedni ho a pokračuj."
   ]
  },
  "mountain-climber": {
@@ -4561,6 +4629,15 @@
    "Vytlač se nahoru a vrať nohu zpět. Potom druhá strana."
   ]
  },
+ "split-jerk": {
+  "steps": [
+   "Stoj s osou na přední straně ramen, ruce o kousek šíř než ramena, chodidla pod boky.",
+   "Pokrč kolena rovně dolů, asi o desetinu své výšky. Trup svisle, paty na zemi.",
+   "Prudce se odraz nohama, až osa odskočí od ramen. Bradu dej z cesty.",
+   "Jednu nohu vyhoď dopředu, druhou dozadu a zatlač se pod osu. Paže natažené, přední holeň svisle, zadní koleno mírně pokrčené.",
+   "Nejdřív přitáhni přední nohu, pak přisuň zadní. Chvíli stůj v klidu a spusť osu zpátky na ramena."
+  ]
+ },
  "split-squat": {
   "steps": [
    "Zadní nohu opři nártem o lavici, přední je asi metr před ní.",
@@ -4811,6 +4888,23 @@
    "Dýchej. Skonči, jakmile boky klesnou nebo se pokrčí lokty."
   ]
  },
+ "tuck-jump": {
+  "steps": [
+   "Stoj na šířku boků až ramen, kolena měkká.",
+   "Rychle klesni do mělkého dřepu a švihni rukama dozadu.",
+   "Vyskoč rovně nahoru, švihni rukama dopředu a přitáhni obě kolena k hrudníku. Kolena jdou k hrudníku, ne hrudník ke kolenům.",
+   "Zase natáhni nohy dolů a měkce dopadni na pokrčená kolena. Až bude dopad hlasitý, dej si pauzu."
+  ]
+ },
+ "turkish-get-up": {
+  "steps": [
+   "Lehni si na záda, kettlebell nad jedním ramenem, paže natažená. Noha na té straně stojí chodidlem na zemi, druhá noha a ruka leží šikmo do strany.",
+   "Dívej se na kettlebell. Zatlač do stojícího chodidla a přetoč se na volný loket, pak na dlaň.",
+   "Zvedni boky a protáhni nataženou nohu pod tělem dozadu, až je její koleno pod bokem.",
+   "Zvedni ruku ze země a vzpřim se v kleku. Pak vstaň, kettlebell pořád nad ramenem.",
+   "Stejnou cestou zpátky dolů, krok po kroku. Pak vyměň stranu. Nejdřív se to nauč bez závaží."
+  ]
+ },
  "upright-row": {
   "steps": [
    "Postav se na šířku boků, osu drž před stehny nadhmatem na šířku ramen.",
@@ -4849,6 +4943,14 @@
    "Lokty drž u těla.",
    "Zvedni ji do výšky hrudníku, kotouč zůstává vodorovně jako tác.",
    "Pomalu spusť ruce do výšky břicha. Lokty zůstávají pokrčené a dlaně rovně pod kotoučem."
+  ]
+ },
+ "wall-ball": {
+  "steps": [
+   "Postav se asi metr od zdi, která to vydrží, chodidla na šířku ramen. Míč drž před hrudníkem, ruce po stranách a trochu pod ním.",
+   "Jdi do dřepu, až jsou boky níž než kolena, paty na zemi, hrudník nahoře.",
+   "Prudce se postav a pažemi hod jen dokonči, na cíl ve výšce asi 2,7 až 3 metry.",
+   "Chyť míč nataženýma rukama před obličejem, stáhni ho k hrudníku a plynule jdi do dalšího dřepu."
   ]
  },
  "wall-push-up": {

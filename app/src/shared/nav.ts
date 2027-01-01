@@ -93,7 +93,7 @@ export type Route =
   /** new: a workout without a plan begins with what is picked. */
   | { at: 'pick'; for: 'draft' | 'edit' | 'workout' | 'new'; swap?: string; k?: number; join?: string; regions?: string[] }
   /** Another exercise for one in a workout that came in words: by its place, or by that of a question. */
-  | { at: 'pickReceived'; item?: number; unclear?: number }
+  | { at: 'pickReceived'; item?: number; unclear?: number; day?: number | undefined }
   // sheets
   /** A run: an existing one by its id, or a new one. */
   | { at: 'run'; id?: string }

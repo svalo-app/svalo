@@ -1,0 +1,53 @@
+// How the Android libraries get to GitHub's computers, used only there: gradlew --init-script (../workflows/test.yml).
+// Maven Central often refuses GitHub's computers (429). So Google's copy of it is asked first, Maven Central itself after it.
+// Nobody has to be trusted for that: verification-metadata.xml beside this file holds the checksum of every library, also of the kept ones.
+//
+// To renew it after a library changed, in app/ after "npx cap sync android", on Linux, as its tools are fetched for one system only:
+//   cp ../.github/android/verification-metadata.xml android/gradle/ && cd android
+//   ./gradlew --init-script ../../.github/android/libraries.gradle --write-verification-metadata sha256 :app:testDebugUnitTest :app:assembleDebug
+//   mv gradle/verification-metadata.xml ../../.github/android/
+// Then read what changed in it. After a new Robolectric the list below changes too: its tests name the version they miss.
+def copy = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def first = { repositories ->
+    repositories.maven {
+        name = 'CopyOfMavenCentral'
+        url = copy
+        content { excludeGroupByRegex('androidx\\..*|com\\.android(\\..*)?') } // these are in Google's own place alone
+    }
+}
+allprojects {
+    first(buildscript.repositories)
+    first(repositories)
+}
+
+// The Android versions the tests run on. Robolectric would fetch them by itself, past the checksums.
+def androids = [
+    '10-robolectric-5803371-i7',
+    '11-robolectric-6757853-i7',
+    '12-robolectric-7732740-i7',
+    '12.1-robolectric-8229987-i7',
+    '13-robolectric-9030017-i7',
+    '14-robolectric-10818077-i7',
+    '15-robolectric-14663667-2-i7',
+    '16-robolectric-13921718-2-i7',
+    '17-robolectric-16653203-i7',
+    '8.0.0_r4-robolectric-r1-i7',
+    '8.1.0-robolectric-4611349-i7',
+    '9-robolectric-4913185-2-i7',
+]
+allprojects { project ->
+    if (project.path != ':app') return
+    // One set for each, or Gradle would take only the newest of them.
+    def wanted = androids.collect { version ->
+        def one = project.configurations.detachedConfiguration(project.dependencies.create("org.robolectric:android-all-instrumented:$version"))
+        one.transitive = false
+        one
+    }
+    def folder = project.layout.buildDirectory.dir('androids')
+    def fetch = project.tasks.register('androidsForTests', Sync) { from(wanted); into(folder) }
+    project.tasks.withType(Test).configureEach {
+        dependsOn(fetch)
+        systemProperty 'robolectric.offline', 'true'
+        systemProperty 'robolectric.dependency.dir', folder.get().asFile.path
+    }
+}

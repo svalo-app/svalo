@@ -6,6 +6,8 @@ import { confirmed, me, prove, signedIn, signIn, undecided } from './account';
 import { ApiError, call } from './api';
 import { OtherWays } from './ByMail';
 import { forWhom, sent } from './links';
+import { openCode } from './mail';
+import { joinsFreely, NewAccount } from './Plan';
 import { passkeys } from './passkey';
 import { BySpareKey } from './SpareKey';
 import { useBusy } from './waits';
@@ -24,6 +26,8 @@ export function LetIn() {
   const [proved, setProved] = useState(false);
   /** Somebody signs in with an address: nothing else is on the page until that is done or left. */
   const [alone, setAlone] = useState(false);
+  /** Somebody who is new makes the account here, and the app then gets it. */
+  const [fresh, setFresh] = useState(!!openCode('join'));
   const here = !!me() && !signedIn()!.out;
 
   const start = () =>
@@ -89,6 +93,7 @@ export function LetIn() {
         <p>{t(state === 'late' ? 'account.app_late_what' : 'account.app_went_what')}</p>
       </section>
     );
+  if (!here && fresh && !as) return <NewAccount onOther={() => setFresh(false)} then={() => setProved(true)} />;
   if (!here)
     return (
       <>
@@ -104,7 +109,13 @@ export function LetIn() {
         {!alone && (
           <>
             <BySpareKey at="" then={() => setProved(true)} />
-            <p class="dim">{t('account.app_invite')}</p>
+            {joinsFreely() && !as ? (
+              <button type="button" class="btn wide" onClick={() => setFresh(true)}>
+                {t('plan.new')}
+              </button>
+            ) : (
+              <p class="dim">{t('account.app_invite')}</p>
+            )}
           </>
         )}
       </>

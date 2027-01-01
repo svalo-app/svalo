@@ -103,7 +103,7 @@ import { ClientScreen, CoachScreen, NoticesScreen } from './sync/coach';
 import { people, refreshCoach } from './sync/coaching';
 import { onSynced, startSync } from './sync/engine';
 import { FriendsScreen, refreshFriends } from './sync/friends';
-import { askedForCode, readLink } from './sync/links';
+import { askedForCode, readLink, readPaying } from './sync/links';
 import { MoveScreen } from './sync/MoveScreen';
 import { codeWaits } from './sync/mail';
 import { ConfirmSheet, NotMeSheet, SpareKeyScreen } from './sync/SpareKey';
@@ -308,7 +308,7 @@ function View({ r }: { r: Route }) {
     case 'pick':
       return <PickScreen for={r.for} swap={r.swap} k={r.k} join={r.join} regions={r.regions} />;
     case 'pickReceived':
-      return <PickReceived item={r.item} unclear={r.unclear} />;
+      return <PickReceived item={r.item} unclear={r.unclear} day={r.day} />;
     case 'more':
       return <MoreSheet />;
     case 'order':
@@ -576,6 +576,7 @@ async function start() {
     if (takeAddress()) return showReceived();
     if (askedForCode()) return go(signedIn() && !signedIn()!.out ? { at: 'devices', code: true } : { at: 'account' });
     if (wantsSteps()) return go({ at: 'phoneApp' });
+    if (readPaying()) return go({ at: 'account' });
     const kind = readLink();
     if (kind) go({ at: kind === 'coach' && signedIn() ? 'coach' : 'account' });
     else if (codeWaits() && routes.at(-1)!.at === 'home') go({ at: 'account' });

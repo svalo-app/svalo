@@ -1,13 +1,28 @@
 // The reader of workouts for whoever writes them, an AI for example: what the app would understand, without the app and without a server.
 // It becomes one file, check.mjs, see tools/for-ai.mjs. English only: it is for the page for-ai.txt.
 import { exercise } from '../exercises/exercises';
-import { readPlain } from './plain';
+import { readDays } from './days';
+import type { Received } from './link';
 
 const span = ([a, b]: [number, number]) => (a === b ? `${a}` : `${a}-${b}`);
 /** What the app would say to it, as lines, and whether it would take all of it without a question. */
 export function checked(text: string): { good: boolean; lines: string[] } {
-  const r = readPlain(text);
-  if (!r) return { good: false, lines: ['No workout found. It needs exercises with sets x reps, up to 8,000 characters.'] };
+  const { days, more, none } = readDays(text);
+  if (!days.length)
+    return { good: false, lines: ['No workout found. It needs exercises with sets x reps, up to 8,000 characters.'] };
+  const all = days.map(one);
+  const good = !more && !none.length && all.every(d => d.good);
+  return {
+    good,
+    lines: [
+      ...all.flatMap((d, k) => [...(days.length > 1 ? [`Workout ${k + 1} of ${days.length}`] : []), ...d.lines]),
+      ...none.map(s => `NO SETS FOUND UNDER: ${s}`),
+      ...(more ? [`LEFT OUT: ${more} more workouts. Put them into another link.`] : []),
+      good ? 'OK: the app takes all of it.' : 'The app would ask the person or leave something out.',
+    ],
+  };
+}
+function one(r: Received): { good: boolean; lines: string[] } {
   const unclear = r.unclear ?? [];
   const lost = r.lost ?? [];
   const groups = [...new Set(r.items.flatMap(p => p.ss ?? []))];
@@ -30,8 +45,5 @@ export function checked(text: string): { good: boolean; lines: string[] } {
     ...lost.map(s => `NOT READ: ${s}`),
   ];
   const good = !unclear.length && !lost.length && !r.usual.length;
-  return {
-    good,
-    lines: [...lines, good ? 'OK: the app takes all of it.' : 'The app would ask the person or leave something out.'],
-  };
+  return { good, lines };
 }

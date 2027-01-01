@@ -36,12 +36,15 @@ import { LetIn } from './LetIn';
 import { codeAddress, codeShown, sent, wantsCode } from './links';
 import { Away, Lost, MoveLine, said } from './MoveScreen';
 import { openCode } from './mail';
+import { AgreeCard, joinsFreely, NewAccount, PlanCard } from './Plan';
 import { insideApp, passkeys } from './passkey';
 import { BySpareKey, CameIn, NewHere, SpareKeySection } from './SpareKey';
 import { useBusy, useFresh } from './waits';
 
 export function AccountScreen({ next }: { next?: Next | undefined }) {
   const mine = me() && !signedIn()!.out;
+  /** Somebody makes an account without an invite. */
+  const [fresh, setFresh] = useState(!SHELL && !sent('join') && !sent('coach') && !!openCode('join'));
   const [invited, setInvited] = useState((!!sent('join') || (!!sent('coach') && !!openCode('join'))) && !SHELL);
   const app = !SHELL && !!sent('app');
   return (
@@ -56,8 +59,10 @@ export function AccountScreen({ next }: { next?: Next | undefined }) {
           <Mine />
         ) : invited ? (
           <Join onOther={() => setInvited(false)} />
+        ) : fresh && !signedIn() ? (
+          <NewAccount onOther={() => setFresh(false)} />
         ) : (
-          <SignIn next={next} onJoin={SHELL ? undefined : () => setInvited(true)} />
+          <SignIn next={next} onNew={() => setFresh(true)} onJoin={SHELL ? undefined : () => setInvited(true)} />
         )}
       </main>
     </div>
@@ -240,7 +245,7 @@ function ByCode({ at, then }: { at: string; then: () => void }) {
     </section>
   );
 }
-function SignIn({ next, onJoin }: { next?: Next | undefined; onJoin?: (() => void) | undefined }) {
+function SignIn({ next, onNew, onJoin }: { next?: Next | undefined; onNew: () => void; onJoin?: (() => void) | undefined }) {
   const [busy, run] = useBusy();
   const [at, setAt] = useState(serverNow());
   const [typing, setTyping] = useState(false);
@@ -263,6 +268,11 @@ function SignIn({ next, onJoin }: { next?: Next | undefined; onJoin?: (() => voi
             {t('account.sign_in')}
           </button>
         </section>
+      )}
+      {!alone && !signedIn() && !sent('coach') && joinsFreely() && (
+        <button type="button" class="btn wide" onClick={onNew}>
+          {t('plan.new')}
+        </button>
       )}
       {!alone && browser && <InBrowser at={at} next={next} onCode={() => setTyping(true)} />}
       <OtherWays key={at} at={here} alone={setAlone} then={on} />
@@ -534,6 +544,8 @@ function Mine() {
           </p>
         )}
       </section>
+      <AgreeCard />
+      <PlanCard />
       <Devices />
       {passkeys() && (
         <section>
@@ -591,6 +603,9 @@ function Mine() {
         ) : (
           <div class="stack">
             <p>{t('account.delete_what')}</p>
+            {(a.me.plan?.state === 'paid' || a.me.plan?.state === 'late') && !SHELL && (
+              <p>{t(a.me.plan.withdraw ? 'plan.delete_withdraw' : 'plan.delete')}</p>
+            )}
             <p>{t(hereHost() === HOME ? 'copies.here' : 'copies.other')}</p>
             <button type="button" class="btn wide danger" disabled={busy} onClick={() => run(deleteAccount, waits)}>
               {t('account.delete_yes')}

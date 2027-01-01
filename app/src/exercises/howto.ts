@@ -23,6 +23,14 @@ export function howDown(id: string): { steps: string[] } | undefined {
   const k = DOWN[baseId(id)];
   return k && { steps: t(`negatives.steps_${k}`, {}, inApp()).split('\n') };
 }
+/** Whose the steps are: 'ours', 'open' with the page of the Open Exercises Dataset, or 'theirs' for a translation, which may also rest on Hypertrophica. */
+export function stepsFrom(id: string): { whose: 'ours' | 'open' | 'theirs'; page?: string } | undefined {
+  const base = baseId(id);
+  if (!Object.hasOwn(ENGLISH, base)) return undefined;
+  if (Object.hasOwn(exerciseLanguage(exercisesNow()).steps, base)) return { whose: 'theirs' };
+  const { from } = ENGLISH[base]!;
+  return from.startsWith('open/') ? { whose: 'open', page: from.slice(5) } : { whose: 'ours' };
+}
 /** Of an exercise or a version of it. All in one language: English when the text is missing, or what this version changes in it. */
 export function howTo(id: string): { steps: string[] } | undefined {
   const base = baseId(id);

@@ -165,6 +165,8 @@ try {
   await has(old, 'Cable');
   await old.look('gym-in-the-older-app');
   await old.tab('history');
+  // On the first days of a month it stands in the month before.
+  if (new Date(skied).getMonth() !== new Date().getMonth()) await old.press('history.earlier');
   await old.top.getByText('Skiing', { exact: true }).first().click();
   await old.press('edit');
   await old.top.locator('.set-row').last().click();
