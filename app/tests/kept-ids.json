@@ -376,6 +376,9 @@
   "clean": [
    "barbell"
   ],
+  "clean-and-jerk": [
+   "barbell"
+  ],
   "concentration-curl": [
    "single sides",
    "grip: underhand | neutral",
@@ -731,6 +734,9 @@
   "hang-power-clean": [
    "barbell"
   ],
+  "hang-power-snatch": [
+   "barbell"
+  ],
   "hanging-knee-raise": [
    "body"
   ],
@@ -770,6 +776,9 @@
    "body timed"
   ],
   "hollow-rock": [
+   "body"
+  ],
+  "inchworm": [
    "body"
   ],
   "incline-bench-press": [
@@ -842,10 +851,16 @@
   "jump-rope": [
    "body timed"
   ],
+  "jump-squat": [
+   "body"
+  ],
   "jumping-jack": [
    "body"
   ],
   "kettlebell-bottoms-up-press": [
+   "single sides"
+  ],
+  "kettlebell-clean": [
    "single sides"
   ],
   "kettlebell-deadlift": [
@@ -856,6 +871,9 @@
   ],
   "kettlebell-front-squat": [
    "pair"
+  ],
+  "kettlebell-halo": [
+   "single"
   ],
   "kettlebell-hip-flexion": [
    "single sides"
@@ -871,6 +889,9 @@
   ],
   "kettlebell-row": [
    "pair"
+  ],
+  "kettlebell-snatch": [
+   "single sides"
   ],
   "kettlebell-sumo-high-pull": [
    "single"
@@ -1044,6 +1065,9 @@
   ],
   "meadows-row": [
    "single sides"
+  ],
+  "medicine-ball-slam": [
+   "single"
   ],
   "mountain-climber": [
    "body sides"
@@ -1556,6 +1580,9 @@
   "spiderman-push-up": [
    "body sides"
   ],
+  "split-jerk": [
+   "barbell"
+  ],
   "split-squat": [
    "pair sides",
    "load: at the sides | held in front of the chest | on the back | on the working side | opposite the working side",
@@ -1641,6 +1668,12 @@
   "tuck-front-lever": [
    "body timed"
   ],
+  "tuck-jump": [
+   "body"
+  ],
+  "turkish-get-up": [
+   "single sides"
+  ],
   "upright-row": [
    "barbell"
   ],
@@ -1654,6 +1687,9 @@
    "body"
   ],
   "waiter-curl": [
+   "single"
+  ],
+  "wall-ball": [
    "single"
   ],
   "wall-push-up": [
@@ -2273,6 +2309,11 @@
   "prop backband",
   "prop rower",
   "prop rower.seat",
-  "prop rower.tail"
+  "prop rower.tail",
+  "body.arms.tip",
+  "prop kettlebell.horns",
+  "prop kettlebell.more",
+  "prop ball.over",
+  "prop wall.top"
  ]
 }

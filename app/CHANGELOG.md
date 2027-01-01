@@ -2,6 +2,17 @@
 
 Everything that changed in Svalo since 0.3.0, the first public version, the newest one first. The short list with pictures is in the app, under You, What is new.
 
+## 0.3.2-2 - 2027-01-02
+
+- A plan for a week becomes a template for each day: paste the whole answer of your AI, or open one link with several days in it. Untick a day you don't want. One Undo takes all of them back.
+- Workouts in words are read in more of the ways people write them: tables with a column for the day, days or weeks beside each other, sets under their exercise, `3-4 sets`, `12, 10, 8`, `80%`, several exercises on one line, and Czech `3 série po 8`.
+- `3 x 8 - 60 kg` is 3 sets of 8 with 60 kg. Before it was read as 8 to 60 reps without a weight.
+- A workout link that can be read, opened on the website: "Copy the link" and "Open in app" hand it on as it came. Before they gave a broken address.
+- 12 new exercises: Turkish get-up, clean and jerk, split jerk, hang power snatch, kettlebell clean, kettlebell snatch, kettlebell halo, wall ball, medicine ball slam, jump squat, tuck jump and inchworm.
+- Planks of most kinds, dead bugs and bear holds now count half for the abs, and close-grip and decline push-ups no longer count for them. Studies measured less there than we had assumed.
+- Sources say what we took from them: the animation is our own drawing, the written steps are ours or shortened from the Open Exercises Dataset. Wall slide, standing and side-lying external rotation are seen from behind, where their muscles are.
+- Joining without an invite and paying for the copy, in euros or crowns, for servers that offer it. None does yet, and without it nothing looks different.
+
 ## 0.3.2-1 - 2027-01-01
 
 - 17 new exercises: snatch, power snatch, clean, power clean, hang power clean, push jerk, one-arm dumbbell snatch, bar muscle-up, burpee, jump rope, rowing machine, dumbbell deadlift, Zottman curl, and curl, lateral raise, chest press and triceps pushdown with a band.

@@ -6,7 +6,20 @@ import { t } from '../i18n/i18n';
 import { back, go } from '../shared/nav';
 import { book, hush, S, say } from '../shared/store';
 import { Bar } from '../shared/ui';
-import { arrivingAs, attempt, canMove, endMove, moment, move, movedFrom, moveOn, signedIn, stayHere, unheardAt } from './account';
+import {
+  arrivingAs,
+  attempt,
+  canMove,
+  endMove,
+  me,
+  moment,
+  move,
+  movedFrom,
+  moveOn,
+  signedIn,
+  stayHere,
+  unheardAt,
+} from './account';
 import { serverNow } from './address';
 import { sync } from './engine';
 import { codeAddress } from './links';
@@ -200,6 +213,7 @@ export function Away({ whole }: { whole?: boolean }) {
       <p data-own>{t('away.to', { to: m.to, device: m.device, when: moment(m.at) })}</p>
       <p>{m.due ? t('away.due', { when: moment(m.due) }) : t('away.locked')}</p>
       <p>{t('away.here')}</p>
+      {!!me()?.plan?.renews && <p>{t('away.pays')}</p>}
       <button type="button" class="btn main" disabled={busy} onClick={() => run(comeBack, () => say(t('away.back')))}>
         {t('away.stop')}
       </button>

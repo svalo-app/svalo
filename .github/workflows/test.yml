@@ -1,5 +1,7 @@
 # Tests only the parts a change can break. No secrets, and nothing here may write to the repository.
 # "All green" is the one check the rule for main asks for.
+# Libraries are kept between runs, so that they needn't be fetched each time. Only a run on main saves them; a pull request
+# can read them, and what it saves itself GitHub shows to nobody else. Only downloads are kept, nothing that was built, and a release uses none of it.
 name: Tests
 on:
   push:
@@ -36,7 +38,7 @@ jobs:
           part app '^(app|body-viewer)/|^server/(tools|catalog\.json|tests/(catalog|counts)-cases\.json)'
           part body '^body-viewer/'
           part server '^server/'
-          part android '^app/(android/|package|capacitor|android-host)'
+          part android '^app/(android/|package|capacitor|android-host)|^\.github/android/'
       - run: if git rev-parse -q --verify HEAD^1 >/dev/null; then node .github/look.mjs HEAD^1 HEAD; fi
   app:
     name: App
@@ -50,12 +52,18 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22 }
+      - id: npm
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: { path: ~/.npm, key: "npm-${{ hashFiles('app/package-lock.json') }}", restore-keys: npm- }
       - run: npm ci
       - run: npm run check
       - run: npm test
       - run: npm run build
       - name: The server knows the same exercises and counts the same
         run: node ../server/tools/catalog.mjs && node ../server/tools/counts.mjs && git diff --exit-code --stat -- ../server
+      - if: github.ref == 'refs/heads/main' && steps.npm.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: { path: ~/.npm, key: "npm-${{ hashFiles('app/package-lock.json') }}" }
   walks:
     name: Walks through the app (${{ matrix.part }} of 3)
     needs: look
@@ -71,6 +79,9 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22 }
+      - id: npm
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: { path: ~/.npm, key: "npm-${{ hashFiles('app/package-lock.json') }}", restore-keys: npm- }
       - run: npm ci
       - run: npm run build
       # Not one of the app's own packages: only the walks need it.
@@ -102,8 +113,23 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
+      - id: cargo
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+          key: "cargo-${{ hashFiles('server/Cargo.lock') }}"
+          restore-keys: cargo-
       - run: cargo test --locked
       - run: cargo clippy --locked --all-targets
+      - if: github.ref == 'refs/heads/main' && steps.cargo.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+          key: "cargo-${{ hashFiles('server/Cargo.lock') }}"
   android:
     name: Android
     needs: look
@@ -118,11 +144,38 @@ jobs:
         with: { node-version: 24 }
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with: { distribution: temurin, java-version: 21 }
+      - id: npm
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: { path: ~/.npm, key: "npm-${{ hashFiles('app/package-lock.json') }}", restore-keys: npm- }
       - run: npm ci
       - run: npm run build:shell
       - run: npx cap sync android
-      - run: ./gradlew :app:testDebugUnitTest :app:assembleDebug
+      - run: cp ../.github/android/verification-metadata.xml android/gradle/ # every library has to have its checksum
+      - id: gradle
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: "gradle-${{ hashFiles('.github/android/*', 'app/android/gradle/wrapper/gradle-wrapper.properties') }}"
+          restore-keys: gradle-
+      - name: Tests and build
         working-directory: app/android
+        # A server sometimes refuses a download. Only then it is tried again, never after a test that fails.
+        run: |
+          set -o pipefail
+          for pause in 60 180 0; do
+            if ./gradlew --init-script ../../.github/android/libraries.gradle :app:testDebugUnitTest :app:assembleDebug 2>&1 | tee "$RUNNER_TEMP/gradle.log"; then exit 0; fi
+            if [ $pause = 0 ] || ! grep -q -E 'Received status code (429|5[0-9][0-9])' "$RUNNER_TEMP/gradle.log"; then exit 1; fi
+            sleep $pause
+          done
+      - if: github.ref == 'refs/heads/main' && steps.gradle.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: "gradle-${{ hashFiles('.github/android/*', 'app/android/gradle/wrapper/gradle-wrapper.properties') }}"
   all:
     name: All green
     needs: [look, app, walks, body-viewer, server, android]

@@ -644,9 +644,13 @@ export const invite = () => confirmed(() => call<{ link: string; expires: number
 export const pairCode = () => confirmed(() => call<{ code: string; expires: number }>('POST', '/pair', {}));
 export type Invited = 'join' | 'recover' | 'coach';
 export const look = (code: string) =>
-  // joins: whoever has no account here can make one with it. From server 0.3.1 also a coach's link can.
-  call<{ kind: Invited; history: boolean; weight?: boolean; expires: number; from: string | null; joins?: boolean }>(
-    'POST',
-    '/invites/look',
-    { code },
-  );
+  // joins: whoever has no account here can make one with it. From server 0.3.1 also a coach's link can. free: for so many days, where the new account has an end.
+  call<{
+    kind: Invited;
+    history: boolean;
+    weight?: boolean;
+    expires: number;
+    from: string | null;
+    joins?: boolean;
+    free?: number | null;
+  }>('POST', '/invites/look', { code });

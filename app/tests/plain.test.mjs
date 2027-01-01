@@ -8,7 +8,14 @@ import { checker, exercisesText } from '../tools/for-ai.mjs';
 import { done, item, L } from './app.mjs';
 import { scratch } from './scratch.mjs';
 
-const { readPlain, settle, meant } = L.plain;
+const { settle, meant } = L.plain;
+const { readDays } = L.days;
+/** What is one workout stays one. */
+const readPlain = text => {
+  const { days } = readDays(text);
+  assert.ok(days.length < 2, `${days.map(r => r.name)}`);
+  return days[0] ?? null;
+};
 const { received, store, actions, two } = L;
 globalThis.location ??= { origin: 'https://example.org', pathname: '/' };
 await store.open();
@@ -33,8 +40,14 @@ test('a link that can be read becomes the workout it says', () => {
 });
 test('the example of the page for AIs, and every name on its list, are understood', () => {
   const page = readFileSync(new URL('../tools/for-ai.txt', import.meta.url), 'utf8');
-  const link = /https:\S+\/t#\S+/.exec(page)[0];
-  assert.equal(L.checker.checked(link).good, true);
+  const links = page.match(/https:\S+\/t#\S+/g);
+  assert.deepEqual(
+    links.map(link => [L.checker.checked(link).good, readDays(link).days.length]),
+    [
+      [true, 1],
+      [true, 3],
+    ],
+  );
   // Every piece shown as an example, with sets of its own: Squat_1x5_100kg;Squat_3x8_80kg
   const pieces = page.match(/(?<![\w/#;~])[A-Z][\w~:,;-]*_\d+x\d[\w~:,;-]*/g);
   assert.ok(pieces.length >= 4, `${pieces}`);
@@ -65,6 +78,8 @@ test('text, lists and tables are read', () => {
   }
 });
 test('pounds, minutes and turns', () => {
+  const listed = readPlain('- A1. Barbell curl: 3x12\n- A2. Dip: 3x12').items;
+  assert.ok(listed[0].ss && listed[0].ss === listed[1].ss);
   const r = readPlain('A1 Bench press 3x8 135 lbs\nA2 Pull-up 3x6\nPlank 2x1 min');
   assert.deepEqual(r.items[0].target.kg, [61, 61]);
   assert.ok(r.items[0].ss && r.items[0].ss === r.items[1].ss);
@@ -255,14 +270,265 @@ test('an exercise that cannot be read is named wherever it stands, and a title s
   for (const title of ['5x5', '5X5', 'Push day', 'Week 3 of 12', 'Legs, 31.12.'])
     assert.deepEqual([readPlain(`${title}\nBack squat 3x5`).name, readPlain(`${title}\nBack squat 3x5`).lost], [title, []]);
 });
-test('the headings of a plan for a week are not left out without a word', () => {
-  const r = readPlain(
-    'Day 1 - Push\nBench press 3x8\nTake it easy today.\nDips 3x10\n\nDay 2 - Pull\nPull ups 3x8\nSee you on Friday',
-  );
-  assert.equal(r.name, 'Day 1 - Push');
+const WEEK =
+  'https://my.svalo.app/t#Push;Bench_press_3x8_60kg;Dip_3x8;;Pull;Barbell_row_3x8;;Legs;Back_squat_5x5_100kg;Plank_3x30s';
+const daysOf = text => readDays(text).days.map(r => [r.name, ...r.items.map(p => p.ex)]);
+test('a link with ;; holds a workout for each day', () => {
+  const week = [
+    ['Push', 'bench-press', 'dip'],
+    ['Pull', 'barbell-row'],
+    ['Legs', 'back-squat', 'plank'],
+  ];
+  assert.deepEqual(daysOf(WEEK), week);
+  assert.deepEqual(daysOf(`${WEEK};;`), week);
+  assert.deepEqual(daysOf(WEEK.replaceAll(';', '%3B')), week, 'a chat app may write ; its own way');
+  assert.deepEqual(daysOf('https://a.example/t#Push;;Bench_press_3x8;;Dip_3x8'), [week[0]], 'an exercise is no name of a day');
+  assert.deepEqual(daysOf(WEEK.replaceAll(';;', ';')), week, 'a day is a day without ;; too');
+  assert.deepEqual(daysOf('Mon https://a.example/t#A;Dip_3x8 Wed https://a.example/t#B;Plank_3x30s'), [
+    ['A', 'dip'],
+    ['B', 'plank'],
+  ]);
+  assert.equal(L.checker.checked(WEEK).good, true);
+  assert.equal(L.checker.checked(WEEK).lines[0], 'Workout 1 of 3');
+});
+test('a text is parted only where a line can mean nothing but a day', () => {
+  const two = (a, b) => `${a}\n- Dip 3x8\n${b}\n- Plank 3x30 s`;
+  for (const [a, b] of [
+    ['## Day 1: Push', '## Day 2: Pull'],
+    ['Monday', '**Wednesday**'],
+    ['Mon - Push', 'Thu - Pull'],
+    ['Pondělí', 'Středa'],
+    ['Workout A', 'Workout B'],
+    ['Push', 'Pull'],
+    ['Chest day', 'Back day'],
+  ])
+    assert.deepEqual(
+      daysOf(two(a, b)).map(d => d[1]),
+      ['dip', 'plank'],
+      a,
+    );
+  for (const [a, b] of [
+    ['Chest', 'Core'],
+    ['Warm-up', 'Main part'],
+    ['Monday', 'Then, on a good day, some core work:'],
+    ['My plan', 'Rest as long as you like every day.'],
+  ])
+    assert.equal(daysOf(two(a, b)).length, 1, b);
+  assert.deepEqual(daysOf('My plan\nDay 1\nWarm-up\nDip 3x8\nDay 2: rest\nDay 3\nPlank 3x30 s'), [
+    ['Day 1', 'dip'],
+    ['Day 3', 'plank'],
+  ]);
   assert.deepEqual(
-    short(r).map(i => i[0]),
-    ['bench-press', 'dip', 'pull-up'],
+    daysOf(`Week 1\n${two('Day 1', 'Day 2')}\nWeek 2\n${two('Day 1', 'Day 2').replaceAll('3x', '4x')}`).map(d => d[0]),
+    ['Week 1, Day 1', 'Week 1, Day 2', 'Week 2, Day 1', 'Week 2, Day 2'],
   );
-  assert.deepEqual(r.lost, ['Day 2 - Pull']);
+  assert.deepEqual(
+    daysOf(two('Full body', 'Full body')).map(d => d[0]),
+    ['Full body 1', 'Full body 2'],
+  );
+});
+test('a week has limits, and what is over them is counted', () => {
+  const days = (n, each, name = 'Dip') =>
+    Array.from({ length: n }, (_, k) => [`Day ${k + 1}`, ...Array(each).fill(`${name} 1x1`)].join('\n')).join('\n');
+  const many = readDays(days(16, 2));
+  assert.deepEqual([many.days.length, many.more], [14, 2]);
+  const full = readDays(days(6, 28));
+  assert.equal(
+    full.days.reduce((n, r) => n + r.items.length, 0),
+    120,
+  );
+  assert.equal(full.more, 1);
+  assert.ok(full.days.at(-1).lost.length > 0, 'the day that did not fit whole says so');
+  const start = performance.now();
+  const odd = readDays(days(14, 8, 'Zugi press row'));
+  assert.ok(performance.now() - start < 5000);
+  assert.equal(odd.days.flatMap(r => r.unclear).filter(u => u.options.length).length <= 30, true);
+  assert.deepEqual(readDays('x'.repeat(9000)), { days: [], more: 0, none: [] });
+});
+
+const spoken = text => {
+  const { days, none } = readDays(text);
+  return [...days.map(r => [r.name, ...r.items.map(p => [p.ex, p.sets, p.target?.n, p.target?.kg, r.said?.[p.ex]])]), none];
+};
+test('a table says by its heads what a number is, also the day and the unit of a weight', () => {
+  const table = [
+    '| Day | Exercise | Sets | Reps | Weight (kg) | Rest |',
+    '|---|---|---|---|---|---|',
+    '| **Monday** | Bench Press | 3 | 8 | 60 | 90 s |',
+    '| | Dips | 3-4 | 10-12 | - | 1:30 |',
+    '| Wednesday | Back Squat | 5 | 5 | 100 | 3 min |',
+  ].join('\n');
+  const week = [
+    ['Monday', ['bench-press', 3, [8, 8], [60, 60], 'rest 90 s'], ['dip', 3, [10, 12], undefined, '3-4 sets, rest 1:30']],
+    ['Wednesday', ['back-squat', 5, [5, 5], [100, 100], 'rest 3 min']],
+    [],
+  ];
+  assert.deepEqual(spoken(table), week);
+  assert.deepEqual(
+    spoken(
+      table
+        .replaceAll('**', '')
+        .replace(/^\| ?| ?\|$/gm, '')
+        .replace(/ ?\| ?/g, '\t'),
+    ),
+    week,
+    'from a spreadsheet',
+  );
+  // Nobody said that it is kilograms.
+  const bare = readPlain('| Exercise | Sets | Reps | Weight |\n| Bench press | 3 | 8 | 60 |');
+  assert.deepEqual([bare.items[0].target, bare.said['bench-press']], [{ n: [8, 8] }, 'weight 60']);
+  const czech = readPlain('| Cvik | Série | Opakování | Váha |\n| Bench press | 3 | 8 | 60 kg |');
+  assert.deepEqual(czech.items[0].target, { n: [8, 8], kg: [60, 60] });
+});
+test('sets on lines of their own belong to the exercise above them', () => {
+  const r = readPlain('**Bench Press**\n- Sets: 4\n- Reps: 6–8\n- Rest: 2 min\n\nSquat:\n1x5 100 kg\n3x8 80 kg\nDip 3x8');
+  assert.deepEqual(short(r), [
+    ['bench-press', 4, [6, 8], undefined],
+    ['back-squat', 1, [5, 5], [100, 100]],
+    ['back-squat', 3, [8, 8], [80, 80]],
+    ['dip', 3, [8, 8], undefined],
+  ]);
+  assert.deepEqual([r.said, r.lost, r.unclear], [{ 'bench-press': 'rest 2 min' }, [], []]);
+});
+test('"3-4 sets" and sets that differ are kept as a hint', () => {
+  const r = readPlain('Bench press 3–4 sets of 8-10\nDip 3x12, 10, 8 20 kg\nPull-up 3x8, 2 warm-up sets first');
+  assert.deepEqual(short(r), [
+    ['bench-press', 3, [8, 10], undefined],
+    ['dip', 3, [8, 12], [20, 20]],
+    ['pull-up', 3, [8, 8], undefined],
+  ]);
+  assert.deepEqual(r.said, { 'bench-press': '3-4 sets', dip: '12, 10, 8', 'pull-up': '2 warm-up sets first' });
+});
+test('a day and its exercise on one line, days without sets, and exercises that only sound like a day', () => {
+  const [monday, heavy, none] = spoken(
+    '🔥 Monday: Bench press 3x8\nDip 3x8\nDay 2 - 5x5\nSquat 5x5\nThursday: 30 min easy run\nSunday: rest',
+  );
+  assert.deepEqual([monday[0], monday.length], ['Monday', 3]);
+  assert.deepEqual(heavy, ['Day 2 - 5x5', ['back-squat', 5, [5, 5], undefined, undefined]]);
+  assert.deepEqual(none, ['Thursday: 30 min easy run']);
+  const r = readPlain('Push press 3x5\nPull-ups\nLeg press 3x10\nPush-up 3x12\nPull-down 3x10');
+  assert.deepEqual(
+    short(r)
+      .slice(0, 3)
+      .map(i => i[0]),
+    ['push-press', 'leg-press', 'push-up'],
+  );
+  assert.deepEqual(r.lost, ['Pull-ups'], 'an exercise without its sets is missed');
+  assert.deepEqual(readDays('Day 1\nPull-ups\nDip 3x8\nDay 2\nSquat 3x5').days[0].lost, ['Pull-ups']);
+});
+test('a title over the parts of one workout is its name, and tips are no exercises', () => {
+  const r = readPlain(
+    '# Upper body\n\n## Chest\n- Bench press 4x8\n\n## Back\n- Barbell row 4x8\n\n### Tips\n- Add 2.5 kg when it gets easy.',
+  );
+  assert.deepEqual([r.name, r.items.length, r.lost], ['Upper body', 2, []]);
+});
+test('the same week twice is one week, and the same link twice one workout', () => {
+  const week = 'Day 1\nSquat 5x5\nDay 2\nDip 3x8';
+  assert.deepEqual(
+    daysOf(`Week 1\n${week}\nWeek 2\n${week}`).map(d => d[0]),
+    ['Day 1', 'Day 2'],
+  );
+  const link = 'https://a.example/t#A;Dip_3x8';
+  assert.equal(readPlain(`[${link}](${link})`).said, undefined);
+});
+test('a link that can be read goes on to the installed app as it came, and a pasted text has none', () => {
+  fresh();
+  const link = part => `https://gym.example/t#${part}`;
+  received.take(`Here you are: ${link('Push;Dip_3x8;;Legs;Squat_5x5')}`);
+  assert.match(received.receivedLink(), /\/t#Push;Dip_3x8;;Legs;Squat_5x5$/);
+  received.take(`${link('A;Dip_3x8')} ${link('B;Squat_5x5')}`);
+  assert.equal(received.receivedLink(), null, 'two of them are not one link');
+  received.take('Dip 3x8');
+  assert.equal(received.receivedLink(), null);
+});
+test('of a week the days that stay on become templates in their order, and one Undo takes all of them back', () => {
+  fresh();
+  assert.ok(received.take('Monday\nBench press 3x8\nWednesday\nFlurbish press 3x8, slow\nDip 3x8\nFriday\nSquat 5x5'));
+  const now = () => received.received();
+  assert.deepEqual(
+    now().days.map(d => d.on),
+    [true, true, true],
+  );
+  received.change(settle(received.workoutAt(1), 0, 'overhead-press'), 1);
+  assert.deepEqual([now().days[1].r.items[0].ex, now().days[0].r.items[0].ex], ['overhead-press', 'bench-press']);
+  received.keep(0, false);
+  received.addReceived(
+    ...now()
+      .days.filter(d => d.on)
+      .map(d => d.r),
+  );
+  assert.deepEqual(
+    [...S.templates].sort((a, b) => a.made - b.made).map(o => [o.name, o.items.length]),
+    [
+      ['Wednesday', 2],
+      ['Friday', 1],
+    ],
+  );
+  assert.equal(new Set(S.templates.map(o => o.id)).size, 2);
+  assert.equal(S.templates[0].said['overhead-press'], 'slow');
+  // What is there already begins switched off.
+  received.take('Wednesday\nDip 3x8\nFriday\nSquat 5x5');
+  assert.deepEqual(
+    now().days.map(d => d.on),
+    [true, false],
+  );
+  store.toast.undo();
+  assert.equal(S.templates.length, 0);
+  // One workout is no week, and a day without sets is said to be left out.
+  received.take('Monday\nDip 3x8\nTuesday: a long walk');
+  assert.deepEqual(now().lost, ['Tuesday: a long walk']);
+});
+test('ways to write a plan that were read wrong once', () => {
+  // "- 60 kg" after the reps is the weight, no range.
+  for (const text of [
+    'Bench press 3 x 8 - 60 kg',
+    'Bench press 3x8 – 60 kg',
+    'Bench press 3x8-60kg',
+    'https://a.example/t#X;Bench_press_3x8-60kg',
+  ])
+    assert.deepEqual(readPlain(text).items[0].target, { kg: [60, 60], n: [8, 8] }, text);
+  assert.deepEqual(readPlain('Bench press 3x8-12 - 60 kg').items[0].target, { kg: [60, 60], n: [8, 12] });
+  assert.deepEqual(daysOf('| Monday | Friday |\n|---|---|\n| Bench press 3x8 | Deadlift 3x5 |\n| | Plank 3x30 s |'), [
+    ['Monday', 'bench-press'],
+    ['Friday', 'deadlift', 'plank'],
+  ]);
+  const weeks = readDays('| Exercise | Week 1 | Week 2 |\n|---|---|---|\n| Dip | 3x8 | 3x6 |').days;
+  assert.deepEqual(
+    weeks.map(r => [r.name, r.items[0].target.n[0]]),
+    [
+      ['Week 1', 8],
+      ['Week 2', 6],
+    ],
+  );
+  const both = '| Week | Day | Exercise | Sets | Reps |\n| 1 | Monday | Dip | 3 | 8 |\n| 2 | Monday | Dip | 4 | 8 |';
+  assert.deepEqual(daysOf(both), [
+    ['Week 1, Monday', 'dip'],
+    ['Week 2, Monday', 'dip'],
+  ]);
+  assert.deepEqual(daysOf('| Monday | Bench press 3x8, Dip 3x10 |\n| Friday | Push | Bench press 3x8<br>Plank 3x30 s |'), [
+    ['Monday', 'bench-press', 'dip'],
+    ['Friday – Push', 'bench-press', 'plank'],
+  ]);
+  const [a] = spoken('Day A: Squat 1x5 100 kg, then 3x8 80 kg, Dip 3x10, slow');
+  assert.deepEqual(a.slice(1), [
+    ['back-squat', 1, [5, 5], [100, 100], 'then 3x8 80 kg'],
+    ['dip', 3, [10, 10], undefined, 'slow'],
+  ]);
+  const czech = readPlain('- Bench press 3 série po 8 opakováních\n- Shyby 3 série × 6 opakování\n- Dip 3 sérií do selhání');
+  assert.deepEqual(
+    czech.items.map(p => [p.ex, p.sets, p.target?.n]),
+    [
+      ['bench-press', 3, [8, 8]],
+      ['pull-up', 3, [6, 6]],
+      ['dip', 3, undefined],
+    ],
+  );
+  assert.deepEqual(readPlain('Back squat 3x5 @ 80%\nBench press 1x5 at 100 kg, RIR 2').said, {
+    'back-squat': '80%',
+    'bench-press': 'RIR 2',
+  });
+  // An overview over the days, and a word about the next one.
+  assert.deepEqual(readDays('Monday: Push\nTuesday: Pull\nPush\nDip 3x8\nPull\nBarbell row 3x8\nNext day: a walk').none, []);
+  const words = readPlain("Here's a plan with 3 sets of 8\n1\ufe0f\u20e3 Dip 3x8\n- If 3x8 feels easy, add 2.5 kg.");
+  assert.deepEqual([words.items.length, words.unclear.length, words.lost.length], [1, 0, 2]);
 });

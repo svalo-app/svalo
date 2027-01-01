@@ -17,7 +17,7 @@ import { PathLine } from '../workout/PathScreen';
 import { comparedWith } from './compared';
 import { exercise } from './exercises';
 import { HALVES, halvesOf, paintHalves } from './halves';
-import { howDown, howTo } from './howto';
+import { howDown, howTo, stepsFrom } from './howto';
 import { mineOf } from './made';
 import { readyMove } from './moves';
 import { JoinedHere, OwnLines } from './OwnScreen';
@@ -270,6 +270,7 @@ export function OriginSheet({ ex, muscle }: { ex: string; muscle: string }) {
   const known = Object.keys(originsOf(ex)).length > 0;
   const hint = hintFor(ex);
   const movement = comparedWith(e);
+  const steps = stepsFrom(ex);
   return (
     <Sheet title={t('origin.title', { what: plainName(ex) })}>
       <div class="chips" role="group" aria-label={t('origin.muscle')}>
@@ -303,6 +304,7 @@ export function OriginSheet({ ex, muscle }: { ex: string; muscle: string }) {
         {movement.length > 0 && (
           <>
             <h3>{t('origin.movement')}</h3>
+            <p>{t('origin.movement_says')}</p>
             {movement.map(s => (
               <p key={s.url}>
                 <a class="source" href={s.url} target="_blank" rel="noreferrer">
@@ -310,6 +312,31 @@ export function OriginSheet({ ex, muscle }: { ex: string; muscle: string }) {
                 </a>
               </p>
             ))}
+          </>
+        )}
+        {steps && (
+          <>
+            <h3>{t('origin.steps')}</h3>
+            <p>{t(`origin.steps_${steps.whose}`)}</p>
+            {steps.whose !== 'ours' && (
+              <p>
+                <a
+                  class="source"
+                  href={`https://laurentwu.github.io/open-exercises-dataset/${steps.page ? `#${steps.page}` : ''}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open Exercises Dataset, CC BY 4.0
+                </a>
+              </p>
+            )}
+            {steps.whose === 'theirs' && (
+              <p>
+                <a class="source" href="https://github.com/PajaInzenyr/hypertrophica" target="_blank" rel="noreferrer">
+                  Hypertrophica, MIT
+                </a>
+              </p>
+            )}
           </>
         )}
         {hint && hint.sources.length > 0 && (

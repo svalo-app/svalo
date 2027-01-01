@@ -208,13 +208,20 @@ function together(words: string[], said: string[], e: Entry, fits: typeof loose)
   if (each.length === 1) return each[0] === TRAINS ? NAME : each[0]!;
   return each.reduce((a, b) => a + b, 0) / each.length;
 }
+const plain = (s: string) => split(s).map(stem).join('');
+/** The same for the names of exercises, which are asked for again and again: a pasted plan has a name on every line. */
+const flat = new Map<string, string>();
+function plainName(s: string): string {
+  let p = flat.get(s);
+  if (p == null) flat.set(s, (p = plain(s)));
+  return p;
+}
 /** Those with exactly this name in any language on the screen, apart from endings, hyphens and short forms: "DB rows" is a dumbbell row. */
 export function called(typed: string, ids: string[]): string[] {
-  const plain = (s: string) => split(s).map(stem).join('');
   const want = plain(typed);
   if (!want) return [];
-  const own = ids.filter(id => plain(exercise(id).name) === want || plain(id) === want);
-  return own.length ? own : ids.filter(id => entry(id).names.some(n => plain(n) === want));
+  const own = ids.filter(id => plainName(exercise(id).name) === want || plainName(id) === want);
+  return own.length ? own : ids.filter(id => entry(id).names.some(n => plainName(n) === want));
 }
 /** The ids that fit, in the order given, each with how well it fits. Typing mistakes are allowed only when nothing fits without. */
 export function find(typed: string, ids: string[]): Map<string, number> {

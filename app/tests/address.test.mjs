@@ -669,10 +669,18 @@ test('nothing in the app leads to paying or giving money: Google Play wants its 
   const src = new URL('../src/', import.meta.url);
   const files = readdirSync(src, { recursive: true }).filter(f => /\.(tsx?|json)$/.test(f));
   assert.ok(files.length > 200);
-  for (const f of files)
+  // One file may, and only the website draws it: the Android app is what Google Play gets.
+  const PAYING = 'sync/Paying.tsx';
+  assert.match(
+    readFileSync(new URL('sync/Plan.tsx', src), 'utf8'),
+    /words = SHELL \|\| openedByApp\(\)[\s\S]*__PAYING__ && !!pay && !words && \(?\s*<Paying /,
+  );
+  assert.match(readFileSync(new URL('../tools/build.mjs', import.meta.url), 'utf8'), /__PAYING__: String\(!shell\)/);
+  assert.equal(files.filter(f => readFileSync(new URL(f.replaceAll('\\', '/'), src), 'utf8').includes('<Paying')).length, 1);
+  for (const f of files.filter(f => f.replaceAll('\\', '/') !== PAYING))
     assert.doesNotMatch(
       readFileSync(new URL(f.replaceAll('\\', '/'), src), 'utf8'),
-      /ko-?fi\b|paypal|patreon|stripe\.com|buymeacoffee|liberapay|github\.com\/sponsors|\bdonat(e|ions?)\b/i,
+      /ko-?fi\b|paypal|patreon|stripe\.com|gopay\.c|buymeacoffee|liberapay|github\.com\/sponsors|\bdonat(e|ions?)\b/i,
       f,
     );
 });

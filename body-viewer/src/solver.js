@@ -337,7 +337,7 @@ function mirrored(sk, out) {
   });
   out.root = [-out.root[0], out.root[1], out.root[2]];
   if (i.other) {
-    out.info = { ...i.other, other: { ...i, other: undefined }, toss: i.toss };
+    out.info = { ...i.other, other: { ...i, other: undefined }, toss: i.toss, tip: i.tip };
   }
 }
 const PLACES = ['hip', 'knee', 'ankle', 'shoulder', 'socket', 'elbow', 'wrist', 'grip', 'pelvis', 'front', 'back'],
@@ -956,6 +956,7 @@ function solveEven(sk, ex, t, given, x) {
     lean: arm.lean,
     supination: sup,
     twist,
+    tip: arms.tip === undefined ? undefined : at(arms.tip, ta), // how far a kettlebell has turned about its handle: 0 in line with the forearm, beyond the fingers, 90 on the back of the hand
     wristBend: deg(flexOf('hand_r', qmul(qinv(pron), need))),
     shoulderLift: deg(angle(qrot(Rc, [0, -1, 0]), sub(arm.mid, arm.S))),
     flatZ: legs.ankle && sole[2],

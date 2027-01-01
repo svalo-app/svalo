@@ -5,6 +5,7 @@ import { asDevice, changeMe, confirmed, enter, justCame, note, onNewPerson, repe
 import { ApiError, call } from './api';
 import { type Link, linkAgain, linkNow } from './links';
 import type { Me, Session } from './types';
+import { askWays } from './ways';
 
 /** What a code is for. */
 export type Why = 'signin' | 'join' | 'forgot' | 'email';
@@ -88,18 +89,28 @@ const plainly = <T>(what: 'mail_code' | 'password' | 'link', asked: Promise<T>):
   });
 /** Somebody who is signed in speaks as themselves: then it confirms. All others say nothing about who was here. */
 const speaker = (at: string) => (signedIn() ? undefined : { at });
-/** Only the newest code fits, so asking again forgets the one before. */
-export async function askCode(why: Why, at: string, address: string, name?: string) {
+/**
+ * Only the newest code fits, so asking again forgets the one before.
+ * terms: the version that somebody new without an invite has just agreed to, with their yes to what says something about health. Only the
+ * screen that asked both may say so.
+ */
+export async function askCode(why: Why, at: string, address: string, name?: string, terms?: string) {
   const link = linkNow();
+  const invite = link && link.kind !== 'app' ? link.code : '';
+  if (why === 'join' && !invite && !terms) throw new ApiError('link');
   const known = why === 'signin' ? asDevice(at).known : undefined;
   const body = {
     address: address.trim(),
     ...(known ? { known } : {}),
-    ...(why === 'join' ? { invite: link?.code ?? '' } : {}),
+    ...(why !== 'join' ? {} : invite ? { invite } : { terms, health: true }),
   };
   const as = why === 'email' ? undefined : speaker(at);
   const ask = () => call<{ flow: string; expires: number }>('POST', PATHS[why], body, as ? { as } : {});
-  const { flow, expires } = await plainly(why === 'join' ? 'link' : 'mail_code', why === 'email' ? confirmed(ask) : ask());
+  const asked = why === 'email' ? confirmed(ask) : ask();
+  const { flow, expires } = await plainly(invite && why === 'join' ? 'link' : 'mail_code', asked).catch(e => {
+    if (e instanceof ApiError && e.code === 'terms') void askWays(at).catch(() => {}); // the new version
+    throw e;
+  });
   const sent = Date.now();
   // A phone whose clock runs ahead would take a new code for an old one, and ask for the address again without a word.
   set({ why, at, address: body.address, flow, expires: Math.max(expires, sent + LIFE), sent, name, link });

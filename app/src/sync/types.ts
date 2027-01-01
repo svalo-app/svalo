@@ -28,6 +28,10 @@ export interface Me {
   later?: Later[];
   /** From server 0.3.2: the person went to another server, and this one only lets them read. Missing: it does not know moving. */
   moved?: Moved | null;
+  /** How long the copy on this server goes on. null or missing: without an end, as for everybody with an invite. */
+  plan?: Plan | null;
+  /** The version of the terms that this person has not said yes to yet. */
+  terms?: string | null;
 }
 export interface Moved {
   id: string;
@@ -37,6 +41,24 @@ export interface Moved {
   at: number;
   /** When the copy here is deleted. null: nobody confirmed that, so it only stays locked. */
   due: number | null;
+}
+export interface Plan {
+  /** late: the last payment failed. ended: read, take along and delete only. unsure: the server can't tell at the moment, and everything works. */
+  state: 'free' | 'paid' | 'late' | 'ended' | 'unsure';
+  until: number;
+  /** Only a month does, until it is cancelled. A year is paid once. */
+  renews?: boolean;
+  every?: 'year' | 'month' | null;
+  /** When the next month is charged. */
+  next?: number | null;
+  /** One can pay from then on. Missing: now. */
+  opens?: number | null;
+  /** Until then it can be taken back. */
+  withdraw?: number | null;
+  /** The day on which a resting copy is deleted. */
+  deleted?: number | null;
+  /** Not real money. */
+  test?: boolean;
 }
 export interface Later {
   id: string;

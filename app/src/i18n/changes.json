@@ -1,5 +1,31 @@
 [
  {
+  "version": "0.3.2-2",
+  "items": [
+   {
+    "pic": "week",
+    "en": [
+     "A whole week in one paste",
+     "Your AI's plan becomes a template for each day. Library, Add from a link or text."
+    ]
+   },
+   {
+    "pic": "lifts",
+    "en": [
+     "12 new exercises",
+     "Turkish get-up, clean and jerk, wall ball, kettlebell snatch and more, each with its movement."
+    ]
+   },
+   {
+    "pic": "abs",
+    "en": [
+     "Planks count half for the abs",
+     "Studies measured less there than we had assumed. Old workouts may look a little different."
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.3.2-1",
   "items": [
    {

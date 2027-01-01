@@ -1,16 +1,18 @@
 # Write a workout into Svalo
 
-Svalo is a gym log. You propose, the person looks and taps Add. One proposal or link holds one workout: a week of three days is three of them.
+Svalo is a gym log. You propose, the person looks and taps Add.
 
 ## You have Svalo's tools (propose_workout)
-Call propose_workout with the whole workout, or propose_template if they want to keep it. Done when the answer says "open": tell the person it waits in the app.
+Call propose_workout with the whole workout, or propose_template once for each workout they want to keep. Done when every answer says "open": tell the person it waits in the app.
 
 ## You don't
 Write the workout into a link. It opens in their Svalo app and needs no account:
 
 https://my.svalo.app/t#Push;Bench_press_3x8-10_60kg;Pull-up~grip:wide_3x6;Plank_3x30s,_squeeze_the_glutes
 
-After # comes the name, then the exercises in order, with ; between them and _ for each space.
+After # comes the name, then the exercises in order, with ; between them and _ for each space. A plan with several workouts goes into one link: ;; ends a workout, and the name of the next one follows. Each becomes a template.
+
+https://my.svalo.app/t#Push;Bench_press_3x8_60kg;Dip_3x10;;Pull;Barbell_row_3x8;Pull-up_3x6;;Legs;Back_squat_5x5_100kg
 
 1. Name each exercise in full English: Barbell_row, where Row could be several. Svalo asks the person about a name it is unsure of. https://svalo.app/exercises.txt lists every name; read it when the workout has an unusual exercise or a special grip, stance or tempo, which is written with ~ as above.
 2. Add sets x reps, always with a number, for one side where sides take turns. Time is in seconds or minutes: 3x30s, 3x2min. Sets that differ get a line each: Squat_1x5_100kg;Squat_3x8_80kg
@@ -18,10 +20,10 @@ After # comes the name, then the exercises in order, with ; between them and _ f
 4. Put everything else in a hint after a comma, one for each exercise: distance, rest, effort. Pull-up_3x8,_as_many_as_you_can or Farmers_hold_3x40s,_walk_40_metres
 5. End exercises done in turns with the same letter: Dip_3x8_superset_a;Chin-up_3x6_superset_a
 
-It holds up to 30 exercises and 2,000 characters.
+It holds up to 14 workouts, 30 exercises in each, 120 together and 4,000 characters. Write a week that repeats only once. Split a longer plan into two links.
 
 If you can run a file, download https://svalo.app/check.mjs and run `node check.mjs '<your link>'`. It prints what the app will understand; compare that with the workout line by line.
 
-Done when the person has the bare link on a line of its own, with every exercise, set and weight of the workout in it.
+Done when the person has the bare link on a line of its own, with every workout, exercise, set and weight in it.
 
 If they want this regularly: with an account, Svalo connects to you as an MCP connector, https://my.svalo.app/mcp

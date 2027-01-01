@@ -144,6 +144,8 @@ async function website(port, locale) {
       'the new version runs',
     );
     await x.tab('history');
+    // It was two days ago, so on the first days of a month it stands in the month before.
+    if (new Date(Date.now() - 2 * 864e5).getMonth() !== new Date().getMonth()) await press('history.earlier');
     assert.ok(await page.getByText('Legs').first().isVisible(), 'the workouts are still there');
 
     // Without a connection the app opens and says nothing.

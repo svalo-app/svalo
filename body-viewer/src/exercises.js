@@ -68,7 +68,7 @@ function keyed(ex) {
       : o && typeof o === 'object'
         ? Object.fromEntries(Object.entries(o).map(([k, x]) => [k, walk(x)]))
         : o;
-  return { ...ex, trunk: walk(ex.trunk), legs: walk(ex.legs), arms: walk(ex.arms) };
+  return { ...ex, trunk: walk(ex.trunk), legs: walk(ex.legs), arms: walk(ex.arms), ...(ex.roll && { roll: walk(ex.roll) }) };
 }
 /* How a real body goes through a bend: not all joints in step. Measured on 21 people and about 1,590 squats (README, Timing); share of the way against share of the knee bend, in eighths.
    Trunk and shins lean early and then stay; the lower back gives most near the bottom. */

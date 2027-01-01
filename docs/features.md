@@ -13,7 +13,7 @@ Everything here is in the app now. A star (*) means that it works in our tests, 
 - Templates of your own, ready-made ones, and plans for up to three goals
 - "Add" starts with the muscles that the workout still misses
 - Send a template to a friend by link or QR code. It is in the link itself, not on a server
-- An AI or a friend can write you a workout: open its link or paste the text*. You see it first, then use it today or keep it as a template
+- An AI or a friend can write you a workout or a whole week: open the link or paste the text*. You see it first, then use it today or keep each day as a template
 - A short week, an easier week, or any past workout again
 
 ## During a workout

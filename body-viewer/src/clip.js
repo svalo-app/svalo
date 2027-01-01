@@ -68,6 +68,11 @@ const ready = e => {
     e.u = mul(d, 1 / e.l);
     e.lo = [0, 1, 2].map(k => Math.min(e.a[k], e.b[k]) - e.r * Math.sqrt(Math.max(0, 1 - e.u[k] ** 2)));
     e.hi = [0, 1, 2].map(k => Math.max(e.a[k], e.b[k]) + e.r * Math.sqrt(Math.max(0, 1 - e.u[k] ** 2)));
+    if (e.shape && Math.abs(e.l - 2 * e.r) < 1e-4) {
+      const c = lerp(e.a, e.b, 0.5);
+      e.lo = c.map(v => v - e.r);
+      e.hi = c.map(v => v + e.r);
+    } // a ball
   }
   return e;
 };

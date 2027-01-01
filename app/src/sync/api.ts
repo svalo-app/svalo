@@ -24,6 +24,8 @@ const CODES = [
   'hevy_down',
   'hevy_refused',
   'hevy_unsure',
+  'ended',
+  'pay_down',
 ] as const;
 /** What a refusal was about. The server says only 'forbidden' for all of them. */
 type Refused = 'code' | 'back' | 'link' | 'passkey' | 'key' | 'mail_code' | 'password';
@@ -37,6 +39,8 @@ export type Code =
   | 'list_closed'
   | 'blocked'
   | 'too_many_mail'
+  | 'too_many_today'
+  | 'terms'
   | Refused
   | `intervals_${Intervals}`;
 export class ApiError extends Error {
@@ -80,6 +84,10 @@ export const onEnded = (f: () => void) => {
 };
 const known = (c: unknown): Code => ((CODES as readonly unknown[]).includes(c) ? (c as Code) : 'server');
 
+/** Two that the server tells apart only by what stands beside the code. */
+const meant = (e: { code: string; terms?: unknown; tomorrow?: unknown }): Code =>
+  e.terms ? 'terms' : e.tomorrow ? 'too_many_today' : known(e.code);
+
 interface Options {
   /** A name for this request, so that repeating it after a cut connection does it only one time. */
   once?: string;
@@ -120,13 +128,23 @@ export async function call<T>(
     throw new ApiError(late() ? 'cancelled' : 'offline');
   }
   const answer = (await r.json().catch(() => null)) as {
-    error?: { code: string; message: string; now?: unknown; until?: number; starts?: number; why?: string; with?: string };
+    error?: {
+      code: string;
+      message: string;
+      now?: unknown;
+      until?: number;
+      starts?: number;
+      why?: string;
+      with?: string;
+      terms?: string;
+      tomorrow?: boolean;
+    };
   } | null;
   if (late()) throw new ApiError('cancelled');
   if (!as && answer?.error?.code === 'signed_out') ended();
   if (!r.ok || !answer || answer.error)
     throw new ApiError(
-      answer?.error ? known(answer.error.code) : r.status >= 500 || r.ok ? 'server' : 'offline',
+      answer?.error ? meant(answer.error) : r.status >= 500 || r.ok ? 'server' : 'offline',
       answer?.error?.message,
       answer?.error?.now,
       answer?.error?.until ?? answer?.error?.starts,

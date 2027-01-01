@@ -115,6 +115,57 @@ const inWords =
     assert.equal(live.workout.items.length, 3);
   };
 
+/** A plan for a week, pasted as an AI writes it: a template for each day that stays on. */
+const aWeek = async ({ page, top, press, tab, look, words, sheet, back }) => {
+  await tab('library');
+  await press('link.paste');
+  await sheet
+    .locator('textarea')
+    .fill(
+      "Here's a 4-day plan:\n\n## **Day 1: Push (Chest, Shoulders, Triceps)**\n\n| Exercise | Sets | Reps | Weight | Rest |\n|---|---|---|---|---|\n| Bench Press | 4 | 6-8 | 50 kg | 3 min |\n| Overhead Press | 3 | 8-10 | 30 kg | 2 min |\n| Triceps Pushdown | 3 | 10-12 | | 90 s |\n\n## **Day 2: Pull (Back, Biceps)**\n\n1. **Deadlift** – 3 sets × 5 reps\n2. **Flat DB something** – 3 sets × 10 reps\n3. **Pull-Up** – 3-4 sets × 6 reps\n\n## **Day 3: Legs**\n\n- Leg press 3x10\n- Farmers walk 3x40 m\n- Zorgle 2x5\n\n## **Day 4: Full body**\n\n- Back squat 5x5\n- Plank 3x45 sec\n\n### Tips\n- Rest well.",
+    );
+  await press('link.open');
+  const days = top.locator('.day');
+  await days.nth(3).waitFor();
+  assert.equal(await days.count(), 4);
+  await look('week');
+  const add = top.locator('.dock .btn.main');
+  assert.ok(await add.isDisabled(), 'nothing goes on while something is unclear');
+  await top.locator('.dock .link').click();
+  await page.waitForTimeout(150);
+  await look('week-question');
+  await days.nth(1).locator('.question').getByText(words('received.other'), { exact: true }).click();
+  await top.locator('input').first().fill('barbell row');
+  await top.locator('.rows button').first().waitFor();
+  await back();
+  await days.nth(1).locator('.question').getByText(words('received.leave_out')).click();
+  // The day with the other question stays out, and its question with it.
+  await days.nth(2).locator('input').click();
+  assert.equal(await days.nth(2).locator('.question, .rows').count(), 0);
+  await page.waitForTimeout(100);
+  await look('week-ready');
+  await top.locator('main').evaluate(m => m.scrollTo(0, m.scrollHeight));
+  await look('week-end');
+  await add.click();
+  await page.waitForTimeout(150);
+  await look('added');
+  const made = await templates(page);
+  assert.deepEqual(
+    made.map(o => [o.name, o.items.length]),
+    [
+      ['Day 1: Push (Chest, Shoulders, Triceps)', 3],
+      ['Day 2: Pull (Back, Biceps)', 2],
+      ['Day 4: Full body', 2],
+    ],
+  );
+  // The same in one link. It goes on to the installed app as it came.
+  await visit(page, `${new URL(page.url()).origin}/t#Push;Dip_3x8;;Legs;Squat_5x5`);
+  assert.equal(await top.locator('.day').count(), 2);
+  await look('link');
+  await press('invite.copy_link');
+  assert.match(await lastCopied(page), /\/t#Push;Dip_3x8;;Legs;Squat_5x5$/);
+};
+
 /** What an AI proposes by the connector: its weight counts until the person taps their own. The server is played here, as docs/api.md has it. */
 const proposed = async x => {
   const { page, top, press, look } = x;
@@ -309,6 +360,11 @@ export const SHARE = {
   'a workout in words on a small Czech phone in the dark': [
     { init, storage: pushed, locale: 'cs-CZ', dark: true, width: 340, height: 640 },
     inWords('Dřep s osou'),
+  ],
+  'a pasted week becomes a template for each day that stays on': [{ init, storage: pushed }, aWeek],
+  'a pasted week on a small Czech phone in the dark': [
+    { init, storage: pushed, locale: 'cs-CZ', dark: true, width: 340, height: 640 },
+    aWeek,
   ],
   'a new person opens a link, a bad one stays closed, and an invite does nothing there': [
     { init, locale: 'cs-CZ', dark: true, width: 340, height: 640 },

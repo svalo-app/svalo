@@ -1,7 +1,7 @@
 {
  "about": "Where every muscle value comes from. value: 0 to 1, always our own scale; no study gives such a number. 0.7 or more counts as a main muscle (a whole set), 0.3 to 0.69 as a helper (half a set), less counts nothing. A source only supports which of the three it is. Rules: nothing without a source counts as a main muscle; measured growth beats a measured signal, and that beats a list; a signal is never read as growth. An exercise or muscle that is missing is an estimate. Look up \"id.version\", then aliases, then \"id\". The Czech has not been checked by a second person.",
  "version": 1,
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "czechChecked": false,
  "kinds": {
   "growth": {
@@ -1591,7 +1591,7 @@
      "note_cs": "Seznam ho uvádí jako pomocný sval."
     },
     "serratus": {
-     "value": 0.3,
+     "value": 0.25,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
@@ -4005,24 +4005,26 @@
   },
   "bear-hold": {
    "muscles": {
-    "abs": {
-     "value": 0.75,
-     "kind": "listed",
-     "from": [
-      "open-exercises"
-     ],
-     "ids": [
-      "bear-plank"
-     ],
-     "note": "The list names this as a main muscle.",
-     "note_cs": "Seznam ho uvádí jako hlavní sval."
-    },
     "deep_core": {
      "value": 0.6,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "abs": {
+     "value": 0.5,
+     "kind": "similar",
+     "of": "activity",
+     "like": "plank",
+     "from": [
+      "escamilla2016",
+      "saglam2025",
+      "ellestad2024",
+      "tsartsapakis2023"
+     ],
+     "note": "Carried over from plank: 34 to 54% of the maximum in three studies, 56 to 73% in athletes who braced hard. So a helper.",
+     "note_cs": "Podle cviku Plank: 34 až 54 % maxima ve třech studiích, 56 až 73 % u sportovců, kteří se naplno zpevnili. Tedy pomocný sval."
     },
     "shoulders_front": {
      "value": 0.5,
@@ -5257,8 +5259,8 @@
      "note": "The list names this as a helper.",
      "note_cs": "Seznam ho uvádí jako pomocný sval."
     },
-    "triceps": {
-     "value": 0.4,
+    "calves": {
+     "value": 0.5,
      "kind": "listed",
      "from": [
       "open-exercises"
@@ -5281,8 +5283,8 @@
      "note": "The list names this as a helper.",
      "note_cs": "Seznam ho uvádí jako pomocný sval."
     },
-    "calves": {
-     "value": 0.5,
+    "triceps": {
+     "value": 0.4,
      "kind": "listed",
      "from": [
       "open-exercises"
@@ -7615,6 +7617,13 @@
      "note": "Carried over from hang power clean: 29 to 99% of the maximum.",
      "note_cs": "Podle cviku Hang power clean: 29 až 99 % maxima."
     },
+    "upper_back": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
     "calves": {
      "value": 0.4,
      "kind": "listed",
@@ -7638,13 +7647,6 @@
      "note": "Carried over from hang power clean: 32 to 132% of the maximum, they hold the trunk stiff. That they are only a helper is our reading.",
      "note_cs": "Podle cviku Hang power clean: 32 až 132 % maxima, drží trup pevný. Že jen pomáhá, je náš výklad."
     },
-    "upper_back": {
-     "value": 0.45,
-     "kind": "estimate",
-     "from": [],
-     "note": "Our own guess from general anatomy, no source.",
-     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
-    },
     "shoulders_side": {
      "value": 0.4,
      "kind": "estimate",
@@ -7654,6 +7656,143 @@
     },
     "forearm_flexors": {
      "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    }
+   }
+  },
+  "clean-and-jerk": {
+   "muscles": {
+    "glutes": {
+     "value": 0.85,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-clean-and-jerk"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "quads": {
+     "value": 0.85,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-clean-and-jerk"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "shoulders_front": {
+     "value": 0.7,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-clean-and-jerk"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "hamstrings": {
+     "value": 0.65,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-clean-and-jerk"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "traps": {
+     "value": 0.65,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-clean-and-jerk"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "lower_back": {
+     "value": 0.6,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-clean-and-jerk"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "triceps": {
+     "value": 0.55,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-clean-and-jerk"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "adductors": {
+     "value": 0.5,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "shoulders_side": {
+     "value": 0.5,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "calves": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "upper_back": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "abs": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "forearm_flexors": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "serratus": {
+     "value": 0.25,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
@@ -8223,24 +8362,21 @@
   },
   "dead-bug": {
    "muscles": {
-    "abs": {
-     "value": 0.75,
-     "kind": "listed",
-     "from": [
-      "open-exercises"
-     ],
-     "ids": [
-      "dead-bug"
-     ],
-     "note": "The list names this as a main muscle.",
-     "note_cs": "Seznam ho uvádí jako hlavní sval."
-    },
     "deep_core": {
      "value": 0.65,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "abs": {
+     "value": 0.5,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "note": "The list names this as a main muscle. We count it as a helper, as in the plank, where it was measured.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval. Počítáme ho jako pomocný, stejně jako při planku, kde se měřil."
     },
     "obliques": {
      "value": 0.5,
@@ -11310,8 +11446,8 @@
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
-    "shoulders_front": {
-     "value": 0.55,
+    "traps": {
+     "value": 0.6,
      "kind": "listed",
      "from": [
       "open-exercises"
@@ -11322,8 +11458,8 @@
      "note": "The list names this as a helper.",
      "note_cs": "Seznam ho uvádí jako pomocný sval."
     },
-    "traps": {
-     "value": 0.6,
+    "shoulders_front": {
+     "value": 0.55,
      "kind": "listed",
      "from": [
       "open-exercises"
@@ -11346,13 +11482,6 @@
      "note": "The list names this as a helper.",
      "note_cs": "Seznam ho uvádí jako pomocný sval."
     },
-    "upper_back": {
-     "value": 0.35,
-     "kind": "estimate",
-     "from": [],
-     "note": "Our own guess from general anatomy, no source.",
-     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
-    },
     "abs": {
      "value": 0.4,
      "kind": "estimate",
@@ -11362,13 +11491,6 @@
     },
     "obliques": {
      "value": 0.4,
-     "kind": "estimate",
-     "from": [],
-     "note": "Our own guess from general anatomy, no source.",
-     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
-    },
-    "triceps": {
-     "value": 0.35,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
@@ -11385,6 +11507,20 @@
      ],
      "note": "The list names this as a helper.",
      "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "upper_back": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "triceps": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
     "calves": {
      "value": 0.35,
@@ -14193,6 +14329,13 @@
      "note": "29 to 99% of the maximum.",
      "note_cs": "29 až 99 % maxima."
     },
+    "upper_back": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
     "calves": {
      "value": 0.4,
      "kind": "listed",
@@ -14214,13 +14357,6 @@
      "note": "32 to 132% of the maximum, they hold the trunk stiff. That they are only a helper is our reading.",
      "note_cs": "32 až 132 % maxima, drží trup pevný. Že jen pomáhá, je náš výklad."
     },
-    "upper_back": {
-     "value": 0.45,
-     "kind": "estimate",
-     "from": [],
-     "note": "Our own guess from general anatomy, no source.",
-     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
-    },
     "shoulders_side": {
      "value": 0.4,
      "kind": "estimate",
@@ -14230,6 +14366,129 @@
     },
     "forearm_flexors": {
      "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    }
+   }
+  },
+  "hang-power-snatch": {
+   "muscles": {
+    "glutes": {
+     "value": 0.8,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-hang-power-snatch"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "quads": {
+     "value": 0.75,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-hang-power-snatch"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "hamstrings": {
+     "value": 0.7,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-hang-power-snatch"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "traps": {
+     "value": 0.65,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-hang-power-snatch"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "lower_back": {
+     "value": 0.6,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-hang-power-snatch"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "upper_back": {
+     "value": 0.5,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-hang-power-snatch"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "shoulders_side": {
+     "value": 0.5,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "shoulders_front": {
+     "value": 0.45,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-hang-power-snatch"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "calves": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "abs": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "forearm_flexors": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "triceps": {
+     "value": 0.25,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
@@ -14499,24 +14758,26 @@
   },
   "high-plank": {
    "muscles": {
-    "abs": {
-     "value": 0.7,
-     "kind": "listed",
-     "from": [
-      "open-exercises"
-     ],
-     "ids": [
-      "high-plank"
-     ],
-     "note": "The list names this as a main muscle.",
-     "note_cs": "Seznam ho uvádí jako hlavní sval."
-    },
     "deep_core": {
      "value": 0.6,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "abs": {
+     "value": 0.5,
+     "kind": "similar",
+     "of": "activity",
+     "like": "plank",
+     "from": [
+      "escamilla2016",
+      "saglam2025",
+      "ellestad2024",
+      "tsartsapakis2023"
+     ],
+     "note": "Carried over from plank: 34 to 54% of the maximum in three studies, 56 to 73% in athletes who braced hard. So a helper.",
+     "note_cs": "Podle cviku Plank: 34 až 54 % maxima ve třech studiích, 56 až 73 % u sportovců, kteří se naplno zpevnili. Tedy pomocný sval."
     },
     "serratus": {
      "value": 0.45,
@@ -14827,6 +15088,114 @@
      "note_cs": "Seznam ho uvádí jako pomocný sval."
     },
     "deep_core": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    }
+   }
+  },
+  "inchworm": {
+   "muscles": {
+    "abs": {
+     "value": 0.6,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "inchworm"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "hamstrings": {
+     "value": 0.6,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "inchworm"
+     ],
+     "note": "The list names this as a main muscle. We count it a little lower.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval. My ho počítáme o něco níž."
+    },
+    "shoulders_front": {
+     "value": 0.6,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "inchworm"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "deep_core": {
+     "value": 0.5,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "serratus": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "obliques": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "triceps": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "chest": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "calves": {
+     "value": 0.35,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "inchworm"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "hip_flexors": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "lower_back": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "glutes": {
      "value": 0.25,
      "kind": "estimate",
      "from": [],
@@ -15896,6 +16265,18 @@
      "note": "The list names this as a helper.",
      "note_cs": "Seznam ho uvádí jako pomocný sval."
     },
+    "forearm_flexors": {
+     "value": 0.3,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "jump-rope"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
     "shins": {
      "value": 0.25,
      "kind": "estimate",
@@ -15909,18 +16290,6 @@
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
-    },
-    "forearm_flexors": {
-     "value": 0.3,
-     "kind": "listed",
-     "from": [
-      "open-exercises"
-     ],
-     "ids": [
-      "jump-rope"
-     ],
-     "note": "The list names this as a helper.",
-     "note_cs": "Seznam ho uvádí jako pomocný sval."
     },
     "forearm_extensors": {
      "value": 0.25,
@@ -15943,6 +16312,79 @@
     },
     "glutes": {
      "value": 0.2,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    }
+   }
+  },
+  "jump-squat": {
+   "muscles": {
+    "quads": {
+     "value": 0.9,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "jump-squat"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "glutes": {
+     "value": 0.8,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "jump-squat"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "calves": {
+     "value": 0.6,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "jump-squat"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "adductors": {
+     "value": 0.5,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "hamstrings": {
+     "value": 0.35,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "jump-squat"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "abs": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "lower_back": {
+     "value": 0.25,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
@@ -16128,6 +16570,126 @@
     },
     "obliques": {
      "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    }
+   }
+  },
+  "kettlebell-clean": {
+   "muscles": {
+    "glutes": {
+     "value": 0.85,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-hang-clean"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "hamstrings": {
+     "value": 0.75,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-hang-clean"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "lower_back": {
+     "value": 0.6,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "forearm_flexors": {
+     "value": 0.5,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-hang-clean"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "traps": {
+     "value": 0.4,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-hang-clean"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "obliques": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "hip_abductors": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "adductors": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "biceps": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "quads": {
+     "value": 0.3,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-hang-clean"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "abs": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "upper_back": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "shoulders_front": {
+     "value": 0.2,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
@@ -16357,6 +16919,114 @@
      ],
      "note": "Carried over from back squat: did not clearly grow from squats in two studies, so it does not count as trained.",
      "note_cs": "Podle cviku Back squat: ve dvou studiích po dřepech znatelně nevyrostly, proto se nepočítají."
+    }
+   }
+  },
+  "kettlebell-halo": {
+   "muscles": {
+    "shoulders_front": {
+     "value": 0.65,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-halo"
+     ],
+     "note": "The list names this as a main muscle. We count it a little lower.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval. My ho počítáme o něco níž."
+    },
+    "rotator_cuff": {
+     "value": 0.5,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-halo"
+     ],
+     "note": "The list names this as a main muscle. We count it a little lower.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval. My ho počítáme o něco níž."
+    },
+    "shoulders_side": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "shoulders_rear": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "traps": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "triceps": {
+     "value": 0.45,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-halo"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "abs": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "obliques": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "forearm_flexors": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "serratus": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "upper_back": {
+     "value": 0.3,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-halo"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "biceps": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     }
    }
   },
@@ -16716,6 +17386,145 @@
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
     "hamstrings": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    }
+   }
+  },
+  "kettlebell-snatch": {
+   "muscles": {
+    "glutes": {
+     "value": 0.85,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-single-arm-snatch"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "hamstrings": {
+     "value": 0.75,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-single-arm-snatch"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "lower_back": {
+     "value": 0.6,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "traps": {
+     "value": 0.55,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-single-arm-snatch"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "forearm_flexors": {
+     "value": 0.5,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-single-arm-snatch"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "shoulders_side": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "shoulders_front": {
+     "value": 0.45,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-single-arm-snatch"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "hip_abductors": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "obliques": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "adductors": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "quads": {
+     "value": 0.35,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-single-arm-snatch"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "upper_back": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "abs": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "triceps": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "rotator_cuff": {
      "value": 0.25,
      "kind": "estimate",
      "from": [],
@@ -19777,6 +20586,117 @@
     }
    }
   },
+  "medicine-ball-slam": {
+   "muscles": {
+    "lats": {
+     "value": 0.75,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "medicine-ball-slam"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "abs": {
+     "value": 0.75,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "medicine-ball-slam"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "glutes": {
+     "value": 0.6,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "medicine-ball-slam"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "obliques": {
+     "value": 0.55,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "quads": {
+     "value": 0.5,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "medicine-ball-slam"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "shoulders_front": {
+     "value": 0.5,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "medicine-ball-slam"
+     ],
+     "note": "The list names this as a main muscle. We count it a little lower.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval. My ho počítáme o něco níž."
+    },
+    "hamstrings": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "triceps": {
+     "value": 0.4,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "medicine-ball-slam"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "lower_back": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "hip_flexors": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "calves": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    }
+   }
+  },
   "mountain-climber": {
    "muscles": {
     "abs": {
@@ -21711,24 +22631,24 @@
   },
   "plank": {
    "muscles": {
-    "abs": {
-     "value": 0.8,
-     "kind": "listed",
-     "from": [
-      "open-exercises"
-     ],
-     "ids": [
-      "plank"
-     ],
-     "note": "The list names this as a main muscle.",
-     "note_cs": "Seznam ho uvádí jako hlavní sval."
-    },
     "deep_core": {
      "value": 0.65,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "abs": {
+     "value": 0.5,
+     "kind": "activity",
+     "from": [
+      "escamilla2016",
+      "saglam2025",
+      "ellestad2024",
+      "tsartsapakis2023"
+     ],
+     "note": "34 to 54% of the maximum in three studies, 56 to 73% in athletes who braced hard. So a helper.",
+     "note_cs": "34 až 54 % maxima ve třech studiích, 56 až 73 % u sportovců, kteří se naplno zpevnili. Tedy pomocný sval."
     },
     "obliques": {
      "value": 0.5,
@@ -21776,18 +22696,6 @@
   },
   "plank-jack": {
    "muscles": {
-    "abs": {
-     "value": 0.75,
-     "kind": "listed",
-     "from": [
-      "open-exercises"
-     ],
-     "ids": [
-      "plank-jack"
-     ],
-     "note": "The list names this as a main muscle.",
-     "note_cs": "Seznam ho uvádí jako hlavní sval."
-    },
     "hip_abductors": {
      "value": 0.7,
      "kind": "listed",
@@ -21799,6 +22707,20 @@
      ],
      "note": "The list names this as a main muscle.",
      "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "abs": {
+     "value": 0.5,
+     "kind": "similar",
+     "of": "activity",
+     "like": "plank",
+     "from": [
+      "escamilla2016",
+      "saglam2025",
+      "ellestad2024",
+      "tsartsapakis2023"
+     ],
+     "note": "Carried over from plank: 34 to 54% of the maximum in three studies, 56 to 73% in athletes who braced hard. So a helper.",
+     "note_cs": "Podle cviku Plank: 34 až 54 % maxima ve třech studiích, 56 až 73 % u sportovců, kteří se naplno zpevnili. Tedy pomocný sval."
     },
     "obliques": {
      "value": 0.4,
@@ -21865,18 +22787,6 @@
   },
   "plank-shoulder-tap": {
    "muscles": {
-    "abs": {
-     "value": 0.8,
-     "kind": "listed",
-     "from": [
-      "open-exercises"
-     ],
-     "ids": [
-      "plank-shoulder-tap"
-     ],
-     "note": "The list names this as a main muscle.",
-     "note_cs": "Seznam ho uvádí jako hlavní sval."
-    },
     "obliques": {
      "value": 0.7,
      "kind": "similar",
@@ -21887,6 +22797,20 @@
      ],
      "note": "Carried over from plank: up to 111 to 120% of the maximum, but in a harder version with tight shoulder blades and a tilted pelvis.",
      "note_cs": "Podle cviku Plank: až 111 až 120 % maxima, ale v těžší verzi se staženými lopatkami a podsazenou pánví."
+    },
+    "abs": {
+     "value": 0.5,
+     "kind": "similar",
+     "of": "activity",
+     "like": "plank",
+     "from": [
+      "escamilla2016",
+      "saglam2025",
+      "ellestad2024",
+      "tsartsapakis2023"
+     ],
+     "note": "Carried over from plank: 34 to 54% of the maximum in three studies, 56 to 73% in athletes who braced hard. So a helper.",
+     "note_cs": "Podle cviku Plank: 34 až 54 % maxima ve třech studiích, 56 až 73 % u sportovců, kteří se naplno zpevnili. Tedy pomocný sval."
     },
     "glutes": {
      "value": 0.45,
@@ -21929,18 +22853,6 @@
   },
   "plank-up-down": {
    "muscles": {
-    "abs": {
-     "value": 0.75,
-     "kind": "listed",
-     "from": [
-      "open-exercises"
-     ],
-     "ids": [
-      "plank-up-down"
-     ],
-     "note": "The list names this as a main muscle.",
-     "note_cs": "Seznam ho uvádí jako hlavní sval."
-    },
     "triceps": {
      "value": 0.7,
      "kind": "listed",
@@ -21959,6 +22871,20 @@
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "abs": {
+     "value": 0.5,
+     "kind": "similar",
+     "of": "activity",
+     "like": "plank",
+     "from": [
+      "escamilla2016",
+      "saglam2025",
+      "ellestad2024",
+      "tsartsapakis2023"
+     ],
+     "note": "Carried over from plank: 34 to 54% of the maximum in three studies, 56 to 73% in athletes who braced hard. So a helper.",
+     "note_cs": "Podle cviku Plank: 34 až 54 % maxima ve třech studiích, 56 až 73 % u sportovců, kteří se naplno zpevnili. Tedy pomocný sval."
     },
     "obliques": {
      "value": 0.5,
@@ -22282,6 +23208,17 @@
      "note": "Carried over from hang power clean: 164 to 324% of the maximum on the outer front thigh, more than in any slow exercise. Growth was not measured.",
      "note_cs": "Podle cviku Hang power clean: 164 až 324 % maxima na vnější straně stehna, víc než při pomalých cvicích. Růst se neměřil."
     },
+    "traps": {
+     "value": 0.7,
+     "kind": "similar",
+     "of": "activity",
+     "like": "hang-power-clean",
+     "from": [
+      "geisler2023"
+     ],
+     "note": "Carried over from hang power clean: 61 to 138% of the maximum, most in beginners. Growth was not measured.",
+     "note_cs": "Podle cviku Hang power clean: 61 až 138 % maxima, nejvíc u začátečníků. Růst se neměřil."
+    },
     "hamstrings": {
      "value": 0.65,
      "kind": "similar",
@@ -22296,17 +23233,6 @@
      "note": "The list names it for the same lift from the hang, not here. As a helper that is our reading.",
      "note_cs": "Seznam ho uvádí u stejného cviku z visu, tady ne. Že pomáhá, je náš výklad."
     },
-    "traps": {
-     "value": 0.7,
-     "kind": "similar",
-     "of": "activity",
-     "like": "hang-power-clean",
-     "from": [
-      "geisler2023"
-     ],
-     "note": "Carried over from hang power clean: 61 to 138% of the maximum, most in beginners. Growth was not measured.",
-     "note_cs": "Podle cviku Hang power clean: 61 až 138 % maxima, nejvíc u začátečníků. Růst se neměřil."
-    },
     "lower_back": {
      "value": 0.6,
      "kind": "similar",
@@ -22317,6 +23243,13 @@
      ],
      "note": "Carried over from hang power clean: 29 to 99% of the maximum.",
      "note_cs": "Podle cviku Hang power clean: 29 až 99 % maxima."
+    },
+    "upper_back": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
     "calves": {
      "value": 0.4,
@@ -22342,13 +23275,6 @@
      ],
      "note": "Carried over from hang power clean: 32 to 132% of the maximum, they hold the trunk stiff. That they are only a helper is our reading.",
      "note_cs": "Podle cviku Hang power clean: 32 až 132 % maxima, drží trup pevný. Že jen pomáhá, je náš výklad."
-    },
-    "upper_back": {
-     "value": 0.45,
-     "kind": "estimate",
-     "from": [],
-     "note": "Our own guess from general anatomy, no source.",
-     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
     "shoulders_side": {
      "value": 0.4,
@@ -22392,18 +23318,6 @@
      "note": "The list names this as a main muscle.",
      "note_cs": "Seznam ho uvádí jako hlavní sval."
     },
-    "hamstrings": {
-     "value": 0.7,
-     "kind": "listed",
-     "from": [
-      "open-exercises"
-     ],
-     "ids": [
-      "barbell-power-snatch"
-     ],
-     "note": "The list names this as a main muscle.",
-     "note_cs": "Seznam ho uvádí jako hlavní sval."
-    },
     "traps": {
      "value": 0.75,
      "kind": "listed",
@@ -22415,6 +23329,18 @@
      ],
      "note": "The list names this as a helper. We count it higher, because the bar is thrown up by the shrug.",
      "note_cs": "Seznam ho uvádí jako pomocný sval. My ho počítáme výš, protože osu vyhodí hlavně zvednutí ramen."
+    },
+    "hamstrings": {
+     "value": 0.7,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-power-snatch"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
     },
     "lower_back": {
      "value": 0.6,
@@ -22473,15 +23399,15 @@
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
-    "triceps": {
-     "value": 0.3,
+    "forearm_flexors": {
+     "value": 0.4,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
-    "forearm_flexors": {
-     "value": 0.4,
+    "triceps": {
+     "value": 0.25,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
@@ -23124,8 +24050,8 @@
   },
   "push-jerk": {
    "muscles": {
-    "shoulders_front": {
-     "value": 0.7,
+    "quads": {
+     "value": 0.75,
      "kind": "listed",
      "from": [
       "open-exercises"
@@ -23136,8 +24062,8 @@
      "note": "The list names this as a main muscle.",
      "note_cs": "Seznam ho uvádí jako hlavní sval."
     },
-    "quads": {
-     "value": 0.75,
+    "shoulders_front": {
+     "value": 0.7,
      "kind": "listed",
      "from": [
       "open-exercises"
@@ -23160,13 +24086,6 @@
      "note": "The list names this as a helper. We count it higher, because the bar is thrown up by the shrug.",
      "note_cs": "Seznam ho uvádí jako pomocný sval. My ho počítáme výš, protože osu vyhodí hlavně zvednutí ramen."
     },
-    "shoulders_side": {
-     "value": 0.5,
-     "kind": "estimate",
-     "from": [],
-     "note": "Our own guess from general anatomy, no source.",
-     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
-    },
     "glutes": {
      "value": 0.6,
      "kind": "listed",
@@ -23178,6 +24097,13 @@
      ],
      "note": "The list names this as a main muscle.",
      "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "shoulders_side": {
+     "value": 0.5,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
     "traps": {
      "value": 0.5,
@@ -23206,7 +24132,7 @@
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
     "abs": {
-     "value": 0.3,
+     "value": 0.25,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
@@ -23573,11 +24499,15 @@
      "note_cs": "Podle cviku Push-up: polovina z 12 výsledků u kliku je nad 49 % maxima, zhruba jako hrudník (47 %)."
     },
     "abs": {
-     "value": 0.35,
-     "kind": "estimate",
-     "from": [],
-     "note": "Our own guess from general anatomy, no source.",
-     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+     "value": 0.25,
+     "kind": "similar",
+     "of": "activity",
+     "like": "push-up",
+     "from": [
+      "calatayud2014"
+     ],
+     "note": "Carried over from push-up: 24% of the maximum in a push-up on the floor. We count it as hardly used.",
+     "note_cs": "Podle cviku Push-up: 24 % maxima při kliku na zemi. Počítáme ho jako skoro nepoužitý."
     }
    }
   },
@@ -23626,11 +24556,15 @@
      "note_cs": "Podle cviku Push-up: polovina z 12 výsledků u kliku je nad 49 % maxima, zhruba jako hrudník (47 %)."
     },
     "abs": {
-     "value": 0.35,
-     "kind": "estimate",
-     "from": [],
-     "note": "Our own guess from general anatomy, no source.",
-     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+     "value": 0.25,
+     "kind": "similar",
+     "of": "activity",
+     "like": "push-up",
+     "from": [
+      "calatayud2014"
+     ],
+     "note": "Carried over from push-up: 24% of the maximum in a push-up on the floor. We count it as hardly used.",
+     "note_cs": "Podle cviku Push-up: 24 % maxima při kliku na zemi. Počítáme ho jako skoro nepoužitý."
     }
    }
   },
@@ -28673,13 +29607,6 @@
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
-    "hamstrings": {
-     "value": 0.2,
-     "kind": "estimate",
-     "from": [],
-     "note": "Our own guess from general anatomy, no source.",
-     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
-    },
     "lower_back": {
      "value": 0.25,
      "kind": "estimate",
@@ -28687,15 +29614,22 @@
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
-    "quads": {
+    "forearm_flexors": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "hamstrings": {
      "value": 0.2,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
-    "forearm_flexors": {
-     "value": 0.25,
+    "quads": {
+     "value": 0.2,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
@@ -29973,18 +30907,6 @@
      "note": "The list names this as a main muscle.",
      "note_cs": "Seznam ho uvádí jako hlavní sval."
     },
-    "hamstrings": {
-     "value": 0.7,
-     "kind": "listed",
-     "from": [
-      "open-exercises"
-     ],
-     "ids": [
-      "barbell-snatch"
-     ],
-     "note": "The list names this as a main muscle.",
-     "note_cs": "Seznam ho uvádí jako hlavní sval."
-    },
     "traps": {
      "value": 0.75,
      "kind": "listed",
@@ -29996,6 +30918,18 @@
      ],
      "note": "The list names this as a helper. We count it higher, because the bar is thrown up by the shrug.",
      "note_cs": "Seznam ho uvádí jako pomocný sval. My ho počítáme výš, protože osu vyhodí hlavně zvednutí ramen."
+    },
+    "hamstrings": {
+     "value": 0.7,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-snatch"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
     },
     "lower_back": {
      "value": 0.6,
@@ -30054,15 +30988,15 @@
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
-    "triceps": {
-     "value": 0.3,
+    "forearm_flexors": {
+     "value": 0.4,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
      "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
     },
-    "forearm_flexors": {
-     "value": 0.4,
+    "triceps": {
+     "value": 0.25,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
@@ -30335,6 +31269,112 @@
     },
     "rotator_cuff": {
      "value": 0.2,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    }
+   }
+  },
+  "split-jerk": {
+   "muscles": {
+    "shoulders_front": {
+     "value": 0.75,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-split-jerk"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "quads": {
+     "value": 0.75,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-split-jerk"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "glutes": {
+     "value": 0.65,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-split-jerk"
+     ],
+     "note": "The list names this as a main muscle. We count it a little lower.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval. My ho počítáme o něco níž."
+    },
+    "triceps": {
+     "value": 0.6,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-split-jerk"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "shoulders_side": {
+     "value": 0.5,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "traps": {
+     "value": 0.5,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "barbell-split-jerk"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "adductors": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "calves": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "serratus": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "abs": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "lower_back": {
+     "value": 0.25,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",
@@ -31998,6 +33038,214 @@
     }
    }
   },
+  "tuck-jump": {
+   "muscles": {
+    "quads": {
+     "value": 0.8,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "tuck-jump"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "glutes": {
+     "value": 0.65,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "tuck-jump"
+     ],
+     "note": "The list names this as a main muscle. We count it a little lower.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval. My ho počítáme o něco níž."
+    },
+    "calves": {
+     "value": 0.65,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "tuck-jump"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "hip_flexors": {
+     "value": 0.65,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "tuck-jump"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "abs": {
+     "value": 0.5,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "hamstrings": {
+     "value": 0.35,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "tuck-jump"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    }
+   }
+  },
+  "turkish-get-up": {
+   "muscles": {
+    "abs": {
+     "value": 0.7,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-turkish-get-up"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "obliques": {
+     "value": 0.65,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-turkish-get-up"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "shoulders_front": {
+     "value": 0.65,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-turkish-get-up"
+     ],
+     "note": "The list names this as a main muscle. We count it a little lower.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval. My ho počítáme o něco níž."
+    },
+    "shoulders_side": {
+     "value": 0.65,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "glutes": {
+     "value": 0.65,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-turkish-get-up"
+     ],
+     "note": "The list names this as a main muscle. We count it a little lower.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval. My ho počítáme o něco níž."
+    },
+    "quads": {
+     "value": 0.55,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-turkish-get-up"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "deep_core": {
+     "value": 0.5,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "rotator_cuff": {
+     "value": 0.45,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-turkish-get-up"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "traps": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "triceps": {
+     "value": 0.45,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "kettlebell-turkish-get-up"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "serratus": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "hamstrings": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "hip_flexors": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "lats": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    }
+   }
+  },
   "upright-row": {
    "muscles": {
     "shoulders_side": {
@@ -32258,6 +33506,119 @@
     },
     "shoulders_front": {
      "value": 0.15,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    }
+   }
+  },
+  "wall-ball": {
+   "muscles": {
+    "quads": {
+     "value": 0.85,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "medicine-ball-squat-throw-to-wall"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "glutes": {
+     "value": 0.75,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "medicine-ball-squat-throw-to-wall"
+     ],
+     "note": "The list names this as a main muscle.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval."
+    },
+    "shoulders_front": {
+     "value": 0.6,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "medicine-ball-squat-throw-to-wall"
+     ],
+     "note": "The list names this as a main muscle. We count it a little lower.",
+     "note_cs": "Seznam ho uvádí jako hlavní sval. My ho počítáme o něco níž."
+    },
+    "triceps": {
+     "value": 0.5,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "medicine-ball-squat-throw-to-wall"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "adductors": {
+     "value": 0.45,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "calves": {
+     "value": 0.4,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "abs": {
+     "value": 0.35,
+     "kind": "listed",
+     "from": [
+      "open-exercises"
+     ],
+     "ids": [
+      "medicine-ball-squat-throw-to-wall"
+     ],
+     "note": "The list names this as a helper.",
+     "note_cs": "Seznam ho uvádí jako pomocný sval."
+    },
+    "shoulders_side": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "lower_back": {
+     "value": 0.35,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "hamstrings": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "upper_back": {
+     "value": 0.25,
+     "kind": "estimate",
+     "from": [],
+     "note": "Our own guess from general anatomy, no source.",
+     "note_cs": "Náš vlastní odhad podle obecné anatomie, bez zdroje."
+    },
+    "chest": {
+     "value": 0.25,
      "kind": "estimate",
      "from": [],
      "note": "Our own guess from general anatomy, no source.",

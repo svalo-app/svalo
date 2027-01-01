@@ -23,13 +23,14 @@ import { TwoWeights } from '../workout/TwoWeights';
 import { InsideChat, OtherSvalo } from './Elsewhere';
 import { type Received, type Refused, wordsFor } from './link';
 import { settle } from './plain';
-import { addReceived, change, haveIt, received, receivedCode, useToday } from './received';
+import { addReceived, change, haveIt, keep, received, receivedCode, useToday, type Week } from './received';
 
 export function ReceivedScreen() {
   const r = received();
   if (typeof r === 'string') return <Closed why={r} />;
   if ('day' in r) return <ReceivedGym from={fromWall(r)} key={receivedCode()} />;
   if ('room' in r) return <JoinScreen code={r} key={r.room} />;
+  if ('days' in r) return <Days from={r} key={receivedCode()} />;
   return 'workout' in r ? <TakeScreen from={r} key={receivedCode()} /> : <Preview from={r} key={receivedCode()} />;
 }
 function Closed({ why }: { why: Refused }) {
@@ -53,25 +54,15 @@ function Closed({ why }: { why: Refused }) {
   );
 }
 function Preview({ from: r }: { from: Received }) {
-  const set = change;
   const unclear = r.unclear ?? [];
   const has = here();
   const lack = r.items.filter(p => missing(exercise(p.ex), has).length).length;
   const theirs = r.own.filter(o => r.items.some(p => p.ex === o.id)).length;
   const inside = insideApp();
   const have = haveIt(r);
-  /** The sender's words were about the other exercise. */
-  const swap = (k: number, ex: string) => {
-    const was = r.items[k]!;
-    const { target: _, ...rest } = was;
-    const items = r.items.map((p, j) => (j === k ? { ...rest, ex, ...targetFor(ex, was.ex, was.target) } : p));
-    set({ ...r, items });
-  };
   const add = () => {
     addReceived(r);
-    // A workout that is running, or whatever was open below, goes on where it was.
-    if (S.live || routes.length > 2) close();
-    else tab('library');
+    done();
   };
   return (
     <div class="screen">
@@ -91,57 +82,8 @@ function Preview({ from: r }: { from: Received }) {
         {unclear.map((u, k) => (
           <Which key={`${u.at} ${u.name}`} r={r} k={k} />
         ))}
-        {!!r.lost?.length && (
-          <p class="warn-text" data-own>
-            {t('received.lost', { what: list(r.lost.map(s => `“${s}”`)) })}
-          </p>
-        )}
-        <ul class="rows" data-own>
-          {r.items.map((p, k) => {
-            const e = exercise(p.ex);
-            const no = missing(e, has);
-            const sub = no.length ? substitutes(e, has)[0] : undefined;
-            const words = wordsFor(r, p);
-            const what = [
-              e.own && t('own'),
-              versionName(p.ex),
-              t('count.sets', { n: p.sets }),
-              p.target ? targetText(p.ex, p.target) : '',
-              p.ss ? t('superset') : '',
-            ];
-            return (
-              <li key={`${k} ${p.ex}`}>
-                <div class="row-main">
-                  <button type="button" class="name" onClick={() => go({ at: 'exercise', ex: p.ex })}>
-                    <b>{plainName(p.ex)}</b>
-                    <InEnglish ex={p.ex} />
-                  </button>
-                  <small>{facts(...what)}</small>
-                  {words && <small class="said">{t('said', { text: words })}</small>}
-                  {no.length > 0 && (
-                    <small class="warn-text">
-                      {t('missing', { parts: list(no.map(partName)) })}
-                      {sub && (
-                        <button type="button" class="link" onClick={() => swap(k, sub.id)}>
-                          {t('use_instead', { what: nameOf(sub.id) })}
-                          <PracticeToo ex={sub.id} />
-                        </button>
-                      )}
-                    </small>
-                  )}
-                  <TwoWeights p={p} set={exact => set({ ...r, items: r.items.map((o, j) => (j === k ? { ...o, exact } : o)) })} />
-                </div>
-                {r.written && (
-                  <IconButton
-                    icon="swap"
-                    label={t('received.other_for', { what: nameOf(p.ex) })}
-                    onClick={() => go({ at: 'pickReceived', item: k })}
-                  />
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        <Lost lines={r.lost} />
+        <Exercises r={r} />
         {!SHELL && !inside && <OtherSvalo />}
       </main>
       {!inside && r.items.length > 0 && (
@@ -159,23 +101,159 @@ function Preview({ from: r }: { from: Received }) {
     </div>
   );
 }
+/** A plan for several days. Each becomes a template, or stays out. */
+function Days({ from: w }: { from: Week }) {
+  const inside = insideApp();
+  const has = here();
+  const on = w.days.filter(d => d.on).map(d => d.r);
+  const open = on.reduce((n, r) => n + (r.unclear?.length ?? 0), 0);
+  const lack = on.some(r => r.items.some(p => missing(exercise(p.ex), has).length));
+  const usual = [...new Set(on.flatMap(r => r.usual))];
+  const add = () => {
+    addReceived(...on);
+    done();
+  };
+  return (
+    <div class="screen">
+      <Bar title={t('received.days', { n: w.days.length })} />
+      <main class="scroll pad">
+        <p>{t('received.week')}</p>
+        {inside && <InsideChat />}
+        {usual.length > 0 && <p class="warn-text">{t('received.usual', { what: list(usual.map(plainName)) })}</p>}
+        {w.more > 0 && <p class="warn-text">{t('received.over', { n: w.more })}</p>}
+        <Lost lines={w.none} />
+        {lack && <p class="dim">{t('received.gym', { gym: gymName(gymNow()) })}</p>}
+        {w.days.map(({ r, on: kept }, day) => {
+          const name = r.name || (r.items.length ? nameFor(r.items) : t('received.workout'));
+          return (
+            <section class="day" key={`${day}`}>
+              <label>
+                <input type="checkbox" checked={kept} onChange={e => keep(day, e.currentTarget.checked)} />
+                <span>
+                  <h2 data-own>{name}</h2>
+                  {haveIt(r) && <small>{t('received.have')}</small>}
+                </span>
+              </label>
+              {kept && (
+                <>
+                  {r.unclear?.map((u, k) => (
+                    <Which key={`${u.at} ${u.name}`} r={r} k={k} day={day} />
+                  ))}
+                  <Lost lines={r.lost} />
+                  {r.items.length > 0 && <Exercises r={r} day={day} />}
+                </>
+              )}
+            </section>
+          );
+        })}
+        {!SHELL && !inside && <OtherSvalo />}
+      </main>
+      {!inside && (
+        <div class="dock">
+          {open > 0 && (
+            <button type="button" class="link centre" onClick={toQuestion}>
+              {t('received.open', { n: open })}
+            </button>
+          )}
+          <button type="button" class="btn main" disabled={open > 0 || !on.length} onClick={add}>
+            {t('received.add_days', { n: on.length })}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+/** With a week the first question can be a long way up or down. */
+const toQuestion = () => document.querySelector('.layer:not(.below) .question')?.scrollIntoView({ block: 'center' });
+/** A workout that is running, or whatever was open below, goes on where it was. */
+function done() {
+  if (S.live || routes.length > 2) close();
+  else tab('library');
+}
+const Lost = ({ lines }: { lines: string[] | undefined }) =>
+  lines?.length ? (
+    <p class="warn-text" data-own>
+      {t('received.lost', { what: list(lines.map(s => `“${s}”`)) })}
+    </p>
+  ) : null;
+function Exercises({ r, day }: { r: Received; day?: number | undefined }) {
+  const has = here();
+  /** The sender's words were about the other exercise. */
+  const swap = (k: number, ex: string) => {
+    const was = r.items[k]!;
+    const { target: _, ...rest } = was;
+    const items = r.items.map((p, j) => (j === k ? { ...rest, ex, ...targetFor(ex, was.ex, was.target) } : p));
+    change({ ...r, items }, day);
+  };
+  return (
+    <ul class="rows" data-own>
+      {r.items.map((p, k) => {
+        const e = exercise(p.ex);
+        const no = missing(e, has);
+        const sub = no.length ? substitutes(e, has)[0] : undefined;
+        const words = wordsFor(r, p);
+        const what = [
+          e.own && t('own'),
+          versionName(p.ex),
+          t('count.sets', { n: p.sets }),
+          p.target ? targetText(p.ex, p.target) : '',
+          p.ss ? t('superset') : '',
+        ];
+        return (
+          <li key={`${k} ${p.ex}`}>
+            <div class="row-main">
+              <button type="button" class="name" onClick={() => go({ at: 'exercise', ex: p.ex })}>
+                <b>{plainName(p.ex)}</b>
+                <InEnglish ex={p.ex} />
+              </button>
+              <small>{facts(...what)}</small>
+              {words && <small class="said">{t('said', { text: words })}</small>}
+              {no.length > 0 && (
+                <small class="warn-text">
+                  {t('missing', { parts: list(no.map(partName)) })}
+                  {sub && (
+                    <button type="button" class="link" onClick={() => swap(k, sub.id)}>
+                      {t('use_instead', { what: nameOf(sub.id) })}
+                      <PracticeToo ex={sub.id} />
+                    </button>
+                  )}
+                </small>
+              )}
+              <TwoWeights
+                p={p}
+                set={exact => change({ ...r, items: r.items.map((o, j) => (j === k ? { ...o, exact } : o)) }, day)}
+              />
+            </div>
+            {r.written && (
+              <IconButton
+                icon="swap"
+                label={t('received.other_for', { what: nameOf(p.ex) })}
+                onClick={() => go({ at: 'pickReceived', item: k, day })}
+              />
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 /** An exercise the text does not name clearly. Nothing is taken until the person says which one it is. */
-function Which({ r, k }: { r: Received; k: number }) {
+function Which({ r, k, day }: { r: Received; k: number; day?: number | undefined }) {
   const u = r.unclear![k]!;
   return (
     <section class="question" data-own>
       <h2>{t('received.which', { what: u.name })}</h2>
       <div class="stack">
         {u.options.map(ex => (
-          <button type="button" class="btn wide" key={ex} onClick={() => change(settle(r, k, ex))}>
+          <button type="button" class="btn wide" key={ex} onClick={() => change(settle(r, k, ex), day)}>
             {nameOf(ex)}
           </button>
         ))}
-        <button type="button" class="btn wide" onClick={() => go({ at: 'pickReceived', unclear: k })}>
+        <button type="button" class="btn wide" onClick={() => go({ at: 'pickReceived', unclear: k, day })}>
           <Icon name="swap" />
           {t('received.other')}
         </button>
-        <button type="button" class="link centre" onClick={() => change(settle(r, k, null))}>
+        <button type="button" class="link centre" onClick={() => change(settle(r, k, null), day)}>
           {t('received.leave_out')}
         </button>
       </div>

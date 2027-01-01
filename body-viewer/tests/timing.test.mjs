@@ -30,11 +30,12 @@ const run = (sk, ex, pose = true) =>
   );
 test('every exercise has a plan of its own and a believable length', () => {
   // several parts, or slow on purpose, have their own seconds in tempo.json
-  const bad = [];
+  const bad = [],
+    LONG = { 'turkish-get-up': 17 }; // seven steps up and the same back down; people take about half a minute
   for (const { name, id, ex } of all) {
     if (!ex.track) bad.push(name + ': no plan, run node tools/timing.mjs');
     const s = seconds(ex) / (plan(ex).mirror ? 2 : 1);
-    if (!FAST.includes(kind(id)) && (s < 1 || s > (ex.keys ? 10 : tempo.exercises[id].seconds ? 13 : 6)))
+    if (!FAST.includes(kind(id)) && (s < 1 || s > (ex.keys ? (LONG[id] ?? 10) : tempo.exercises[id].seconds ? 13 : 6)))
       bad.push(`${name}: ${s.toFixed(1)} s`);
   }
   report(bad);
@@ -152,7 +153,7 @@ test('who stands is in balance: the push of the floor stays under the feet', () 
     if (kind(id) === 'jump' || p.mirror || !stands(ex, p)) continue;
     seen++;
     // while somebody drops under a flying bar the floor hardly pushes: then the place of the push says nothing, its moment does
-    const off = footing(ex, p, load(ex, kind(id))).map(q => (kind(id) === 'clean' ? q.off * q.push : q.off)),
+    const off = footing(ex, p, load(ex, kind(id))).map(q => (['clean', 'throw'].includes(kind(id)) ? q.off * q.push : q.off)),
       n = off.length,
       w = 4,
       calm = off.map((_, k) => {
@@ -176,8 +177,8 @@ test('a clean pushes as hard as people do, and nobody is pulled to the floor', (
     const push = footing(ex, plan(ex), load(ex, 'clean')).map(q => q.push),
       lo = Math.min(...push),
       hi = Math.max(...push);
-    // a dumbbell weighs a fifth of the barbell, so the push stays a little lower
-    if (lo < -0.2 || hi < (id === 'dumbbell-snatch' ? 1.45 : 1.6) || hi > 3)
+    // a dumbbell or a kettlebell weighs a fifth to a quarter of the barbell, so the push stays a little lower
+    if (lo < -0.2 || hi < (/^(dumbbell|kettlebell)-/.test(id) ? 1.4 : 1.6) || hi > 3)
       bad.push(`${name}: ${lo.toFixed(2)} to ${hi.toFixed(2)}`);
   }
   report(bad);

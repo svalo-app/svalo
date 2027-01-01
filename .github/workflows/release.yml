@@ -9,6 +9,7 @@ on:
     paths: [app/package.json]
   workflow_dispatch:
 permissions: {}
+cache-mode: none # nothing kept by other runs may get into a release
 concurrency:
   group: release
 jobs:

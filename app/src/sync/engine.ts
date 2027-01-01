@@ -38,6 +38,13 @@ export function batch(all: { changes: Change[]; sent: Rec[] }, most = MOST_BYTES
   }
   return { changes: all.changes.slice(0, n), sent: all.sent.slice(0, n) };
 }
+/** The server takes no more changes at once. */
+const MOST_CHANGES = 500;
+/** Of the unsent changes the deletions alone, as many as fit into one request. */
+export const onlyGone = (all: { changes: Change[]; sent: Rec[] }): { changes: Change[]; sent: Rec[] } => {
+  const gone = (_: unknown, k: number) => !all.changes[k]!.body;
+  return { changes: all.changes.filter(gone).slice(0, MOST_CHANGES), sent: all.sent.filter(gone).slice(0, MOST_CHANGES) };
+};
 /** What this phone has sent of workouts and templates, by record. After a cut connection the server may answer with it as if it were somebody else's. */
 const went = new Map<string, Set<string>>();
 const twoSided = (kind: string) => kind === 'workout' || kind === 'template';
@@ -263,6 +270,10 @@ function retry() {
   clearTimeout(later);
   if (failed < 5) later = setTimeout(() => void sync(), 5000 * 2 ** failed++);
 }
+/** The copy on the server rests: it takes nothing but deletions. What else is new stays here until it goes on. */
+const rests = () => me()?.plan?.state === 'ended';
+/** While it rests the deletions alone. */
+const toSend = () => (rests() ? onlyGone(book.unsent(Number.POSITIVE_INFINITY)) : book.unsent());
 export const syncing = () => running !== null;
 /** When a paused account, or one that moved away, was last tried. It is asked at a start, after a tap, and once an hour, not after every change. */
 let rested = 0;
@@ -304,6 +315,17 @@ export function sync(tapped = false): Promise<void> {
         // Hearing where to is part of refreshMe. From then on this device only reads there.
         if (!S.live) say(t('error.moved'));
         return refreshMe().catch(() => {});
+      } else if (e.code === 'ended') {
+        // The time ran out just now. The next round leaves out what it does not take.
+        if (!rests()) {
+          if (!S.live) say(t('error.ended'));
+          void refreshMe().then(
+            () => {
+              if (rests()) void sync();
+            },
+            () => {},
+          );
+        }
       } else if (e.code === 'invalid') {
         if (!signedIn()?.stuck) say(t('account.stuck'));
         note({ stuck: true }); // tried again every few minutes and after every change
@@ -338,6 +360,9 @@ const NOTHING = { changes: [], sent: [] };
 async function rounds() {
   again = false;
   const mine = turn();
+  // Perhaps it was paid for on another device
+  if (rests()) await refreshMe();
+  if (turn() !== mine) return;
   /** Locked, because the person went to another server: it still tells, but takes nothing. What is new here waits. */
   const locked = !!me()?.moved;
   let cursor = signedIn()?.cursor ?? null;
@@ -352,7 +377,7 @@ async function rounds() {
   /** While the server is getting back what it lost: the records it still had. */
   let had: Set<string> | null = null;
   for (let k = 0; k < MOST_ROUNDS; k++) {
-    const { changes, sent } = locked ? NOTHING : batch(book.unsent());
+    const { changes, sent } = locked ? NOTHING : batch(toSend());
     for (const r of sent) if (r.body && twoSided(r.kind)) went.set(keyOf(r), (went.get(keyOf(r)) ?? new Set()).add(text(r.body)));
     const a = await call<SyncAnswer>('POST', '/sync', { v: 1, cursor, changes, gyms: followed().slice(0, MOST_FOLLOWED) });
     if (turn() !== mine) return; // signed out meanwhile, or somebody else is here now
@@ -368,7 +393,7 @@ async function rounds() {
     if (turn() !== mine) return;
     if (a.notices !== signedIn()?.notices) asked = 0; // perhaps somebody came into the account
     note({ cursor, notices: a.notices, proposals: a.proposals, synced: Date.now() });
-    if (a.more || open || (!locked && book.unsent(1).changes.length)) continue;
+    if (a.more || open || (!locked && (rests() ? toSend() : book.unsent(1)).changes.length)) continue;
     if (!whole && signedIn()?.kinds !== KINDS) {
       // Only now that the deletions are in: an answer from the start leaves them out.
       whole = true;
@@ -378,7 +403,7 @@ async function rounds() {
     if (signedIn()?.kinds !== KINDS) note({ kinds: KINDS });
     break;
   }
-  if (!locked) await sendGyms();
+  if (!locked && !rests()) await sendGyms();
   await missingGyms();
   await sortNews();
   if (locked || Date.now() - asked < OFTEN) return;
