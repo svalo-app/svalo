@@ -532,3 +532,21 @@ test('ways to write a plan that were read wrong once', () => {
   const words = readPlain("Here's a plan with 3 sets of 8\n1\ufe0f\u20e3 Dip 3x8\n- If 3x8 feels easy, add 2.5 kg.");
   assert.deepEqual([words.items.length, words.unclear.length, words.lost.length], [1, 0, 2]);
 });
+test('a text or a link made to be slow is read in a moment', () => {
+  const full = line =>
+    Array.from({ length: 800 }, (_, k) => line(k))
+      .join('')
+      .slice(0, 7900);
+  const texts = [
+    full(k => `machine cable press seated standing row xx${k} yy 3x8\n`),
+    full(k => (k % 2 ? 'push day a day\n' : '&nbsp;Monday Bench press 3x8\n')),
+    full(k => `do zq${k} 3x8\n`),
+    `https://my.svalo.app/t#${'a;'.repeat(3900)}`,
+    `https://my.svalo.app/t#${full(k => `zorg${k}_blip_quax_wem_3x8;`)}`,
+  ];
+  const from = performance.now();
+  for (const t of texts) readDays(t);
+  // About 2 seconds here. Before it took 25, one link alone 5.
+  const took = performance.now() - from;
+  assert.ok(took < 10_000, `${took} ms`);
+});

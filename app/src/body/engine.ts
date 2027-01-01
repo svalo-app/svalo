@@ -281,6 +281,7 @@ async function build(): Promise<Engine> {
     tilt: move((d: number) => r.tilt(d)),
     lift: move((d: number) => r.lift(d)),
     pan: move((x: number, y: number) => r.pan(x, y)),
+    rest: () => r.rest(),
     zoom(f: number, x?: number, y?: number) {
       if (!e.two) return zoom(f, x, y);
       spread *= f;

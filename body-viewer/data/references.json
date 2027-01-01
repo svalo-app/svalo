@@ -2682,7 +2682,7 @@
   "lying-windshield-wiper": [
    { "measure": "knee", "at": "always", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Legs up together, nearly straight" },
    { "measure": "turn", "at": "change", "min": 60, "max": 110, "basis": "wording", "source": "oed", "says": "Lower both legs to one side, then the other, shoulder blades down; the angle is our reading" },
-   { "measure": "elbow", "at": "always", "min": 0, "max": 15, "basis": "wording", "source": "oed", "says": "Arms spread for support" },
+   { "measure": "elbow", "at": "always", "min": 0, "max": 30, "basis": "wording", "source": "oed", "says": "Arms spread for support; how straight is our reading, a slight bend keeps the elbows still" },
    { "measure": "knee", "at": "always", "min": 0, "max": 20, "basis": "wording", "source": "sl-lying-windshield-wiper", "says": "On the back, arms out to the sides, legs straight up, lower them to one side and the other" }
   ],
   "machine-back-extension": [

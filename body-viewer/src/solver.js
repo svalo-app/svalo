@@ -396,6 +396,12 @@ function rolled(sk, out, by) {
   if (out.info.other) move(out.info.other, mirror(turn), [-to[0], to[1], to[2]]);
   return out;
 }
+// Hands that lie still on the floor while `roll` turns the body: the pose is worked out before that turn, so a place and a direction on the floor are turned back by it. hand -1: the left side, worked out in a mirror.
+function floorUnder(by, s, hand) {
+  const back = qinv(qaxis([0, 0, 1], rad((by.angle || 0) * hand))),
+    moved = mul([(by.x || 0) * hand, by.y || 0, by.z || 0], s);
+  return { turned: v => qrot(back, v), place: p => qrot(back, sub(p, moved)) };
+}
 function solveSides(sk, ex, t, x) {
   const a = solveEven(sk, ex, t, null, x),
     trunk = at(ex.trunk, t);
@@ -516,7 +522,9 @@ function solveEven(sk, ex, t, given, x) {
       across = A.fold === 'across';
     if (across) thumb = unit([0.15, Math.sin(f1), Math.cos(f1)]); // a swinging arm: it bends in the plane it swings in, thumb leading
     const turnIn = v => (own ? qrot(trunk, v) : v),
-      pole = turnIn(vec(A.elbow || { z: -1 }, ta));
+      laid = arms.on === 'floor' && ex.roll && floorUnder(at(ex.roll, t), s, hand),
+      onFloor = v => (laid ? laid.turned(v) : v),
+      pole = onFloor(turnIn(vec(A.elbow || { z: -1 }, ta)));
     if (own && arms.thumb && typeof arms.thumb !== 'string') thumb = turnIn(thumb);
     if (arms.rack && hook) for (const v of [pole, thumb]) lerp(v, qrot(trunk, v), hook).forEach((c, i) => (v[i] = c));
     const hold = arms.follow ? qpart(trunk, arms.follow) : Q0; // how much the open hands, and what lies in them, lean with the chest
@@ -524,8 +532,8 @@ function solveEven(sk, ex, t, given, x) {
         ? qmap(
             hand0,
             sk.anchors.palm_r.back,
-            qrot(hold, unit(vec(arms.flat, ta))),
-            qrot(hold, arms.palm ? unit(vec(arms.palm, ta)) : Y),
+            onFloor(qrot(hold, unit(vec(arms.flat, ta)))),
+            onFloor(qrot(hold, arms.palm ? unit(vec(arms.palm, ta)) : Y)),
           )
         : null,
       gap = 0,
@@ -545,7 +553,9 @@ function solveEven(sk, ex, t, given, x) {
             ? onChest(bodyPoint(sk, vec(arms.grip, ta)))
             : arms.on === 'pelvis'
               ? add(pelvis, qrot(Rp, sub(bodyPoint(sk, vec(arms.grip, ta)), p('pelvis'))))
-              : mul(vec(arms.grip, ta), s);
+              : laid
+                ? laid.place(mul(vec(arms.grip, ta), s))
+                : mul(vec(arms.grip, ta), s);
         if (arms.rack) {
           const c = onChest(bodyPoint(sk, vec(arms.rack, ta)));
           grip = [c[0], ...lerp(grip, c, hook).slice(1)];

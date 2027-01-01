@@ -45,7 +45,7 @@ export const cutOff = () => {
   const out = [];
   const seen = [];
   for (const e of document.querySelectorAll('.layer:not(.below) *, .sheet *, footer *')) {
-    if (e.closest('svg, .strip, .one-line') || !e.checkVisibility?.()) continue;
+    if (e.closest('svg, .strip, .one-line') || getComputedStyle(e).webkitLineClamp === '1' || !e.checkVisibility?.()) continue;
     for (const n of e.childNodes) {
       if (n.nodeType !== 3 || !n.data.trim()) continue;
       const range = document.createRange();
@@ -53,8 +53,15 @@ export const cutOff = () => {
       for (const r of range.getClientRects()) {
         if (r.width < 2) continue;
         let hidden = false;
+        // Only what is in sight can touch something.
+        let seenTop = r.top;
+        let seenEnd = r.bottom;
+        let free = false;
         for (let p = e; p && p !== document.body; p = p.parentElement) {
-          const { overflowX, overflowY } = getComputedStyle(p);
+          const { overflowX, overflowY, position } = getComputedStyle(p);
+          // Something placed freely is cut by nothing between it and what it is placed in.
+          if (free && position === 'static') continue;
+          free = position === 'absolute';
           const b = p.getBoundingClientRect();
           const side =
             overflowX !== 'visible' && !p.closest('.chips, .tags, .scroll-x') && (r.right > b.right + 1 || r.left < b.left - 1);
@@ -70,10 +77,12 @@ export const cutOff = () => {
           if (overflowY === 'auto' || overflowY === 'scroll') {
             // Scrolled away: it is under the head or the main button, and touches nothing there.
             hidden = r.bottom <= b.top + 1 || r.top >= b.bottom - 1;
+            seenTop = Math.max(seenTop, b.top);
+            seenEnd = Math.min(seenEnd, b.bottom);
             break;
           }
         }
-        if (!hidden) seen.push({ n, r });
+        if (!hidden) seen.push({ n, r: { left: r.left, right: r.right, top: seenTop, bottom: seenEnd } });
       }
     }
   }
@@ -83,8 +92,9 @@ export const cutOff = () => {
       const gap = b.r.left - a.r.right;
       if (
         a.n.parentElement !== b.n.parentElement &&
-        // What is moved under the tabs or under the name at the top is no neighbour of theirs.
+        // What is moved under the tabs, under the name at the top or lies under a sheet is no neighbour of theirs.
         ['footer', '.home-bar'].every(k => !a.n.parentElement.closest(k) === !b.n.parentElement.closest(k)) &&
+        a.n.parentElement.closest('.sheet') === b.n.parentElement.closest('.sheet') &&
         line > 8 &&
         gap < 3 &&
         gap > -12 &&

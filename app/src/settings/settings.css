@@ -53,6 +53,12 @@
   padding: 6px 16px 12px;
   background: var(--ground);
 }
+/* With so little room it would cover most of the choices. */
+@media (max-height: 560px) {
+  .tried-out {
+    position: static;
+  }
+}
 .tried-set,
 .tried-home {
   border-radius: 16px;

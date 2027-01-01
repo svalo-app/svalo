@@ -306,7 +306,7 @@
 .editor {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  grid-auto-columns: minmax(min-content, 1fr); /* a weight like 102.5 in large letters takes some of the room of the reps */
   gap: 14px;
 }
 .plates-line {
@@ -315,6 +315,7 @@
 }
 .dial {
   display: grid;
+  grid-template-columns: minmax(min-content, 1fr);
   justify-items: center;
   text-align: center;
 }
@@ -844,6 +845,18 @@ small .dot {
   }
   .workout > .dock > .rest {
     flex: 0 0 66%;
+  }
+}
+/* Half a screen, with another app in the other half: the names keep to one line, and the weight stays in sight. */
+@media (max-height: 480px) and (orientation: portrait), (max-height: 480px) and (max-width: 599px) {
+  .workout > .bar .named span {
+    -webkit-line-clamp: 1;
+  }
+  .workout > .bar .where {
+    display: none;
+  }
+  .workout > .dock {
+    padding-top: 6px;
   }
 }
 @media (max-height: 680px) {

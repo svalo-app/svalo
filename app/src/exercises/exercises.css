@@ -320,6 +320,10 @@
 .mini + .row-main {
   padding-inline-start: 12px;
 }
+/* Long words may use the empty edge of the round button beside them before they are broken. */
+.mini + .row-main > b {
+  margin-inline-end: -8px;
+}
 .mini img {
   display: block;
   width: 100%;

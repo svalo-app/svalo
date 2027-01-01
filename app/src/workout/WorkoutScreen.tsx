@@ -939,7 +939,7 @@ export function WorkoutScreen() {
                 <Since l={l} />
               )}
             </button>
-            <button type="button" class="when" onClick={() => go({ at: 'gyms' })}>
+            <button type="button" class="when where" onClick={() => go({ at: 'gyms' })}>
               {gymName(gymNow()) || t('gyms.title')}
             </button>
             {live.together && (

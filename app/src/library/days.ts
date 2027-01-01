@@ -54,7 +54,7 @@ function dayIn(s: string): { name: string; rest?: string } | null {
   if (read(s)) {
     const rest = /^\s*[:–—-]\s*(.+)$/.exec(m.input.slice(m[0].length))?.[1];
     const r = rest && read(rest);
-    if (r && 'ex' in meant(r.name, false)) return { name: m[0], rest };
+    if (r && 'ex' in meant(r.name)) return { name: m[0], rest };
     if (!dated) return null;
   }
   return plain.length <= MOST.name && !/[.!?]$/.test(plain) ? { name: named(m.input) } : null;
@@ -64,7 +64,7 @@ function parted(s: string): string[] {
   const out: string[] = [];
   for (const piece of s.split(/(?<=[,;])\s+/)) {
     const r = out.length ? read(piece) : null;
-    const m = r && meant(r.name, false);
+    const m = r && meant(r.name);
     if (!out.length || (m && ('ex' in m || m.options.length))) out.push(piece);
     else out[out.length - 1] += ` ${piece}`;
   }
@@ -171,7 +171,7 @@ export function readDays(text: string): { days: Received[]; more: number; none: 
   const links = [...text.matchAll(LINK)].map(m => m[1]!);
   const { parts, none } = links.length ? { parts: links.flatMap(inLink), none: [] } : inText(text);
   const read: { r: Received; name: string; week: string }[] = [];
-  const near = { left: MOST.near };
+  const near = { left: MOST.searches };
   const same = new Set<string>();
   let left: number = MOST.all;
   let more = 0;

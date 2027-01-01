@@ -345,7 +345,7 @@
   "lying-leg-raise": [1, 1, 0, 1, 80, 4, 0, 23, 0, 0],
   "lying-neck-curl": [1, 0, 2, 1, 0, 0, 0, 35, 0, 0],
   "lying-reverse-fly": [75, 4, 2, 1, 0, 0, 0, 5, 1, 0],
-  "lying-windshield-wiper": [3, 5, 2, 90, 20, 0, 0, 23, 0, 0],
+  "lying-windshield-wiper": [2, 3, 1, 90, 20, 0, 0, 27, 0, 0],
   "machine-back-extension": [9, 33, 0, 28, 17, 2, 2, 0, 24, 0],
   "machine-chest-press": [85, 85, 0, 1, 0, 0, 0, 0, 7, 0],
   "machine-crunch": [1, 1, 0, 47, 9, 0, 1, 0, 8, 0],

@@ -60,6 +60,8 @@ declare module '*/body-viewer/src/renderer.js' {
     tilt(degrees: number): void;
     /** Moves the view up the body by this many pixels. */
     lift(dy: number): void;
+    /** The last finger has left the picture. */
+    rest(): void;
     pan(dx: number, dy: number): void;
     /** Towards a point of the picture, or its middle. */
     zoom(factor: number, x?: number, y?: number): void;

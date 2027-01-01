@@ -1,5 +1,14 @@
 [
  {
+  "version": "0.3.2-3",
+  "items": [
+   {
+    "pic": "privacy",
+    "en": ["Privacy page", "Claude reads the feedback you send us, and nothing else of yours."]
+   }
+  ]
+ },
+ {
   "version": "0.3.2-2",
   "items": [
    {
