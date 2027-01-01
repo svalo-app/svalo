@@ -118,4 +118,20 @@ export const STAYS = {
       await pull(x, 'squat', 7);
     },
   ],
+  'the body waits for a connection when it is not here yet': [
+    {},
+    async ({ page, top, tab, saw, look, words, errors }) => {
+      await page.route(/body-male/, r => r.abort());
+      await tab('body');
+      await saw('error.offline');
+      assert.equal(await top.getByText(words('body.failed')).count(), 0);
+      errors.length = 0;
+      await look('no-body');
+      await page.unroute(/body-male/);
+      await page.evaluate(() => dispatchEvent(new Event('online')));
+      await top.locator('.figure canvas').waitFor();
+      assert.equal(await top.locator('.figure-note').count(), 0);
+      errors.length = 0;
+    },
+  ],
 };

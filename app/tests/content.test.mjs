@@ -297,6 +297,13 @@ test('the search finds an exercise by other names, plurals, joined words and wit
     L.i18n.speak('en');
   }
 });
+test('a search for running or a bike is known as such, an exercise with such a word in its name is not', () => {
+  const yes =
+    'treadmill,Running,run,bike,exercise bike,cycling,stair climber,jump rope,cardio,běhání,běžecký pás,rotoped,beh,stacionárny bicykel,švihadlo';
+  for (const w of yes.split(',')) assert.ok(L.cardio(w), w);
+  for (const w of 'bicycle crunch,row,walking lunge,rope,behind the neck press,clean,ski erg,on,'.split(','))
+    assert.ok(!L.cardio(w), w);
+});
 test('the search knows what stands on machines, equipment, grips and the words of other languages', () => {
   const ids = [...L.OFFERED.map(e => e.id), ...L.KNOWN_VERSIONS];
   const first = q => {

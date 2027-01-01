@@ -91,6 +91,16 @@ const PINCH = {
   open: [16, -14],
 }; // `arms.pinch`: a plate held between the straight thumb and the straight fingers
 const ENDWISE = { index: [2, 6, 4], middle: [2, 6, 4], ring: [3, 6, 4], little: [4, 6, 4], thumb: [-30, 0, 0, 60, -40] }; // `arms.cupped`, a share: the end of a bar lies between two flat hands, fingers along it
+const FREE_FOOT = -18; // degrees: the body file's foot points 28 out of the line of the thigh, in people it is about 10 (thigh-foot axis of adults, HSS); `legs.footTurn` overrides it
+// `arms.fingers`: the bar lies on the shoulders and only the bent fingers hook round it, the wrist far back (front squat). Fitted for a bar 40 degrees across the hand, HOOK metres further out than in a fist and nearer to the back of the hand.
+const HOOKED = {
+    index: [-26, 86, 16],
+    middle: [-20, 78, 42],
+    ring: [-20, 24, 18],
+    little: [-8, 26, 18],
+    thumb: [0, 5, 10, 10, 0],
+  },
+  HOOK = [0.031, -0.012];
 const FISTFUL = 0.0133; // radius of the handle a closed fist goes round, metres; `arms.round` is the radius of a thicker one: the fingers open and the palm steps back
 const HOLD = 0.0047; // from 1.2 on the point in the palm lies this much further from the hand, metres; our fingers are fitted to the older place
 const SHRUG = 0.76; // the longer chain lifts the shoulder 1.88 mm a degree where the old joint lifted it 1.43; the heights in the data stay
@@ -463,9 +473,12 @@ function solveEven(sk, ex, t, given, x) {
   // ---- arms: written as a function, because a balanced lift needs the hands to find the trunk
   const wrist0 = p('hand_r'),
     thick = Math.max(0, (at(ex.arms.round ?? FISTFUL, ta) || FISTFUL) - FISTFUL),
-    palm0 = sub(sk.palm, mul(unit(sk.anchors.palm_r.back), thick)),
     thumb0 = mul(sk.anchors.palm_r.along, -1),
-    hand0 = sub(p('middle_01_r'), wrist0);
+    hand0 = sub(p('middle_01_r'), wrist0),
+    palmed = sub(sk.palm, mul(unit(sk.anchors.palm_r.back), thick)),
+    palm0 = arms.fingers
+      ? add(palmed, mul(add(mul(unit(hand0), HOOK[0]), mul(unit(sk.anchors.palm_r.back), HOOK[1])), s))
+      : palmed;
   const A = at(arms, ta),
     pulley = ex.cable && mul(vec(ex.cable.pulley, t), s),
     ropeLen = (ex.cable?.rope || 0) * s;
@@ -551,7 +564,11 @@ function solveEven(sk, ex, t, given, x) {
         if (typeof arms.thumb === 'string')
           thumb = unit(add(mul(thumb, i ? 1.5 : 0), mul(unit(sub(knot, grip)), arms.thumb === 'knot' ? 1 : -1)));
       } // 'knot': the fists hold the two ends of the rope the way it hangs, thumbs towards the knot; 'end': thumbs towards the loose ends
-      if (!arms.flat) {
+      if (arms.fingers) {
+        // a hand bent far back under a bar on the shoulders: where it points is given, or arm and hand would each wait for the other
+        lean = rad(clamp(A.slant ?? 0, -45, 45));
+        Rh = qmap(qrot(qaxis(face, lean), thumb0), hand0, thumb, turnIn(unit(vec(arms.fingers, ta))));
+      } else if (!arms.flat) {
         const fore = (lastFore = unit(
           add(unit(sub(out.W, out.mid)), typeof arms.thumb === 'string' && i ? mul(lastFore, 2) : [0, 0, 0]),
         )); /* a fist on a loose rope settles slowly, or it would swing between two places */
@@ -709,7 +726,10 @@ function solveEven(sk, ex, t, given, x) {
         pelvis = [px, h[1] - r[1], h[2] - r[2]];
       }
       leg.mid = add(hipAt(), qrot(leg.upper, sk.thigh));
-      Rf = qmul(leg.lower, qmul(qaxis(Y, -rad(L.footTurn || 0)), sk.local('foot_r', { dorsiflexion: L.foot || 0 }))); // footTurn: the foot against the shin, plus = toes out; a free foot points 28 degrees out by itself
+      Rf = qmul(
+        leg.lower,
+        qmul(qaxis(Y, -rad(L.footTurn ?? (legs.kneel ? 0 : FREE_FOOT))), sk.local('foot_r', { dorsiflexion: L.foot || 0 })),
+      ); // footTurn: the foot against the shin, plus = toes out
     }
   };
   if (arms.rail !== undefined && legs.mode === 'planted' && arms.on === 'chest' && !arms.lift && !given)
@@ -799,15 +819,17 @@ function solveEven(sk, ex, t, given, x) {
     fist = mix(around(at(arms.round ?? FISTFUL, t) || FISTFUL, arm.lean), ENDWISE, at(arms.cupped ?? 0, t)),
     curl = arms.pinch
       ? PINCH
-      : arms.flat
-        ? arms.curl
-          ? { ...FLAT, ...CUPPED(arms.curl) }
-          : FLAT
-        : arms.open
-          ? LOOSE
-          : loose
-            ? mix(fist, { ...LOOSE, thumb: [...LOOSE.thumb, ...LOOSE.open] }, loose)
-            : fist;
+      : arms.fingers
+        ? HOOKED
+        : arms.flat
+          ? arms.curl
+            ? { ...FLAT, ...CUPPED(arms.curl) }
+            : FLAT
+          : arms.open
+            ? LOOSE
+            : loose
+              ? mix(fist, { ...LOOSE, thumb: [...LOOSE.thumb, ...LOOSE.open] }, loose)
+              : fist;
   for (const f of ['index', 'middle', 'ring', 'little'])
     curl[f].forEach((a, i) => {
       const n = `${f}_0${i + 1}_r`,

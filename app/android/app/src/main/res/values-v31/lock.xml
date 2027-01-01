@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From Android 12 on a closed notification has 48 dp for us, and no line above it: the question takes the upper part. -->
+<resources>
+    <dimen name="lock_row">48dp</dimen>
+    <dimen name="lock_question">18dp</dimen>
+    <style name="LockQuestion" parent="LockText">
+        <item name="android:textColor">@color/lock_ink</item>
+        <item name="android:textSize">12dp</item>
+    </style>
+</resources>

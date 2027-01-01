@@ -31,7 +31,7 @@ async function code(own = false, news = '') {
     };
     export const CapacitorHttp = { async get(o) { w.asked.push(o); const a = w.files[o.url]; if (a === 'cut') throw new Error('cut'); return a ? { status: 200, data: a } : { status: 404, data: 'no' }; } };
     export const Share = {}, App = { getInfo: async () => ({ build: String(w.build) }) };
-    export const registerPlugin = () => ({ android: async () => ({ version: '16', store: w.store }), set: async () => {}, clear: async () => {}, awake: async () => {}, quiet: async o => { w.quiet.push(o.on); }, busy: async () => {}, look: async o => { w.looks.push(o); } });`;
+    export const registerPlugin = () => ({ android: async () => ({ version: '16', store: w.store, play: w.play }), set: async () => {}, clear: async () => {}, awake: async () => {}, quiet: async o => { w.quiet.push(o.on); }, busy: async () => {}, look: async o => { w.looks.push(o); } });`;
   const { outputFiles } = await build({
     stdin: {
       contents: Object.entries({
@@ -45,7 +45,9 @@ async function code(own = false, news = '') {
         told: 'hurts/told.ts',
         edits: 'gym/edits.ts',
         update: 'sync/update.ts',
+        version: 'shared/version.ts',
         links: 'sync/links.ts',
+        moved: 'sync/moved.ts',
         room: 'together/room.ts',
       })
         .map(([k, f]) => `export * as ${k} from ${src(f)};`)
@@ -111,7 +113,7 @@ beforeEach(() => {
   log = [];
   down = new Set();
   files.clear();
-  Object.assign(outside, { asked: [], files: {}, store: false, quiet: [], looks: [] });
+  Object.assign(outside, { asked: [], files: {}, store: false, play: false, quiet: [], looks: [] });
   gyms = { [HOME]: [gym('hall', 'Hall'), gym('g1', 'Shared one')], [OWN]: [gym('hall', 'Hall there', { rev: 2 })] };
   people = { [HOME]: { id: 'eva', name: 'Eva' }, [OWN]: { id: 'eva-own', name: 'Eva' } };
   globalThis.fetch = async (url, o = {}) => {
@@ -126,7 +128,7 @@ beforeEach(() => {
       text: `${url} ${o.body ?? ''}`,
     });
     if (down.has(origin)) throw new TypeError('no connection');
-    if (pathname === '/api/health') return reply(gyms[origin] ? { ok: true, version: '1.1.21' } : {});
+    if (pathname === '/api/health') return reply(gyms[origin] ? { ok: true, version: '0.3.0' } : {});
     if (pathname === '/api/pair/finish')
       return reply({ token: `sign-in of ${origin}`, me: { ...people[origin], owner: false, passkeys: [], devices: [] } });
     if (pathname === '/api/signout') return reply({});
@@ -647,6 +649,22 @@ test('one place names the official server, and the id is the same everywhere', (
     assert.doesNotMatch(read(f), /(?<!'ahoj@)svalo\.app(?!\w)/, f);
 });
 
+test('the build for Google Play says so in one line of its manifest, and an app that says nothing is taken for one', async () => {
+  const words = async play => {
+    outside.play = play;
+    const a = await app();
+    await a.version.learnAndroid();
+    return a.version.onlyWords();
+  };
+  assert.deepEqual([await words(false), await words(true), await words(undefined)], [false, true, true]);
+  const read = f => readFileSync(new URL(`../android/app/${f}`, import.meta.url), 'utf8');
+  assert.match(
+    read('src/main/AndroidManifest.xml'),
+    /<meta-data android:name="app\.svalo\.play" android:value="\$\{forPlay\}" \/>/,
+  );
+  assert.match(read('build.gradle'), /forPlay: project\.hasProperty\('play'\) \? 'true' : 'false'/);
+});
+
 test('nothing in the app leads to paying or giving money: Google Play wants its own way for that', () => {
   const src = new URL('../src/', import.meta.url);
   const files = readdirSync(src, { recursive: true }).filter(f => /\.(tsx?|json)$/.test(f));
@@ -697,6 +715,77 @@ test('moving to the official server: everything goes there once more, and the ol
     'signed out, and nothing is deleted',
   );
   assert.deepEqual([b.account.movedFrom(), b.store.book.get('account', 'owed'), b.store.S.mine.length], [null, null, 2]);
+  nothingStrayed();
+});
+test('the old copy is locked only where the server can do it, with the old sign-in, and only when somebody asks', async () => {
+  const a = await atHome();
+  await a.account.move('CCCC');
+  a.account.moveOn();
+  await a.engine.sync();
+  assert.deepEqual(await a.moved.oldPlace(), { can: false, locked: false, since: false }, 'a server from before');
+  const plain = globalThis.fetch;
+  const was = {
+    me: { id: 'eva-own', name: 'Eva', owner: false, passkeys: [], devices: [], moved: null },
+    records: [],
+    count: { workout: 1 },
+    all: [],
+    deleted: [],
+  };
+  let version = '0.3.5';
+  globalThis.fetch = async (url, o = {}) => {
+    const { origin, pathname } = new URL(url);
+    const answer = await plain(url, o);
+    if (origin === HOME && pathname === '/api/records/count') return reply({ workout: 1 });
+    if (origin === HOME && pathname === '/api/records/deleted') return reply({ deleted: was.deleted, more: false });
+    if (origin !== OWN) return answer;
+    if (pathname === '/api/health') return reply({ version });
+    if (pathname === '/api/me' || pathname === '/api/me/moved') return reply(was.me);
+    if (pathname === '/api/records/count') return reply(was.count);
+    if (pathname === '/api/sync') {
+      const { cursor } = JSON.parse(o.body);
+      return reply({ ...(await answer.json()), records: cursor ? was.records : was.all });
+    }
+    return answer;
+  };
+  log.length = 0;
+  assert.deepEqual(await a.moved.oldPlace(), { can: true, locked: false, since: false });
+  const asked = to(OWN).find(r => r.path === '/api/sync').body;
+  assert.deepEqual(
+    [asked.cursor, asked.changes, asked.gyms],
+    [`${OWN}/1`, [], []],
+    'only what came after the move, and nothing is sent',
+  );
+  assert.ok(!to(OWN).some(r => /moved|signout/.test(r.path)), 'asking changes nothing');
+  // More there than at the new server: only what this phone never had counts, not what was deleted since.
+  was.count = { workout: 2 };
+  was.all = [{ kind: 'workout', id: 'tablet', rev: 3, body: { id: 'tablet' }, by: 'me', at: 1 }];
+  assert.equal((await a.moved.oldPlace()).since, true, 'a workout that never got here');
+  was.deleted = [{ kind: 'workout', id: 'tablet', rev: 9, body: null, by: 'me', at: 2 }];
+  assert.equal((await a.moved.oldPlace()).since, false, 'deleted after the move');
+  was.records = [{ kind: 'note', id: 'dip', rev: 9, body: { text: 'x' }, by: 'me', at: 1 }];
+  assert.equal((await a.moved.oldPlace()).since, true, 'another device wrote there after the move');
+  await a.moved.lockOld();
+  assert.deepEqual(
+    [to(OWN).at(-1).path, to(OWN).at(-1).body],
+    ['/api/me/moved', { to: HOME }],
+    'locked, and no word of deleting',
+  );
+  // Its owner looks after it, and another phone may have been first.
+  for (const [me, is] of [
+    [{ owner: true }, { can: false, locked: false }],
+    [{ moved: { id: 'm', to: HOME, device: 'Android', at: 1, due: null } }, { can: false, locked: true }],
+  ]) {
+    const { me: before } = was;
+    was.me = { ...before, ...me };
+    assert.deepEqual(await a.moved.oldPlace(), { ...is, since: false });
+    was.me = before;
+  }
+  version = '0.3.4'; // there the address stays in the news after a move was taken back
+  assert.equal((await a.moved.oldPlace()).can, false);
+  await a.account.endMove();
+  assert.equal(to(OWN).at(-1).path, '/api/signout');
+  assert.equal(a.store.book.get('account', 'owed'), null);
+  await assert.rejects(a.moved.lockOld());
   nothingStrayed();
 });
 test('nothing goes to the official server before the name there was seen', async () => {

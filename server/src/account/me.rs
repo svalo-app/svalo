@@ -1,4 +1,5 @@
 //! The person's own account: seeing it, taking everything along, deleting it.
+use crate::plan::{add, is_over, plan};
 use crate::{
     App, Body,
     shared::{
@@ -96,11 +97,11 @@ pub fn about_session(t: &Transaction, user: &str, session: &str) -> Result<Value
         )
         .optional()?;
     let moved = moved::about(t, user)?;
-    let may_invite = !new && moved.is_null() && (owner || !paused && rules::get(t)? == Inviting::Everyone);
-    Ok(
-        json!({ "id": user, "name": name, "owner": owner, "paused": paused, "mayInvite": may_invite, "passkeys": passkeys, "devices": devices,
-        "spareKey": spare, "returns": returns, "recover": recover, "email": email, "password": password, "google": google, "later": later, "moved": moved, "gymCare": crate::gym::rules::about(t, user)? }),
-    )
+    let may_invite = !new && !is_over(t, user)? && moved.is_null() && (owner || !paused && rules::get(t)? == Inviting::Everyone);
+    let mut all = json!({ "id": user, "name": name, "owner": owner, "paused": paused, "mayInvite": may_invite, "passkeys": passkeys, "devices": devices,
+        "spareKey": spare, "returns": returns, "recover": recover, "email": email, "password": password, "google": google, "later": later, "moved": moved, "gymCare": crate::gym::rules::about(t, user)? });
+    add(&mut all, plan().about(t, user)?);
+    Ok(all)
 }
 pub async fn show(State(app): S, EvenPaused(p): EvenPaused) -> Answer {
     app.db.run(move |t| about_session(t, &p.id, &p.session)).await.map(Json)
@@ -165,6 +166,7 @@ pub fn delete(t: &Transaction, user: &str) -> Result<(), Fail> {
         notice::tell(t, &person, "coach_left", &name)?;
     }
     rules::end_links(t, user)?;
+    plan().leaves(t, user)?;
     t.execute("DELETE FROM users WHERE id = ?1", [user])?;
     gone::note(t, user)
 }
@@ -218,7 +220,7 @@ pub async fn export(State(app): S, EvenPaused(p): EvenPaused) -> Result<Response
         .run(move |t| {
             // Written straight into text: rebuilding years of training as objects would take many times the memory
             let mut out = String::from("{\"v\":1");
-            for (name, sql) in EXPORT {
+            for (name, sql) in EXPORT.iter().chain(plan().export()) {
                 out.push_str(&format!(",\"{name}\":["));
                 rows(t, sql, &p.id, &mut out)?;
                 out.push(']');

@@ -254,5 +254,15 @@ export function find(typed: string, ids: string[]): Map<string, number> {
   }
   return new Map();
 }
+/** What people look for that Svalo has no exercise for, by how it begins, and words that only stand beside it. */
+const CARDIO =
+  /^(treadmill|run(s|ning)?$|jog|bike|biking|cycl(e|ing)$|bicycle$|spinning|elliptical|stairmaster|stair|cardio|skipping|swim|beh(a.*)?$|bezeck|bezky$|rotoped|bicykl|bicykel|kol[aoe]$|kardio|orbitre|eliptic|svihadl|schody$|plavan|plavec)/;
+const BESIDE = /^(exercise|stationary|machine|trainer|climber|walking|indoor|rope|pas|trenazer|stacionarn[iy]|na)$/;
+/** Somebody looks for running, a bike or a rope to jump: Svalo says where runs go instead of finding nothing. */
+export function cardio(typed: string): boolean {
+  const all = split(typed);
+  if (all.join(' ') === 'jump rope') return true;
+  return all.some(w => CARDIO.test(w)) && all.every(w => CARDIO.test(w) || BESIDE.test(w));
+}
 /** Where one that fits stands in the list: the best known count for more, so that "cable biceps curl" begins with the plain one. */
 export const listed = (id: string, fit: number) => fit + renown(id) * 0.6;

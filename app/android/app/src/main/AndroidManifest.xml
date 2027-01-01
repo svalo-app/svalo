@@ -11,6 +11,9 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
+        <!-- true only in the bundle for Google Play. Where it is missing, the app takes itself for that one. -->
+        <meta-data android:name="app.svalo.play" android:value="${forPlay}" />
+
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
             android:name=".MainActivity"

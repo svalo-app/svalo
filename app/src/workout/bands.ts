@@ -75,7 +75,7 @@ export function joined(mine: OwnBand[], from: unknown): OwnBand[] {
     list.map(b => (!b.old && twin(b, beside) ? { ...b, old: true as const } : b));
   return [...once(here, added), ...once(added, here)];
 }
-const sameName = (a: { name: string }, b: { name: string }) => a.name.toLocaleLowerCase() === b.name.toLocaleLowerCase();
+const sameName = (a: { name: string }, b: { name: string }) => a.name.toLowerCase() === b.name.toLowerCase();
 /** Sets that are not done yet take the band as it is now, or another of the same name when it is gone. Finished ones keep it as it was. */
 export function refresh(i: Item, list: OwnBand[]) {
   for (const s of i.sets) {

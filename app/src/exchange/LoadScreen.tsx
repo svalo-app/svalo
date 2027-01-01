@@ -74,7 +74,9 @@ export function LoadScreen() {
     return (
       <div class="screen">
         <Bar title={t('load.title')} />
-        <p class="empty">{t('load.nothing')}</p>
+        <main class="scroll pad">
+          <p class="empty">{t('load.nothing')}</p>
+        </main>
       </div>
     );
   const { other, links, unit, gym, added } = now;

@@ -10,6 +10,7 @@ import { go } from '../shared/nav';
 import { focusNow, logged, S, update } from '../shared/store';
 import { Bar, Icon, More, Seg, Stepper } from '../shared/ui';
 import { type Desk, templateOf } from '../workout/actions';
+import { mostFirst } from '../workout/score';
 import type { Template } from '../workout/types';
 import { isSet } from './focus';
 import { GoalBars, Plenty } from './GoalBars';
@@ -61,9 +62,7 @@ export function AheadCard({ desk }: { desk: Desk }) {
   const f = focusNow();
   const { from, plus } = isSet(f) ? ahead(desk, begins(desk)) : { from: {}, plus: work };
   const left = parts(added(from, plus), f, ALL).filter(p => !reached(p));
-  const most = Object.entries(work)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, NAMED);
+  const most = Object.entries(work).sort(mostFirst).slice(0, NAMED);
   return (
     <button type="button" class="card-row ahead" onClick={() => go({ at: 'ahead', desk })}>
       <Flat colours={workoutColours(work)} how="planned" />
@@ -159,7 +158,7 @@ export function AheadScreen({ desk }: { desk: Desk }) {
             <ul class="card from">
               {Object.entries(total)
                 .filter(([, v]) => v >= 0.05)
-                .sort((a, b) => b[1] - a[1])
+                .sort(mostFirst)
                 .map(([m, v]) => (
                   <li key={m}>
                     <span>{muscleName(m)}</span>

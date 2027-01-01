@@ -89,6 +89,20 @@ for (const b of bodies)
         assert.ok(map.cells({ [g]: 1 }).size > 0);
       }
     });
+    await t.test('colours a muscle that only helps weaker than its group, and knows its name', () => {
+      const map = muscleMap(m, muscles),
+        cell = id => m.structures.find(s => s.id === id).cell;
+      for (const [id, h] of Object.entries(muscles.helpers))
+        for (const side of ['_r', '_l']) {
+          const c = cell(id + side);
+          assert.equal(map.groupOf(c), h.of);
+          assert.deepEqual([map.helper(c).name, map.helper(c).line], [h.name, h.line]);
+          const cells = map.soften(map.cells({ [h.of]: 0.9 }));
+          assert.ok(Math.abs(cells.get(c) - 0.9 * h.share) < 1e-9 && h.share < 1);
+        }
+      assert.equal(map.helper(cell('triceps_long_r')), null);
+      assert.equal(map.soften(map.cells({ triceps: 0.9 })).get(cell('triceps_long_r')), 0.9);
+    });
     await t.test('has the parts the looks hide or replace', () => {
       for (const id of [
         'skull',

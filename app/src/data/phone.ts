@@ -21,18 +21,21 @@ export async function appBuild(): Promise<number> {
   const { App } = await import('@capacitor/app');
   return Number((await App.getInfo()).build) || 0;
 }
-/** "16", asked from the phone itself: what the browser says about it is made up. store: Google Play or the App Store put the app here, and updates it. */
-export async function phoneSystem(): Promise<{ version: string; store: boolean }> {
-  if (!__SHELL__) return { version: '', store: false };
+/** "16", asked from the phone itself: what the browser says about it is made up. store: Google Play or the App Store put the app here, and updates it. words: this build comes from one of them, whose rules allow no link to paying elsewhere, only words. An app that doesn't say so is taken for one. */
+export async function phoneSystem(): Promise<{ version: string; store: boolean; words: boolean }> {
+  if (!__SHELL__) return { version: '', store: false, words: false };
   const { registerPlugin } = await import('@capacitor/core');
   // Every iPhone gets its updates from the App Store or TestFlight.
   if (apple)
     return {
       version: (await registerPlugin<{ iphone(): Promise<{ version?: string }> }>('Phone').iphone()).version ?? '',
       store: true,
+      words: true,
     };
-  const a = await registerPlugin<{ android(): Promise<{ version?: string; store?: boolean }> }>('Phone').android();
-  return { version: a.version ?? '', store: a.store === true };
+  const a = await registerPlugin<{ android(): Promise<{ version?: string; store?: boolean; play?: boolean }> }>(
+    'Phone',
+  ).android();
+  return { version: a.version ?? '', store: a.store === true, words: a.play !== false };
 }
 /** Megabytes held by the pages' scripts and by the app around them. The process that draws the pages belongs to Android, and no app may look into it. Null in a browser. */
 export async function memory(): Promise<{ page: number; app: number } | null> {
@@ -214,9 +217,11 @@ export async function forgetFiles() {
 }
 /** iPads call themselves Macs and are left out: nobody looked at their steps yet. */
 export const onIphone = (agent = navigator.userAgent) => /iPhone/.test(agent);
+/** An iPad calls itself a Mac, but no Mac has a screen for fingers. */
+const onIpad = () => /iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
 /** A download in a web app on the Home Screen opens a page without a way back (WebKit bugs 236943 and 290847), so there the share sheet takes the file: "Save to Files", "Save Image". False: not handed over. */
 async function sheetOnIphone(name: string, b: Blob): Promise<boolean> {
-  if (!onIphone() || !matchMedia('(display-mode: standalone)').matches) return false;
+  if (!(onIphone() || onIpad()) || !matchMedia('(display-mode: standalone)').matches) return false;
   const files = [new File([b], name, { type: b.type })];
   if (!navigator.canShare?.({ files })) return false;
   try {
@@ -268,7 +273,12 @@ export async function sendPicture(name: string, b: Blob): Promise<Given> {
     }
     const files = [new File([b], name, { type: b.type })];
     if (navigator.canShare?.({ files })) {
-      await navigator.share({ files }).catch(() => {}); // closed without choosing
+      try {
+        await navigator.share({ files });
+      } catch (e) {
+        // Closed without choosing, or already open after a second tap. Anything else is a refusal, and is said.
+        if (!['AbortError', 'InvalidStateError'].includes((e as Error).name)) return 'failed';
+      }
       return 'sent';
     }
     download(name, b);

@@ -1,7 +1,7 @@
 // intervals.icu: connecting, and the question after a workout. Nothing is sent before it was shown and tapped.
 import { useEffect, useState } from 'preact/hooks';
 import { HOME } from '../config';
-import { date, day, facts, t, time } from '../i18n/i18n';
+import { day, facts, t, time } from '../i18n/i18n';
 import { go, routes } from '../shared/nav';
 import { S, say } from '../shared/store';
 import { Bar, Icon, Line } from '../shared/ui';
@@ -262,7 +262,7 @@ function Done({ w }: { w: Workout }) {
   return (
     <section class="question">
       <h2>{t(changed ? 'intervals.changed' : 'intervals.there', { n: s.sets })}</h2>
-      <p data-own>{facts(placeOf(s), date(s.start, { day: 'numeric', month: 'short' }))}</p>
+      <p data-own>{facts(placeOf(s), day(s.start))}</p>
       <div class="pair">
         <button type="button" class="btn" disabled={busy} onClick={back}>
           {t('intervals.take_back')}

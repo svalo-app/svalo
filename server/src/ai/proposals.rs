@@ -71,7 +71,7 @@ impl Proposal {
 }
 
 pub fn open(t: &Transaction, user: &str) -> Result<i64, Fail> {
-    Ok(t.query_row("SELECT count(*) FROM proposals WHERE user = ?1 AND state = 'open'", [user], |r| r.get(0))?)
+    Ok(t.prepare_cached("SELECT count(*) FROM proposals WHERE user = ?1 AND state = 'open'")?.query_row([user], |r| r.get(0))?)
 }
 
 /// Before a new one: not too many open, and the oldest decided ones make room.

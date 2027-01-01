@@ -34,7 +34,13 @@ for (const { name, sk } of bodies) {
           for (const k of ['02', '03']) {
             const d = 1000 * off(P(`${f}_${k}_r`));
             assert.ok(
-              d > 8 && d < (ex.arms.round ? (ex.arms.cupped ? 34 : 28) + 1000 * ex.arms.round : 45),
+              d > 8 &&
+                d <
+                  (ex.arms.fingers
+                    ? 60 /* the bar lies on the shoulders, only the finger ends hook round it */
+                    : ex.arms.round
+                      ? (ex.arms.cupped ? 34 : 28) + 1000 * ex.arms.round
+                      : 45),
               `${id} ${v || ''} t=${t}: ${f}_${k} is ${d.toFixed(0)} mm from the middle of the handle`,
             );
           }

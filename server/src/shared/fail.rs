@@ -65,6 +65,10 @@ impl Fail {
     pub fn moved_away() -> Self {
         Self::new(StatusCode::FORBIDDEN, "moved", "This account moved to another server, and the copy here can't be changed")
     }
+    /// The time of this account is over, see `plan`. The copy can be read, taken along and deleted.
+    pub fn ended() -> Self {
+        Self::new(StatusCode::FORBIDDEN, "ended", "The time of this account here is over. Nothing is lost, but nothing can be changed")
+    }
     pub fn not_found() -> Self {
         Self::new(StatusCode::NOT_FOUND, "not_found", "Not found")
     }

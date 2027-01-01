@@ -18,6 +18,12 @@ const names = new Map();
 const mods = out.map(([f, s]) => {
   const ex = [...s.matchAll(/^export (?:const|function|class|async function) (\w+)/gm)].map(m => m[1]);
   names.set(f, ex);
+  for (const [, n, from] of s.matchAll(/import \{([^}]+)\} from '\.\/([\w.]+)'/g))
+    for (const x of n.split(',').map(x => x.trim()))
+      if (x && !names.get(from).includes(x))
+        throw new Error(
+          `${f} takes ${x} from ${from}, which gives no such name. One export per line, not "export const a = 1, b = 2"`,
+        );
   const body = s
     .replace(/import \{([^}]+)\} from '\.\/([\w.]+)';?/g, (m, n, from) => `const {${n}} = M['${from}'];`)
     .replace(/import \* as (\w+) from '\.\/([\w.]+)';?/g, (m, n, from) => `const ${n} = M['${from}'];`)

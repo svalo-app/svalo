@@ -10,6 +10,7 @@ use super::{
 };
 use crate::{
     App, Body,
+    plan::{Fields, plan},
     shared::{
         auth::{self, EvenPaused, Person, Visitor},
         fail::{Answer, Fail},
@@ -56,16 +57,33 @@ impl Asked {
 }
 #[derive(Clone)]
 enum About {
-    Join { invite: String, address: String },
-    Address { user: String, session: String, address: String },
-    Prove { user: String, session: String },
-    Password { address: String },
-    SignIn { address: String },
+    /// Without an invite: what came along with that.
+    Join {
+        invite: Result<String, Fields>,
+        address: String,
+    },
+    Address {
+        user: String,
+        session: String,
+        address: String,
+    },
+    Prove {
+        user: String,
+        session: String,
+    },
+    Password {
+        address: String,
+    },
+    SignIn {
+        address: String,
+    },
 }
 /// Who wants a mail.
 enum Asker {
     /// Whoever types an address, or holds an invite.
     Stranger,
+    /// Whoever wants an account without an invite.
+    New(String),
     /// The person themselves, by a device that is signed in or known.
     One(String),
 }
@@ -99,6 +117,9 @@ fn may_ask(app: &App, visitor: &Visitor, address: &str) -> Result<(), Fail> {
 /// Says whether one more code may go out today. Strangers get three quarters of them, the rest is for people we know. Warnings are
 /// not counted here, and so whoever asks for codes all day long can't silence those.
 fn may_send(app: &App, asker: &Asker, to: &str) -> bool {
+    if let Asker::New(visitor) = asker {
+        return plan().may_write(app, visitor, to);
+    }
     let (all, theirs) =
         (app.post.codes(), if let Asker::One(user) = asker { format!("codes of {user}") } else { format!("codes to {to}") });
     if app.days.add(theirs) > CODES_TO_ONE {
@@ -251,27 +272,44 @@ async fn made(app: &App, typed: &str, address: &str, name: &str) -> Result<Strin
     app.account.hasher.hash(&app.vault, password).await
 }
 
+/// The most that may come along with the wish for an account without an invite, in characters.
+const SAID: usize = 1000;
 #[derive(Deserialize)]
 pub struct JoinAsk {
-    invite: String,
+    /// Missing: an account without an invite, if the plan allows that. One that is wrong never becomes that.
+    invite: Option<String>,
     address: String,
+    #[serde(flatten)]
+    said: Fields,
 }
 pub async fn join(State(app): S, visitor: Visitor, Body(b): Body<JoinAsk>) -> Answer {
     on(&app)?;
     visitor.door(&app, Kind::Join, 20)?;
     let address = address(&b.address)?;
     may_ask(&app, &visitor, &address)?;
-    let (code, find) = (b.invite.clone(), address.clone());
+    let invite = b.invite.ok_or(b.said);
+    if let Err(said) = &invite {
+        // It is kept until the code comes back, and a stranger chose it
+        if serde_json::to_string(said)?.len() > SAID {
+            return Err(Fail::invalid("Too much for one request"));
+        }
+        plan().may_join(&app, visitor.address(), said)?;
+    }
+    let (all, code, find) = (app.clone(), invite.clone().ok(), address.clone());
     let free = app
         .db
         .run(move |t| {
-            passkeys::new_person(t, &code)?;
+            match code {
+                Some(code) => passkeys::new_person(t, &code)?,
+                None => plan().has_room(t, &all)?,
+            }
             is_free(t, &find, "")
         })
         .await
         .inspect_err(passkeys::wrong_invite(&app))?;
     let letter = if free { Ok(For::Join) } else { Err(Some(post::known_already(address.clone()))) };
-    ask(&app, &Asker::Stranger, About::Join { invite: b.invite, address: address.clone() }, address, letter)
+    let asker = if invite.is_ok() { Asker::Stranger } else { Asker::New(visitor.address().to_owned()) };
+    ask(&app, &asker, About::Join { invite, address: address.clone() }, address, letter)
 }
 #[derive(Deserialize)]
 pub struct JoinFinish {
@@ -293,18 +331,30 @@ pub async fn join_finish(State(app): S, visitor: Visitor, headers: HeaderMap, Bo
         return passkeys::session(&app, me, &token, b.token);
     }
     let About::Join { invite, address } = read(&app, &b.flow, &b.code)? else { return Err(wrong()) };
+    // Asked anew: it may be full, or something else holds since the mail went out
+    if let Err(said) = &invite {
+        plan().may_join(&app, visitor.address(), said)?;
+    }
     let hash = match &b.password {
         Some(password) => Some(made(&app, password, &address, &b.name).await?),
         None => None,
     };
     let here = auth::person(&app, &headers, &visitor).await?;
-    let all = app.clone();
+    let (all, from) = (app.clone(), visitor.address().to_owned());
     let (me, token) = app
         .db
         .run(move |t| {
             let user = webauthn_rs::prelude::Uuid::new_v4().to_string();
             let way = Way::Mail { app: &all, address: &address, hash: hash.as_deref() };
-            let (me, token) = passkeys::enter(t, &invite, None, &user, &b.name, &device, &way, here.as_ref())?;
+            let code = match &invite {
+                Ok(code) => code.clone(),
+                Err(_) => plan().has_room(t, &all).and_then(|()| passkeys::own_invite(t))?,
+            };
+            let (mut me, token) = passkeys::enter(t, &code, None, &user, &b.name, &device, &way, here.as_ref())?;
+            if let Err(said) = &invite {
+                plan().joined(t, &all, &from, &user, said)?;
+                me = me::about(t, &user, &token)?;
+            }
             used(&all, &b.flow)?;
             repeat.done(&all, &me)?;
             Ok((me, token))

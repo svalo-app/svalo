@@ -1,4 +1,5 @@
 // The drawing programs (GLSL). Every program is put together from these pieces with #define switches, so a graphics card runs only what a look needs.
+import { SINK, BONE } from './model.js';
 export const PICK = [0.31, 0.9, 1]; // bright cyan, on none of the heat scales
 const v3 = a => `vec3(${a.map(x => (+x).toFixed(3)).join()})`;
 export const HEAD = `#version 300 es
@@ -24,8 +25,8 @@ vec3 put(vec3 q){ return vec3(dot(a,vec4(q,1)),dot(b,vec4(q,1)),dot(c,vec4(q,1))
 export const BODY_VS =
   HEAD +
   SKIN +
-  `invariant gl_Position; uniform mat4 vp; uniform float push; uniform float back; uniform vec3 eye; out vec3 vn; out vec3 wp; out vec3 rq; out vec3 gd; out vec2 sk; out vec2 at; flat out vec4 col; flat out vec4 info; flat out int ce;
-void main(){ joints(); vec3 m=unoct(oct); float belly=fibre.w!=0.?fibre.w:sb.y; info=texelFetch(tint,ivec2(int(cell),1),0); col=texelFetch(tint,ivec2(int(cell),0),0); rq=pos*scale+m*belly*info.r*.02; vn=normalize(turn(m)); wp=put(rq)+vn*push; gd=turn(fibre.xyz)*4.; sk=vec2(sb.x,belly); at=uv*.00002; ce=int(cell); gl_Position=vp*vec4(wp,1); if(back>0.){ vec4 far=vp*vec4(wp+normalize(wp-eye)*back,1); gl_Position.z=far.z/far.w*gl_Position.w; }
+  `invariant gl_Position; uniform mat4 vp; uniform float push; uniform float back; uniform float deep; uniform vec3 eye; out vec3 vn; out vec3 wp; out vec3 rq; out vec3 gd; out vec2 sk; out vec2 at; flat out vec4 col; flat out vec4 info; flat out int ce;
+void main(){ joints(); vec3 m=unoct(oct); float belly=fibre.w!=0.?fibre.w:sb.y; info=texelFetch(tint,ivec2(int(cell),1),0); col=texelFetch(tint,ivec2(int(cell),0),0); rq=pos*scale+m*belly*info.r*.02; vn=normalize(turn(m)); wp=put(rq)+vn*push; gd=turn(fibre.xyz)*4.; sk=vec2(sb.x,belly); at=uv*.00002; ce=int(cell); gl_Position=vp*vec4(wp,1); int kind_=int(info.b*255.+.5); float sink=back; if(deep>0.&&kind_!=5) sink+=${SINK.deep.toFixed(4)}*(1.-smoothstep(${SINK.from.toFixed(2)},${SINK.to.toFixed(2)},sb.x))+(kind_==${BONE}?${SINK.bone.toFixed(4)}:0.); if(sink>0.){ vec4 far=vp*vec4(wp+normalize(wp-eye)*sink,1); gl_Position.z=far.z/far.w*gl_Position.w; }
   if(int(info.b*255.+.5)==10){ float s=rq.x<0.?-1.:1.; gd=turn(vec3(s,.19,0)); at=vec2(abs(rq.x)+.19*(rq.y-1.),rq.y); sk.y=.17; } }`; // 10: the sheet over the lower back shows the two columns of muscle under it, closer together towards the bottom
 export const SHADOW_VS = HEAD + SKIN + `uniform mat4 vp; void main(){ joints(); gl_Position=vp*vec4(put(pos*scale),1); }`;
 export const NOTHING_FS = HEAD + `void main(){}`;

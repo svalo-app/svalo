@@ -5,7 +5,7 @@ import { exercise, setGuests } from '../exercises/exercises';
 import { isOwn, OWN_ID, type OwnExercise } from '../exercises/own';
 import { cut, ID, line, ownLine, readOwnLine } from '../library/link';
 import { S } from '../shared/store';
-import { newId, nextSet, pending } from '../workout/plan';
+import { newId, nextSet, notDone, pending } from '../workout/plan';
 import { SIZES } from '../workout/plates';
 import type { Item, Place, Workout, WorkSet } from '../workout/types';
 import { NAME_MOST } from './buddies';
@@ -354,8 +354,7 @@ function follow(link: Link, id: string, p: Place, now: number): { fresh: Ticked[
         if (done[2] != null && p.ask === i.id && p.workout.items.find(o => o.id === i.id)?.sets[p.set]?.id === key) delete p.ask;
       }
     } else if (q.done) {
-      delete q.done;
-      delete q.rir;
+      notDone(q);
       undone = true;
     }
     return q;

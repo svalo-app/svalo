@@ -30,6 +30,10 @@ const walk = async x => {
   await tab('body');
   await page.waitForTimeout(400);
   await whole('body');
+  // An earlier month has an arrow on each side of its name.
+  await press('history.earlier');
+  await whole('body-earlier');
+  await press('history.later');
   // A year of training has numbers like 53.9, and all bars still begin and end in one line.
   await top.locator('.bars').first().scrollIntoViewIfNeeded();
   await top.locator('.bars b').evaluateAll(all => {

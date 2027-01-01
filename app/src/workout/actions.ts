@@ -63,6 +63,7 @@ import {
   move,
   newId,
   nextSet,
+  notDone,
   onlyDone,
   pending,
   planOf,
@@ -390,7 +391,8 @@ export function start(d: Draft, later = d.on != null, sure = false, alone = true
       workout,
       item: workout.items[0]?.id ?? 'warm',
       set: 0,
-      ...(later ? { later: { minutes: 60 } } : {}),
+      // An hour, or less for one of today that began less than an hour ago.
+      ...(later ? { later: { minutes: Math.max(1, Math.min(60, Math.round((Date.now() - at) / 6e4))) } } : {}),
       ...(d.said ? { said: d.said } : {}),
     };
     if (s.draft === d) s.draft = null; // a plan somebody was still working on stays
@@ -488,6 +490,17 @@ function ended(w: Workout): number {
   const last = Math.max(...w.items.flatMap(i => i.sets.map(q => q.done ?? 0)));
   // Never before the start: somebody may have put the phone's clock back meanwhile.
   return last > w.start && Date.now() - last > HOUR ? last : Math.max(w.start, Date.now());
+}
+/** Nothing for this long, and Home asks about it. Longer than any break in the middle. Our own choice. */
+const FORGOTTEN = 4 * HOUR;
+/** The open workout that somebody most likely forgot to finish, or null. Whatever is trained next would end up in it. */
+export function forgotten(now = Date.now()): Live | null {
+  const l = S.live;
+  if (!l || l.later) return null;
+  const last = Math.max(
+    ...everybody(l).map(({ workout: w }) => Math.max(w.start, ...w.items.flatMap(i => i.sets.map(q => q.done ?? 0)))),
+  );
+  return now - last > FORGOTTEN ? l : null;
 }
 /** When a workout is over: one filled in later has the length the person gave it. */
 const endOf = (w: Workout, later: { minutes: number } | undefined) => (later ? w.start + later.minutes * 6e4 : ended(w));
@@ -693,8 +706,7 @@ function untickAll(p: Place, ticked: { q: WorkSet; item: string; k: number }[]) 
   for (const { q, item, k } of ticked) {
     const now = items.some(i => i.sets.includes(q)) ? q : items.find(i => i.id === item)?.sets[k];
     if (!now || now.done !== q.done) continue;
-    delete now.done;
-    delete now.rir;
+    notDone(now);
   }
 }
 const placesOf = (items: Item[], sets: WorkSet[]) =>
@@ -751,8 +763,7 @@ export const undoLast = () =>
     if (!last) return;
     const p = placeOf(s.live!, last.id);
     const q = last.item.sets[last.k]!;
-    delete q.done;
-    delete q.rir;
+    notDone(q);
     delete p.rest;
     enter(p, last.item);
     p.set = last.k;
@@ -915,8 +926,7 @@ export const untick = () =>
   update(s => {
     const l = desk(s)!;
     const q = current(l)!.sets[l.set]!;
-    delete q.done;
-    delete q.rir;
+    notDone(q);
     delete l.rest;
   });
 /** whole: with the sets that were done in another way. */

@@ -148,6 +148,8 @@ export type Route =
   | { at: 'weigh'; id?: string }
   | { at: 'origin'; ex: string; muscle: string }
   | { at: 'bandPick' }
+  /** Metres and calories of one set of the exercise that is on. */
+  | { at: 'display'; set: number }
   | { at: 'pathStart'; ex: string }
   | { at: 'band'; id?: string; pick?: boolean }
   | { at: 'bandTest'; id: string }
@@ -197,6 +199,7 @@ const SHEETS = new Set([
   'styleHere',
   'instead',
   'bandPick',
+  'display',
   'band',
   'bandTest',
   'pathStart',

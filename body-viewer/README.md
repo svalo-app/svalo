@@ -19,6 +19,7 @@ After a change (Node 18 or newer, nothing to install):
 | `npm run frames` | After a changed or new movement: finds what the camera must keep in the picture, see [How near the camera stands](#how-near-the-camera-stands) |
 | `npm run bake` | Rewrites `motion/` from `data/exercises.json` |
 | `npm run bundle` | Rewrites `body-viewer.html` |
+| `node tools/holes.mjs --quick` (3 minutes; without `--quick` every movement, about 30) | After another body, or when something looks torn: searches every pose from 22 sides for spots where a deeper muscle or bone comes through, or a hole shows the inside. Prints the largest of each kind and where to look, see [Deep parts](#looks) |
 | `npm run fibres` | After new movements or another body (about 20 minutes; after new or changed movements alone `ADD=id,id node tools/surface.mjs` takes 1 to 2): works out the fibre directions and which triangles can ever be seen. Without it a new pose may show a small hole where a muscle was thought to be always covered |
 | `npm test` | All tests, see [Tests](#tests) |
 
@@ -172,7 +173,8 @@ A number that changes during the rep is a list: `[a, b]` runs from the start to 
 | `arms.round`, `arms.thumb` | How thick the thing in the fist is, one number or a list over the movement. `thumb` can also be `knot` or `end`: the fists follow the way the rope hangs |
 | `arms.slant` | How far a handle may lie across the fist, degrees; 22 if missing, 0 closes the fist straight round it |
 | `arms.cupped` | 0 to 1: the fingers lie along the end of a thick bar and both hands clasp it (landmine). The second hand has to reach the bar too, `apart` in `tools/check.mjs` measures it |
-| `legs.footTurn` | Foot of a free leg turned against the shin, degrees, plus is toes out. `toeOut` does nothing on a free leg |
+| `arms.fingers` | the way the hand points when a bar lies on the front of the shoulders and only the bent fingers hook round it (front squat). `arms.slant` 40 goes with it, the wrist bends as far back as the elbow is high |
+| `legs.footTurn` | Foot of a free leg turned against the shin, degrees, plus is toes out. −18 if missing (the body file's foot points 28° out of the line of the thigh, in adults it is about 10°), 0 on the knees. `toeOut` does nothing on a free leg |
 | `arms.curl`, `arms.follow` | Open hands hollowed round something big (degrees), and how much they and the dumbbell lean with the chest (0 to 1): the goblet grip. `over` of the dumbbell: how high its upper plate lies above the palms |
 | `arms.along` | The bar slides along the front of the legs, this far from the hip, knee and ankle joints |
 | `arms.along.path` | Instead of a fixed distance: how far in front of the ankle the bar is, evenly spaced over the repetition |
@@ -280,6 +282,8 @@ Ours, by judgement: all angles of the way up, heights of box, bars and bench, an
 ## Muscle data: `data/muscles.json`
 27 groups. The side hip (`hip_abductors`) holds the gluteus medius and minimus and the tensor fasciae latae, and `glutes` only the gluteus maximus. `from` names groups of the body model, `only` narrows them to single muscles, `cover` adds tendon sheets that take the group's colour in the wireframe. The colouring takes any `{ group: 0..1 }`, so the same code shows effort in an exercise and sets over a week.
 
+`helpers` are single small muscles that move with a group without being part of it. The only one is the anconeus at the elbow. It counts with the triceps, but has its own name and line, and takes `share` (0.4) of the colour where the colour means work (`soften()` in `src/muscles.js`). It gives at most about 15% of the force that straightens the elbow ([PMC5331076](https://pmc.ncbi.nlm.nih.gov/articles/PMC5331076/)); 0.4 is our choice, so that it stays visible as working and is clearly weaker.
+
 ## Body map: `data/sample-log.json`
 The colour measures hard sets. Each set scores 0 to 1 by how close to failure it was; helping muscles get half. The formula is `src/effort.js`. The app uses the same.
 
@@ -312,7 +316,7 @@ One whole repetition at even times, 15 frames a second for lifts and 30 for jump
 ## Body file: `assets/body-<name>.bin`
 `GYMB`, then the header length (uint32), a JSON header (joints, limits, muscles, credit), then the points and triangles. The exact layout is at the top of `tools/pack-model.mjs`. Each body has 118 joints and 270 structures, in a full model (207,020 triangles: 136,328 muscle + 53,252 bone + 13,824 connective + 3,616 shell) and a light one (about 39,000). A part with more than 65,535 points has 32-bit corner numbers. `mixes` in the header are 138 more joints, each mixed from several others; a point that follows joint 118 or higher follows a mix.
 
-To rebuild one, unzip the [release](https://github.com/robin38n/human-muscle-rig/releases/tag/v1.2.0) and run `node tools/pack-model.mjs <folder> <male|female>`, then `node tools/mend.mjs`, which closes two holes at the top of the abs and one in each rhomboid, `node tools/bends.mjs`, which evens out the elbow and the armpit, `node tools/even.mjs`, which lets the trapezius follow mixed joints, `node tools/cover.mjs`, which draws the broad back muscle over the corner of the shoulder blade, `node tools/settle.mjs`, which settles the rear shoulder, the serratus and the side of the hip, and `npm run fibres`.
+To rebuild one, unzip the [release](https://github.com/robin38n/human-muscle-rig/releases/tag/v1.2.0) and run `node tools/pack-model.mjs <folder> <male|female>`, then `node tools/mend.mjs`, which closes two holes at the top of the abs and one in each rhomboid, `node tools/bends.mjs`, which evens out the elbow and the armpit, `node tools/even.mjs`, which lets the trapezius follow mixed joints, `node tools/cover.mjs`, which draws the broad back muscle over the corner of the shoulder blade, `node tools/settle.mjs`, which settles the rear shoulder, the serratus and the side of the hip, `node tools/tuck.mjs`, which keeps the side of the belly under the broad back muscle, `node tools/seam.mjs`, which joins left and right over the spine, and `npm run fibres`.
 
 ## Where things came from
 
@@ -392,7 +396,11 @@ The numbers are from release 1.1.0 except where they say otherwise.
 
 Tried and left out: drawing the edge up by 3.7 or 4.2 cm instead of 2.6, which leaves 1.6 in a shrug, but bone and torn corners show in a hang; letting the edge follow the blade alone tore the muscle in a hang; moving the edge without letting it follow the trapezius made it come through with raised arms.
 
-**Side of the belly under the broad back muscle** (seen in the kneeling rope crunch). In a deep bend the oblique came out through the latissimus, which looked as if the back muscle had a hole. `tools/tuck.mjs` pushes the points that are hidden under the latissimus at rest further in, on both bodies. Run it last, after `tools/settle.mjs`; the edge that shows is not moved. `tests/fist.test.mjs` measures it.
+**Side of the belly under the broad back muscle** (seen in the kneeling rope crunch). In a deep bend the obliques, and the inner face of the latissimus itself, came out through its thin lower strip, which looked as if the back muscle had holes. The layers followed the joints of the spine at different rates. `tools/tuck.mjs` lets everything under that strip follow what the outer face right above it follows (up to 8 cm above its lower end, fading out by 13 cm, because further up it follows the arm). It also bends the lowest ribs inwards by up to 7 mm where they stood out of the obliques as white flecks. Run it last, after `tools/settle.mjs`, then `npm run fibres`. `tests/fist.test.mjs` measures it. A first repair pushed the points inwards instead: it left small holes and threw a corner out of the woman's back, which no measurement noticed, so look at both bodies from both sides. Higher than 13 cm opened a slit beside the serratus.
+
+**Down the spine** (31 December 2026). The left and right trapezius, and the sheet over the lower back, ended 1 to 2 mm beside the middle in the source model. The gap showed dark with white flecks of the vertebrae, like a zip. `tools/seam.mjs` moves the edges to the middle; run it after `tools/tuck.mjs` when a body is rebuilt.
+
+**Deep parts are drawn a little further away** (31 December 2026). In far bent poses a deep muscle or a bone came through the thin muscle over it by a few millimetres, and because deep places are dark it looked like a hole: teres major in the seated barbell twist, rhomboids in the reverse plank, the chest with raised arms. `sunk` in `src/model.js` says how much further each point is drawn: up to 10 mm where the body's own shade (`sb.x`) is below 0.8, bones 10 mm more, the skin of hands and feet not at all, and only in the Muscles look (elsewhere a bar would cover the finger bones that hold it). Only the depth changes, nothing moves on the screen, and nothing is slower. `tools/surface.mjs` and `tools/holes.mjs` count the same way, so after a change of these numbers run `npm run fibres`. Measured with `tools/holes.mjs` in 140 poses that differ, both bodies: spots over 1 cm² fell from 84 to 8, not counting the bent knee, hands and feet, where what shows belongs there. More than 10 mm made ribs and shoulder blade come through instead. Left: a spot of 1.3 cm² at the shoulder blade in the reverse plank, seen from below. `tests/holes.test.mjs` watches the six worst poses.
 
 **Fists.** The fingers were fitted to one bar and the little finger went through most of them by up to a centimetre. The tables STRAIGHT, SLANTED and BACKWARD in `src/solver.js` hold a fitted fist for each thickness and slant; `tests/fist.test.mjs` allows 8.5 mm, the softness of a finger.
 

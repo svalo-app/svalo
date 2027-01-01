@@ -14,6 +14,7 @@ const CODES = [
   'server',
   'update_app',
   'paused',
+  'moved',
   'new_sign_in',
   'other_person',
   'not_yet',

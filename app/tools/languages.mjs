@@ -37,11 +37,12 @@ export const KINDS = {
   things: {
     file: l => `i18n/things/${l}.json`,
     english: () => {
-      const { muscleName, muscleUse, regionName, HALF } = L.names;
+      const { muscleName, muscleUse, regionName, helperLine, HALF, HELPERS } = L.names;
       L.i18n.speak('en');
       const { groups } = JSON.parse(readFileSync(new URL('../../body-viewer/data/muscles.json', import.meta.url), 'utf8'));
       return {
-        muscles: pick([...Object.keys(groups), ...Object.keys(HALF)], muscleName),
+        muscles: pick([...Object.keys(groups), ...Object.keys(HALF), ...Object.keys(HELPERS)], muscleName),
+        helpers: pick(Object.keys(HELPERS), helperLine),
         regions: pick(
           L.REGIONS.map(r => r.id),
           regionName,

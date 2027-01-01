@@ -590,7 +590,7 @@
     "chest": 0.9,
     "triceps": 0.6,
     "shoulders_front": 0.6,
-    "serratus": 0.25,
+    "serratus": 0.45,
     "abs": 0.25,
     "obliques": 0.25,
     "rotator_cuff": 0.2
@@ -654,8 +654,8 @@
    ],
    "muscles": {
     "glutes": 0.95,
-    "hamstrings": 0.35,
-    "lower_back": 0.25,
+    "lower_back": 0.3,
+    "hamstrings": 0.25,
     "hip_abductors": 0.25,
     "adductors": 0.2
    },
@@ -675,7 +675,7 @@
    "muscles": {
     "glutes": 0.8,
     "lower_back": 0.8,
-    "hamstrings": 0.65,
+    "hamstrings": 0.75,
     "adductors": 0.35
    },
    "choices": []
@@ -906,8 +906,8 @@
    "muscles": {
     "shoulders_rear": 0.9,
     "traps": 0.6,
-    "upper_back": 0.25,
-    "rotator_cuff": 0.25
+    "rotator_cuff": 0.4,
+    "upper_back": 0.25
    },
    "choices": []
   },
@@ -924,7 +924,8 @@
     "shoulders_rear": 0.95,
     "upper_back": 0.55,
     "traps": 0.5,
-    "rotator_cuff": 0.25
+    "shoulders_side": 0.45,
+    "rotator_cuff": 0.4
    },
    "rare": true,
    "choices": []
@@ -945,13 +946,13 @@
    "muscles": {
     "obliques": 0.95,
     "deep_core": 0.6,
-    "abs": 0.4,
     "shoulders_front": 0.4,
-    "lower_back": 0.25,
+    "lower_back": 0.4,
     "glutes": 0.25,
     "hip_abductors": 0.25,
     "serratus": 0.25,
-    "triceps": 0.25
+    "triceps": 0.25,
+    "abs": 0.15
    },
    "sides": true,
    "choices": []
@@ -970,7 +971,8 @@
     "lats": 0.8,
     "biceps": 0.5,
     "shoulders_rear": 0.5,
-    "traps": 0.25,
+    "traps": 0.5,
+    "rotator_cuff": 0.35,
     "forearm_flexors": 0.25
    },
    "rare": true,
@@ -1010,7 +1012,8 @@
     "lats": 0.8,
     "biceps": 0.5,
     "shoulders_rear": 0.5,
-    "traps": 0.25,
+    "traps": 0.5,
+    "rotator_cuff": 0.35,
     "forearm_flexors": 0.25,
     "lower_back": 0.2
    },
@@ -1205,7 +1208,8 @@
     "lats": 0.8,
     "shoulders_rear": 0.55,
     "biceps": 0.5,
-    "traps": 0.25,
+    "traps": 0.5,
+    "rotator_cuff": 0.35,
     "forearm_flexors": 0.25
    },
    "rare": true,
@@ -1291,12 +1295,12 @@
     "shoulders_rear": 0.9,
     "upper_back": 0.85,
     "traps": 0.55,
+    "shoulders_side": 0.5,
     "biceps": 0.4,
     "lower_back": 0.4,
-    "rotator_cuff": 0.25,
+    "rotator_cuff": 0.4,
     "forearm_flexors": 0.25,
-    "hamstrings": 0.25,
-    "shoulders_side": 0.2
+    "hamstrings": 0.25
    },
    "rare": true,
    "choices": []
@@ -1363,6 +1367,7 @@
     "traps": 0.5,
     "forearm_flexors": 0.4,
     "lower_back": 0.4,
+    "rotator_cuff": 0.4,
     "hamstrings": 0.25,
     "glutes": 0.25
    },
@@ -1375,6 +1380,7 @@
      "traps": 0.5,
      "forearm_flexors": 0.5,
      "lower_back": 0.4,
+     "rotator_cuff": 0.4,
      "hamstrings": 0.25,
      "glutes": 0.25
     }
@@ -1478,9 +1484,9 @@
    "muscles": {
     "hamstrings": 0.9,
     "glutes": 0.85,
+    "hip_abductors": 0.55,
     "lower_back": 0.5,
     "forearm_flexors": 0.45,
-    "hip_abductors": 0.25,
     "adductors": 0.25,
     "calves": 0.2,
     "upper_back": 0.2
@@ -1505,8 +1511,8 @@
     "glutes": 0.8,
     "quads": 0.8,
     "adductors": 0.5,
+    "hip_abductors": 0.4,
     "hamstrings": 0.3,
-    "hip_abductors": 0.25,
     "calves": 0.25,
     "upper_back": 0.2,
     "lower_back": 0.2
@@ -1656,7 +1662,7 @@
     "shoulders_side": 0.85,
     "triceps": 0.6,
     "traps": 0.45,
-    "serratus": 0.25,
+    "serratus": 0.35,
     "rotator_cuff": 0.25,
     "abs": 0.2
    },
@@ -1676,7 +1682,7 @@
     "quads": 0.9,
     "glutes": 0.8,
     "adductors": 0.5,
-    "hamstrings": 0.3,
+    "hamstrings": 0.2,
     "calves": 0.2
    },
    "rare": true,
@@ -1726,7 +1732,7 @@
    ],
    "muscles": {
     "abs": 0.85,
-    "hip_flexors": 0.25,
+    "hip_flexors": 0.8,
     "obliques": 0.25,
     "quads": 0.2
    },
@@ -1803,7 +1809,8 @@
     "shoulders_rear": 0.95,
     "upper_back": 0.6,
     "traps": 0.55,
-    "rotator_cuff": 0.25,
+    "shoulders_side": 0.45,
+    "rotator_cuff": 0.4,
     "lower_back": 0.25,
     "hamstrings": 0.2
    },
@@ -1870,7 +1877,7 @@
    ],
    "muscles": {
     "glutes": 0.85,
-    "hamstrings": 0.3,
+    "hamstrings": 0.25,
     "lower_back": 0.25,
     "adductors": 0.2,
     "hip_abductors": 0.15
@@ -1907,9 +1914,9 @@
    "muscles": {
     "glutes": 0.8,
     "hamstrings": 0.8,
+    "hip_abductors": 0.5,
     "lower_back": 0.4,
     "calves": 0.35,
-    "hip_abductors": 0.25,
     "adductors": 0.25
    },
    "sides": true,
@@ -1961,7 +1968,7 @@
     "quads": 0.8,
     "glutes": 0.75,
     "adductors": 0.75,
-    "hamstrings": 0.3,
+    "hamstrings": 0.2,
     "lower_back": 0.2
    },
    "rare": true,
@@ -2027,7 +2034,7 @@
     "glutes": 0.8,
     "adductors": 0.6,
     "lower_back": 0.5,
-    "hamstrings": 0.35,
+    "hamstrings": 0.25,
     "abs": 0.2,
     "hip_abductors": 0.15
    },
@@ -2050,7 +2057,7 @@
     "shoulders_side": 0.8,
     "triceps": 0.6,
     "traps": 0.45,
-    "serratus": 0.25,
+    "serratus": 0.35,
     "rotator_cuff": 0.25,
     "abs": 0.2
    },
@@ -2110,7 +2117,7 @@
    ],
    "muscles": {
     "calves": 0.95,
-    "peroneals": 0.25,
+    "peroneals": 0.35,
     "forearm_flexors": 0.25,
     "traps": 0.15
    },
@@ -2217,10 +2224,10 @@
     "hamstrings": 0.7,
     "lower_back": 0.6,
     "quads": 0.45,
+    "adductors": 0.45,
     "upper_back": 0.4,
     "forearm_flexors": 0.25,
-    "traps": 0.25,
-    "adductors": 0.25
+    "traps": 0.25
    },
    "rare": true,
    "choices": []
@@ -2472,7 +2479,8 @@
    "muscles": {
     "shoulders_side": 0.95,
     "traps": 0.4,
-    "shoulders_front": 0.3
+    "shoulders_front": 0.3,
+    "shoulders_rear": 0.25
    },
    "sides": true,
    "choices": []
@@ -2564,10 +2572,10 @@
     "shoulders_rear": 0.9,
     "upper_back": 0.85,
     "traps": 0.6,
+    "shoulders_side": 0.5,
     "biceps": 0.4,
-    "rotator_cuff": 0.25,
-    "forearm_flexors": 0.25,
-    "shoulders_side": 0.25
+    "rotator_cuff": 0.4,
+    "forearm_flexors": 0.25
    },
    "rare": true,
    "choices": []
@@ -2607,6 +2615,7 @@
     "shoulders_rear": 0.95,
     "upper_back": 0.55,
     "traps": 0.5,
+    "shoulders_side": 0.45,
     "rotator_cuff": 0.4
    },
    "choices": []
@@ -2671,10 +2680,11 @@
    ],
    "muscles": {
     "obliques": 0.95,
-    "abs": 0.4,
+    "lower_back": 0.3,
     "deep_core": 0.25,
     "shoulders_front": 0.25,
-    "serratus": 0.2
+    "serratus": 0.2,
+    "abs": 0.15
    },
    "sides": true,
    "rare": true,
@@ -2697,7 +2707,7 @@
     "shoulders_side": 0.8,
     "triceps": 0.6,
     "traps": 0.4,
-    "serratus": 0.25,
+    "serratus": 0.35,
     "abs": 0.25,
     "rotator_cuff": 0.25
    },
@@ -2785,8 +2795,9 @@
     "glutes": 0.6,
     "lats": 0.6,
     "biceps": 0.45,
-    "shoulders_rear": 0.25,
-    "adductors": 0.25,
+    "shoulders_rear": 0.4,
+    "adductors": 0.4,
+    "traps": 0.4,
     "lower_back": 0.25,
     "forearm_flexors": 0.25
    },
@@ -2808,13 +2819,13 @@
    "muscles": {
     "obliques": 0.95,
     "deep_core": 0.6,
-    "abs": 0.4,
     "shoulders_front": 0.4,
-    "lower_back": 0.25,
+    "lower_back": 0.4,
     "glutes": 0.25,
     "hip_abductors": 0.25,
     "serratus": 0.25,
-    "triceps": 0.25
+    "triceps": 0.25,
+    "abs": 0.15
    },
    "sides": true,
    "rare": true,
@@ -2836,10 +2847,10 @@
    "muscles": {
     "shoulders_side": 0.85,
     "traps": 0.7,
-    "shoulders_rear": 0.4,
     "biceps": 0.4,
+    "shoulders_rear": 0.35,
     "forearm_extensors": 0.35,
-    "shoulders_front": 0.25
+    "shoulders_front": 0.35
    },
    "choices": []
   },
@@ -2910,8 +2921,8 @@
    ],
    "muscles": {
     "abs": 0.85,
-    "hip_flexors": 0.25,
-    "obliques": 0.25,
+    "hip_flexors": 0.8,
+    "obliques": 0.5,
     "quads": 0.2
    },
    "rare": true,
@@ -2947,7 +2958,8 @@
     "traps": 0.55,
     "shoulders_rear": 0.55,
     "biceps": 0.5,
-    "forearm_flexors": 0.35
+    "forearm_flexors": 0.35,
+    "rotator_cuff": 0.35
    },
    "choices": []
   },
@@ -2965,6 +2977,7 @@
     "biceps": 0.75,
     "upper_back": 0.6,
     "forearm_flexors": 0.5,
+    "rotator_cuff": 0.4,
     "traps": 0.35,
     "chest": 0.3,
     "shoulders_rear": 0.25,
@@ -2979,6 +2992,7 @@
      "upper_back": 0.5,
      "forearm_flexors": 0.4,
      "traps": 0.3,
+     "rotator_cuff": 0.3,
      "chest": 0.2,
      "shoulders_rear": 0.2,
      "abs": 0.2
@@ -2989,6 +3003,7 @@
      "upper_back": 0.5,
      "forearm_flexors": 0.4,
      "traps": 0.3,
+     "rotator_cuff": 0.3,
      "chest": 0.2,
      "shoulders_rear": 0.2,
      "abs": 0.2
@@ -3091,7 +3106,7 @@
    ],
    "muscles": {
     "adductors": 0.85,
-    "obliques": 0.65,
+    "obliques": 0.45,
     "glutes": 0.3,
     "abs": 0.25,
     "deep_core": 0.25,
@@ -3128,7 +3143,7 @@
    ],
    "muscles": {
     "biceps": 0.8,
-    "forearm_extensors": 0.7,
+    "forearm_extensors": 0.5,
     "forearm_flexors": 0.4
    },
    "sides": true,
@@ -3167,7 +3182,7 @@
    "muscles": {
     "biceps": 0.95,
     "forearm_flexors": 0.4,
-    "forearm_extensors": 0.25,
+    "forearm_extensors": 0.35,
     "shoulders_side": 0.2,
     "shoulders_front": 0.15
    },
@@ -3190,7 +3205,9 @@
     "lats": 0.95,
     "upper_back": 0.45,
     "biceps": 0.35,
-    "shoulders_rear": 0.25,
+    "shoulders_rear": 0.35,
+    "traps": 0.35,
+    "rotator_cuff": 0.3,
     "forearm_flexors": 0.25,
     "triceps": 0.2,
     "chest": 0.2,
@@ -3400,8 +3417,8 @@
    ],
    "muscles": {
     "obliques": 0.9,
-    "hip_flexors": 0.5,
-    "abs": 0.25
+    "abs": 0.65,
+    "hip_flexors": 0.5
    },
    "sides": true,
    "rare": true,
@@ -3418,14 +3435,14 @@
    ],
    "muscles": {
     "glutes": 0.85,
+    "lower_back": 0.8,
     "hamstrings": 0.75,
-    "lower_back": 0.65,
     "forearm_flexors": 0.6,
     "traps": 0.5,
-    "quads": 0.25,
+    "quads": 0.5,
+    "adductors": 0.45,
     "upper_back": 0.25,
-    "lats": 0.25,
-    "adductors": 0.25
+    "lats": 0.25
    },
    "rare": true,
    "choices": []
@@ -3442,7 +3459,8 @@
    "muscles": {
     "shoulders_side": 0.95,
     "traps": 0.35,
-    "shoulders_front": 0.3
+    "shoulders_front": 0.3,
+    "shoulders_rear": 0.25
    },
    "choices": []
   },
@@ -3472,7 +3490,7 @@
     "triceps": 0.9,
     "chest": 0.8,
     "shoulders_front": 0.55,
-    "serratus": 0.25,
+    "serratus": 0.4,
     "abs": 0.25,
     "obliques": 0.2
    },
@@ -3539,7 +3557,7 @@
    "needs": [],
    "muscles": {
     "calves": 0.95,
-    "peroneals": 0.25
+    "peroneals": 0.35
    },
    "rare": true,
    "choices": []
@@ -3609,10 +3627,10 @@
     "biceps": 0.8,
     "shoulders_front": 0.8,
     "triceps": 0.55,
+    "shoulders_side": 0.5,
     "forearm_extensors": 0.45,
     "forearm_flexors": 0.35,
-    "shoulders_side": 0.25,
-    "traps": 0.25,
+    "traps": 0.35,
     "obliques": 0.2
    },
    "sides": true,
@@ -3720,7 +3738,7 @@
     "quads": 0.8,
     "glutes": 0.8,
     "adductors": 0.5,
-    "hamstrings": 0.35,
+    "hamstrings": 0.25,
     "lower_back": 0.25,
     "forearm_flexors": 0.25
    },
@@ -3738,7 +3756,7 @@
    ],
    "muscles": {
     "calves": 0.95,
-    "peroneals": 0.25,
+    "peroneals": 0.35,
     "forearm_flexors": 0.25,
     "traps": 0.15
    },
@@ -3762,7 +3780,8 @@
     "traps": 0.55,
     "shoulders_rear": 0.55,
     "biceps": 0.5,
-    "forearm_flexors": 0.35
+    "forearm_flexors": 0.35,
+    "rotator_cuff": 0.35
    },
    "choices": []
   },
@@ -3866,7 +3885,7 @@
     "chest": 0.95,
     "triceps": 0.6,
     "shoulders_front": 0.6,
-    "serratus": 0.25,
+    "serratus": 0.45,
     "abs": 0.25,
     "rotator_cuff": 0.2
    },
@@ -3997,7 +4016,7 @@
    ],
    "muscles": {
     "glutes": 0.9,
-    "hamstrings": 0.3,
+    "hamstrings": 0.25,
     "lower_back": 0.25,
     "adductors": 0.2,
     "hip_abductors": 0.15
@@ -4019,7 +4038,7 @@
    ],
    "muscles": {
     "glutes": 0.9,
-    "hamstrings": 0.3,
+    "hamstrings": 0.25,
     "lower_back": 0.25,
     "adductors": 0.2,
     "hip_abductors": 0.15
@@ -4070,10 +4089,10 @@
     "biceps": 0.8,
     "glutes": 0.75,
     "forearm_flexors": 0.4,
+    "hip_abductors": 0.4,
     "forearm_extensors": 0.35,
     "hamstrings": 0.3,
     "adductors": 0.25,
-    "hip_abductors": 0.25,
     "calves": 0.2
    },
    "sides": true,
@@ -4108,9 +4127,9 @@
    "muscles": {
     "quads": 0.95,
     "glutes": 0.8,
+    "hip_abductors": 0.55,
     "adductors": 0.5,
     "hamstrings": 0.3,
-    "hip_abductors": 0.25,
     "calves": 0.25,
     "shoulders_front": 0.25,
     "abs": 0.25
@@ -4194,9 +4213,10 @@
     "shoulders_rear": 0.9,
     "upper_back": 0.85,
     "traps": 0.6,
+    "shoulders_side": 0.6,
     "biceps": 0.4,
     "lower_back": 0.4,
-    "rotator_cuff": 0.25,
+    "rotator_cuff": 0.4,
     "forearm_flexors": 0.25,
     "hamstrings": 0.2
    },
@@ -4313,6 +4333,7 @@
     "shoulders_rear": 0.6,
     "biceps": 0.5,
     "lower_back": 0.5,
+    "rotator_cuff": 0.4,
     "forearm_flexors": 0.35,
     "hamstrings": 0.25
    },
@@ -4356,8 +4377,8 @@
     "shoulders_side": 0.5,
     "forearm_flexors": 0.35,
     "forearm_extensors": 0.35,
-    "traps": 0.25,
-    "serratus": 0.25
+    "traps": 0.35,
+    "serratus": 0.35
    },
    "rare": true,
    "choices": []
@@ -4391,6 +4412,7 @@
     "obliques": 0.85,
     "hip_abductors": 0.45,
     "abs": 0.35,
+    "lower_back": 0.35,
     "shoulders_side": 0.25,
     "deep_core": 0.25,
     "shoulders_rear": 0.25,
@@ -4415,7 +4437,7 @@
    "muscles": {
     "glutes": 0.95,
     "hamstrings": 0.4,
-    "hip_abductors": 0.25,
+    "hip_abductors": 0.4,
     "lower_back": 0.25,
     "adductors": 0.25
    },
@@ -4484,11 +4506,11 @@
     "quads": 0.8,
     "biceps": 0.8,
     "glutes": 0.75,
+    "adductors": 0.5,
     "forearm_flexors": 0.4,
     "forearm_extensors": 0.35,
-    "hamstrings": 0.3,
-    "adductors": 0.25,
-    "lower_back": 0.25
+    "lower_back": 0.25,
+    "hamstrings": 0.2
    },
    "rare": true,
    "choices": []
@@ -4507,7 +4529,7 @@
    ],
    "muscles": {
     "chest": 0.85,
-    "triceps": 0.75,
+    "triceps": 0.55,
     "shoulders_front": 0.5,
     "serratus": 0.2,
     "rotator_cuff": 0.2
@@ -4532,11 +4554,11 @@
     "quads": 0.8,
     "biceps": 0.8,
     "glutes": 0.75,
+    "hip_abductors": 0.45,
     "forearm_flexors": 0.4,
     "forearm_extensors": 0.35,
     "hamstrings": 0.3,
     "adductors": 0.25,
-    "hip_abductors": 0.25,
     "calves": 0.25
    },
    "sides": true,
@@ -4576,10 +4598,10 @@
     "shoulders_front": 0.8,
     "glutes": 0.75,
     "triceps": 0.6,
-    "abs": 0.3,
-    "adductors": 0.25,
-    "shoulders_side": 0.25,
-    "traps": 0.25
+    "adductors": 0.5,
+    "shoulders_side": 0.5,
+    "traps": 0.35,
+    "abs": 0.3
    },
    "rare": true,
    "choices": []
@@ -4596,10 +4618,10 @@
    "muscles": {
     "shoulders_side": 0.85,
     "traps": 0.7,
-    "shoulders_rear": 0.4,
     "biceps": 0.4,
+    "shoulders_rear": 0.35,
     "forearm_extensors": 0.35,
-    "shoulders_front": 0.25
+    "shoulders_front": 0.35
    },
    "choices": []
   },
@@ -4708,7 +4730,7 @@
    "muscles": {
     "biceps": 0.95,
     "forearm_flexors": 0.35,
-    "forearm_extensors": 0.25
+    "forearm_extensors": 0.35
    },
    "rare": true,
    "choices": []
@@ -4726,10 +4748,10 @@
    "muscles": {
     "forearm_flexors": 0.9,
     "traps": 0.7,
-    "abs": 0.35,
     "upper_back": 0.25,
     "glutes": 0.2,
-    "quads": 0.2
+    "quads": 0.2,
+    "abs": 0.1
    },
    "timed": true,
    "rare": true,
@@ -4968,9 +4990,9 @@
    "needs": [],
    "muscles": {
     "glutes": 0.85,
-    "adductors": 0.35,
-    "hamstrings": 0.3,
     "hip_abductors": 0.25,
+    "adductors": 0.2,
+    "hamstrings": 0.2,
     "lower_back": 0.2
    },
    "rare": true,
@@ -5101,8 +5123,8 @@
    "muscles": {
     "glutes": 0.85,
     "hamstrings": 0.45,
+    "hip_abductors": 0.4,
     "abs": 0.35,
-    "hip_abductors": 0.25,
     "lower_back": 0.25,
     "deep_core": 0.25
    },
@@ -5205,12 +5227,13 @@
     "lats": 0.85,
     "upper_back": 0.85,
     "biceps": 0.5,
+    "traps": 0.5,
     "shoulders_rear": 0.45,
     "lower_back": 0.45,
     "forearm_flexors": 0.4,
+    "rotator_cuff": 0.4,
     "glutes": 0.3,
-    "hamstrings": 0.25,
-    "traps": 0.25
+    "hamstrings": 0.25
    },
    "sides": true,
    "rare": true,
@@ -5244,7 +5267,7 @@
    ],
    "muscles": {
     "calves": 0.95,
-    "peroneals": 0.25
+    "peroneals": 0.35
    },
    "rare": true,
    "choices": []
@@ -5312,8 +5335,9 @@
     "biceps": 0.5,
     "shoulders_rear": 0.45,
     "obliques": 0.35,
-    "forearm_flexors": 0.25,
-    "traps": 0.2
+    "traps": 0.35,
+    "rotator_cuff": 0.3,
+    "forearm_flexors": 0.25
    },
    "sides": true,
    "rare": true,
@@ -5378,7 +5402,7 @@
     "shoulders_side": 0.75,
     "triceps": 0.65,
     "traps": 0.5,
-    "serratus": 0.25,
+    "serratus": 0.35,
     "abs": 0.25,
     "chest": 0.2
    },
@@ -5469,10 +5493,10 @@
    ],
    "muscles": {
     "obliques": 0.85,
+    "abs": 0.65,
     "hip_flexors": 0.6,
     "forearm_flexors": 0.35,
-    "lats": 0.3,
-    "abs": 0.25
+    "lats": 0.3
    },
    "sides": true,
    "rare": true,
@@ -5506,7 +5530,7 @@
    "muscles": {
     "biceps": 0.9,
     "forearm_flexors": 0.4,
-    "forearm_extensors": 0.25
+    "forearm_extensors": 0.35
    },
    "rare": true,
    "choices": []
@@ -5662,7 +5686,7 @@
    "muscles": {
     "biceps": 0.95,
     "forearm_flexors": 0.35,
-    "forearm_extensors": 0.25
+    "forearm_extensors": 0.35
    },
    "rare": true,
    "choices": []
@@ -5706,7 +5730,7 @@
    "muscles": {
     "biceps": 0.9,
     "forearm_flexors": 0.35,
-    "forearm_extensors": 0.25,
+    "forearm_extensors": 0.35,
     "shoulders_front": 0.2
    },
    "choices": [
@@ -5827,7 +5851,8 @@
     "shoulders_rear": 0.95,
     "upper_back": 0.6,
     "traps": 0.55,
-    "rotator_cuff": 0.25
+    "shoulders_side": 0.45,
+    "rotator_cuff": 0.4
    },
    "rare": true,
    "choices": []
@@ -5913,6 +5938,7 @@
     "obliques": 0.85,
     "hip_abductors": 0.45,
     "abs": 0.35,
+    "lower_back": 0.35,
     "deep_core": 0.25,
     "shoulders_side": 0.25
    },
@@ -5978,7 +6004,7 @@
    ],
    "muscles": {
     "abs": 0.95,
-    "obliques": 0.25,
+    "obliques": 0.5,
     "hip_flexors": 0.25
    },
    "rare": true,
@@ -6022,10 +6048,11 @@
     "biceps": 0.55,
     "shoulders_rear": 0.55,
     "traps": 0.5,
+    "rotator_cuff": 0.4,
     "forearm_flexors": 0.35,
+    "lower_back": 0.3,
     "glutes": 0.25,
-    "abs": 0.25,
-    "lower_back": 0.25
+    "abs": 0.25
    },
    "negatives": true,
    "varied": {
@@ -6036,9 +6063,10 @@
      "shoulders_rear": 0.5,
      "forearm_flexors": 0.5,
      "traps": 0.4,
+     "rotator_cuff": 0.4,
+     "lower_back": 0.3,
      "glutes": 0.25,
-     "abs": 0.25,
-     "lower_back": 0.25
+     "abs": 0.25
     }
    },
    "choices": [
@@ -6109,6 +6137,7 @@
     "glutes": 0.8,
     "calves": 0.55,
     "adductors": 0.45,
+    "hip_abductors": 0.4,
     "hamstrings": 0.35
    },
    "sides": true,
@@ -6147,8 +6176,8 @@
     "rotator_cuff": 0.55,
     "forearm_extensors": 0.4,
     "abs": 0.35,
-    "traps": 0.25,
-    "serratus": 0.25,
+    "traps": 0.35,
+    "serratus": 0.35,
     "obliques": 0.25
    },
    "sides": true,
@@ -6249,7 +6278,7 @@
     "shoulders_side": 0.75,
     "triceps": 0.6,
     "traps": 0.4,
-    "serratus": 0.25,
+    "serratus": 0.35,
     "obliques": 0.25,
     "abs": 0.25,
     "rotator_cuff": 0.25
@@ -6271,8 +6300,8 @@
     "glutes": 0.8,
     "quads": 0.8,
     "adductors": 0.5,
+    "hip_abductors": 0.4,
     "hamstrings": 0.3,
-    "hip_abductors": 0.25,
     "calves": 0.25,
     "forearm_flexors": 0.25
    },
@@ -6315,8 +6344,9 @@
     "upper_back": 0.8,
     "biceps": 0.5,
     "shoulders_rear": 0.5,
+    "traps": 0.5,
     "lower_back": 0.45,
-    "traps": 0.25,
+    "rotator_cuff": 0.4,
     "forearm_flexors": 0.25,
     "hamstrings": 0.25
    },
@@ -6361,6 +6391,7 @@
     "hamstrings": 0.8,
     "lower_back": 0.6,
     "forearm_flexors": 0.4,
+    "hip_abductors": 0.4,
     "quads": 0.35,
     "abs": 0.35,
     "shoulders_front": 0.25
@@ -6429,8 +6460,10 @@
     "lats": 0.9,
     "biceps": 0.5,
     "upper_back": 0.45,
+    "shoulders_rear": 0.35,
+    "traps": 0.35,
     "obliques": 0.3,
-    "shoulders_rear": 0.25,
+    "rotator_cuff": 0.3,
     "forearm_flexors": 0.25
    },
    "sides": true,
@@ -6454,8 +6487,9 @@
     "upper_back": 0.75,
     "biceps": 0.5,
     "shoulders_rear": 0.45,
+    "traps": 0.4,
+    "rotator_cuff": 0.3,
     "forearm_flexors": 0.25,
-    "traps": 0.25,
     "abs": 0.2
    },
    "rare": true,
@@ -6497,10 +6531,10 @@
     "shoulders_rear": 0.9,
     "upper_back": 0.8,
     "traps": 0.55,
+    "shoulders_side": 0.5,
     "biceps": 0.4,
-    "rotator_cuff": 0.25,
-    "forearm_flexors": 0.25,
-    "shoulders_side": 0.25
+    "rotator_cuff": 0.4,
+    "forearm_flexors": 0.25
    },
    "rare": true,
    "choices": []
@@ -6560,11 +6594,11 @@
    "load": "body",
    "needs": [],
    "muscles": {
-    "obliques": 0.7,
+    "obliques": 0.55,
     "hip_abductors": 0.4,
     "deep_core": 0.4,
-    "abs": 0.3,
-    "shoulders_side": 0.25
+    "shoulders_side": 0.25,
+    "abs": 0.2
    },
    "timed": true,
    "sides": true,
@@ -6607,8 +6641,9 @@
     "upper_back": 0.55,
     "biceps": 0.55,
     "forearm_flexors": 0.5,
-    "traps": 0.25,
-    "shoulders_rear": 0.25,
+    "traps": 0.4,
+    "shoulders_rear": 0.4,
+    "rotator_cuff": 0.4,
     "quads": 0.25,
     "obliques": 0.25
    },
@@ -6653,8 +6688,8 @@
     "glutes": 0.8,
     "quads": 0.8,
     "adductors": 0.5,
+    "hip_abductors": 0.35,
     "hamstrings": 0.3,
-    "hip_abductors": 0.25,
     "calves": 0.25,
     "abs": 0.25,
     "upper_back": 0.2
@@ -6797,6 +6832,7 @@
     "traps": 0.4,
     "shoulders_rear": 0.4,
     "forearm_flexors": 0.35,
+    "rotator_cuff": 0.3,
     "abs": 0.1
    },
    "varied": {
@@ -6807,6 +6843,7 @@
      "traps": 0.4,
      "shoulders_rear": 0.4,
      "forearm_flexors": 0.35,
+     "rotator_cuff": 0.3,
      "abs": 0.1
     }
    },
@@ -6856,7 +6893,8 @@
    "muscles": {
     "shoulders_side": 0.95,
     "traps": 0.4,
-    "shoulders_front": 0.3
+    "shoulders_front": 0.3,
+    "shoulders_rear": 0.25
    },
    "choices": []
   },
@@ -7040,7 +7078,7 @@
    "muscles": {
     "biceps": 0.95,
     "forearm_flexors": 0.4,
-    "forearm_extensors": 0.25
+    "forearm_extensors": 0.35
    },
    "rare": true,
    "choices": []
@@ -7064,7 +7102,8 @@
     "shoulders_rear": 0.95,
     "upper_back": 0.6,
     "traps": 0.45,
-    "rotator_cuff": 0.25
+    "shoulders_side": 0.45,
+    "rotator_cuff": 0.4
    },
    "rare": true,
    "choices": []
@@ -7129,7 +7168,8 @@
     "shoulders_rear": 0.95,
     "upper_back": 0.6,
     "traps": 0.5,
-    "rotator_cuff": 0.25
+    "shoulders_side": 0.45,
+    "rotator_cuff": 0.4
    },
    "rare": true,
    "choices": []
@@ -7160,9 +7200,9 @@
    ],
    "muscles": {
     "lower_back": 0.8,
-    "glutes": 0.65,
-    "hamstrings": 0.65,
-    "adductors": 0.35
+    "hamstrings": 0.3,
+    "glutes": 0.2,
+    "adductors": 0.15
    },
    "choices": []
   },
@@ -7258,7 +7298,7 @@
    ],
    "muscles": {
     "calves": 0.95,
-    "peroneals": 0.25
+    "peroneals": 0.35
    },
    "rare": true,
    "choices": []
@@ -7296,6 +7336,7 @@
     "biceps": 0.55,
     "traps": 0.5,
     "shoulders_rear": 0.5,
+    "rotator_cuff": 0.35,
     "forearm_flexors": 0.3
    },
    "choices": []
@@ -7348,6 +7389,7 @@
     "traps": 0.4,
     "shoulders_rear": 0.4,
     "forearm_flexors": 0.35,
+    "rotator_cuff": 0.3,
     "abs": 0.1
    },
    "choices": []
@@ -7386,6 +7428,7 @@
     "traps": 0.6,
     "shoulders_rear": 0.6,
     "biceps": 0.5,
+    "rotator_cuff": 0.35,
     "forearm_flexors": 0.3
    },
    "choices": []
@@ -7419,9 +7462,9 @@
    ],
    "muscles": {
     "obliques": 0.9,
-    "abs": 0.4,
+    "lower_back": 0.3,
     "deep_core": 0.25,
-    "lower_back": 0.2
+    "abs": 0.15
    },
    "sides": true,
    "rare": true,
@@ -7474,8 +7517,9 @@
     "biceps": 0.5,
     "shoulders_rear": 0.5,
     "forearm_flexors": 0.45,
-    "lower_back": 0.35,
-    "traps": 0.25
+    "traps": 0.4,
+    "rotator_cuff": 0.4,
+    "lower_back": 0.35
    },
    "sides": true,
    "rare": true,
@@ -7511,8 +7555,9 @@
     "upper_back": 0.65,
     "biceps": 0.65,
     "forearm_flexors": 0.5,
-    "traps": 0.25,
-    "shoulders_rear": 0.25,
+    "traps": 0.4,
+    "shoulders_rear": 0.4,
+    "rotator_cuff": 0.4,
     "abs": 0.2
    },
    "lifts": true,
@@ -7549,9 +7594,9 @@
    ],
    "muscles": {
     "hamstrings": 0.95,
-    "calves": 0.35,
-    "glutes": 0.25,
-    "lower_back": 0.25
+    "calves": 0.5,
+    "glutes": 0.4,
+    "lower_back": 0.2
    },
    "negatives": true,
    "choices": []
@@ -7608,7 +7653,8 @@
     "biceps": 0.5,
     "shoulders_rear": 0.45,
     "forearm_flexors": 0.4,
-    "traps": 0.25,
+    "traps": 0.4,
+    "rotator_cuff": 0.35,
     "obliques": 0.2
    },
    "sides": true,
@@ -7651,6 +7697,7 @@
     "shoulders_rear": 0.45,
     "traps": 0.4,
     "forearm_flexors": 0.4,
+    "rotator_cuff": 0.4,
     "lower_back": 0.25
    },
    "sides": true,
@@ -7671,6 +7718,7 @@
     "lower_back": 0.55,
     "forearm_flexors": 0.45,
     "obliques": 0.4,
+    "hip_abductors": 0.4,
     "quads": 0.25,
     "abs": 0.25,
     "shoulders_front": 0.25
@@ -7696,9 +7744,10 @@
     "upper_back": 0.8,
     "biceps": 0.5,
     "shoulders_rear": 0.45,
+    "traps": 0.4,
     "lower_back": 0.35,
+    "rotator_cuff": 0.35,
     "forearm_flexors": 0.25,
-    "traps": 0.25,
     "hamstrings": 0.2
    },
    "sides": true,
@@ -7740,7 +7789,9 @@
     "biceps": 0.55,
     "upper_back": 0.45,
     "shoulders_rear": 0.35,
-    "forearm_flexors": 0.35
+    "forearm_flexors": 0.35,
+    "traps": 0.35,
+    "rotator_cuff": 0.3
    },
    "sides": true,
    "choices": []
@@ -7802,8 +7853,9 @@
     "upper_back": 0.8,
     "biceps": 0.5,
     "shoulders_rear": 0.45,
+    "traps": 0.4,
+    "rotator_cuff": 0.4,
     "lower_back": 0.35,
-    "traps": 0.25,
     "forearm_flexors": 0.25,
     "hamstrings": 0.2
    },
@@ -7906,9 +7958,9 @@
     "traps": 0.5,
     "upper_back": 0.5,
     "serratus": 0.4,
+    "lower_back": 0.4,
     "shoulders_front": 0.25,
     "shoulders_side": 0.25,
-    "lower_back": 0.25,
     "abs": 0.25,
     "calves": 0.2
    },
@@ -7969,9 +8021,9 @@
    ],
    "muscles": {
     "abs": 0.85,
-    "triceps": 0.4,
-    "hip_flexors": 0.25,
-    "obliques": 0.25
+    "hip_flexors": 0.8,
+    "obliques": 0.5,
+    "triceps": 0.4
    },
    "rare": true,
    "choices": []
@@ -8059,6 +8111,7 @@
     "lower_back": 0.55,
     "biceps": 0.45,
     "hamstrings": 0.4,
+    "rotator_cuff": 0.4,
     "forearm_flexors": 0.35,
     "glutes": 0.25
    },
@@ -8105,7 +8158,7 @@
     "abs": 0.8,
     "deep_core": 0.65,
     "obliques": 0.5,
-    "shoulders_front": 0.25,
+    "shoulders_front": 0.35,
     "glutes": 0.25,
     "serratus": 0.25
    },
@@ -8123,8 +8176,8 @@
     "obliques": 0.4,
     "serratus": 0.4,
     "calves": 0.4,
+    "shoulders_front": 0.35,
     "deep_core": 0.25,
-    "shoulders_front": 0.25,
     "adductors": 0.2
    },
    "rare": true,
@@ -8139,9 +8192,9 @@
     "abs": 0.8,
     "obliques": 0.7,
     "glutes": 0.45,
+    "shoulders_front": 0.35,
     "deep_core": 0.25,
-    "serratus": 0.25,
-    "shoulders_front": 0.25
+    "serratus": 0.25
    },
    "sides": true,
    "rare": true,
@@ -8178,7 +8231,7 @@
    "muscles": {
     "shoulders_front": 0.95,
     "chest": 0.35,
-    "shoulders_side": 0.25,
+    "shoulders_side": 0.35,
     "serratus": 0.25,
     "traps": 0.25
    },
@@ -8324,7 +8377,7 @@
    ],
    "muscles": {
     "biceps": 0.85,
-    "forearm_extensors": 0.7,
+    "forearm_extensors": 0.5,
     "forearm_flexors": 0.35
    },
    "rare": true,
@@ -8406,8 +8459,9 @@
     "upper_back": 0.65,
     "biceps": 0.6,
     "forearm_flexors": 0.5,
+    "shoulders_rear": 0.45,
     "traps": 0.4,
-    "shoulders_rear": 0.35,
+    "rotator_cuff": 0.4,
     "abs": 0.2,
     "chest": 0.15
    },
@@ -8421,6 +8475,7 @@
      "forearm_flexors": 0.5,
      "shoulders_rear": 0.45,
      "traps": 0.4,
+     "rotator_cuff": 0.4,
      "abs": 0.25
     },
     "help:band": {
@@ -8429,7 +8484,8 @@
      "biceps": 0.45,
      "traps": 0.4,
      "forearm_flexors": 0.4,
-     "shoulders_rear": 0.3,
+     "shoulders_rear": 0.35,
+     "rotator_cuff": 0.3,
      "abs": 0.2,
      "chest": 0.1
     },
@@ -8439,7 +8495,8 @@
      "biceps": 0.5,
      "traps": 0.35,
      "forearm_flexors": 0.35,
-     "shoulders_rear": 0.3
+     "shoulders_rear": 0.35,
+     "rotator_cuff": 0.3
     }
    },
    "choices": [
@@ -8525,9 +8582,9 @@
      "chest": 0.95,
      "triceps": 0.65,
      "shoulders_front": 0.6,
+     "serratus": 0.45,
      "obliques": 0.25,
      "abs": 0.25,
-     "serratus": 0.25,
      "rotator_cuff": 0.25
     },
     "body:kneeling": {
@@ -8677,6 +8734,8 @@
     "obliques": 0.55,
     "biceps": 0.45,
     "triceps": 0.4,
+    "traps": 0.4,
+    "rotator_cuff": 0.3,
     "shoulders_rear": 0.25,
     "shoulders_front": 0.25,
     "deep_core": 0.25,
@@ -8728,6 +8787,7 @@
     "shoulders_rear": 0.95,
     "traps": 0.6,
     "upper_back": 0.6,
+    "shoulders_side": 0.5,
     "rotator_cuff": 0.4,
     "lower_back": 0.25,
     "hamstrings": 0.2
@@ -8771,8 +8831,9 @@
     "upper_back": 0.8,
     "biceps": 0.6,
     "shoulders_rear": 0.5,
+    "traps": 0.5,
     "lower_back": 0.45,
-    "traps": 0.25,
+    "rotator_cuff": 0.4,
     "forearm_flexors": 0.25,
     "hamstrings": 0.25
    },
@@ -8859,7 +8920,8 @@
     "shoulders_rear": 0.95,
     "upper_back": 0.6,
     "traps": 0.55,
-    "rotator_cuff": 0.4
+    "rotator_cuff": 0.5,
+    "shoulders_side": 0.45
    },
    "choices": []
   },
@@ -8928,8 +8990,8 @@
     "quads": 0.85,
     "glutes": 0.85,
     "adductors": 0.5,
+    "hip_abductors": 0.45,
     "hamstrings": 0.35,
-    "hip_abductors": 0.25,
     "calves": 0.25
    },
    "sides": true,
@@ -8970,7 +9032,7 @@
     "biceps": 0.9,
     "forearm_flexors": 0.45,
     "abs": 0.35,
-    "forearm_extensors": 0.25,
+    "forearm_extensors": 0.35,
     "shoulders_front": 0.2,
     "glutes": 0.2,
     "lats": 0.2
@@ -9056,8 +9118,8 @@
     "abs": 0.95,
     "hip_flexors": 0.6,
     "shoulders_front": 0.45,
-    "serratus": 0.25,
-    "obliques": 0.25
+    "obliques": 0.45,
+    "serratus": 0.25
    },
    "rare": true,
    "choices": []
@@ -9073,10 +9135,10 @@
    ],
    "muscles": {
     "hamstrings": 0.95,
-    "glutes": 0.55,
+    "calves": 0.4,
     "abs": 0.35,
-    "calves": 0.25,
-    "lower_back": 0.25
+    "lower_back": 0.25,
+    "glutes": 0.2
    },
    "rare": true,
    "choices": []
@@ -9094,7 +9156,7 @@
     "abs": 0.95,
     "hip_flexors": 0.6,
     "shoulders_front": 0.55,
-    "obliques": 0.35,
+    "obliques": 0.5,
     "serratus": 0.25
    },
    "rare": true,
@@ -9112,10 +9174,10 @@
    "muscles": {
     "quads": 0.9,
     "glutes": 0.8,
+    "hip_abductors": 0.4,
     "calves": 0.3,
     "hamstrings": 0.3,
     "adductors": 0.25,
-    "hip_abductors": 0.25,
     "biceps": 0.2,
     "upper_back": 0.2
    },
@@ -9138,7 +9200,8 @@
     "biceps": 0.6,
     "forearm_flexors": 0.55,
     "shoulders_rear": 0.4,
-    "traps": 0.25,
+    "traps": 0.4,
+    "rotator_cuff": 0.4,
     "abs": 0.25,
     "chest": 0.15
    },
@@ -9160,7 +9223,7 @@
     "triceps": 0.6,
     "shoulders_front": 0.6,
     "abs": 0.45,
-    "serratus": 0.25,
+    "serratus": 0.4,
     "rotator_cuff": 0.25,
     "obliques": 0.2
    },
@@ -9178,11 +9241,12 @@
    ],
    "muscles": {
     "upper_back": 0.9,
-    "lats": 0.75,
+    "lats": 0.6,
     "biceps": 0.55,
     "shoulders_rear": 0.55,
     "traps": 0.5,
     "forearm_flexors": 0.35,
+    "rotator_cuff": 0.35,
     "glutes": 0.25,
     "abs": 0.25,
     "lower_back": 0.25
@@ -9524,7 +9588,8 @@
     "lats": 0.85,
     "shoulders_rear": 0.55,
     "biceps": 0.5,
-    "traps": 0.25,
+    "traps": 0.5,
+    "rotator_cuff": 0.35,
     "forearm_flexors": 0.25
    },
    "rare": true,
@@ -9549,7 +9614,8 @@
     "shoulders_rear": 0.95,
     "upper_back": 0.6,
     "traps": 0.5,
-    "rotator_cuff": 0.25,
+    "shoulders_side": 0.45,
+    "rotator_cuff": 0.4,
     "lower_back": 0.25
    },
    "rare": true,
@@ -9573,7 +9639,9 @@
     "traps": 0.55,
     "biceps": 0.5,
     "shoulders_rear": 0.5,
-    "forearm_flexors": 0.35
+    "forearm_flexors": 0.35,
+    "rotator_cuff": 0.35,
+    "lower_back": 0.35
    },
    "varied": {
     "grip:wide": {
@@ -9583,7 +9651,8 @@
      "shoulders_rear": 0.65,
      "biceps": 0.45,
      "forearm_flexors": 0.35,
-     "lower_back": 0.35
+     "lower_back": 0.35,
+     "rotator_cuff": 0.35
     }
    },
    "choices": [
@@ -9772,7 +9841,8 @@
    "muscles": {
     "shoulders_side": 0.95,
     "traps": 0.4,
-    "shoulders_front": 0.3
+    "shoulders_front": 0.3,
+    "shoulders_rear": 0.25
    },
    "choices": []
   },
@@ -9854,9 +9924,9 @@
    "muscles": {
     "quads": 0.95,
     "glutes": 0.8,
+    "hip_abductors": 0.5,
     "hamstrings": 0.35,
     "adductors": 0.25,
-    "hip_abductors": 0.25,
     "calves": 0.25
    },
    "sides": true,
@@ -9965,7 +10035,8 @@
     "hip_abductors": 0.6,
     "deep_core": 0.45,
     "abs": 0.4,
-    "shoulders_side": 0.35
+    "shoulders_side": 0.35,
+    "lower_back": 0.35
    },
    "timed": true,
    "sides": true,
@@ -9981,6 +10052,7 @@
     "hip_abductors": 0.6,
     "abs": 0.45,
     "glutes": 0.35,
+    "lower_back": 0.35,
     "deep_core": 0.25,
     "shoulders_side": 0.2
    },
@@ -9999,7 +10071,8 @@
     "glutes": 0.5,
     "deep_core": 0.45,
     "abs": 0.4,
-    "shoulders_side": 0.35
+    "shoulders_side": 0.35,
+    "lower_back": 0.35
    },
    "sides": true,
    "choices": []
@@ -10011,9 +10084,10 @@
    "needs": [],
    "muscles": {
     "obliques": 0.9,
+    "hip_abductors": 0.55,
     "abs": 0.5,
     "shoulders_side": 0.4,
-    "hip_abductors": 0.25,
+    "lower_back": 0.35,
     "deep_core": 0.25,
     "serratus": 0.2
    },
@@ -10033,7 +10107,7 @@
    "muscles": {
     "glutes": 0.85,
     "lower_back": 0.75,
-    "hamstrings": 0.65,
+    "hamstrings": 0.75,
     "adductors": 0.25,
     "hip_abductors": 0.2
    },
@@ -10048,7 +10122,7 @@
    "needs": [],
    "muscles": {
     "calves": 0.95,
-    "peroneals": 0.4,
+    "peroneals": 0.5,
     "hip_abductors": 0.25,
     "shins": 0.15,
     "glutes": 0.15
@@ -10115,7 +10189,7 @@
    ],
    "muscles": {
     "calves": 0.95,
-    "peroneals": 0.25
+    "peroneals": 0.5
    },
    "sides": true,
    "rare": true,
@@ -10133,7 +10207,7 @@
    "muscles": {
     "glutes": 0.9,
     "hamstrings": 0.4,
-    "hip_abductors": 0.25,
+    "hip_abductors": 0.4,
     "lower_back": 0.25,
     "adductors": 0.25
    },
@@ -10323,9 +10397,9 @@
    "needs": [],
    "muscles": {
     "hamstrings": 0.95,
-    "glutes": 0.55,
+    "calves": 0.4,
     "lower_back": 0.25,
-    "calves": 0.25,
+    "glutes": 0.2,
     "abs": 0.2,
     "adductors": 0.15
    },
@@ -10341,8 +10415,8 @@
     "glutes": 0.8,
     "quads": 0.8,
     "adductors": 0.5,
+    "hip_abductors": 0.4,
     "hamstrings": 0.35,
-    "hip_abductors": 0.25,
     "calves": 0.25
    },
    "sides": true,
@@ -10402,8 +10476,8 @@
     "quads": 0.9,
     "glutes": 0.85,
     "adductors": 0.5,
+    "hip_abductors": 0.35,
     "hamstrings": 0.3,
-    "hip_abductors": 0.25,
     "calves": 0.25,
     "lower_back": 0.2
    },
@@ -10439,7 +10513,7 @@
     ]
    ],
    "muscles": {
-    "triceps": 0.8,
+    "triceps": 0.75,
     "chest": 0.75,
     "shoulders_front": 0.6,
     "serratus": 0.2,
@@ -10460,11 +10534,11 @@
    "muscles": {
     "glutes": 0.85,
     "hamstrings": 0.7,
-    "lower_back": 0.6,
+    "lower_back": 0.7,
     "forearm_flexors": 0.55,
     "quads": 0.5,
     "traps": 0.5,
-    "adductors": 0.25,
+    "adductors": 0.45,
     "upper_back": 0.25
    },
    "rare": true,
@@ -10544,8 +10618,8 @@
    ],
    "muscles": {
     "glutes": 0.95,
-    "hamstrings": 0.3,
-    "lower_back": 0.25,
+    "lower_back": 0.3,
+    "hamstrings": 0.25,
     "adductors": 0.2,
     "hip_abductors": 0.15
    },
@@ -10586,8 +10660,8 @@
     "glutes": 0.8,
     "quads": 0.8,
     "adductors": 0.5,
+    "hip_abductors": 0.35,
     "hamstrings": 0.3,
-    "hip_abductors": 0.25,
     "calves": 0.25
    },
    "sides": true,
@@ -10629,8 +10703,9 @@
     "upper_back": 0.85,
     "biceps": 0.5,
     "shoulders_rear": 0.5,
+    "traps": 0.5,
     "lower_back": 0.4,
-    "traps": 0.25,
+    "rotator_cuff": 0.4,
     "forearm_flexors": 0.25,
     "hamstrings": 0.25,
     "glutes": 0.25
@@ -10707,7 +10782,7 @@
     "glutes": 0.8,
     "quads": 0.8,
     "adductors": 0.65,
-    "hamstrings": 0.3,
+    "hamstrings": 0.2,
     "lower_back": 0.2
    },
    "rare": true,
@@ -10727,7 +10802,7 @@
     "traps": 0.75,
     "biceps": 0.4,
     "shoulders_front": 0.35,
-    "shoulders_rear": 0.25,
+    "shoulders_rear": 0.35,
     "forearm_extensors": 0.25
    },
    "rare": true,
@@ -10744,14 +10819,14 @@
    ],
    "muscles": {
     "glutes": 0.85,
+    "lower_back": 0.8,
     "hamstrings": 0.75,
     "upper_back": 0.75,
-    "lower_back": 0.65,
     "traps": 0.6,
     "forearm_flexors": 0.6,
     "quads": 0.55,
-    "lats": 0.25,
-    "adductors": 0.25
+    "adductors": 0.45,
+    "lats": 0.25
    },
    "rare": true,
    "choices": []
@@ -10809,7 +10884,7 @@
    "muscles": {
     "biceps": 0.95,
     "forearm_flexors": 0.35,
-    "forearm_extensors": 0.25
+    "forearm_extensors": 0.35
    },
    "choices": []
   },
@@ -10823,7 +10898,7 @@
     "triceps": 0.6,
     "shoulders_front": 0.6,
     "obliques": 0.5,
-    "serratus": 0.25,
+    "serratus": 0.45,
     "abs": 0.25,
     "hip_flexors": 0.25,
     "rotator_cuff": 0.2
@@ -10939,7 +11014,8 @@
     "lats": 0.8,
     "biceps": 0.5,
     "shoulders_rear": 0.5,
-    "traps": 0.25,
+    "traps": 0.5,
+    "rotator_cuff": 0.35,
     "forearm_flexors": 0.25,
     "lower_back": 0.25
    },
@@ -10979,9 +11055,9 @@
    ],
    "muscles": {
     "rotator_cuff": 0.9,
-    "shoulders_rear": 0.5,
     "shoulders_side": 0.25,
-    "traps": 0.25
+    "traps": 0.25,
+    "shoulders_rear": 0.2
    },
    "rare": true,
    "choices": []
@@ -11045,7 +11121,8 @@
     "biceps": 0.6,
     "forearm_flexors": 0.5,
     "shoulders_rear": 0.45,
-    "traps": 0.25,
+    "rotator_cuff": 0.4,
+    "traps": 0.35,
     "abs": 0.25,
     "chest": 0.2
    },
@@ -11108,7 +11185,7 @@
    ],
    "muscles": {
     "chest": 0.85,
-    "triceps": 0.65,
+    "triceps": 0.8,
     "shoulders_front": 0.6,
     "serratus": 0.25,
     "lats": 0.2,
@@ -11131,9 +11208,9 @@
     "glutes": 0.8,
     "quads": 0.55,
     "forearm_flexors": 0.55,
+    "hamstrings": 0.55,
     "lower_back": 0.5,
-    "hamstrings": 0.25,
-    "obliques": 0.25,
+    "obliques": 0.4,
     "traps": 0.25
    },
    "sides": true,
@@ -11210,7 +11287,8 @@
     "biceps": 0.5,
     "shoulders_rear": 0.5,
     "lower_back": 0.45,
-    "forearm_flexors": 0.4
+    "forearm_flexors": 0.4,
+    "rotator_cuff": 0.4
    },
    "choices": []
   },
@@ -11415,10 +11493,10 @@
    "muscles": {
     "shoulders_side": 0.85,
     "traps": 0.7,
-    "shoulders_rear": 0.4,
     "biceps": 0.4,
+    "shoulders_rear": 0.35,
     "forearm_extensors": 0.35,
-    "shoulders_front": 0.25
+    "shoulders_front": 0.35
    },
    "choices": []
   },
@@ -11477,7 +11555,7 @@
    "muscles": {
     "biceps": 0.95,
     "forearm_flexors": 0.4,
-    "forearm_extensors": 0.25,
+    "forearm_extensors": 0.35,
     "shoulders_front": 0.15
    },
    "rare": true,
@@ -11571,7 +11649,7 @@
    "muscles": {
     "abs": 0.95,
     "hip_flexors": 0.55,
-    "obliques": 0.25
+    "obliques": 0.4
    },
    "rare": true,
    "choices": []
@@ -11610,8 +11688,8 @@
     "obliques": 0.5,
     "serratus": 0.45,
     "glutes": 0.4,
-    "deep_core": 0.25,
-    "shoulders_front": 0.25
+    "shoulders_front": 0.35,
+    "deep_core": 0.25
    },
    "timed": true,
    "rare": true,
@@ -11646,7 +11724,7 @@
    "muscles": {
     "abs": 0.95,
     "hip_flexors": 0.65,
-    "obliques": 0.25
+    "obliques": 0.4
    },
    "rare": true,
    "choices": []
@@ -11729,8 +11807,8 @@
     "triceps": 0.65,
     "abs": 0.45,
     "upper_back": 0.35,
-    "traps": 0.25,
-    "serratus": 0.25,
+    "traps": 0.35,
+    "serratus": 0.35,
     "lower_back": 0.25
    },
    "rare": true,
@@ -11754,7 +11832,7 @@
     "adductors": 0.6,
     "upper_back": 0.45,
     "biceps": 0.4,
-    "lower_back": 0.25,
+    "lower_back": 0.4,
     "abs": 0.25,
     "calves": 0.2,
     "hamstrings": 0.2,

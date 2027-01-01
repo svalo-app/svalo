@@ -16,6 +16,8 @@ import { scaleNow } from './colours';
 export interface Hit {
   g: string;
   half: string | undefined;
+  /** A small muscle that only helps this group, with a name of its own. */
+  helper: string | undefined;
   cell: number;
   side: 'r' | 'l' | null;
   /** The muscle that lies over or under it at the same place. */
@@ -67,8 +69,12 @@ type Kind = 'male' | 'female';
 declare const __BODY__: Record<Kind, [string, string]>;
 const FILES: Record<Kind, [string, string]> = typeof __BODY__ === 'undefined' ? { male: ['', ''], female: ['', ''] } : __BODY__;
 
+/** The body is not on this phone yet and could not be fetched, which says nothing about what the browser can draw. */
+export class NoConnection extends Error {}
 async function load(name: string) {
-  const r = await fetch(name);
+  const r = await fetch(name).catch(() => {
+    throw new NoConnection(name);
+  });
   if (!r.ok || !r.body) throw new Error(`${name}: ${r.status}`);
   return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
@@ -247,7 +253,7 @@ async function build(): Promise<Engine> {
   const hit = (x: number, y: number, cell = r.pick(x, y)): Hit | null => {
     const g = cell < 0 ? null : e.p.map.groupOf(cell);
     const side = /_([rl])$/.exec(model.structures.find(s => s.cell === cell)?.id ?? '')?.[1] as 'r' | 'l' | undefined;
-    return g ? { g, half: half.get(cell), cell, side: side ?? null } : null;
+    return g ? { g, half: half.get(cell), helper: e.p.map.helper(cell)?.id, cell, side: side ?? null } : null;
   };
   let zoomed = false;
   /** What the last two taps met. Two quick ones mean the first: the second may already have gone to the muscle under it. */
@@ -279,7 +285,8 @@ async function build(): Promise<Engine> {
       if (!e.two) return zoom(f, x, y);
       spread *= f;
       if (spread > CLOSER) return;
-      spread = 1;
+      // Once for these fingers: the next screen may not be there yet when they move again, and would open twice.
+      spread = Infinity;
       const [top, bottom] = r.pad;
       const middle = (cv.clientHeight + top! - bottom!) / 2;
       e.on.closer(second(x ?? 0), r.center[1]! + (middle - (y ?? middle)) * r.view().k);

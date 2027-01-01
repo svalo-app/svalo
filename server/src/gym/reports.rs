@@ -4,7 +4,7 @@ use super::{Field, Gym, S, edits, find};
 use crate::{
     Asked, At, Body, done,
     shared::{
-        auth::Person,
+        auth::{EvenEnded, Person},
         fail::{Answer, Fail},
         notice, text,
         time::{DAY, now},
@@ -55,7 +55,7 @@ pub struct Report {
     text: String,
 }
 /// The phone chooses the id, so a report whose answer was lost can be sent again without becoming two.
-pub async fn send(State(app): S, p: Person, At(id): At<String>, Body(mut b): Body<Report>) -> Result<Response, Fail> {
+pub async fn send(State(app): S, EvenEnded(p): EvenEnded, At(id): At<String>, Body(mut b): Body<Report>) -> Result<Response, Fail> {
     if !(8..=64).contains(&id.len()) || !id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-') {
         return Err(Fail::invalid("The id: 8 to 64 letters, digits or -"));
     }

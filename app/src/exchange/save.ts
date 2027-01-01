@@ -17,6 +17,8 @@ const HEAD = [
   'Reps',
   'Seconds',
   'RPE',
+  'Metres',
+  'Calories',
 ];
 /** The columns have no place for it, so the name says it. Reading a file understands it again. */
 export const NEGATIVES = ', negatives';
@@ -45,6 +47,8 @@ export function table(list: Workout[]): string {
           e.timed ? '' : s.n,
           e.timed ? s.n : '',
           s.rir == null ? '' : 10 - Math.min(4, s.rir),
+          s.m ?? '',
+          s.kcal ?? '',
         ]);
       }
     }

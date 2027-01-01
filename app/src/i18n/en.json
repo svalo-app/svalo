@@ -156,6 +156,8 @@
  "also.plates": "{bar} bar + 2 × {side}",
  "also.total": "{all} in all",
  "also.two": "2 × {side}",
+ "amount.kcal": "{n} kcal",
+ "amount.metres": "{n} m",
  "amount.reps": {
   "one": "{n} rep",
   "other": "{n} reps"
@@ -225,6 +227,14 @@
  "ask.question": "How many more could you do?",
  "ask.short": "How many more?",
  "ask.skip": "Skip",
+ "away": "Your account moved to another server",
+ "away.back": "Back here. Everything syncs again.",
+ "away.delete": "Delete the copy in 30 days",
+ "away.due": "The copy here is deleted on {when}.",
+ "away.here": "This device still reads it. What you log here stays on this device until you sign it in there, or stay here.",
+ "away.locked": "The copy here is locked, and nothing in it is deleted.",
+ "away.stop": "Stop, stay here",
+ "away.to": "To {to}, done on {device}, {when}. Go there only if you did this yourself.",
  "back": "Back",
  "back.changed": {
   "one": "That sign-in changed {n} record",
@@ -448,7 +458,7 @@
  "coach.offer_history": "You will also see their past workouts.",
  "coach.offer_weight": "You will also see their past workouts and body weight.",
  "coach.says": "Coach: {text}",
- "coach.sees_gym": "A coach sees your templates and what your gym has, but not where it is.",
+ "coach.sees_gym": "A coach sees your templates, and your gym's name and equipment. The address stays hidden unless the gym is shared.",
  "coach.sees_history": "Sees your past workouts",
  "coach.sees_hurts": "Sees what hurts",
  "coach.sees_weight": "Sees your body weight",
@@ -537,6 +547,9 @@
   "one": "set",
   "other": "sets"
  },
+ "display.kcal": "Calories (kcal)",
+ "display.metres": "Metres",
+ "display.title": "Metres and calories",
  "dock.all_done": {
   "one": "The set is done",
   "other": "All {n} sets done"
@@ -602,6 +615,7 @@
  "error.link": "The link was used already or has expired. Ask for a new one.",
  "error.list_closed": "This server shows its gyms only to people with an account",
  "error.mail_code": "The code is wrong or too old. Only the one from the newest mail works.",
+ "error.moved": "Your account moved to another server. What you log stays on this device.",
  "error.new_sign_in": "What you used is itself too new. A way in from before opens this now.",
  "error.new_sign_in_when": "Closed until {when}, because this device came in without a passkey",
  "error.not_found": "Not found, or no longer valid",
@@ -1347,11 +1361,13 @@
  "list.about": "About {what}",
  "list.all": "Show all {n}",
  "list.already": "Already in",
+ "list.cardio": "Svalo logs lifting, not cardio. Runs go under Running.",
  "list.favourites": "Favourites",
  "list.last": "{day}: {sets}",
  "list.no_favourites": "No favourites yet.",
  "list.none": "Nothing found.",
  "list.none_here": "The gym's list lacks something for each of these.",
+ "list.none_own": "Nothing found. You can add it as your own exercise.",
  "list.not_possible": "Equipment not on the gym's list",
  "list.nothing_yet": "nothing yet",
  "list.outside": "Outside the filter",
@@ -1563,6 +1579,9 @@
  "move.leave": "Leave the copy",
  "move.leave_what": "This phone signs out at {from}. Nothing there is deleted.",
  "move.left": "The copy stays at {from}",
+ "move.lock": "Lock it",
+ "move.lock_what": "Your other devices still write to {from}. Once it is locked it takes nothing new, and they say so. Any of them can open it again. To have it deleted after 30 days, say so there under {account}.",
+ "move.locked": "The copy at {from} is locked",
  "move.old": "The copy at {from}",
  "move.open": "Open {to}",
  "move.refused": {
@@ -1571,6 +1590,7 @@
  },
  "move.sending": "On the way to {to}. All of it is on this phone too, so nothing gets lost if the connection breaks.",
  "move.silent": "{from} does not answer. What other devices changed there last would not go along.",
+ "move.since": "Another device changed something at {from} after the move. It isn't at {to} yet. Sign that device in at {to}, and it brings it along.",
  "move.title": "Move to {to}",
  "muscles": "Choose by muscle",
  "muscles.unit": "Hard sets in 7 days",
@@ -1612,6 +1632,7 @@
  "notice.hevy_connected": "Hevy was connected on {who}",
  "notice.later": "A change to your account waits seven days",
  "notice.link_asked": "A link into your account was made",
+ "notice.moved": "Your account moved to {who}. If that wasn't you, stop it.",
  "notice.new_server": "Version {who} of the server is out",
  "notice.new_server_repair": "Version {who} of the server closes a security hole. Update soon.",
  "notice.order": "Different order",
@@ -2596,5 +2617,6 @@
  "you.features": "Features",
  "you.gyms": "Gyms",
  "you.more": "More",
- "you.people": "People"
+ "you.people": "People",
+ "account.new": "A new one takes an invite link from somebody who has an account."
 }

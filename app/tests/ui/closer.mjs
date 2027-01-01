@@ -42,6 +42,29 @@ async function at({ page, top, sheet, tab, press, back }, name) {
   };
 }
 export const CLOSER = {
+  'the small muscle behind the elbow says its own name, and that it helps the triceps': [
+    { width: 390, height: 844 },
+    async x => {
+      const { look, top, page } = x;
+      await at(x, 'triceps pushdown');
+      await top.locator('.muscles button', { hasText: 'Triceps' }).click();
+      await page.waitForTimeout(900);
+      const said = async part =>
+        (await top.locator('.tag').isVisible()) && (await top.locator(`.tag ${part}`).first().textContent());
+      assert.equal(await said('b'), 'Triceps');
+      const box = await top.locator('.figure canvas').boundingBox();
+      let found = false;
+      for (let h = 0.32; h < 0.45 && !found; h += 0.015)
+        for (let w = 0.55; w < 0.7 && !found; w += 0.02) {
+          await page.mouse.click(box.x + box.width * w, box.y + box.height * h);
+          await page.waitForTimeout(330); // a quicker one would be the second half of a double tap
+          found = (await said('b')) === 'Anconeus';
+        }
+      assert.ok(found, 'a tap finds it');
+      assert.equal(await said('span'), 'Helps the triceps');
+      await look('elbow-helper');
+    },
+  ],
   'a worked muscle on the far side turns to the front, and a second tap finds the one under it': [
     { width: 390, height: 844 },
     async x => {

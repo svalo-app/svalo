@@ -45,10 +45,17 @@ impl Db {
         Self::open(Path::new(":memory:"))
     }
 
-    /// Runs one piece of work. If it returns an error, nothing of it is kept.
+    /// Runs one piece of work. If it returns an error, nothing of it is kept. If whoever asked has gone before its turn came, it is not
+    /// begun: when many phones wait and ask again, the work for those who gave up would keep everybody else waiting longer still.
     pub async fn run<T: Send + 'static>(&self, work: impl FnOnce(&Transaction) -> Result<T, Fail> + Send + 'static) -> Result<T, Fail> {
         let db = self.clone();
-        tokio::task::spawn_blocking(move || db.now(work)).await.map_err(|_| Fail::server("a request stopped unexpectedly"))?
+        let waits = Arc::new(());
+        let asked = Arc::downgrade(&waits);
+        // Nobody reads that answer, so it says nothing and leaves no line in the log
+        let turn = move || db.now(|t| if asked.strong_count() == 0 { Err(Fail::too_many()) } else { work(t) });
+        let done = tokio::task::spawn_blocking(turn).await;
+        drop(waits);
+        done.map_err(|_| Fail::server("a request stopped unexpectedly"))?
     }
     /// The same for an answer that can be large. It becomes text before the next request has its turn,
     /// because as objects it takes many times the memory.
@@ -75,9 +82,14 @@ fn prepare(c: &mut Connection) -> Result<(), String> {
     c.busy_timeout(Duration::from_secs(5)).map_err(e)?;
     // secure_delete: what is deleted is also overwritten in the file
     c.execute_batch("PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA foreign_keys = ON; PRAGMA secure_delete = ON; PRAGMA trusted_schema = OFF;").map_err(e)?;
+    // What each sync asks is prepared once and kept
+    c.set_prepared_statement_cache_capacity(64);
     let have: u32 = c.pragma_query_value(None, "user_version", |r| r.get(0)).map_err(e)?;
     if have as usize > MIGRATIONS.len() {
         return Err(format!("it was written by a newer version of this program ({have})"));
+    }
+    if have > 0 {
+        crate::plan::is_ours(c)?;
     }
     for (sql, n) in MIGRATIONS.iter().zip(1u32..).skip(have as usize) {
         let t = c.transaction().map_err(e)?;
@@ -86,6 +98,7 @@ fn prepare(c: &mut Connection) -> Result<(), String> {
         t.commit().map_err(e)?;
     }
     let t = c.transaction().map_err(e)?;
+    crate::plan::tables(&t)?;
     if meta(&t, "epoch").map_err(e)?.is_none() {
         new_epoch(&t).map_err(|_| "cannot write to it".to_owned())?;
     }
@@ -93,7 +106,7 @@ fn prepare(c: &mut Connection) -> Result<(), String> {
 }
 
 pub fn meta(t: &Connection, key: &str) -> rusqlite::Result<Option<String>> {
-    t.query_row("SELECT value FROM meta WHERE key = ?1", [key], |r| r.get(0)).optional()
+    t.prepare_cached("SELECT value FROM meta WHERE key = ?1")?.query_row([key], |r| r.get(0)).optional()
 }
 pub fn set_meta(t: &Connection, key: &str, value: &str) -> rusqlite::Result<()> {
     t.execute("INSERT INTO meta VALUES (?1, ?2) ON CONFLICT DO UPDATE SET value = ?2", params![key, value]).map(|_| ())
@@ -120,6 +133,7 @@ pub fn put_back(t: &Connection) -> Result<(), Fail> {
          DELETE FROM known; DELETE FROM emails_before;
          UPDATE spare_keys SET doubtful = 1;")?;
     t.execute_batch(crate::account::moved::PUT_BACK)?;
+    crate::plan::plan().put_back(t)?;
     new_epoch(t)
 }
 

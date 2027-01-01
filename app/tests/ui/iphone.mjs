@@ -24,7 +24,12 @@ const onHomeScreen = () => {
   window.shared = [];
   window.downloads = 0;
   Object.defineProperty(navigator, 'canShare', { value: () => true });
-  Object.defineProperty(navigator, 'share', { value: async o => void window.shared.push(o.files[0].name) });
+  Object.defineProperty(navigator, 'share', {
+    value: async o => {
+      if (window.refuse) throw new DOMException('no', window.refuse);
+      window.shared.push(o.files[0].name);
+    },
+  });
   const click = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () {
     if (this.download) window.downloads++;
@@ -127,6 +132,47 @@ export const IPHONE = {
       await back();
       await back();
       assert.equal(await top.getByText(words('app.from_safari')).count(), 0, 'with workouts here nobody is asked any more');
+    },
+  ],
+  'iPad, from the Home Screen: files by the share sheet, and a refused one is said': [
+    {
+      userAgent:
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Safari/605.1.15',
+      width: 820,
+      height: 1180,
+      storage: logged,
+      init: `(${onHomeScreen})();Object.defineProperty(navigator, 'maxTouchPoints', { value: 5 });`,
+    },
+    async ({ page, top, look, press, saw, back, tab }) => {
+      await tab('you');
+      await top.getByRole('button', { name: 'Settings' }).first().click();
+      await press('data', {}, false);
+      await press('data.save');
+      await page.waitForTimeout(100);
+      assert.match(await page.evaluate(() => window.shared.join()), /^svalo-.*\.json$/);
+      assert.equal(await page.evaluate(() => window.downloads), 0, 'a download there leads to a page without a way back');
+      await look('saved');
+      await back();
+      await tab('history');
+      await top.locator('.rows .row-main').first().click();
+      await top.getByRole('button', { name: 'Share', exact: true }).click();
+      await press('share.picture', {}, false);
+      const share = top.getByRole('button', { name: 'Share', exact: true });
+      const quiet = () => top.locator('p[role=status]').innerText();
+      await page.waitForTimeout(1500);
+      for (const [refusal, says] of [
+        ['AbortError', ''],
+        ['NotAllowedError', 'That did not work. Nothing was saved.'],
+      ]) {
+        await page.evaluate(name => {
+          window.refuse = name;
+        }, refusal);
+        await share.click();
+        await page.waitForTimeout(200);
+        assert.equal(await quiet(), says, refusal);
+      }
+      await saw('picture.failed');
+      await look('refused');
     },
   ],
 };

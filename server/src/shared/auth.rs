@@ -9,7 +9,7 @@ use super::{
     share::Share,
     time::{DAY, HOUR, MINUTE, now},
 };
-use crate::App;
+use crate::{App, plan::plan};
 use axum::{
     extract::{ConnectInfo, FromRequestParts, Request, State},
     http::{HeaderMap, HeaderValue, Method, StatusCode, header, request::Parts},
@@ -43,6 +43,8 @@ pub struct Person {
     pub paused: bool,
     /// They took everything to another server: the copy here can be read, but not changed.
     moved: Option<Moved>,
+    /// Their time here is over: the same for them, see `plan`.
+    ended: bool,
     /// Came back without the passkey a short time ago: what it grew out of, and until when it counts as new.
     new: Option<(String, i64)>,
     /// When the person last confirmed that it is them, also in another way than with a passkey.
@@ -77,7 +79,15 @@ struct Prolonged(Arc<AtomicBool>);
 impl Person {
     /// Before anything of theirs is changed, where a request may also only read.
     pub fn still_here(&self) -> Result<(), Fail> {
+        self.not_moved()?;
+        if self.ended { Err(Fail::ended()) } else { Ok(()) }
+    }
+    fn not_moved(&self) -> Result<(), Fail> {
         self.moved.as_ref().map_or(Ok(()), |m| Err(Fail::moved(&m.to, m.until)))
+    }
+    /// The one change that somebody whose time is over can still make: throwing things away.
+    pub fn may_throw_away(&self) -> bool {
+        self.moved.is_none()
     }
     /// Not for a new sign-in: these are other people's things.
     pub fn owner_only(&self) -> Result<(), Fail> {
@@ -162,8 +172,8 @@ pub async fn person(app: &App, headers: &HeaderMap, from: &Visitor) -> Result<Op
         let (hash, at) = (secret::hash(&token), now());
         // Also at the first use on a new day, because the day is what whoever runs the server sees
         let later = |used: i64| at - used > HOUR || at / DAY != used / DAY;
-        let found = t.query_row(&format!("SELECT u.id, u.name, u.owner, s.id, s.passkey_at, s.used, u.paused IS NOT NULL, b.id, b.until, s.proof, s.way IS NOT NULL, {} FROM sessions s JOIN users u ON u.id = s.user {} LEFT JOIN returns b ON b.id = s.back AND b.state = 'new' AND b.until > ?3 WHERE s.hash = ?1 AND s.used > ?2", Moved::COLUMNS, Moved::JOINED), params![hash, at - SESSION_LIFE, at],
-            |r| Ok(Person { new: r.get::<_, Option<String>>(7)?.zip(r.get(8)?), proof: r.get(9)?, weak: r.get(10)?, id: r.get(0)?, name: r.get(1)?, owner: r.get(2)?, session: r.get(3)?, passkey_at: r.get(4)?, paused: r.get(6)?, moved: Moved::read(r, 11)?, prolonged: later(r.get(5)?), turn: None })).optional()?;
+        let found = t.prepare_cached(&format!("SELECT u.id, u.name, u.owner, s.id, s.passkey_at, s.used, u.paused IS NOT NULL, b.id, b.until, s.proof, s.way IS NOT NULL, {}, {} FROM sessions s JOIN users u ON u.id = s.user {} LEFT JOIN returns b ON b.id = s.back AND b.state = 'new' AND b.until > ?3 WHERE s.hash = ?1 AND s.used > ?2", Moved::COLUMNS, plan().over("u.id", "?3"), Moved::JOINED))?.query_row(params![hash, at - SESSION_LIFE, at],
+            |r| Ok(Person { new: r.get::<_, Option<String>>(7)?.zip(r.get(8)?), proof: r.get(9)?, weak: r.get(10)?, id: r.get(0)?, name: r.get(1)?, owner: r.get(2)?, session: r.get(3)?, passkey_at: r.get(4)?, paused: r.get(6)?, moved: Moved::read(r, 11)?, ended: r.get(13)?, prolonged: later(r.get(5)?), turn: None })).optional()?;
         if found.as_ref().is_some_and(|p| p.prolonged) {
             t.execute("UPDATE sessions SET used = ?1 WHERE hash = ?2", params![at, hash])?;
             // Its mark lasts as long after the last use, not after the sign-in
@@ -198,6 +208,16 @@ impl FromRequestParts<Arc<App>> for EvenMoved {
     async fn from_request_parts(parts: &mut Parts, app: &Arc<App>) -> Result<Self, Fail> {
         let EvenPaused(person) = EvenPaused::from_request_parts(parts, app).await?;
         if person.paused { Err(Fail::paused()) } else { Ok(EvenMoved(person)) }
+    }
+}
+/// Also somebody whose time is over, for the little that has to stay possible: telling us what is wrong, reporting a gym.
+pub struct EvenEnded(pub Person);
+impl FromRequestParts<Arc<App>> for EvenEnded {
+    type Rejection = Fail;
+    async fn from_request_parts(parts: &mut Parts, app: &Arc<App>) -> Result<Self, Fail> {
+        let EvenMoved(person) = EvenMoved::from_request_parts(parts, app).await?;
+        person.not_moved()?;
+        Ok(EvenEnded(person))
     }
 }
 impl FromRequestParts<Arc<App>> for EvenPaused {
@@ -272,12 +292,12 @@ pub async fn ai(app: &App, headers: &HeaderMap, from: &Visitor) -> Result<Option
     let Some(token) = bearer(headers).map(str::to_owned) else { return Ok(None) };
     let found = app.db.run(move |t| {
         let at = now();
-        let found = t.query_row(&format!("SELECT c.id, c.user, c.name, c.history, c.weight, c.used, u.paused IS NOT NULL, {} FROM ai_tokens k JOIN ai_connections c ON c.id = k.connection JOIN users u ON u.id = c.user {} WHERE k.hash = ?1 AND k.kind IN ('key', 'access') AND (k.expires IS NULL OR k.expires > ?2)", Moved::COLUMNS, Moved::JOINED), params![secret::hash(&token), at],
-            |r| Ok((Ai { connection: r.get(0)?, user: r.get(1)?, name: r.get(2)?, share: Share { history: r.get(3)?, weight: r.get(4)? }, turn: None }, r.get::<_, Option<i64>>(5)?, r.get(6)?, Moved::read(r, 7)?))).optional()?;
+        let found = t.query_row(&format!("SELECT c.id, c.user, c.name, c.history, c.weight, c.used, u.paused IS NOT NULL, {}, {} FROM ai_tokens k JOIN ai_connections c ON c.id = k.connection JOIN users u ON u.id = c.user {} WHERE k.hash = ?1 AND k.kind IN ('key', 'access') AND (k.expires IS NULL OR k.expires > ?2)", Moved::COLUMNS, plan().over("u.id", "?2"), Moved::JOINED), params![secret::hash(&token), at],
+            |r| Ok((Ai { connection: r.get(0)?, user: r.get(1)?, name: r.get(2)?, share: Share { history: r.get(3)?, weight: r.get(4)? }, turn: None }, r.get::<_, Option<i64>>(5)?, r.get(6)?, Moved::read(r, 7)?, r.get(9)?))).optional()?;
         if let Some((ai, used, ..)) = &found && at - used.unwrap_or(0) > MINUTE { t.execute("UPDATE ai_connections SET used = ?1 WHERE id = ?2", params![at, ai.connection])?; }
-        Ok(found.map(|(ai, _, paused, moved)| (ai, paused, moved)))
+        Ok(found.map(|(ai, _, paused, moved, ended)| (ai, paused, moved, ended)))
     }).await?;
-    let Some((mut ai, paused, moved)) = found else {
+    let Some((mut ai, paused, moved, ended)) = found else {
         from.was_wrong(app, Kind::Key)?;
         return Ok(None);
     };
@@ -287,6 +307,9 @@ pub async fn ai(app: &App, headers: &HeaderMap, from: &Visitor) -> Result<Option
     }
     if moved.is_some() {
         return Err(Fail::moved_away());
+    }
+    if ended {
+        return Err(Fail::ended());
     }
     let turn = app.turns.wait(&ai.user).await?;
     from.hold(turn.clone());

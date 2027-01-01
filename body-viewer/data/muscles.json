@@ -1,5 +1,5 @@
 {
-  "about": "Muscle groups shown and logged by the app. 'from' names groups of the body model, 'only' picks single muscles in them (base id without side). 'cover' names tendon sheets that lie over the group and take its colour in the wireframe.",
+  "about": "Muscle groups shown and logged by the app. 'from' names groups of the body model, 'only' picks single muscles in them (base id without side). 'cover' names tendon sheets that lie over the group and take its colour in the wireframe. 'helpers' are single small muscles that move together with a group but are not part of it: they count with it, take 'share' of its colour, and have a name and a line of their own.",
   "groups": {
     "chest": { "name": "Chest", "from": ["chest"] },
     "shoulders_front": { "name": "Front delts", "from": ["shoulders"], "only": ["deltoid_anterior"] },
@@ -28,5 +28,8 @@
     "hip_abductors": { "name": "Side hip", "from": ["glutes", "hip_abductors"], "only": ["gluteus_medius", "gluteus_minimus", "tensor_fasciae_latae"] },
     "peroneals": { "name": "Outer shin", "from": ["peroneals"] },
     "neck": { "name": "Neck", "from": ["neck"] }
+  },
+  "helpers": {
+    "anconeus": { "name": "Anconeus", "of": "triceps", "line": "Helps the triceps", "share": 0.4 }
   }
 }

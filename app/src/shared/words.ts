@@ -5,7 +5,7 @@ import { BAR_KG } from '../config';
 import { type Exercise, exercise, type Load } from '../exercises/exercises';
 import { baseId, easesWithHelp } from '../exercises/versions';
 import { machine } from '../gym/gym';
-import { facts, num, t, time } from '../i18n/i18n';
+import { day, facts, lower, num, t, time } from '../i18n/i18n';
 import { versionName } from '../i18n/names';
 import type { Item, Target, Workout, WorkSet } from '../workout/types';
 import { BANDS, bodyKg, bodyKnown, round, toShown, type WeightMode } from '../workout/weight';
@@ -15,14 +15,20 @@ import { gymNow, S } from './store';
 export const minutes = (w: Workout) => t('minutes', { n: Math.max(1, Math.round(((w.end ?? w.start) - w.start) / 6e4)) });
 export const clock = (ms: number) => {
   const s = Math.max(0, Math.floor(ms / 1000));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const two = (n: number) => String(n).padStart(2, '0');
+  const min = Math.floor(s / 60);
+  return `${min < 60 ? min : `${Math.floor(min / 60)}:${two(min % 60)}`}:${two(s % 60)}`;
 };
+/** Somebody forgot to finish it: the time alone would look like today, and 2,400 minutes say nothing. */
+const LONG = 12 * 36e5;
 /** When a workout began. The minutes since then are left out while another clock runs, so that only one counts at a time. */
 export const sinceText = (start: number, now: number, alone: boolean) =>
-  facts(
-    t('workout.since', { time: time(start) }),
-    alone && now - start >= 6e4 ? t('minutes', { n: Math.floor((now - start) / 6e4) }) : '',
-  );
+  now - start > LONG
+    ? t('workout.since', { time: `${day(start)} ${time(start)}` })
+    : facts(
+        t('workout.since', { time: time(start) }),
+        alone && now - start >= 6e4 ? t('minutes', { n: Math.floor((now - start) / 6e4) }) : '',
+      );
 export const bandName = (n: number) => t(`band.${BANDS[Math.max(0, Math.min(BANDS.length - 1, n))]!}`);
 
 /** What the big number means: "kg with the bar". */
@@ -86,11 +92,18 @@ export function also(ex: string, kg: number, bar?: number): string {
 export const weightless = (e: Pick<Exercise, 'load' | 'timed' | 'aided'>, kg?: number | null) =>
   e.load !== 'band' && (!!e.aided || (!!e.timed && e.load === 'body')) && !kg;
 export const amount = (ex: string, s: WorkSet) => (exercise(ex).timed ? t('amount.seconds', { n: s.n }) : num(s.n));
+/** "1000 m, 62 kcal", or nothing where nobody read the display. */
+export const displayText = (s: Pick<WorkSet, 'm' | 'kcal'>) =>
+  [s.m && t('amount.metres', { n: s.m }), s.kcal && t('amount.kcal', { n: s.kcal })].filter(Boolean).join(', ');
+const amountWith = (ex: string, s: WorkSet) => {
+  const seen = displayText(s);
+  return seen ? `${amount(ex, s)} (${seen})` : amount(ex, s);
+};
 export function weightText(ex: string, kg: number | null, bar?: number): string {
   const e = exercise(ex);
   const { load } = e;
   if (kg == null) return t('weight.none');
-  if (load === 'band') return t('weight.band', { colour: bandName(kg).toLocaleLowerCase() });
+  if (load === 'band') return t('weight.band', { colour: lower(bandName(kg)) });
   if (load === 'body')
     return kg ? t(e.helped ? 'weight.help' : e.aided ? 'weight.not_counted' : 'weight.extra', { kg }) : t('weight.body');
   const mode = S.settings.weight;
@@ -113,8 +126,8 @@ export function setsText(i: Item): string {
   const same = (a: WorkSet, b: WorkSet) => a.kg === b.kg && a.bar === b.bar && !a.down === !b.down && a.band?.id === b.band?.id;
   for (const s of i.sets.filter(q => q.done)) {
     const last = runs.at(-1);
-    if (last && same(last.s, s)) last.n.push(amount(i.ex, s));
-    else runs.push({ s, n: [amount(i.ex, s)] });
+    if (last && same(last.s, s)) last.n.push(amountWith(i.ex, s));
+    else runs.push({ s, n: [amountWith(i.ex, s)] });
   }
   const bare = e.load === 'body' && runs.every(r => !r.s.kg);
   const text = runs

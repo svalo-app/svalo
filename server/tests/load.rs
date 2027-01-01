@@ -119,3 +119,55 @@ async fn an_answer_that_nobody_reads_is_given_up() {
     }
     assert!(all > 30 * 250_000, "{all}");
 }
+
+/// Phones that wait too long hang up and ask again. What they no longer wait for must not stand in the way of the others.
+#[tokio::test(flavor = "multi_thread")]
+async fn work_that_nobody_waits_for_any_more_is_not_begun() {
+    let s = server();
+    let db = s.app.db.clone();
+    let (busy, begun) = std::sync::mpsc::channel();
+    let (end, ends) = std::sync::mpsc::channel::<()>();
+    let long = db.clone();
+    let holder = std::thread::spawn(move || {
+        long.now(|_| {
+            busy.send(()).unwrap();
+            ends.recv().unwrap();
+            Ok(())
+        })
+        .unwrap();
+    });
+    begun.recv().unwrap();
+    let write = |key: &'static str| {
+        let db = db.clone();
+        tokio::spawn(async move { db.run(move |t| Ok(svalo_server::shared::db::set_meta(t, key, "1")?)).await })
+    };
+    let (gone, stays) = (write("gone"), write("stays"));
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    gone.abort();
+    assert!(gone.await.unwrap_err().is_cancelled());
+    end.send(()).unwrap();
+    holder.join().unwrap();
+    stays.await.unwrap().unwrap();
+    // Both had stood in the line before this one
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    assert_eq!(s.count("SELECT count(*) FROM meta WHERE key = 'stays'"), 1);
+    assert_eq!(s.count("SELECT count(*) FROM meta WHERE key = 'gone'"), 0);
+}
+/// They are counted once for a whole request, so the limit has to hold in the middle of one too.
+#[tokio::test]
+async fn the_most_records_of_a_person_hold_within_one_request() {
+    let s = server();
+    let eva = s.person("Eva");
+    let u = &eva.id;
+    s.sql(&format!(
+        "WITH RECURSIVE i(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM i WHERE n < 19998)
+        INSERT INTO records SELECT '{u}', 'note', 'n' || n, n, 0, '{{}}', 'me', NULL, 1 FROM i;
+        UPDATE users SET seq = 19998 WHERE id = '{u}';"
+    ));
+    let new = |id: &str| json!({ "kind": "note", "id": id, "base": 0, "body": { "text": "x" } });
+    let changes = json!([new("a"), { "kind": "note", "id": "n5", "base": 5, "body": { "text": "changed" } }, new("b"), new("c"), new("d")]);
+    let r = eva.sync(Value::Null, changes).await;
+    let ok: Vec<_> = r["results"].as_array().unwrap().iter().map(|r| r["ok"] == true).collect();
+    assert_eq!(ok, [true, true, true, false, false], "{:?}", r["results"]);
+    assert_eq!(s.count("SELECT count(*) FROM records"), 20_000);
+}

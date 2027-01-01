@@ -128,7 +128,7 @@ pub struct GoogleSettings {
 }
 
 /// Another server: encrypted, or on this machine for tests. Only the host, the program knows the rest.
-fn outside(name: &str, text: &str) -> Result<Url, String> {
+pub fn outside(name: &str, text: &str) -> Result<Url, String> {
     let u = Url::parse(text).map_err(|e| format!("{name}: {e}"))?;
     let here = u.scheme() == "http" && matches!(u.host_str(), Some("localhost" | "127.0.0.1"));
     let bare = u.path() == "/" && u.query().is_none() && u.fragment().is_none() && u.username().is_empty() && u.password().is_none();

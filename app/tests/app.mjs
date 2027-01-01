@@ -85,6 +85,7 @@ const APART = {
   names: 'i18n/names.ts',
   known: 'i18n/known.ts',
   engine: 'sync/engine.ts',
+  moved: 'sync/moved.ts',
   asides: 'sync/asides.ts',
   account: 'sync/account.ts',
   machine: 'sync/machine.ts',

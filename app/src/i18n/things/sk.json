@@ -29,7 +29,11 @@
   "neck": "Krk",
   "quads_hip": "Kvadriceps cez bedro",
   "calves_upper": "Horné lýtko",
-  "calves_deep": "Hlboké lýtko"
+  "calves_deep": "Hlboké lýtko",
+  "anconeus": "Lakťový sval"
+ },
+ "helpers": {
+  "anconeus": "Pomáha tricepsu"
  },
  "regions": {
   "chest": "Prsia",

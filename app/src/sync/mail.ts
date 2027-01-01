@@ -22,6 +22,8 @@ interface OpenCode {
   link?: Link | null;
 }
 const CODE = 'code';
+/** No code lives shorter. */
+const LIFE = 10 * 6e4;
 const TAB = 'svalo-code';
 /** A website may be on a computer that others use as well, so there it lives only as long as the tab. */
 const keep = (o: OpenCode | null) => {
@@ -98,7 +100,9 @@ export async function askCode(why: Why, at: string, address: string, name?: stri
   const as = why === 'email' ? undefined : speaker(at);
   const ask = () => call<{ flow: string; expires: number }>('POST', PATHS[why], body, as ? { as } : {});
   const { flow, expires } = await plainly(why === 'join' ? 'link' : 'mail_code', why === 'email' ? confirmed(ask) : ask());
-  set({ why, at, address: body.address, flow, expires, sent: Date.now(), name, link });
+  const sent = Date.now();
+  // A phone whose clock runs ahead would take a new code for an old one, and ask for the address again without a word.
+  set({ why, at, address: body.address, flow, expires: Math.max(expires, sent + LIFE), sent, name, link });
 }
 /** The code from the mail. password: the new one, where it was forgotten. */
 export async function typeCode(o: OpenCode, code: string, password?: string) {

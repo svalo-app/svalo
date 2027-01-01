@@ -263,7 +263,7 @@ test('the page speaks Czech: every word of it has one', t => {
   for (const [, t] of html.matchAll(/>([^<]+)</g)) ask(t.trim());
   for (const [, t] of html.matchAll(/(?:placeholder|aria-label|title)="([^"]+)"/g)) ask(t);
   // Labels and hints of all numbers.
-  const DIRECTIONS = ['elbow', 'fold', 'thumb', 'flat', 'palm', 'knees']; // picked by name
+  const DIRECTIONS = ['elbow', 'fold', 'thumb', 'flat', 'palm', 'fingers', 'knees']; // picked by name
   (function walk(o) {
     for (const [k, r] of Object.entries(o)) {
       if (DIRECTIONS.includes(k)) continue;

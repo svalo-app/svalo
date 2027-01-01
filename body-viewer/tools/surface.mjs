@@ -11,7 +11,7 @@ import { Skeleton, solve } from '../src/solver.js';
 import { pick, all } from '../src/exercises.js';
 import { frame, frames, round } from '../src/timing.js';
 import { unit, cross, dot, sub, add, mul } from '../src/math.js';
-import { KIND, joints, blend } from '../src/model.js';
+import { KIND, BONE, sunk, joints, blend } from '../src/model.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'),
   json = f => JSON.parse(readFileSync(join(root, f), 'utf8')),
   bytes = f => {
@@ -70,6 +70,7 @@ if (!isMainThread) {
       off = 0;
       const kind = new Map(m.structures.map(s => [s.cell, KIND[s.id] || 0]));
       m.patches.forEach(q => kind.set(q.cell, KIND[q.covering] || 0));
+      const bones = new Set(m.structures.filter(s => s.layer === 'bones').map(s => s.cell));
       for (const p of m.parts) {
         const v = new DataView(p.vbuf.buffer, p.vbuf.byteOffset, p.vbuf.byteLength),
           draw = new Uint8Array(p.ibuf.length / 3);
@@ -77,7 +78,13 @@ if (!isMainThread) {
           const k = kind.get(v.getUint16(p.ibuf[3 * t] * 20 + 6, true));
           draw[t] = p.lod === 'lite' ? k === 5 : k !== 3 && k !== 9;
         }
-        T.push({ p, v, draw, off, xyz: new Float32Array(p.vertices * 3) });
+        const sink = Float32Array.from({ length: p.vertices }, (_, i) =>
+          sunk(
+            v.getUint8(i * 20 + 10) / 255,
+            bones.has(v.getUint16(i * 20 + 6, true)) ? BONE : kind.get(v.getUint16(i * 20 + 6, true)),
+          ),
+        );
+        T.push({ sink, p, v, draw, off, xyz: new Float32Array(p.vertices * 3) });
         off += draw.length;
       }
     }
@@ -113,7 +120,7 @@ if (!isMainThread) {
           Y = cross(d, X);
         zb.fill(-1e9);
         ib.fill(-1);
-        for (const { p, draw, off, xyz } of T) {
+        for (const { sink, p, draw, off, xyz } of T) {
           const n = xyz.length / 3,
             s = new Float32Array(n * 3);
           for (let i = 0; i < n; i++) {
@@ -122,7 +129,7 @@ if (!isMainThread) {
               c = xyz[3 * i + 2] - mid[2];
             s[3 * i] = (a * X[0] + b * X[1] + c * X[2]) / PX + SIDE / 2;
             s[3 * i + 1] = (a * Y[0] + b * Y[1] + c * Y[2]) / PX + SIDE / 2;
-            s[3 * i + 2] = a * d[0] + b * d[1] + c * d[2];
+            s[3 * i + 2] = a * d[0] + b * d[1] + c * d[2] - sink[i]; // as it is drawn
           }
           const I = p.ibuf;
           for (let t = 0; t < draw.length; t++) {

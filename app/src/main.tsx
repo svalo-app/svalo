@@ -123,6 +123,7 @@ import { PickScreen } from './workout/PickScreen';
 import { LeaveSheet, PlannedSheet, PlanScreen } from './workout/PlanScreen';
 import { WorkoutNameSheet } from './workout/Rename';
 import {
+  DisplaySheet,
   FinishSheet,
   JoinSheet,
   Keypad,
@@ -204,6 +205,8 @@ function View({ r }: { r: Route }) {
       return <StyleSheet />;
     case 'bands':
       return <BandsScreen />;
+    case 'display':
+      return <DisplaySheet set={r.set} />;
     case 'bandPick':
       return <BandPickSheet />;
     case 'band':
@@ -628,10 +631,19 @@ async function start() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) void keepCopy();
     else {
+      newDay();
       void lookQuietly();
       void sendQuietly();
     }
   });
+}
+let drawnOn = new Date().toDateString();
+/** The phone keeps the app open for days. What it calls today was yesterday when it comes back. */
+function newDay() {
+  const today = new Date().toDateString();
+  if (today === drawnOn) return;
+  drawnOn = today;
+  redraw();
 }
 start().then(standsUp, (e: unknown) => {
   broken();

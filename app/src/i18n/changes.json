@@ -1,5 +1,24 @@
 [
  {
+  "version": "0.3.2",
+  "items": [
+   {
+    "pic": "shares",
+    "en": [
+     "Rotator cuff counts in rows",
+     "36 more studies went into which muscles count. Old workouts may look a little different."
+    ]
+   },
+   {
+    "pic": "display",
+    "en": [
+     "Ski erg: metres and calories",
+     "After a set, type in what the machine's display shows."
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.3.1-2",
   "items": [
    {

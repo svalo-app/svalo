@@ -202,7 +202,38 @@ const steps = async x => {
   assert.equal(await top.getByRole('searchbox').count(), 1, 'back in the list');
   assert.equal((await owns(page)).length, 1);
 };
+/** Somebody new looks for what Svalo doesn't have. */
+const missing = async x => {
+  const { top, look, press, tab, back, saw } = x;
+  const field = () => top.getByRole('searchbox');
+  await tab('library');
+  await press('exercises');
+  await field().fill('power clean');
+  await saw('list.none_own');
+  await look('none');
+  await press('own.add');
+  assert.equal(await top.locator('input[type=text]').first().inputValue(), 'power clean', 'the name goes along');
+  await back();
+  await field().fill('treadmill');
+  await saw('list.cardio');
+  await look('cardio');
+  await press('running');
+  await saw('running.what');
+  await back();
+  assert.equal(await field().inputValue(), 'treadmill');
+  // Czech for running, which otherwise finds everything that is done behind something.
+  await field().fill('běhání');
+  await saw('list.cardio');
+  await look('cardio-czech');
+  await field().fill('bicycle crunch');
+  assert.equal(await top.getByText(x.words('list.cardio')).count(), 0);
+};
 export const OWN = {
+  'a search for what Svalo does not have: own exercise, and where runs go': [{ init, storage }, missing],
+  'the same search in Slovak on a small phone with large letters': [
+    { init, storage, locale: 'sk-SK', dark: true, width: 320, height: 568, letters: 1.3 },
+    missing,
+  ],
   'own exercise: made, logged, asked for, joined, sent and removed': [{ init, storage }, steps],
   'own exercise in Czech, dark, on a small phone': [
     { init, storage, locale: 'cs-CZ', dark: true, width: 340, height: 640 },

@@ -111,6 +111,7 @@ const ARM = {
   slant: [0, 45, 'deg', 'How far a handle may lie across the fist', '0 is straight, 22 if left out'],
   curl: [0, 40, 'deg', 'Open hand hollowed', 'Round something big, such as the end of a dumbbell'],
   cupped: [0, 1, 'share', 'Fingers along the end of a bar', '1 clasps the end of a thick bar with both hands'],
+  fingers: xyz('Bar hangs in bent fingers, hand points'),
   follow: [0, 1, 'share', 'Open hands lean with the chest', '1 is fully'],
   mode: ['reach', 'swing'],
   fit: ['height', 'lean', 'support'],

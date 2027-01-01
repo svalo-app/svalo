@@ -232,9 +232,9 @@ test('the table for other apps: numbered sets, drop sets by letter, empty where 
   const lines = text.trim().split('\r\n').slice(1);
   const name = L.exercise('back-squat').name;
   assert.deepEqual(lines, [
-    `2026-03-04 07:03:09,A,45m,${name},1,60,kg,5,,6`,
-    `2026-03-04 07:03:09,A,45m,${name},D,50,kg,9,,10`,
-    `2026-03-04 07:03:09,A,45m,${name},2,60,kg,4,,`,
-    `2026-03-05 07:03:09,B,1m,${L.exercise('plank').name},1,0,kg,,40,`,
+    `2026-03-04 07:03:09,A,45m,${name},1,60,kg,5,,6,,`,
+    `2026-03-04 07:03:09,A,45m,${name},D,50,kg,9,,10,,`,
+    `2026-03-04 07:03:09,A,45m,${name},2,60,kg,4,,,,`,
+    `2026-03-05 07:03:09,B,1m,${L.exercise('plank').name},1,0,kg,,40,,,`,
   ]);
 });

@@ -751,6 +751,11 @@ small .dot {
 .which-band b {
   flex: 1;
 }
+/* Under a set in one line: where its number of seconds begins. */
+.sets > li:not(.on) > .which-band {
+  width: auto;
+  margin: 0 12px 6px 46px;
+}
 .body-card {
   display: grid;
   grid-template-columns: 112px 1fr;

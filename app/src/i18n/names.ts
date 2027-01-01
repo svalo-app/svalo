@@ -6,7 +6,7 @@ import { exercise, otherName, REGIONS } from '../exercises/exercises';
 import { isOwn } from '../exercises/own';
 import { baseId, choiceOf, SAY } from '../exercises/versions';
 import { type Gym, PARTS, type Part, RACKS, REST } from '../gym/gym';
-import { type ExerciseLanguageId, exercisesNow, named, namedEquipment, namedExercise, t, upper } from './i18n';
+import { type ExerciseLanguageId, exercisesNow, lower, named, namedEquipment, namedExercise, t, upper } from './i18n';
 import { APP_LANGUAGES, appLanguage, EXERCISE_LANGUAGES, type Language } from './languages';
 
 const NAMES = MUSCLES.groups as Record<string, { name: string }>;
@@ -17,7 +17,11 @@ export const HALF: Record<string, string> = {
   calves_upper: 'Upper calf',
   calves_deep: 'Deep calf',
 };
-export const muscleName = (id: string) => named('muscles', id, NAMES[id]?.name ?? HALF[id] ?? id);
+/** Small muscles that only help a group: a name of their own, and one line in place of the numbers of the group. */
+export const HELPERS = MUSCLES.helpers as Record<string, { name: string; line: string }>;
+export const muscleName = (id: string) => named('muscles', id, NAMES[id]?.name ?? HALF[id] ?? HELPERS[id]?.name ?? id);
+/** "Helps the triceps", or nothing for a muscle that counts by itself. */
+export const helperLine = (id: string) => (HELPERS[id] ? named('helpers', id, HELPERS[id].line) : '');
 /** One short line on what a muscle does. */
 export const muscleUse = (id: string) => named('uses', id, FOR[id]?.en ?? '');
 export const regionName = (id: string) => named('regions', id, REGIONS.find(r => r.id === id)?.name ?? id);
@@ -49,7 +53,7 @@ const plainIn = (lang: ExerciseLanguageId, id: string) => {
 };
 const nameIn = (lang: ExerciseLanguageId, id: string) => {
   const v = versionIn(lang, id);
-  return v ? `${plainIn(lang, id)}, ${v[0]!.toLocaleLowerCase()}${v.slice(1)}` : plainIn(lang, id);
+  return v ? `${plainIn(lang, id)}, ${lower(v[0]!)}${v.slice(1)}` : plainIn(lang, id);
 };
 /** "Wide grip, pause", or nothing for the usual version. */
 export const versionName = (id: string) => versionIn(exercisesNow(), id);
@@ -76,7 +80,7 @@ export const englishName = (id: string) => {
 };
 /** The same for a muscle. */
 export const englishMuscle = (id: string) => {
-  const name = NAMES[id]?.name ?? HALF[id] ?? '';
+  const name = NAMES[id]?.name ?? HALF[id] ?? HELPERS[id]?.name ?? '';
   return muscleName(id) === name ? '' : name;
 };
 /** Lower case without accents, so that "drep" finds "Dřep". */

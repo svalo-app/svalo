@@ -93,7 +93,8 @@ async fn a_flood_of_new_records_does_not_use_up_the_account() {
     change(&olga, "dip", "next workout").await;
     assert!(s.count("SELECT count(*) FROM records") < 5000);
 }
-/// The connection breaks while the server is still at work. The key is used up then, and only asking again can help.
+/// The connection breaks before the server got to it, and once more when its answer was on the way. The key is used up then, and only
+/// asking again can help.
 #[tokio::test(flavor = "multi_thread")]
 async fn hanging_up_in_the_middle_does_not_lose_the_key() {
     let s = server();
@@ -118,6 +119,8 @@ async fn hanging_up_in_the_middle_does_not_lose_the_key() {
     assert!(tokio::time::timeout(Duration::from_millis(200), s.raw("POST", "/api/signin/key", &headers, body.clone())).await.is_err());
     busy.join().unwrap().unwrap();
     tokio::time::sleep(Duration::from_millis(300)).await;
+    assert_eq!(s.count("SELECT count(*) FROM spare_keys"), 1, "nobody waited for it any more, so it was not used");
+    s.raw("POST", "/api/signin/key", &headers, body.clone()).await.ok();
     assert_eq!(s.count("SELECT count(*) FROM spare_keys"), 0, "used up");
     let r = s.raw("POST", "/api/signin/key", &headers, body).await.ok();
     s.send(&token(&r), "GET", "/api/me", Value::Null).await.ok();

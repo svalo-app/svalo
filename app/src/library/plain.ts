@@ -10,11 +10,20 @@ import { cut, ID, known, MOST, type Received, type Unclear } from './link';
 const N = '\\d{1,4}(?:[.,]\\d{1,2})?';
 const TO = '(?:\\s*(?:-|–|—|to)\\s*';
 const UNIT = '(?:\\s*(seconds|secs?|s|minutes?|mins?)\\b)?';
-/** 3x8, 3 × 8-10, 3 sets of 12, 3 sets x 30 s. */
+/** 3x8, 3 × 8-10, 3 sets of 12, 3 sets x 30 s. Not "3 of 12": that is a week in a title. */
 const SETS = new RegExp(
-  `(?<![\\w.,])(\\d{1,2})\\s*(?:sets?\\s*)?(?:x|×|\\*|of)\\s*(\\d{1,4})${TO}(\\d{1,4}))?${UNIT}(?![\\d])`,
+  `(?<![\\w.,])(\\d{1,2})\\s*(?:(?:sets?\\s*)?(?:x|×|\\*)|sets?\\s*of)\\s*(\\d{1,4})${TO}(\\d{1,4}))?${UNIT}(?![\\d])`,
   'i',
 );
+/** 3 x AMRAP, 3 sets to failure: how many is left open. */
+const OPEN =
+  /(?<![\w.,])(\d{1,2})\s*(?:sets?\b\s*)?(?:x|×|\*|of|to|until)\s*(amrap|max(?:imum)?|failure|as many as (?:possible|you can))\b(?:\s*reps?\b)?/i;
+/** 3 sets, 8-10 reps is 3x8-10. */
+const APART = new RegExp(`(\\d{1,2})\\s*sets?\\s*[,:/]?\\s*(\\d{1,4}${TO}\\d{1,4})?)\\s*reps?\\b`, 'i');
+/** Written like sets, so it is told when nothing could be read from it: 60kg x 8, 8/8/6, 3 sets. */
+const LOOKS = /\d\s*(?:x|×|\*|sets?\b|kgs?\b|lbs?\b|pounds\b)|\d\s*[,/]\s*\d+\s*[,/]\s*\d|\bamrap\b/i;
+/** The name of a way to train stands alone in a title: 5x5. */
+const PROGRAMME = /^\d{1,2}\s*[x×]\s*\d{1,2}$/i;
 /** 3x40 m, 3x400 metres: no reps and no time, and "m" could be either. */
 const FAR = /^\s*(?:m|km|met(?:re|er)s?|kilomet(?:re|er)s?|ft|feet|yards?|yds?|miles?)\b/i;
 /** 3x1:30 is 3x90 s, also 1:30-2:00. */
@@ -40,13 +49,10 @@ const bare = (s: string) =>
     .replace(/\*\*|__|`|^ ?#+\s*/g, '')
     .trim();
 
-/** A row of a Markdown table as a line: | Bench press | 3 | 8-10 | 60 kg |. */
+/** A row of a Markdown table as a line: | Bench press | 3 | 8-10 | 60 kg |. Copied from a spreadsheet it has tabs. */
 function row(s: string): string {
-  if (!/^\s*\|/.test(s)) return s;
-  const [name = '', ...cells] = s
-    .split('|')
-    .slice(1)
-    .map(c => c.trim());
+  const [name = '', ...cells] = (/^\s*\|/.test(s) ? s.split('|').slice(1) : s.split('\t')).map(c => c.trim());
+  if (!cells.length) return s;
   if (/^[-:\s|]+$/.test(s) || cells.some(c => /^(?:sets|reps)$/i.test(c))) return '';
   const [sets = '', reps = '', ...rest] = cells;
   return /^\d{1,2}$/.test(sets) && /^\d/.test(reps)
@@ -98,8 +104,11 @@ interface Read {
 function read(whole: string): Read | null {
   const turn = TURN.exec(whole);
   const last = TURNS.exec(whole);
-  let s = inSeconds(whole.slice(turn?.[0].length ?? 0, last?.index).replace(BULLET, ''));
-  const sets = SETS.exec(s);
+  let s = inSeconds(whole.slice(turn?.[0].length ?? 0, last?.index).replace(BULLET, '')).replace(APART, '$1x$2');
+  // 60kg x 8 x 3 is mostly 3 sets of 8, sometimes 8 of 3.
+  if (/\d\s*(?:kgs?|lbs?|pounds)\s*(?:x|×|\*)\s*\d/i.test(s)) return null;
+  const counted = SETS.exec(s);
+  const sets = counted ?? OPEN.exec(s);
   if (!sets || isFar(s, sets)) return null;
   let name = s.slice(0, sets.index);
   let after = s.slice(sets.index + sets[0].length);
@@ -108,6 +117,11 @@ function read(whole: string): Read | null {
   // A weight nobody lifts, or one written in a way that is not read: better said than left out without a word.
   if (!kg && /\d\s*(?:kgs?|lbs?|pounds)\b/i.test(s)) return null;
   if (kg) [name, after] = [name.replace(kg[0], ' '), after.replace(kg[0], ' ')];
+  // "3x8 bench press, slow": the name comes after the numbers.
+  if (!/\p{L}/u.test(name)) {
+    const [all, from] = /^[\s:–—-]*(?:reps?\b\s*)?(?:of\s+)?([^,;(@]*)/i.exec(after)!;
+    [name, after] = [from!, after.slice(all.length)];
+  }
   // "Lat pulldown (wide grip)": what stands in brackets is a remark.
   const aside = /\(([^)]*)\)/.exec(name)?.[1] ?? '';
   name = name
@@ -124,20 +138,20 @@ function read(whole: string): Read | null {
         .replace(/^[\s,.;:@/|–—-]*(?:reps?\b|repetitions\b)?[\s,.;:@/|–—-]*|[\s,;:@/|–—-]+$/g, '')
     : '';
   const by = sets[4]?.toLowerCase().startsWith('m') ? 60 : 1;
-  const n: [number, number] = [Number(sets[2]) * by, Number(sets[3] ?? sets[2]) * by];
-  const target: Target = { n };
+  const n: [number, number] | null = counted && [Number(sets[2]) * by, Number(sets[3] ?? sets[2]) * by];
+  const target: Target = n ? { n } : {};
   if (kg) {
     const one = (v: string) => (/^k/i.test(kg[3]!) ? number(v) : Math.round(number(v) / 2.2046 / 0.5) * 0.5);
     target.kg = [one(kg[1]!), one(kg[2] ?? kg[1]!)];
     if (target.kg[0] > target.kg[1] || target.kg[1] > MOST.kg) return null;
   }
   const count = Number(sets[1]);
-  if (!name || count < 1 || count > MOST.sets || n[0] < 1 || n[0] > n[1] || n[1] > MOST.reps) return null;
+  if (!name || count < 1 || count > MOST.sets || (n && (n[0] < 1 || n[0] > n[1] || n[1] > MOST.reps))) return null;
   const ss = (turn?.[1] ?? last?.[1])?.toLowerCase();
   return {
     name,
     planned: { sets: count, target, ...(ss ? { ss } : {}) },
-    words: cut([aside, words].filter(Boolean).join(', '), MOST.words),
+    words: cut([aside, counted ? '' : sets[2], words].filter(Boolean).join(', '), MOST.words),
   };
 }
 /** The readable part of a link: the first piece is the name. */
@@ -149,6 +163,8 @@ export const decoded = (s: string) => {
     return s;
   }
 };
+/** "Day 2 - Pull" between exercises: a plan for a week becomes one workout, so what stood over its days is at least named. */
+const heads = (s: string, next: string | undefined) => s.length <= 40 && !/[.!?]$/.test(s) && !!next && !!read(next);
 /** Null when there is no workout in it. */
 export function readPlain(text: string): Received | null {
   if (text.length > MOST.text) return null;
@@ -166,15 +182,16 @@ export function readPlain(text: string): Received | null {
   const said: Record<string, string> = {};
   const usual: string[] = [];
   const groups = new Map<string, string>();
-  for (const s of lines) {
+  for (const [k, s] of lines.entries()) {
     const r = read(s);
     if (!r) {
       const plain = s.replace(BULLET, '');
-      const sets = SETS.exec(plain);
-      const far = !!sets && isFar(plain, sets);
-      if (!far && !link && !items.length && !unclear.length) {
+      const first = !items.length && !unclear.length;
+      const looks = LOOKS.test(plain) && !(first && PROGRAMME.test(plain));
+      if (!looks && !link && first) {
         if (!BULLET.test(s) && plain.length <= MOST.name) title = plain;
-      } else if ((far || link || BULLET.test(s)) && lost.length < 10) lost.push(cut(plain, MOST.name));
+      } else if ((looks || link || BULLET.test(s) || heads(plain, lines[k + 1])) && lost.length < 10)
+        lost.push(cut(plain, MOST.name));
       continue;
     }
     if (items.length + unclear.length >= MOST.exercises) {

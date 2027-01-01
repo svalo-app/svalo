@@ -24,7 +24,8 @@ export class Player {
   }
   /** effort: { group: 0..1 }. scale, turned, steps: see colors.js. selected: a muscle group. cell: the muscle that was tapped, which gets the outline on both sides of the body and with all its heads; without it the whole group does. work: whether more of a colour means more work, so that a hidden muscle can be compared with the one on it. */
   paint(effort, { scale = 'heat', turned = false, steps = false, selected = null, side, other, cell = null, work = true } = {}) {
-    const cells = this.map.cells(effort, side, other),
+    const all = this.map.cells(effort, side, other),
+      cells = work ? this.map.soften(all) : all,
       base = { muscles: hex(REST), bones: hex(BONE), connective: hex(TENDON), shell: hex(SHELL) },
       mine = new Set(selected ? this.map.cellsOf[selected] : []),
       one = cell == null ? null : wholeMuscle(this.model, this.map, cell);

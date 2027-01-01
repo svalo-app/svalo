@@ -84,11 +84,23 @@ test('a name that is corrected after the code was sent is the one that is kept',
 });
 test('too old: nothing is left of it, and nobody is asked for a code', async () => {
   const a = await nobody();
-  answers({ 'POST /signin/mail': { flow: 'F', expires: Date.now() - 1 } });
+  answers({ 'POST /signin/mail': soon });
   await a.mail.askCode('signin', '', 'm@example.com');
-  const b = await nobody();
-  assert.equal(b.mail.codeWaits(), false);
-  assert.equal(kept(), '[]');
+  const { now } = Date;
+  Date.now = () => now() + 11 * 6e4;
+  try {
+    const b = await nobody();
+    assert.equal(b.mail.codeWaits(), false);
+    assert.equal(kept(), '[]');
+  } finally {
+    Date.now = now;
+  }
+});
+test('a phone whose clock runs hours ahead still asks for the code', async () => {
+  const a = await nobody();
+  answers({ 'POST /signin/mail': { flow: 'F', expires: Date.now() - 14 * 36e5 } });
+  await a.mail.askCode('signin', '', 'm@example.com');
+  assert.equal(a.mail.openCode('signin', '')?.flow, 'F');
 });
 test('a wrong code, a wrong password and too many tries each have their own words', async () => {
   const a = await nobody();

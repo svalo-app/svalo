@@ -271,7 +271,7 @@ function tooLate(s: State, e: Tap) {
     const from = old?.sets.at(-1);
     const n = e.n ?? from?.n;
     if (n == null) return w;
-    const { rir: _, ...like } = from ?? { kg: null, n };
+    const { rir: _, m: __, kcal: ___, ...like } = from ?? { kg: null, n };
     const set: WorkSet = { ...like, kg: e.kg ?? like.kg, n, done: e.at };
     const items = old
       ? w.items.map(i => (i === old ? { ...i, sets: [...i.sets, set] } : i))

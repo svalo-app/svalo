@@ -1,6 +1,6 @@
 // Everything that slides up over the logging screen.
 
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BAR_KG } from '../config';
 import { exercise } from '../exercises/exercises';
 import { InEnglish } from '../exercises/InEnglish';
@@ -36,7 +36,7 @@ import {
 } from './actions';
 import { pairing } from './defaults';
 import { retarget } from './first-weight';
-import { doneSets, newId, openSets, setReps, setWeight } from './plan';
+import { doneSets, FURTHEST, newId, openSets, setDisplay, setReps, setWeight } from './plan';
 import type { Item, Target } from './types';
 import { bodyIn, bodyKnown, fromShown, least, looksWrong, toShown } from './weight';
 
@@ -341,7 +341,8 @@ export function Keypad({ field }: { field: 'kg' | 'n' }) {
   /** A weight that looks like a slip of the finger, asked about once. */
   const [doubt, setDoubt] = useState<{ most: number | null } | null>(null);
   const typeOn = useRef<(e: KeyboardEvent) => void>(() => {});
-  useEffect(() => {
+  // Before the pad is seen: a digit typed at once must not go nowhere, 62.5 would become 2.5.
+  useLayoutEffect(() => {
     const key = (e: KeyboardEvent) => typeOn.current(e);
     addEventListener('keydown', key);
     return () => removeEventListener('keydown', key);
@@ -567,6 +568,51 @@ export function TargetSheet() {
       <button type="button" class="btn main" onClick={save}>
         {t('save')}
       </button>
+    </Sheet>
+  );
+}
+/** What the display of the machine says after a set. Both numbers may stay empty. */
+export function DisplaySheet({ set }: { set: number }) {
+  const l = desk();
+  const i = l && current(l);
+  const s = i?.sets[set];
+  const [m, setM] = useState(String(s?.m ?? ''));
+  const [kcal, setKcal] = useState(String(s?.kcal ?? ''));
+  if (!s) return null;
+  const save = () => {
+    update(() => setDisplay(s, { m: Number(m), kcal: Number(kcal) }));
+    back();
+  };
+  const field = (name: string, value: string, change: (v: string) => void, most: number) => (
+    <label class="field">
+      <span>{name}</span>
+      <input
+        type="text"
+        inputMode="numeric"
+        maxLength={String(most).length}
+        value={value}
+        onInput={o => {
+          o.currentTarget.value = o.currentTarget.value.replace(/\D/g, '');
+          change(o.currentTarget.value);
+        }}
+      />
+    </label>
+  );
+  return (
+    <Sheet title={t('display.title')}>
+      <form
+        class="stack"
+        onSubmit={o => {
+          o.preventDefault();
+          save();
+        }}
+      >
+        {field(t('display.metres'), m, setM, FURTHEST.m)}
+        {field(t('display.kcal'), kcal, setKcal, FURTHEST.kcal)}
+        <button type="submit" class="btn main">
+          {t('save')}
+        </button>
+      </form>
     </Sheet>
   );
 }

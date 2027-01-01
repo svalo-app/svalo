@@ -11,6 +11,8 @@ pub mod gym;
 pub mod hevy;
 pub mod news;
 pub mod notices;
+pub mod plan;
+pub mod program;
 pub mod shared;
 pub mod sync;
 pub mod together;
@@ -30,6 +32,7 @@ use axum::{
 use config::Config;
 use exercise::catalog::Catalog;
 use gym::rules::Rules;
+use plan::plan;
 use shared::{
     auth,
     db::Db,
@@ -72,10 +75,16 @@ pub struct App {
     pub news: news::News,
     /// Answers to renewals of the last minute, for a repeat of the same request.
     pub renewed: Memory<serde_json::Value>,
+    /// Of the plan.
+    pub kept: plan::Kept,
 }
 
 impl App {
     pub fn new(config: Config, db: Db) -> Result<Arc<Self>, String> {
+        let kept = plan().keep(&config)?;
+        Self::with(config, db, kept)
+    }
+    pub fn with(config: Config, db: Db, kept: plan::Kept) -> Result<Arc<Self>, String> {
         let catalog = Catalog::load(config.catalog.as_deref())?;
         let rules = config.rules.as_deref().map(Rules::read).transpose()?;
         db.now(|t| {
@@ -83,6 +92,7 @@ impl App {
                 account::rules::set(t, account::rules::Inviting::Owner)?;
             }
             gym::rules::set(t, rules.as_ref())?;
+            plan().begin(t, &kept)?;
             account::passkeys::same_domain(t, &config)
         })
         .map_err(|e| e.message)?;
@@ -114,6 +124,7 @@ impl App {
             consents: Memory::new(10 * MINUTE),
             codes: Memory::new(MINUTE),
             renewed: Memory::new(MINUTE),
+            kept,
         }))
     }
     /// Once a minute: what a command beside the running server has changed.
@@ -124,6 +135,7 @@ impl App {
         if let Ok(Err(why)) = tokio::task::spawn_blocking(move || account::gone::to_disk(&db, &database)).await {
             eprintln!("error: the list of deleted accounts could not be written: {why}");
         }
+        plan().minute(self).await;
         let rooms = self.rooms.sessions();
         if rooms.is_empty() {
             return;
@@ -131,10 +143,11 @@ impl App {
         let ended = self
             .db
             .run(move |t| {
-                let mut good = t.prepare("SELECT 1 FROM sessions s JOIN users u ON u.id = s.user WHERE s.id = ?1 AND u.paused IS NULL AND NOT EXISTS (SELECT 1 FROM later l WHERE l.user = u.id AND l.what IN ('moved', 'locked'))")?;
+                let over = plan().over("u.id", "?2");
+                let mut good = t.prepare(&format!("SELECT 1 FROM sessions s JOIN users u ON u.id = s.user WHERE s.id = ?1 AND ?2 > 0 AND u.paused IS NULL AND NOT EXISTS (SELECT 1 FROM later l WHERE l.user = u.id AND l.what IN ('moved', 'locked')) AND NOT {over}"))?;
                 let mut ended = vec![];
                 for session in rooms {
-                    if !good.exists([&session])? {
+                    if !good.exists(rusqlite::params![session, shared::time::now()])? {
                         ended.push(session);
                     }
                 }
@@ -160,6 +173,7 @@ impl App {
             .run(move |t| {
                 auth::drop_old_sessions(t)?;
                 account::tidy(t, &app)?;
+                plan().tidy(t, &app)?;
                 sync::store::tidy(t)?;
                 ai::tidy(t)?;
                 hevy::tidy(t)?;
@@ -188,9 +202,11 @@ pub fn router(app: Arc<App>) -> Router {
         .merge(friends::routes())
         .merge(hevy::routes())
         .merge(together::routes())
+        .merge(plan().routes())
         .fallback(|| async { Fail::not_found() })
         .layer(middleware::from_fn_with_state(app.clone(), auth::gate));
-    let mut all = Router::new().nest("/api", api).merge(ai::open_routes()).merge(feedback::outside::open_routes());
+    let mut all =
+        Router::new().nest("/api", api).merge(ai::open_routes()).merge(feedback::outside::open_routes()).merge(plan().open_routes());
     all = all.layer(DefaultBodyLimit::max(512 << 10)).layer(middleware::from_fn_with_state(app.clone(), auth::private));
     if let Some(web) = &app.config.web {
         let files = Router::new().fallback_service(tower_http::services::ServeDir::new(web));

@@ -6,7 +6,8 @@ import { readModel, skin } from '../src/model.js';
 import { Skeleton, solve } from '../src/solver.js';
 import { pick, all } from '../src/exercises.js';
 import { props } from '../src/props.js';
-import { poke } from '../tools/tuck.mjs';
+import { edge } from '../tools/seam.mjs';
+import { ribs, through } from '../tools/tuck.mjs';
 import { dot, len, mul, sub, unit } from '../src/math.js';
 const root = new URL('../', import.meta.url),
   D = JSON.parse(readFileSync(new URL('data/exercises.json', root), 'utf8')),
@@ -71,11 +72,32 @@ test('no finger goes through the handle it holds', () => {
   assert.ok(seen > 250, `only ${seen} movements with a handle`);
   assert.equal(bad.length, 0, '\n' + bad.join('\n'));
 });
-test('the side of the belly stays under the broad back muscle in a deep bend', () => {
+test('what lies under the lower strip of the broad back muscle stays under it, also in a deep bend', () => {
   for (const name of ['male', 'female']) {
-    const [m, sk] = load(name),
-      out = poke(m, sk, [['kneeling-rope-crunch', 'tall', 0.9]], poke(m, sk, [['rest']]))[0],
-      through = [...out.values()].filter(v => /external/.test(v.id) && v.h > 0.002).length;
-    assert.ok(through <= 4, `${name}: ${through} points come through`);
+    const [m, sk] = load(name);
+    for (const at of [
+      ['kneeling-rope-crunch', 'tall', 0.6],
+      ['kneeling-rope-crunch', 'tall', 1],
+      ['kneeling-rope-crunch', 'heels', 1],
+      ['barbell-jefferson-curl', undefined, 1],
+      ['russian-twist', undefined, 1],
+      ['side-bend', undefined, 1],
+    ]) {
+      const out = through(m, sk, D, at);
+      assert.equal(
+        out.length,
+        0,
+        `${name}, ${at.join(' ')}: ${out.length} points come through, ${out[0]?.id} by ${(out[0]?.h * 1000).toFixed(1)} mm`,
+      );
+    }
+    const bare = ribs(m).filter(r => r.out > 0);
+    assert.equal(bare.length, 0, `${name}: ${bare.length} points of the ribs stand out of the belly`);
+  }
+});
+test('left and right meet over the spine, without a gap that shows the vertebrae', () => {
+  for (const body of ['male', 'female']) {
+    const b = readFileSync(new URL(`../assets/body-${body}.bin`, import.meta.url)),
+      all = edge(readModel(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)));
+    assert.ok(all.filter(p => p.x === 0).length > 500, `${body}: the edges lie in the middle`);
   }
 });

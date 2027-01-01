@@ -5,6 +5,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, resolve } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { scratch } from '../scratch.mjs';
 import { addHall } from './hall.mjs';
@@ -42,6 +43,12 @@ function machine(port) {
       const gone = new Promise(f => p.once('exit', f));
       p.kill();
       await gone;
+    },
+    /** The owner has to look after a server and can't lock it, so for that Eva is somebody like everybody else. */
+    noOwner() {
+      const db = new DatabaseSync(env.SVALO_DB);
+      db.exec('PRAGMA busy_timeout = 5000; UPDATE users SET owner = 0');
+      db.close();
     },
     invite: () => execFileSync(bin, ['invite', '--owner'], { env }).toString().trim(),
   };
@@ -108,6 +115,9 @@ async function website(m) {
 
 await first.run();
 await second.run();
+/** From 0.3.5 a server can lock the copy somebody left. */
+const [, minor, patch] = (await (await fetch(`${second.origin}/api/health`)).json()).version.split('.').map(Number);
+const locks = minor > 3 || (minor === 3 && patch >= 5);
 let failed;
 try {
   const [here, there] = [await website(first), await website(second)];
@@ -251,6 +261,7 @@ try {
     await page.locator('.toast').waitFor();
     await eva.look('move-wrong-code');
     await page.locator('input.code').fill(await here.code());
+    if (many && locks) second.noOwner();
     sent.length = 0;
     await eva.press('move.go');
     // Whose account it is stands there before anything goes.
@@ -260,15 +271,40 @@ try {
     await page.locator('.stack .btn.main').click();
     await page.getByRole('button', { name: words('move.leave') }).waitFor();
     await eva.look('moved');
-    assert.ok(!sent.some(r => r.url.startsWith(second.origin)), 'the old server hears nothing yet');
+    await wait(500);
+    const heard = sent.filter(r => r.url.startsWith(second.origin));
+    assert.ok(
+      !heard.some(r => /workout|moved|signout/.test(r.url + r.text)),
+      'the old server is only asked, and hears nothing yet',
+    );
+    assert.equal(await page.getByRole('button', { name: words('move.lock') }).count(), many && locks ? 1 : 0);
     assert.ok(sent.some(r => r.url.startsWith(first.origin) && r.text.includes('workout')));
     assert.equal(await there.devices(), old);
-    await eva.press('move.leave');
+    if (many && locks) {
+      // A server takes only an address with https there, and these two have none.
+      await page.route('**/api/me/moved', r => r.continue({ postData: JSON.stringify({ to: 'https://my.svalo.app' }) }));
+      await eva.press('move.lock');
+    } else await eva.press('move.leave');
     await wait(1000);
     await eva.saw('account.your_name');
     await eva.look('move-ended');
     assert.equal(await there.devices(), old - 1);
     ok(`${name}: the button moves everything to the official server, and the old copy stays`);
+    if (!many || !locks) continue;
+    assert.equal(await there.page.getByText(there.words('away')).count(), 1);
+    await there.look('away');
+    // To be deleted it takes a passkey, and one tap takes everything back.
+    await there.press('away.delete');
+    await there.page.getByText(there.words('away.locked')).waitFor({ state: 'detached' });
+    assert.equal(await there.page.getByRole('button', { name: there.words('away.delete') }).count(), 0);
+    await there.look('away-deleted-later');
+    await there.page.goto(second.origin);
+    await there.page.getByText(there.words('away')).waitFor();
+    await there.look('away-home');
+    await there.press('away.stop');
+    await there.saw('away.back');
+    await there.page.getByText(there.words('away'), { exact: true }).waitFor({ state: 'detached' });
+    ok(`${name}: the copy that was left is locked, waits to be deleted, and opens again with one tap`);
   }
 } catch (e) {
   failed = e;

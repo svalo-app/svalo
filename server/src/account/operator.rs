@@ -3,8 +3,9 @@
 use super::{
     back::{REMEMBERED, signed_in_lately},
     later::{self, OPERATOR},
-    rules,
+    moved, rules,
 };
+use crate::plan::{add, plan};
 use crate::{
     config::Config,
     shared::{
@@ -62,16 +63,20 @@ pub fn report(t: &Transaction) -> Result<Value, Fail> {
         })?
         .collect::<Result<Vec<Value>, _>>()?;
     for p in &mut people {
-        let bytes = store::used(t, p.get("id").and_then(Value::as_str).unwrap_or_default())?;
+        let id = p.get("id").and_then(Value::as_str).unwrap_or_default();
+        let (bytes, more) = (store::used(t, id)?, plan().report_on(t, id)?);
         if let Some(p) = p.as_object_mut() {
             p.insert("bytes".into(), json!(bytes));
+            p.extend(more);
         }
     }
     let invites: Vec<Value> = t
         .prepare("SELECT n, owner, expires FROM invites WHERE n IS NOT NULL AND expires > ?1 ORDER BY n")?
         .query_map([at], |r| Ok(json!({ "n": r.get::<_, i64>(0)?, "owner": r.get::<_, bool>(1)?, "expires": r.get::<_, i64>(2)? })))?
         .collect::<Result<_, _>>()?;
-    Ok(json!({ "v": 1, "version": env!("CARGO_PKG_VERSION"), "at": at, "waits": true, "people": people, "invites": invites }))
+    let mut all = json!({ "v": 1, "version": env!("CARGO_PKG_VERSION"), "at": at, "waits": true, "people": people, "invites": invites });
+    add(&mut all, plan().report(t)?);
+    Ok(all)
 }
 
 /// By its number, never by its code: what is typed here ends up in the log of the machine.
@@ -94,7 +99,8 @@ pub fn sign_out(t: &Transaction, id: &str, passkeys: bool) -> Result<Value, Fail
     // Stolen or not, none of them is trusted any more, and none is left that could stop a step that waits
     t.execute("DELETE FROM known WHERE user = ?1", [id])?;
     // What somebody asked for by mail goes on: whoever runs the server can still stop that
-    t.execute("DELETE FROM later WHERE user = ?1 AND arg <> ?2", [id, OPERATOR])?;
+    moved::without_an_end(t, id)?;
+    t.execute("DELETE FROM later WHERE user = ?1 AND arg <> ?2 AND what <> ?3", [id, OPERATOR, moved::LOCKED])?;
     let (mut gone, mut keys, mut password, mut google, mut mail) = (0, 0, 0, 0, 0);
     if passkeys {
         gone = t.execute("DELETE FROM passkeys WHERE user = ?1", [id])?;

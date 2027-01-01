@@ -49,6 +49,14 @@ export const KIND = {
   thoracolumbar_fascia_r: 10,
   thoracolumbar_fascia_l: 10,
 };
+/** What lies in the dark, under other muscles, is drawn a little further away than it is, and bones always, so that in a bent body they don't come through what covers them. In metres; shade is the point's own light, 0 to 1. Not the skin of hands and feet, or a bar would show through fingers. The shader does the same in the Muscles look, see BODY_VS. */
+export const SINK = { deep: 0.01, bone: 0.01, from: 0.3, to: 0.8 };
+export const BONE = 12; // their kind, where KIND names no other
+export const sunk = (shade, kind) => {
+  if (kind === KIND.hand_r) return 0;
+  const x = Math.min(1, Math.max(0, (shade - SINK.from) / (SINK.to - SINK.from)));
+  return (kind === BONE ? SINK.bone : 0) + SINK.deep * (1 - x * x * (3 - 2 * x));
+};
 /** Two quaternions a joint, turn and shift (8 numbers), that carry a resting point to where the pose puts it. Blended like this, a bent elbow or knee keeps its thickness; blended matrices pinch it. */
 export function joints(model, { R, P }, out = new Float32Array((model.joints.length + (model.mixes?.length || 0)) * 8)) {
   model.joints.forEach((j, i) => {

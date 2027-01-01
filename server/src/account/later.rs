@@ -125,6 +125,7 @@ pub async fn stop(State(app): State<Arc<App>>, EvenPaused(p): EvenPaused, At(id)
                 })
                 .optional()?
                 .ok_or_else(Fail::not_found)?;
+            moved::taken_back(t, &p.id, &what)?;
             if arg == REPLACED {
                 ways::take_new_one_back(t, &p.id, if what == "spare" { Own::Spare } else { Own::Password })?;
             }

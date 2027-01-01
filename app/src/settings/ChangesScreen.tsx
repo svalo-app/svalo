@@ -120,13 +120,15 @@ export function NewsCard() {
     <div class="card-row news-card">
       <button type="button" class="row-main" onClick={() => go({ at: 'changes' })}>
         <Picture of={news[0]!.pic} />
-        <b>{t('changes')}</b>
-        <small data-app>
-          {news
-            .slice(0, TITLES)
-            .map(n => n.title)
-            .join(' · ')}
-        </small>
+        <span class="beside">
+          <b>{t('changes')}</b>
+          <small data-app>
+            {news
+              .slice(0, TITLES)
+              .map(n => n.title)
+              .join(' · ')}
+          </small>
+        </span>
       </button>
       <IconButton icon="close" label={t('app.hide')} onClick={seen} />
     </div>

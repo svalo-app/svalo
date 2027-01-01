@@ -52,7 +52,7 @@ Without an account your build asks the official server for nothing by itself. Th
 
 ## Get the app
 
-- **Android 8 or newer:** [svalo-latest.apk](https://svalo.app/downloads/svalo-latest.apk) from our website, or the same file with its fingerprint under [Releases](https://github.com/svalo-app/svalo/releases). Signed with our key
+- **Android 8 or newer,** with an up-to-date Android System WebView or Chrome: [svalo-latest.apk](https://svalo.app/downloads/svalo-latest.apk) from our website, or the same file with its fingerprint under [Releases](https://github.com/svalo-app/svalo/releases). Signed with our key
 - **Browser:** https://my.svalo.app
 
 ## Try the code

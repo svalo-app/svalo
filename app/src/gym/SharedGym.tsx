@@ -11,7 +11,7 @@ import { back, go } from '../shared/nav';
 import { chosenGym, gymNow, S, say } from '../shared/store';
 import { Icon, Line, Sheet } from '../shared/ui';
 import { Say } from './Care';
-import { canUndo, confirm, edit, type Spot, undo } from './edits';
+import { canUndo, confirm, edit, type Spot, sameSpot, undo } from './edits';
 import type { Address, Gym, News } from './gym';
 import { listOpen } from './list';
 import { COUNTRIES, countriesLike, countryName, likelyCountry, MOST_PLACE, whereIs } from './places';
@@ -31,6 +31,15 @@ export function GymNewsLine() {
   const text = n === 1 && one ? `${spotText(one, one.to ?? one.from)}: ${valueText(one.field, one.to)}` : t('gym.changes', { n });
   return <Line label={text} sub={gymName(g)} onClick={openChanges} />;
 }
+/** That it closed is this person's word alone: not sent yet, not confirmed, or somebody said otherwise. */
+const onlyMine = (g: Gym) => {
+  const spot: Spot = { field: 'closed' };
+  return (
+    waitsFor(g, spot) ||
+    (g.kept ?? []).some(k => sameSpot(k, spot)) ||
+    S.edits.some(e => e.gym === g.id && !e.sent && sameSpot(e, spot))
+  );
+};
 /** At the top of the equipment: closed or not, what arrived, and what somebody doubts. */
 export function OthersSay({ g }: { g: Gym }) {
   const n = changesIn(g);
@@ -41,7 +50,7 @@ export function OthersSay({ g }: { g: Gym }) {
       {held > 0 && <Line label={t('care.held', { n: held })} sub={t('care.held_what')} onClick={() => go({ at: 'gymRules' })} />}
       {g.closed && (
         <section class="question">
-          <p>{t('gym.closed_since', { day: day(g.closed) })}</p>
+          <p>{onlyMine(g) ? t('gym.waits') : t('gym.closed_since', { day: day(g.closed) })}</p>
           <button type="button" class="btn" onClick={() => edit(g.id, 'closed', '', false)}>
             {t('gym.still_open')}
           </button>
