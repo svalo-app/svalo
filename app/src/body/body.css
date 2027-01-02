@@ -145,6 +145,13 @@
   display: grid;
   justify-items: end;
 }
+/* So low that two buttons above each other would reach the one at the top. */
+@media (max-height: 480px) and (max-width: 839px) {
+  .body-screen .figure-tools {
+    grid-auto-flow: column;
+    justify-content: end;
+  }
+}
 .body-screen .scroll > .seg {
   flex: none;
   margin-top: 12px;

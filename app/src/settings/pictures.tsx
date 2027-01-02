@@ -55,6 +55,18 @@ const PICTURES: Record<string, () => ComponentChildren> = {
       </text>
     </>
   ),
+  privacy: () => (
+    <>
+      <rect class="shape" x="14" y="8" width="72" height="84" rx="8" />
+      {[24, 38, 52, 66].map((y, k) => (
+        <rect key={y} class="ink" x="26" y={y} width={[48, 36, 36, 28][k]} height="5" rx="2.5" />
+      ))}
+      <path
+        class="gold"
+        d="M80 34H140A8 8 0 0 1 148 42V68A8 8 0 0 1 140 76H104L90 90V76H80A8 8 0 0 1 72 68V42A8 8 0 0 1 80 34Z"
+      />
+    </>
+  ),
   week: () => (
     <>
       <rect class="shape" x="8" y="10" width="52" height="80" rx="6" />

@@ -1,6 +1,11 @@
 .focus .stage {
   height: min(44vh, 400px);
 }
+@media (max-height: 480px) {
+  .focus .stage {
+    height: 33vh;
+  }
+}
 .focus .legend {
   position: absolute;
   right: 14px;

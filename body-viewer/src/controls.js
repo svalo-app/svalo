@@ -74,10 +74,12 @@ export function controls(cv, r, { changed, tap, reset, following }) {
   cv.addEventListener('pointerup', e => {
     if (pts.delete(e.pointerId) && moved < 6) tap(...at(e), false);
     last = null;
+    if (!pts.size) r.rest?.();
   });
   cv.addEventListener('pointercancel', e => {
     pts.delete(e.pointerId);
     last = null;
+    if (!pts.size) r.rest?.();
   });
   cv.addEventListener('contextmenu', e => e.preventDefault());
   cv.addEventListener('dblclick', e => tap(...at(e), true));

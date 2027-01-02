@@ -2,6 +2,16 @@
 
 Everything that changed in Svalo since 0.3.0, the first public version, the newest one first. The short list with pictures is in the app, under You, What is new.
 
+## 0.3.2-3 - 2027-01-02
+
+- Privacy page: Claude reads the feedback you send us, and nothing else of yours.
+- Large phones, foldables and half a screen: nothing is hidden under Android's own buttons any more, and large letters no longer run into each other.
+- Lying windshield wiper: the hands stay on the floor and the arms no longer twitch. In eight one-armed exercises the resting hand lies on the thigh instead of hovering above it.
+- Home on Android: no empty strip any more between the buttons that start a workout and the tabs.
+- The muscles on the figure are sharp sooner after your finger lets go, and phones with a fast graphics chip keep them sharper while it turns.
+- "Build muscle" and "Bodyweight skills" under What matters to you say in plain words what they mean.
+- A workout text or link that was made to be slow is read in about a second at most. Before it could stop the app for up to 16.
+
 ## 0.3.2-2 - 2027-01-02
 
 - A plan for a week becomes a template for each day: paste the whole answer of your AI, or open one link with several days in it. Untick a day you don't want. One Undo takes all of them back.

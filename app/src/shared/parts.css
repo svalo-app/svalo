@@ -145,6 +145,15 @@ p.said {
 .pad {
   padding: 12px 16px 24px;
 }
+/* Without tabs or a main button below it, a list ends above Android's own buttons. Under them a finger leaves the app. */
+.layer:last-child > .screen > .scroll.pad:last-child {
+  padding-bottom: calc(24px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+.layer:last-child > .screen > .scroll:not(.pad):last-child::after {
+  content: "";
+  display: block;
+  height: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
 .bar {
   display: flex;
   align-items: center;
@@ -376,6 +385,7 @@ a.btn.main {
   display: grid;
   gap: 1px;
   align-content: center;
+  overflow-wrap: break-word; /* one long Czech word in large letters */
   min-height: 60px;
   padding: 9px 10px 9px 14px;
   text-align: start;
@@ -718,9 +728,13 @@ select,
   flex: none;
   display: grid;
   gap: 10px;
-  padding: 10px 16px calc(12px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+  padding: 10px 16px calc(12px + var(--under-dock, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))));
   background: var(--ground);
   border-top: 1px solid var(--line);
+}
+/* Above the tabs, which keep their own distance from Android's buttons. Twice would leave a hole between the two. */
+.layer:not(:last-child) {
+  --under-dock: 0px;
 }
 .stage {
   position: relative;
@@ -853,6 +867,9 @@ select,
   z-index: 6;
   display: flex;
   flex-direction: column;
+  /* On its side a phone has its camera on one edge and Android's buttons on the other. */
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
   background: var(--stage);
 }
 .large > .sheet-head > h2 {
@@ -1031,18 +1048,20 @@ main > section {
 .running {
   width: 100%;
   display: flex;
+  flex-wrap: wrap; /* large letters: the last word goes below instead of over the others */
   align-items: center;
-  gap: 12px;
+  gap: 0 12px;
   min-height: 52px;
-  padding: 0 16px;
+  padding: 3px 16px;
   background: var(--action);
   color: var(--on-action);
 }
 .running span {
-  flex: 1;
+  flex: 1 1 96px;
   font-variant-numeric: tabular-nums;
 }
 .running em {
+  margin-left: auto;
   font-style: normal;
   font-weight: 700;
   text-decoration: underline;

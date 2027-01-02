@@ -13,7 +13,7 @@ import {
   regionName,
 } from '../i18n/names';
 import ALSO from './also.json';
-import { exercise, REGIONS } from './exercises';
+import { exercise, offered, REGIONS } from './exercises';
 import { baseId, choices, SAY } from './versions';
 
 /** The best known first, from common gym use. Our own judgement; what the person uses still goes before it. */
@@ -176,8 +176,9 @@ function exact(w: string, e: Entry): number {
   if (e.trains.some(o => o.startsWith(w))) return TRAINS;
   return e.uses.some(o => o.startsWith(w)) ? USES : 0;
 }
-function loose(w: string, e: Entry, typed: string, alone = true): number {
-  if (exact(w, e)) return exact(w, e);
+function mistyped(w: string, e: Entry, typed: string, alone: boolean): number {
+  const fit = exact(w, e);
+  if (fit) return fit;
   // Beside other words four letters are enough to be a mistake.
   // As it was typed too: the letter that is wrong can be the one taken off as an ending.
   const long = [w, typed].filter(o => o.length > (alone ? 4 : 3));
@@ -185,6 +186,26 @@ function loose(w: string, e: Entry, typed: string, alone = true): number {
   const like = (o: string) => long.some(l => near(l, o) || near(l, o.slice(0, l.length)));
   if (e.words.some(like) || e.joined.some(like)) return NAME;
   return e.trains.some(like) ? TRAINS : e.uses.some(like) ? USES : 0;
+}
+/** What was found out in this moment. A pasted plan says "press" on many lines, and a name that is not known is looked for again without each of its words. */
+let now: { names?: Called; loose: Map<string, Map<Entry, number>> } | null = null;
+function moment() {
+  // Later the language or the person's own exercises may have changed.
+  if (!now)
+    queueMicrotask(() => {
+      now = null;
+    });
+  now ??= { loose: new Map() };
+  return now;
+}
+function loose(w: string, e: Entry, typed: string, alone = true): number {
+  const { loose: all } = moment();
+  const key = `${w} ${typed} ${alone}`;
+  let found = all.get(key);
+  if (!found) all.set(key, (found = new Map()));
+  let fit = found.get(e);
+  if (fit == null) found.set(e, (fit = mistyped(w, e, typed, alone)));
+  return fit;
 }
 /** Said about an exercise rather than naming it. When hardly anything fits, the search goes on without them. */
 const ABOUT = new Set(
@@ -209,19 +230,29 @@ function together(words: string[], said: string[], e: Entry, fits: typeof loose)
   return each.reduce((a, b) => a + b, 0) / each.length;
 }
 const plain = (s: string) => split(s).map(stem).join('');
-/** The same for the names of exercises, which are asked for again and again: a pasted plan has a name on every line. */
-const flat = new Map<string, string>();
-function plainName(s: string): string {
-  let p = flat.get(s);
-  if (p == null) flat.set(s, (p = plain(s)));
-  return p;
+/** Every name without endings, hyphens and short forms, and whose it is. First those of the English name and the id, then those in any language. */
+type Called = [Map<string, string[]>, Map<string, string[]>];
+function allNames(): Called {
+  const known = moment();
+  if (known.names) return known.names;
+  const made: Called = [new Map(), new Map()];
+  const put = (to: Map<string, string[]>, name: string, id: string) => {
+    const was = to.get(name);
+    if (!was) to.set(name, [id]);
+    else if (!was.includes(id)) was.push(id);
+  };
+  for (const { id, name } of offered()) {
+    for (const n of [name, id]) put(made[0], plain(n), id);
+    for (const n of entry(id).names) put(made[1], plain(n), id);
+  }
+  known.names = made;
+  return made;
 }
 /** Those with exactly this name in any language on the screen, apart from endings, hyphens and short forms: "DB rows" is a dumbbell row. */
-export function called(typed: string, ids: string[]): string[] {
+export function called(typed: string): string[] {
   const want = plain(typed);
-  if (!want) return [];
-  const own = ids.filter(id => plainName(exercise(id).name) === want || plainName(id) === want);
-  return own.length ? own : ids.filter(id => entry(id).names.some(n => plainName(n) === want));
+  const [own, any] = allNames();
+  return want ? (own.get(want) ?? any.get(want) ?? []) : [];
 }
 /** The ids that fit, in the order given, each with how well it fits. Typing mistakes are allowed only when nothing fits without. */
 export function find(typed: string, ids: string[]): Map<string, number> {

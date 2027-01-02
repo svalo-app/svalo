@@ -42,6 +42,12 @@ const NEAR = 1.0,
   GET_READY = 1.5; // metres of height in view: closer than NEAR the finer surface is drawn, and it is prepared from GET_READY on
 const DENSE = 350; // page pixels in a metre: with fewer the coarse surface looks the same, as in the small picture of an exercise
 const STEPS = [1, 0.82, 0.68, 0.56]; // sharpness while things move, if the graphics card cannot keep up
+const SHARPER = [1.25, 1.5]; // and if it has much time to spare, on phones with more than MOVING dots: steps -1 and -2
+const SPARE = 3.5,
+  ENOUGH = 4.1; // ms a picture may take for a sharper step, and from when on it is given up: half of a refresh at 120 Hz, so that nothing gets hot
+const sharpness = step => (step < 0 ? SHARPER[-step - 1] : STEPS[step]);
+/** Dots per page pixel while things move. */
+const dotsAt = (full, step) => Math.min(full, Math.min(full, MOVING) * sharpness(step));
 
 // Equipment as triangles: position, normal, material. The list is written into one growing array, so a moving bar makes no garbage.
 let pool = new Float32Array(40000),
@@ -371,6 +377,7 @@ export class Renderer {
     this.step = 0;
     this.times = [];
     this.last = 0;
+    this.left = -1e9; // when the last finger left the picture
     this.wait = 4000;
     this.onframe = null;
     this.waiting = [];
@@ -1058,7 +1065,12 @@ export class Renderer {
   settle() {
     clearTimeout(this.later);
     if (this.ratioNow < this.ratioFull || (this.sel >= 0 && this.ratioNow <= 1.5))
-      this.later = setTimeout(() => this.draw(true), 160);
+      this.later = setTimeout(() => this.draw(true), performance.now() - this.left < 200 ? 40 : 160);
+  }
+  /** The last finger has left the picture: nothing to wait for any more, unless the figure moves by itself. */
+  rest() {
+    this.left = performance.now();
+    if (this.moving) this.settle();
   }
   /** Picks the sharpness for moving pictures from how long the last ones took. */
   pace(ms, exact) {
@@ -1068,7 +1080,7 @@ export class Renderer {
     const t = [...this.times].sort((a, b) => a - b)[this.times.length >> 1],
       now = performance.now();
     this.times = [];
-    const slow = exact ? 12.5 : 22;
+    const slow = this.step < 0 ? ENOUGH : exact ? 12.5 : 22;
     if (t > slow && this.step < STEPS.length - 1) {
       if (this.raised && now - this.raised < 3000) this.wait = Math.min(60000, this.wait * 3);
       this.step++;
@@ -1078,9 +1090,12 @@ export class Renderer {
       this.finest = false; // the finer surface goes first, then the shadows
     else if (t > slow * 1.4 && this.shadows && this.step === STEPS.length - 1) this.shadows = false;
     else if (
-      this.step &&
+      // Sharper than usual only by the card's own clock: how far apart the pictures are says nothing about time to spare.
+      (this.step > 0 || (exact && this.step > -SHARPER.length && dotsAt(this.ratioFull, this.step) < this.ratioFull)) &&
       now - (this.changed || 0) > this.wait &&
-      (exact ? t * (STEPS[this.step - 1] / STEPS[this.step]) ** 2 < 10 : t < 18)
+      (exact
+        ? t * (dotsAt(this.ratioFull, this.step - 1) / dotsAt(this.ratioFull, this.step)) ** 2 < (this.step > 0 ? 10 : SPARE)
+        : t < 18)
     ) {
       this.step--;
       this.changed = this.raised = now;
@@ -1102,7 +1117,7 @@ export class Renderer {
   begin(sharp = true) {
     const gl = this.gl,
       full = (this.ratioFull = Math.min(window.devicePixelRatio || 1, SHARP)),
-      r = (this.ratioNow = sharp ? full : Math.min(full, MOVING) * STEPS[this.step]),
+      r = (this.ratioNow = sharp ? full : dotsAt(full, this.step)),
       w = Math.round(this.cv.clientWidth * r),
       h = Math.round(this.cv.clientHeight * r);
     if (this.cv.width !== w || this.cv.height !== h) {
@@ -1227,7 +1242,7 @@ export class Renderer {
     gl.depthMask(true);
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LESS);
-    if (this.mirror && !this.step && this.look !== 'wire' && this.cam.eye[1] > 0.05) {
+    if (this.mirror && this.step <= 0 && this.look !== 'wire' && this.cam.eye[1] > 0.05) {
       // the figure in the polished floor: near the feet only, and the first thing to go when a graphics card cannot keep up
       const m = this.cam.m,
         up = m.slice();

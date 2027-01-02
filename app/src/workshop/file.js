@@ -122,7 +122,7 @@ const ARM = {
   tip: [0, 180, 'deg', 'Kettlebell turned about its handle', '0 hangs under the fist, about 120 lies on the forearm'],
   mode: ['reach', 'swing'],
   fit: ['height', 'lean', 'support', 'reach'],
-  on: ['chest', 'pelvis'],
+  on: ['chest', 'pelvis', 'floor'],
   frame: ['chest'],
   ropeSide: ['little', 'thumb'],
   open: true,

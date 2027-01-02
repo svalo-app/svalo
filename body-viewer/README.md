@@ -165,7 +165,7 @@ A number that changes during the rep is a list: `[a, b]` runs from the start to 
 | `arms.fit` | `height`: hanging, the body is as high as the elbow bend asks. `lean`: push-up or bear, the trunk leans until the arms fit. `support`: dips, the body is as high above the hands as the elbow bend asks |
 | `arms.flat`, `arms.palm`, `arms.bar` | Where the fingers point when the palm lies on a surface; the direction away from that surface if it is not the floor; bar on the back |
 | `arms.mode` | `reach`: the hand goes to `grip`. `swing`: upper-arm angle and elbow `bend` given |
-| `arms.on`, `arms.frame` | `chest`: grip point, or directions, move with the trunk. `on: pelvis`: a hand resting on the hip stays there while the trunk bends |
+| `arms.on`, `arms.frame` | `chest`: grip point, or directions, move with the trunk. `on: pelvis`: a hand resting on the hip stays there while the trunk bends. `on: floor`: the hand lies still on the floor while `roll` turns the body |
 | `arms.elbow`, `arms.fold`, `arms.thumb` | Directions: where the elbow points, where the forearm folds, where the thumb side of the handle points |
 | `arms.pinch` | A plate held between the straight thumb and the straight fingers |
 | `arms.width` | Keeps the hands at one place on a bar |

@@ -6,6 +6,22 @@
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
 }
+/* The tabs stand at the side, so nothing below the lists keeps them above Android's own buttons. */
+[data-room="1"][data-tabs="side"] .screen > .scroll.pad:last-child,
+[data-room="2"][data-tabs="side"] .screen > .scroll.pad:last-child {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+[data-room="1"][data-tabs="side"] .screen > .scroll:not(.pad):last-child::after,
+[data-room="2"][data-tabs="side"] .screen > .scroll:not(.pad):last-child::after {
+  content: "";
+  display: block;
+  height: env(safe-area-inset-bottom, 0px);
+}
+/* Nor below the main buttons, wherever else the tabs stand. */
+[data-room="1"]:not([data-tabs="below"]) .layer,
+[data-room="2"]:not([data-tabs="below"]) .layer {
+  --under-dock: env(safe-area-inset-bottom, 0px);
+}
 /* The room at the sides of a very wide window. */
 [data-room="2"] .under {
   width: 100%;
@@ -64,6 +80,10 @@
   font-size: 14px;
   line-height: 1.2;
   overflow-wrap: anywhere;
+}
+[data-room="1"][data-tabs="side"] .running em,
+[data-room="2"][data-tabs="side"] .running em {
+  margin-left: 0;
 }
 [data-room="1"][data-tabs="top"] footer,
 [data-room="2"][data-tabs="top"] footer {
@@ -250,6 +270,10 @@
 [data-room="1"] > .scrim.clear,
 [data-room="2"] > .scrim.clear {
   align-items: flex-end;
+}
+[data-room="1"] > .scrim.clear .sheet,
+[data-room="2"] > .scrim.clear .sheet {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
 }
 [data-room="1"] .toast,
 [data-room="2"] .toast {

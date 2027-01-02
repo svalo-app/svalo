@@ -1,6 +1,6 @@
 // A workout somebody or their AI wrote in words: "Bench press 3x8-10 60 kg". What it says is never guessed: an unclear name comes back as a question.
 // Whole texts, tables and the links that can be read, https://<server>/t#Push;Bench_press_3x8-10_60kg, are taken apart in days.ts.
-import { exercise, OFFERED, offered } from '../exercises/exercises';
+import { exercise, OFFERED } from '../exercises/exercises';
 import { called, fame, find } from '../exercises/search';
 import { baseId } from '../exercises/versions';
 import { newId, tidy } from '../workout/plan';
@@ -71,12 +71,15 @@ export const bare = (s: string) =>
 
 /** More words than this are a sentence and no name. Looking for each of them in every exercise would stop the app for minutes. */
 const NAME_WORDS = 8;
+/** How many more times the whole list may be searched for names that are close. Each takes a moment, and a text can be full of them. */
+export interface Searches {
+  left: number;
+}
 /** The exercise that is meant, or those it could be. */
-export function meant(name: string, near = true): { ex: string; usual?: boolean } | { options: string[] } {
+export function meant(name: string, near?: Searches): { ex: string; usual?: boolean } | { options: string[] } {
   const small = name.trim().toLowerCase();
   const [id = '', ...how] = small.split('~');
-  const all = offered().map(e => e.id);
-  const same = known(small) && ID.test(small) ? [id] : called(id, all);
+  const same = known(small) && ID.test(small) ? [id] : called(id);
   if (same.length === 1) {
     const full = [same[0]!, ...how.map(h => h.trim())].join('~');
     const e = ID.test(full) ? known(full) : null;
@@ -84,15 +87,17 @@ export function meant(name: string, near = true): { ex: string; usual?: boolean 
   }
   if (same.length) return { options: same.slice(0, 3) };
   const best = (words: string) =>
-    [
-      ...find(
-        words,
-        OFFERED.map(e => e.id),
-      ),
-    ]
-      .sort((a, b) => b[1] - a[1] || fame(a[0]) - fame(b[0]))
-      .slice(0, 3)
-      .map(([ex]) => ex);
+    near!.left-- > 0
+      ? [
+          ...find(
+            words,
+            OFFERED.map(e => e.id),
+          ),
+        ]
+          .sort((a, b) => b[1] - a[1] || fame(a[0]) - fame(b[0]))
+          .slice(0, 3)
+          .map(([ex]) => ex)
+      : [];
   const words = id.split(/[\s-]+/).filter(Boolean);
   if (!near || words.length > NAME_WORDS || id.length > MOST.name) return { options: [] };
   let options = best(id);
@@ -185,11 +190,17 @@ export const decoded = (s: string) => {
 };
 /** An exercise without its sets is missed, every other line over some exercises is a heading. */
 const names = (s: string) => {
-  const m = meant(s, false);
+  const m = meant(s);
   return 'ex' in m || m.options.length > 0;
 };
 /** One workout, null when no line of it names sets. Without a name the last line over its exercises is one. */
-export function workout(lines: string[], link: boolean, name?: string, most = 30, near = { left: 30 }): Received | null {
+export function workout(
+  lines: string[],
+  link: boolean,
+  name?: string,
+  most = 30,
+  near: Searches = { left: MOST.searches },
+): Received | null {
   let title = name ?? '';
   let tips = false;
   const items: Planned[] = [];
@@ -204,7 +215,8 @@ export function workout(lines: string[], link: boolean, name?: string, most = 30
       const plain = s.replace(BULLET, '');
       const first = !items.length && !unclear.length;
       const looks = LOOKS.test(plain) && !(first && PROGRAMME.test(plain));
-      const missed = plain.length <= 40 && names(plain);
+      // Asking whether it is an exercise takes time, so only where the answer counts.
+      const missed = !link && lost.length < 10 && plain.length <= 40 && names(plain);
       if (!link && !looks && first && !(missed && name != null)) {
         if (name == null && !BULLET.test(s) && plain.length <= MOST.name) title = plain;
         continue;
@@ -214,7 +226,7 @@ export function workout(lines: string[], link: boolean, name?: string, most = 30
       if (looks || link || BULLET.test(s) || missed) lost.push(cut(plain, MOST.name));
       continue;
     }
-    if (!link && SENTENCE.test(r.name) && !('ex' in meant(r.name, false))) {
+    if (!link && SENTENCE.test(r.name) && !('ex' in meant(r.name))) {
       if (lost.length < 10) lost.push(cut(s.replace(BULLET, ''), MOST.name));
       continue;
     }
@@ -225,13 +237,12 @@ export function workout(lines: string[], link: boolean, name?: string, most = 30
     const { ss, ...rest } = r.planned;
     if (ss && !groups.has(ss)) groups.set(ss, newId());
     const planned = { ...rest, ...(ss ? { ss: groups.get(ss)! } : {}) };
-    const m = meant(r.name, near.left > 0);
+    const m = meant(r.name, near);
     if ('ex' in m) {
       items.push(fitting(m.ex, planned));
       if (m.usual) usual.push(m.ex);
       if (r.words) said[baseId(m.ex)] = both(said[baseId(m.ex)], r.words);
     } else {
-      near.left--;
       unclear.push({ at: items.length, name: cut(r.name, MOST.name), options: m.options, planned, words: r.words });
     }
   }

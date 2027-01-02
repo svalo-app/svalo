@@ -5,12 +5,14 @@ import { bodies, json } from './common.mjs';
 import { solve } from '../src/solver.js';
 import { pick, all } from '../src/exercises.js';
 import { sub, len, dot, unit, cross, qrot, qmul, qinv } from '../src/math.js';
+import { frame, frames } from '../src/timing.js';
 const D = json('data/exercises.json'),
   F = ['index', 'middle', 'ring', 'little'],
   at = (sk, p) => {
     const W = sk.world(p.q, p.root);
     return { P: n => W.P[sk.index.get(n)], R: n => W.R[sk.index.get(n)] };
   };
+D.timing = json('data/timing.json');
 for (const { name, sk } of bodies) {
   test(`${name}: fingers go round the handle`, () => {
     for (const [id, v] of all(D)) {
@@ -125,4 +127,28 @@ test('an upper arm that stands still while the elbow bends does not turn about i
         off.push(`${name} ${id} ${v || ''}: ${(high - low).toFixed(0)} degrees`);
     }
   assert.deepEqual(off, []); // a straight bar held overhand needs about 20: long arms can't turn the palms over by the forearm alone
+});
+test('hands on the floor lie still while the body rolls, and the elbows do not twitch', () => {
+  const ids = all(D).filter(([id, v]) => pick(D, id, v).arms.on === 'floor');
+  assert.ok(ids.length);
+  for (const { name, sk } of bodies)
+    for (const [id, v] of ids) {
+      const ex = pick(D, id, v),
+        n = frames(ex),
+        W = Array.from({ length: n }, (_, k) => {
+          const { t, x } = frame(ex, k);
+          return at(sk, solve(sk, ex, t, x)).P;
+        });
+      for (const s of ['_r', '_l'])
+        for (let k = 0; k < n; k++) {
+          const p = (j, i) => W[(k + i) % n](j + s),
+            moved = len(sub(p('hand', 0), W[0]('hand' + s))) * 1000,
+            a = p('forearm', 0),
+            b = p('forearm', 1),
+            c = p('forearm', 2),
+            jolt = len(a.map((q, i) => q - 2 * b[i] + c[i])) * 1000;
+          assert.ok(moved < 1, `${name} ${id}: hand${s} moved ${moved.toFixed(1)} mm`);
+          assert.ok(jolt < 1, `${name} ${id}: elbow${s} jolts ${jolt.toFixed(1)} mm at frame ${k}`);
+        }
+    }
 });

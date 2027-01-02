@@ -17,7 +17,7 @@ export const LONGEST = 2000;
 /** A QR code with more is hard to scan from a phone: 85 squares a side. */
 export const QR_LONGEST = 640;
 export const READ = 8000;
-/** days, all: workouts in one link or text, and their exercises together. near: so many unclear names get suggestions, since looking for them takes time. */
+/** days, all: workouts in one link or text, and their exercises together. searches: how often the whole list is gone through for names close to unclear ones, up to nine times for each. */
 export const MOST = {
   exercises: 30,
   sets: 20,
@@ -28,7 +28,7 @@ export const MOST = {
   text: READ,
   days: 14,
   all: 120,
-  near: 30,
+  searches: 60,
 } as const;
 /** An exercise that got another id keeps its old one here, old: new. */
 const RENAMED: Record<string, string> = {};
